@@ -49,3 +49,18 @@ Cada produto precisa de uma cena própria que só ele tem. Ideias do Claude e do
 - **Leite**: a vaca, o laticínio, queijo, leite em pó, iogurte (IBGE, Pesquisa do Leite).
 - **Cacau**: o fruto, a amêndoa, o chocolate; o Brasil também importa cacau.
 Regra: a cena só mostra números com fonte; onde o dado oficial não existe, a cena não inventa (pode mostrar a etapa sem número).
+
+## Dados conferidos na fonte (28 nov 2026)
+**IBGE, PIA-Produto 2024** (Sidra, tabela 10476; só Brasil, anual; quantidade produzida, vendida e valor de cada produto industrial; "X" = sigilo):
+- Café solúvel: 122.792 t produzidas (R$ 6,0 bi). Também café torrado, moído e em cápsulas, separados.
+- Suco concentrado de laranja: 2,12 milhões de t (R$ 22,3 bi).
+- Polpa de açaí: 163.334 t (R$ 1,5 bi).
+- Carne bovina: 8,99 milhões de t fresca ou refrigerada e 2,00 milhões de t congelada; miudezas 669.912 t; couro em bruto e curtido (vários tipos). **Não separa por corte** (picanha, alcatra…).
+- Carne de frango: 9,99 milhões de t congelada e 2,96 milhões fresca. Carne de porco, embutidos, banha, também.
+- Soja: farelo 26,3 milhões de t; óleo bruto 4,87 milhões de t; óleo refinado.
+- Leite em pó, cada tipo de queijo, chocolate, cacau em pó, manteiga de cacau.
+- Combustíveis das refinarias (gasolina, diesel, querosene de aviação, GLP, nafta, asfalto) e etanol: existem, mas as unidades variam por produto e alguns estão em sigilo; **para combustíveis, usar a ANP**, que é mensal e por produto.
+- Sigilo: açúcar refinado, gasolina de aviação (entre outros).
+**IBGE, Pesquisa Trimestral do Abate** (tabelas 1092 bois, 1093 porcos, 1094 frangos): cabeças e peso das carcaças, **por estado**, até o 2º trimestre de 2026. Base para estimar os cortes com rendimentos técnicos (Embrapa; método a escrever) — selo "estimativa StatWorld".
+**Ainda a conferir:** ANP (petróleo e derivados, vendas, distribuidoras), Comex Stat por produto e país (café solúvel, suco, carnes), Conab (café), rendimento de cortes (fonte técnica pública).
+**Não disponível:** vendas por marca no varejo (notas fiscais são sigilo fiscal; dados de supermercado são pagos: Nielsen, Scanntech).
