@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amostra · Mundo da Saúde · StatWorld</title>
+<style>
+:root{--bg:#FFFFFF;--surf:#F3F4F6;--ink:#111318;--sub:#50565F;--faint:#676D76;--accent:#2557C7;--line:rgba(17,19,24,.10);--line2:rgba(17,19,24,.22);--track:#EDEFF2;
+ --sky1:#EAF1FB;--sky2:#F8FAFD;--wall:#FFFFFF;--wall2:#F4F6F9;--frame:#C9D2DF;--ground:#DDE5D6;--road:#C7CCD3;
+ --sus:#2E7D6B;--sus2:#D7EFE8;--nsus:#7A5BC7;--nsus2:#E9E2FA;--uti:#C8372D;--uti2:#FBE1DE;--med:#2557C7;--enf:#E08A1E;--skin1:#8D5A3B;--skin2:#C68B5E;--skin3:#E7B98F;
+ --cr:#C8372D;--crib:#E6EAF0;--crib-on:#2557C7;--font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+[data-theme=dark]{--bg:#0E1013;--surf:#171A1F;--ink:#ECEEF1;--sub:#A7ADB6;--faint:#8F959E;--accent:#86AEF7;--line:rgba(236,238,241,.12);--line2:rgba(236,238,241,.26);--track:#1F232A;
+ --sky1:#0F1726;--sky2:#131922;--wall:#1B2028;--wall2:#161B22;--frame:#344154;--ground:#1A2418;--road:#2A2F36;
+ --sus:#5CC3A8;--sus2:#163A31;--nsus:#A891F0;--nsus2:#2A2342;--uti:#FF7A6E;--uti2:#3D1E1B;--med:#86AEF7;--enf:#F2AE55;--crib:#232933;--crib-on:#86AEF7;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.top{display:flex;align-items:center;justify-content:space-between;height:64px;border-bottom:1px solid var(--line)}
+.brand{font-weight:600;font-size:18px;display:flex;gap:10px;align-items:center}.brand i{display:inline-block;width:18px;height:18px;border-radius:3px;background:var(--accent)}
+.btn{border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line2);border-radius:4px;padding:2px 6px;color:var(--sub)}
+.tag.am{border-color:var(--enf);color:var(--enf)}
+h1{font-size:44px;line-height:1.08;letter-spacing:-.02em;margin:28px 0 10px;max-width:22ch}
+.lead{font-size:19px;line-height:1.5;color:var(--sub);max-width:60ch;margin:0}
+.pick{display:flex;gap:12px;align-items:center;margin:22px 0 0;flex-wrap:wrap}
+select{font:inherit;font-size:18px;padding:8px 12px;border-radius:8px;border:1px solid var(--line2);background:var(--bg);color:var(--ink)}
+/* ---------- cena do hospital ---------- */
+.scene{position:relative;margin-top:28px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,var(--sky1),var(--sky2) 70%);border:1px solid var(--line);padding:36px 36px 0}
+.sun{position:absolute;right:60px;top:36px;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,#FFE9A8,transparent 70%);opacity:.9}
+[data-theme=dark] .sun{background:radial-gradient(circle,#DDE6F5 0 28%,transparent 30%);opacity:.6}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:32px;align-items:end;position:relative}
+.bld{position:relative;margin-left:30px}
+.roof{position:relative;height:72px;margin:0 30px;background:var(--wall2);border:2px solid var(--frame);border-bottom:0;border-radius:10px 10px 0 0;display:flex;align-items:center;justify-content:center;gap:14px}
+.roof b{font-size:15px;letter-spacing:.18em;text-transform:uppercase}
+.cross{width:30px;height:30px;position:relative}.cross:before,.cross:after{content:"";position:absolute;background:var(--cr);border-radius:2px}
+.cross:before{left:10px;top:0;width:10px;height:30px}.cross:after{top:10px;left:0;width:30px;height:10px}
+.floor{display:grid;grid-template-columns:170px minmax(0,1fr) 84px;align-items:center;gap:16px;background:linear-gradient(90deg,var(--wall2),var(--wall) 30%);border:2px solid var(--frame);border-top-width:0;padding:16px 18px;min-height:96px;box-shadow:inset 0 -6px 0 var(--wall2)}
+.floor:first-of-type{border-top-width:2px}
+.floor .lb b{display:block;font-size:15px}.floor .lb span{font-size:13px;color:var(--sub)}
+.floor .n{text-align:right}.floor .n b{font-size:30px;font-weight:600;letter-spacing:-.02em;display:block;line-height:1}.floor .n small{font-size:12px;color:var(--faint)}
+.icons{display:flex;flex-wrap:wrap;gap:6px 4px;align-content:center}
+.icons svg{width:46px;height:36px;flex:none;animation:pop .35s both}
+.icons.ppl svg{width:22px;height:42px}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.7)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.icons svg,.sky-b{animation:none!important;transition:none!important}}
+.ghost{opacity:.22}
+.door{display:flex;justify-content:center;background:var(--wall);border:2px solid var(--frame);border-top:0;height:56px;position:relative}
+.door i{width:90px;height:100%;border:2px solid var(--frame);border-bottom:0;margin-top:8px;border-radius:6px 6px 0 0;background:linear-gradient(90deg,var(--sky1) 49%,var(--frame) 49% 51%,var(--sky1) 51%)}
+.ground{height:44px;background:var(--ground);margin:0 -36px;border-top:3px solid var(--road);position:relative}
+.amb{position:absolute;left:62%;bottom:40px;width:120px}
+.side .card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:36px;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.side h3{margin:0 0 4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+.cmp{display:grid;grid-template-columns:1fr auto auto;gap:6px 14px;font-size:14px;margin-top:12px}
+.cmp span{color:var(--sub)}.cmp b{text-align:right}.cmp em{font-style:normal;text-align:right;color:var(--faint)}
+.up{color:var(--sus)}.dn{color:var(--uti)}
+.stamp{font-size:12px;color:var(--faint);margin-top:12px;line-height:1.5}
+.lgd{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin:14px 0 0}.lgd span{display:flex;gap:6px;align-items:center}
+/* ---------- horizonte ---------- */
+.sec{margin-top:72px}.sec h2{font-size:30px;letter-spacing:-.01em;margin:0 0 6px}.sec p.d{color:var(--sub);font-size:16px;margin:0;max-width:70ch;line-height:1.5}
+.sky{margin-top:24px;border-radius:18px;background:linear-gradient(180deg,var(--sky1),var(--sky2));border:1px solid var(--line);padding:30px 24px 0;overflow-x:auto}
+.skyline{display:flex;align-items:flex-end;gap:6px;height:300px;min-width:900px}
+.sky-b{flex:1;position:relative;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;transition:transform .2s}
+.sky-b:hover{transform:translateY(-4px)}
+.sky-b .t{width:100%;border:1.5px solid var(--frame);border-bottom:0;border-radius:4px 4px 0 0;background:repeating-linear-gradient(180deg,transparent 0 9px,var(--wall2) 9px 10px),linear-gradient(90deg,var(--wall) 0 100%);position:relative;transition:height .5s}
+.sky-b .t:before{content:"";position:absolute;inset:6px 5px;background:radial-gradient(circle at 50% 50%,var(--sky1) 0 1.6px,transparent 2px) 0 0/8px 10px;opacity:.9}
+.sky-b .uti{position:absolute;left:0;right:0;top:0;background:var(--uti);opacity:.85;border-radius:3px 3px 0 0}
+.sky-b.on .t{border-color:var(--accent);border-width:2.5px;background:var(--accent);opacity:.95}
+.sky-b.br .t{border-style:dashed}
+.sky-b small{font-size:11px;color:var(--sub);margin-top:6px;font-weight:600;height:16px}
+.sky-b .v{font-size:11px;color:var(--faint);margin-bottom:4px}
+.sky-g{height:26px;background:var(--ground);margin:0 -24px;border-top:3px solid var(--road)}
+/* ---------- maternidade ---------- */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ward{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+.room{border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,var(--sus2),var(--bg) 85%);padding:26px}
+[data-theme=dark] .room{background:linear-gradient(180deg,#14202A,var(--bg) 85%)}
+.cribs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px 8px}
+.cribs svg{width:100%;height:auto;display:block}
+.cribs .c-base{fill:var(--crib);transition:fill .4s}.cribs .on .c-base{fill:var(--crib-on)}
+.cribs .c-bar{stroke:var(--frame);stroke-width:1.2}
+.cribs .c-baby{fill:var(--skin3);opacity:0;transition:opacity .4s}.cribs .on .c-baby{opacity:1}
+.big{font-size:54px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.foot{margin:72px 0 40px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--faint);line-height:1.6}
+@media (max-width:900px){.wrap{padding:0 18px}h1{font-size:32px}.stage,.ward{grid-template-columns:minmax(0,1fr)}.floor{grid-template-columns:minmax(0,1fr) 70px}.floor .icons{grid-column:1/-1;grid-row:2}.bld{margin-left:0}.roof{margin:0 12px}.scene{padding:24px 16px 0}.amb{display:none}.side .card{margin-bottom:20px}.cribs{gap:6px 4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand"><i></i>StatWorld · Saúde</div><button class="btn" id="tema" type="button">Tema escuro</button></div>
+
+  <p style="margin:22px 0 0"><span class="tag am">Amostra de direção visual</span> <span class="tag">Dados reais</span></p>
+  <h1 id="h1">Se São Paulo fosse uma cidade de 10 mil pessoas, o hospital dela seria assim</h1>
+  <p class="lead">Cada ícone é real: um leito, um médico, uma enfermeira para cada 10 mil moradores do estado. Troque o estado e o prédio muda.</p>
+  <div class="pick"><label for="uf" style="color:var(--sub)">Estado</label><select id="uf"></select></div>
+
+  <div class="scene" aria-describedby="h1">
+    <div class="sun"></div>
+    <div class="stage">
+      <div class="bld">
+        <div class="roof"><span class="cross"></span><b>Hospital</b><span class="cross"></span></div>
+        <div id="floors"></div>
+        <div class="door"><i></i></div>
+      </div>
+      <aside class="side"><div class="card" id="card"></div></aside>
+    </div>
+    <svg class="amb" viewBox="0 0 120 56" aria-hidden="true"><rect x="2" y="12" width="78" height="32" rx="4" fill="var(--wall)" stroke="var(--frame)" stroke-width="2"/><path d="M80 22h20l16 12v10H80z" fill="var(--wall)" stroke="var(--frame)" stroke-width="2"/><path d="M86 25h12l9 8H86z" fill="var(--sky1)"/><rect x="2" y="30" width="114" height="4" fill="var(--cr)"/><path d="M36 17h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="var(--cr)"/><circle cx="24" cy="46" r="8" fill="var(--ink)"/><circle cx="96" cy="46" r="8" fill="var(--ink)"/><circle cx="24" cy="46" r="3" fill="var(--wall)"/><circle cx="96" cy="46" r="3" fill="var(--wall)"/><rect x="34" y="6" width="12" height="6" rx="2" fill="var(--accent)"/></svg>
+    <div class="ground"></div>
+  </div>
+  <div class="lgd"><span>Ícones claros: o que falta para chegar ao estado com mais.</span></div>
+
+  <section class="sec">
+    <h2>O horizonte dos hospitais</h2>
+    <p class="d">Cada prédio é um estado; a altura é o número de leitos de internação (SUS e fora do SUS) para cada 10 mil moradores, e o topo vermelho são os leitos de UTI. Toque num prédio para entrar nele.</p>
+    <div class="sky"><div class="skyline" id="skyline"></div><div class="sky-g"></div></div>
+  </section>
+
+  <section class="sec">
+    <h2 id="h2m">A maternidade de São Paulo: cada 100 bebês</h2>
+    <p class="d">Bebês nascidos vivos em 2024, de mães que moram no estado. Cada berço é um bebê em cada 100.</p>
+    <div class="chips" id="chips"></div>
+    <div class="ward">
+      <div class="room"><div class="cribs" id="cribs" role="img"></div></div>
+      <aside class="side"><div class="card" id="mcard"></div></aside>
+    </div>
+  </section>
+
+  <p class="foot" id="foot"></p>
+</div>
+<script>
+const D={"rede":"out 2026","vital":2024,"consultado":"2026-11-28","uf":{"BR":{"n":"Brasil","reg":"","med":2.97,"enf":3.11,"sus":1.49,"nsus":0.66,"uti":3.87,"nasc":2389325,"pre":79.1,"ces":60.6,"ado":11.4,"bp":9.5},"AC":{"n":"Acre","reg":"Norte","med":1.98,"enf":2.74,"sus":1.62,"nsus":0.19,"uti":2.93,"nasc":13101,"pre":60.4,"ces":51.3,"ado":20.2,"bp":8.4},"AL":{"n":"Alagoas","reg":"Nordeste","med":2.92,"enf":3.04,"sus":1.72,"nsus":0.48,"uti":3.38,"nasc":45436,"pre":77.8,"ces":57.9,"ado":15.5,"bp":8.1},"AP":{"n":"Amapá","reg":"Norte","med":3.37,"enf":4.1,"sus":1.8,"nsus":0.24,"uti":3.98,"nasc":12327,"pre":55.5,"ces":43.9,"ado":17.5,"bp":9},"AM":{"n":"Amazonas","reg":"Norte","med":1.65,"enf":2.45,"sus":1.27,"nsus":0.27,"uti":2.96,"nasc":65950,"pre":65.7,"ces":44.9,"ado":20.1,"bp":8.6},"BA":{"n":"Bahia","reg":"Nordeste","med":2.39,"enf":2.73,"sus":1.7,"nsus":0.42,"uti":3.14,"nasc":160002,"pre":75.7,"ces":52.6,"ado":12.8,"bp":9.8},"CE":{"n":"Ceará","reg":"Nordeste","med":2.34,"enf":2.6,"sus":1.73,"nsus":0.44,"uti":3.15,"nasc":105453,"pre":83.4,"ces":68.2,"ado":11.6,"bp":9},"DF":{"n":"Distrito Federal","reg":"Centro-Oeste","med":4.58,"enf":4.48,"sus":1.65,"nsus":1.05,"uti":8.57,"nasc":33282,"pre":78.7,"ces":58,"ado":7.4,"bp":10.9},"ES":{"n":"Espírito Santo","reg":"Sudeste","med":3.62,"enf":3.33,"sus":1.44,"nsus":0.74,"uti":4.82,"nasc":49937,"pre":76.5,"ces":62.4,"ado":10.4,"bp":9.1},"GO":{"n":"Goiás","reg":"Centro-Oeste","med":2.62,"enf":2.79,"sus":1.56,"nsus":0.79,"uti":3.75,"nasc":88867,"pre":77.8,"ces":69.2,"ado":11,"bp":10.4},"MA":{"n":"Maranhão","reg":"Nordeste","med":1.95,"enf":2.59,"sus":1.88,"nsus":0.28,"uti":2.64,"nasc":92173,"pre":68.4,"ces":59.1,"ado":19,"bp":8.5},"MT":{"n":"Mato Grosso","reg":"Centro-Oeste","med":2.84,"enf":3.01,"sus":1.59,"nsus":0.4,"uti":4.35,"nasc":55310,"pre":80.5,"ces":67.2,"ado":13.4,"bp":8.3},"MS":{"n":"Mato Grosso do Sul","reg":"Centro-Oeste","med":2.89,"enf":3.27,"sus":1.4,"nsus":0.58,"uti":3.43,"nasc":37908,"pre":79.9,"ces":67.3,"ado":13.3,"bp":9},"MG":{"n":"Minas Gerais","reg":"Sudeste","med":3.39,"enf":3.27,"sus":1.36,"nsus":0.71,"uti":3.55,"nasc":219819,"pre":83.1,"ces":59.3,"ado":9.2,"bp":10.5},"PA":{"n":"Pará","reg":"Norte","med":1.55,"enf":1.99,"sus":1.33,"nsus":0.45,"uti":2.75,"nasc":118566,"pre":62.6,"ces":58.5,"ado":18.9,"bp":8.4},"PB":{"n":"Paraíba","reg":"Nordeste","med":3.19,"enf":3.46,"sus":1.83,"nsus":0.55,"uti":3.6,"nasc":49376,"pre":76.1,"ces":66.7,"ado":12.7,"bp":8.2},"PR":{"n":"Paraná","reg":"Sul","med":3.11,"enf":3.29,"sus":1.63,"nsus":0.66,"uti":3.63,"nasc":131027,"pre":88.5,"ces":65.3,"ado":9,"bp":9.4},"PE":{"n":"Pernambuco","reg":"Nordeste","med":2.65,"enf":2.65,"sus":1.68,"nsus":0.72,"uti":3.64,"nasc":110827,"pre":79.8,"ces":54,"ado":13.3,"bp":8.8},"PI":{"n":"Piauí","reg":"Nordeste","med":2.46,"enf":2.86,"sus":1.82,"nsus":0.37,"uti":2.33,"nasc":39697,"pre":75.8,"ces":64.7,"ado":13.6,"bp":8.7},"RJ":{"n":"Rio de Janeiro","reg":"Sudeste","med":3.27,"enf":3.18,"sus":1.24,"nsus":0.83,"uti":5.89,"nasc":163722,"pre":79.2,"ces":62,"ado":10.4,"bp":10.1},"RN":{"n":"Rio Grande do Norte","reg":"Nordeste","med":2.93,"enf":3.09,"sus":1.82,"nsus":0.47,"uti":3.5,"nasc":36612,"pre":78.7,"ces":69.2,"ado":11.3,"bp":9.2},"RS":{"n":"Rio Grande do Sul","reg":"Sul","med":3.43,"enf":3.41,"sus":1.77,"nsus":0.83,"uti":3.95,"nasc":111988,"pre":83.2,"ces":65.7,"ado":7.8,"bp":9.9},"RO":{"n":"Rondônia","reg":"Norte","med":2.71,"enf":3.21,"sus":2.6,"nsus":0.45,"uti":5.17,"nasc":21716,"pre":77.6,"ces":71.2,"ado":13.9,"bp":8.1},"RR":{"n":"Roraima","reg":"Norte","med":2.47,"enf":2.82,"sus":1.86,"nsus":0.19,"uti":2.29,"nasc":12090,"pre":53.4,"ces":39.5,"ado":18.9,"bp":10.8},"SC":{"n":"Santa Catarina","reg":"Sul","med":3.45,"enf":3.34,"sus":1.43,"nsus":0.58,"uti":3.02,"nasc":93787,"pre":84.3,"ces":57,"ado":7.7,"bp":8.6},"SP":{"n":"São Paulo","reg":"Sudeste","med":3.34,"enf":3.39,"sus":1.2,"nsus":0.89,"uti":4.14,"nasc":470887,"pre":83.8,"ces":61.7,"ado":8,"bp":10.1},"SE":{"n":"Sergipe","reg":"Nordeste","med":2.76,"enf":3.11,"sus":1.21,"nsus":0.38,"uti":3.57,"nasc":27545,"pre":76.1,"ces":46.6,"ado":13.7,"bp":8.5},"TO":{"n":"Tocantins","reg":"Norte","med":2.95,"enf":4.4,"sus":1.81,"nsus":0.48,"uti":4.89,"nasc":21920,"pre":78,"ces":60.4,"ado":15.4,"bp":8.7}}};
+const $=id=>document.getElementById(id), num=(v,d=0)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const U=D.uf, ids=Object.keys(U).filter(k=>k!=='BR').sort((a,b)=>U[a].n.localeCompare(U[b].n,'pt'));
+let uf=new URLSearchParams(location.hash.slice(1)).get('uf')||'SP', mk='ces';
+$('uf').innerHTML=ids.map(k=>`<option value="${k}">${U[k].n}</option>`).join('')+'<option value="BR">Brasil inteiro</option>';
+// ---------- ícones ----------
+const I={
+ bed:c=>`<svg viewBox="0 0 30 24"><rect x="2" y="13" width="26" height="5" rx="1.5" fill="${c}"/><rect x="2" y="7" width="3" height="15" rx="1" fill="var(--frame)"/><rect x="25" y="11" width="3" height="11" rx="1" fill="var(--frame)"/><rect x="6" y="9" width="7" height="4" rx="2" fill="var(--wall2)" stroke="var(--frame)" stroke-width=".8"/><path d="M13 13c2-4 10-4 12 0" fill="${c}"/></svg>`,
+ uti:()=>`<svg viewBox="0 0 30 24"><rect x="2" y="15" width="20" height="4" rx="1.5" fill="var(--uti)"/><rect x="2" y="10" width="2.5" height="12" rx="1" fill="var(--frame)"/><rect x="19.5" y="12" width="2.5" height="10" rx="1" fill="var(--frame)"/><rect x="5" y="11.5" width="6" height="3.5" rx="1.7" fill="var(--wall2)" stroke="var(--frame)" stroke-width=".8"/><rect x="21" y="2" width="8" height="7" rx="1" fill="var(--ink)"/><path d="M22 6h1.5l1-2 1.3 4 .9-2H28" stroke="var(--uti)" stroke-width=".9" fill="none"/><path d="M25 9v6" stroke="var(--frame)" stroke-width="1"/></svg>`,
+ med:s=>`<svg viewBox="0 0 16 30"><circle cx="8" cy="5" r="3.6" fill="${s}"/><path d="M2.5 13c0-2.6 2.2-4 5.5-4s5.5 1.4 5.5 4v9H2.5z" fill="var(--wall)" stroke="var(--med)" stroke-width="1.2"/><path d="M5.5 10v5a2.5 2.5 0 0 0 5 0v-5" stroke="var(--med)" stroke-width="1" fill="none"/><rect x="4" y="22" width="3" height="7" rx="1" fill="var(--med)"/><rect x="9" y="22" width="3" height="7" rx="1" fill="var(--med)"/></svg>`,
+ enf:s=>`<svg viewBox="0 0 16 30"><circle cx="8" cy="6" r="3.6" fill="${s}"/><path d="M4.5 3.2h7v1.6h-7z" fill="var(--enf)"/><path d="M2.5 14c0-2.6 2.2-4 5.5-4s5.5 1.4 5.5 4v8H2.5z" fill="var(--enf)"/><rect x="4" y="22" width="3" height="7" rx="1" fill="var(--enf)" opacity=".8"/><rect x="9" y="22" width="3" height="7" rx="1" fill="var(--enf)" opacity=".8"/></svg>`};
+const SK=['var(--skin1)','var(--skin2)','var(--skin3)'];
+const MAX=k=>Math.max(...ids.map(x=>U[x][k]));
+// Por 10 mil habitantes: médicos, enfermeiros e leitos vêm "por mil" (×10); UTI já vem por 10 mil.
+const FL=[
+ {k:'uti',t:'UTI',d:'Leitos de terapia intensiva, SUS e fora do SUS',f:1,ic:()=>I.uti(),col:'var(--uti)'},
+ {k:'sus',t:'Enfermaria do SUS',d:'Leitos de internação do SUS',f:10,ic:()=>I.bed('var(--sus)'),col:'var(--sus)'},
+ {k:'nsus',t:'Ala particular',d:'Leitos fora do SUS (privados e de planos)',f:10,ic:()=>I.bed('var(--nsus)'),col:'var(--nsus)'},
+ {k:'med',t:'Médicos',d:'Com cadastro ativo (vínculos)',f:10,ic:i=>I.med(SK[i%3]),ppl:true,col:'var(--med)'},
+ {k:'enf',t:'Enfermeiros',d:'Com cadastro ativo (vínculos)',f:10,ic:i=>I.enf(SK[(i+1)%3]),ppl:true,col:'var(--enf)'}];
+function hospital(){
+  const x=U[uf], b=U.BR;
+  $('h1').textContent=uf==='BR'?'Se o Brasil fosse uma cidade de 10 mil pessoas, o hospital dela seria assim':`Se ${x.n} fosse uma cidade de 10 mil pessoas, o hospital dela seria assim`;
+  $('floors').innerHTML=FL.map(f=>{ const n=Math.round(x[f.k]*f.f), mx=Math.round(MAX(f.k)*f.f);
+    const ic=Array.from({length:mx},(_,i)=>i<n?f.ic(i).replace('<svg',`<svg style="animation-delay:${i*18}ms"`):f.ic(i).replace('<svg','<svg class="ghost" style="animation:none"')).join('');
+    return `<div class="floor"><div class="lb"><b style="color:${f.col}">${f.t}</b><span>${f.d}</span></div><div class="icons ${f.ppl?'ppl':''}" role="img" aria-label="${f.t}: ${n} para cada 10 mil moradores">${ic}</div><div class="n"><b>${n}</b><small>por 10 mil</small></div></div>`; }).join('');
+  const row=(l,k,f)=>{ const a=Math.round(x[k]*f), c=Math.round(b[k]*f), d=a-c; return `<span>${l}</span><b>${a}</b><em>${uf==='BR'?'':(d===0?'igual':(d>0?'+':'')+d)}</em>`; };
+  $('card').innerHTML=`<h3>${uf==='BR'?'Brasil':x.n} · por 10 mil moradores</h3>
+    <div class="cmp"><span></span><span style="text-align:right;font-size:12px">aqui</span><span style="text-align:right;font-size:12px">${uf==='BR'?'':'vs. Brasil'}</span>
+    ${row('Médicos','med',10)}${row('Enfermeiros','enf',10)}${row('Leitos do SUS','sus',10)}${row('Leitos fora do SUS','nsus',10)}${row('Leitos de UTI','uti',1)}</div>
+    <div class="stamp"><span class="tag">Mensal</span> Ministério da Saúde, CNES ${D.rede} ÷ população estimada pelo IBGE · consultado em ${D.consultado.split('-').reverse().join('/')}</div>`;
+}
+function skyline(){
+  const tot=k=>(U[k].sus+U[k].nsus)*10, mx=Math.max(...ids.map(tot));
+  const order=[...ids].sort((a,b)=>tot(b)-tot(a)); order.splice(Math.floor(order.length/2),0,'BR');
+  $('skyline').innerHTML=order.map(k=>{ const h=Math.max(8,tot(k)/mx*250), u=U[k].uti/ (tot(k)) *h;
+    return `<div class="sky-b ${k===uf?'on':''} ${k==='BR'?'br':''}" data-k="${k}" title="${U[k].n}: ${num(tot(k),0)} leitos e ${num(U[k].uti,1)} de UTI por 10 mil"><span class="v">${num(tot(k),0)}</span><div class="t" style="height:${h}px"><span class="uti" style="height:${Math.max(2,u)}px"></span></div><small>${k}</small></div>`; }).join('');
+}
+const MK=[{k:'ces',t:'Cesárea',l:'nasceram de cesárea'},{k:'pre',t:'7+ consultas de pré-natal',l:'tiveram mãe com 7 ou mais consultas de pré-natal'},{k:'ado',t:'Mãe com até 19 anos',l:'têm mãe com até 19 anos'},{k:'bp',t:'Menos de 2,5 kg',l:'nasceram com menos de 2,5 kg'}];
+const crib=`<svg viewBox="0 0 40 30"><path class="c-base" d="M4 12h32v8a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8z"/><path class="c-bar" d="M4 12v-4M10 12V7M16 12V7M22 12V7M28 12V7M36 12v-4M4 8h32" fill="none"/><circle class="c-baby" cx="14" cy="14" r="4"/><path class="c-baby" d="M17 13h12a3 3 0 0 1 0 6H17z" style="opacity:0"/></svg>`;
+function maternity(){
+  const x=U[uf], m=MK.find(q=>q.k===mk), n=Math.round(x[mk]), b=Math.round(U.BR[mk]);
+  $('h2m').textContent=`A maternidade ${uf==='BR'?'do Brasil':'de '+x.n}: cada 100 bebês`;
+  $('chips').innerHTML=MK.map(q=>`<button class="chip ${q.k===mk?'on':''}" data-k="${q.k}">${q.t}</button>`).join('');
+  const el=$('cribs'); if(!el.children.length) el.innerHTML=Array.from({length:100},()=>`<div>${crib}</div>`).join('');
+  [...el.children].forEach((c,i)=>{ c.style.transitionDelay=(i*6)+'ms'; c.classList.toggle('on',i<n); });
+  el.setAttribute('aria-label',`${n} em cada 100 bebês ${m.l}`);
+  $('mcard').innerHTML=`<h3>${uf==='BR'?'Brasil':x.n}, 2024</h3><div class="big">${n}</div><p style="margin:6px 0 0;font-size:16px;line-height:1.4">em cada 100 bebês ${m.l}</p>
+   ${uf==='BR'?'':`<div class="cmp"><span>Brasil</span><b>${b}</b><em>${n===b?'igual':(n>b?'+':'')+(n-b)}</em></div>`}
+   <p style="margin:14px 0 0;color:var(--sub);font-size:14px">${num(x.nasc,0)} nascidos vivos no ano.</p>
+   <div class="stamp"><span class="tag">Anual</span> Ministério da Saúde, SINASC ${D.vital} · consultado em ${D.consultado.split('-').reverse().join('/')}</div>`;
+}
+function all(){ $('uf').value=uf; hospital(); skyline(); maternity(); history.replaceState(null,'','#uf='+uf); }
+$('uf').onchange=e=>{uf=e.target.value; all();};
+$('skyline').onclick=e=>{ const b=e.target.closest('.sky-b'); if(b){ uf=b.dataset.k; all(); window.scrollTo({top:0,behavior:'smooth'}); } };
+$('chips').onclick=e=>{ const b=e.target.closest('.chip'); if(b){ mk=b.dataset.k; maternity(); } };
+$('tema').onclick=()=>{ const d=document.documentElement, t=d.dataset.theme==='dark'?'light':'dark'; d.dataset.theme=t; $('tema').textContent=t==='dark'?'Tema claro':'Tema escuro'; };
+$('foot').innerHTML='Amostra do StatWorld para a direção "mundos visuais" (design/PEDIDO-mundos-visuais.md). Os números são reais: médicos, enfermeiros e leitos do CNES (Ministério da Saúde) divididos pela população estimada pelo IBGE; nascimentos do SINASC. Profissionais são vínculos: quem trabalha em dois lugares conta duas vezes. Os desenhos são provisórios: a versão final vem do Claude Design.';
+all();
+</script>
+</body>
+</html>
