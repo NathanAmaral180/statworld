@@ -16,8 +16,11 @@ Já existe uma amostra técnica que funciona (three.js no navegador): o mapa do 
 
 Referências de clima (não copiar, só o nível): dioramas e miniaturas "tilt-shift", Townscaper, Monument Valley, Mini Motorways, a abertura de um filme da Pixar, as páginas especiais do New York Times e do The Pudding.
 
+## Interativo, nunca um vídeo (decisão do dono)
+Nada roda sozinho como um filme. **A pessoa escolhe** o que quer ver (botões dos capítulos, um estado, um produto) e o mundo se transforma **em resposta ao clique**, com uma transição curta. Ela pode girar, aproximar, voltar e pular para qualquer capítulo na ordem que quiser. Movimentos pequenos de "vida" (bichos andando, fumaça da fábrica, luzes piscando) podem existir, mas sem mudar o que está sendo mostrado e com opção de parar.
+
 ## A história (ideia do dono; melhore à vontade)
-O Brasil como uma grande maquete. A pessoa troca de assunto (ou rola a página) e o mundo se transforma, sempre com dados reais:
+O Brasil como uma grande maquete. A pessoa clica num capítulo e o mundo se transforma, sempre com dados reais:
 
 1. **O campo plantado.** As lavouras e os rebanhos de cada estado, na quantidade do dado (soja no Centro-Oeste, café em Minas, cana em São Paulo, boi no Mato Grosso, frango e porco no Sul).
 2. **A colheita.** As lavouras passam de plantadas para colhidas: colheitadeiras, caminhões, silos enchendo. O valor de cada estado "sobe" para dentro de um silo ou de uma caixa.
