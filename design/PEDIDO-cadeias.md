@@ -10,6 +10,24 @@ A ideia nova é outra: **cada produto vira uma jornada que a pessoa percorre cli
 
 **De onde vem → como é feito → no que se transforma → para onde vai → quem vende.**
 
+## Nível de qualidade: nada com cara de IA (exigência do dono)
+**Isto é o mais importante deste pedido.** O resultado não pode parecer genérico nem "feito por IA". Tem que parecer o trabalho de um estúdio grande — **100 pessoas ou mais** entre direção de arte, ilustração, modelagem 3D, animação, design de interface, tipografia e arquitetura da informação — como as melhores páginas especiais do New York Times, do Financial Times, da Bloomberg e do Guardian, ou um jogo independente premiado.
+
+O que **não** quero (sinais de "cara de IA" e de modelo pronto):
+- Gradientes roxo-azulados, brilho neon, "vidro fosco" em tudo, cantos arredondados iguais em todo lugar.
+- Objetos idênticos copiados em grade, cenas simétricas e vazias, maquetes "de brinquedo" sem detalhe.
+- Ícones e ilustrações de banco de imagens, pessoas e lugares genéricos, emojis.
+- Textos vagos ou de marketing ("descubra", "explore o fascinante mundo…"), números redondos de enfeite.
+- Layout de painel ("dashboard") com cartões soltos.
+
+O que **quero**:
+- Um **ponto de vista autoral**: uma linguagem visual própria, reconhecível, coerente do primeiro ao último quadro.
+- **Detalhe e verdade**: a plataforma parece uma plataforma do pré-sal de verdade (risers, flare, navio-plataforma FPSO), a refinaria parece uma refinaria brasileira, o cafezal tem as fileiras em curva de nível do sul de Minas, o navio tem os contêineres certos. Estude as referências reais antes de desenhar.
+- **Composição de cinema**: enquadramentos pensados, hierarquia clara, ritmo, respiro, luz com intenção.
+- **Tipografia e números tratados como desenho editorial**, não como etiqueta.
+- **Decisões justificadas**: para cada tela, uma frase dizendo por que ela é assim.
+- Se a primeira ideia parecer comum, descarte e proponha outra.
+
 ## Como funciona (regras do dono)
 - **Interativo, nunca um vídeo.** A pessoa clica e a cena muda para o próximo passo. Ela escolhe o caminho (pode ir direto para a exportação, voltar, abrir outro derivado).
 - Depois de escolhida, a cena fica **viva mostrando o fluxo**: a plataforma puxando o petróleo do fundo do mar, o café sendo colhido, os navios saindo.
