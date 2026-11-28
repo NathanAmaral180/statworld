@@ -33,3 +33,19 @@ Laranja (suco para o mundo), soja (farelo, óleo, China), boi (carne, couro), ca
 - Marcas: só nome e participação de mercado com fonte oficial; **sem logotipos** (são marcas registradas) e sem parecer propaganda.
 - "Ao vivo" é sempre estimativa calculada do dado mensal, com o selo.
 - Cada passo da jornada tem fonte, data e selo, como o resto do site.
+
+## Ideias por produto (28 nov 2026): o "momento da transformação" de cada um
+Cada produto precisa de uma cena própria que só ele tem. Ideias do Claude e do dono (para o design propor melhor):
+- **Boi** (ideia do dono): o boi se divide nos cortes, e cada pedaço mostra o que se produz, o que vai para fora e o que fica no Brasil; também couro, miúdos. *Dado a conferir:* não há número oficial de toneladas por corte; há abate e peso das carcaças (IBGE, Pesquisa do Abate), couro (IBGE, Pesquisa do Couro) e exportação por tipo (Comex Stat: carne fresca, congelada, miúdos). Mostrar só o que tiver fonte.
+- **Frango**: do ovo ao galpão; o frango se divide em peito, coxa, asa e pés — os pés vão quase todos para a China (a conferir no Comex Stat).
+- **Porco**: como o boi e o frango, com os cortes e a exportação (China, Hong Kong).
+- **Laranja**: a laranja espremida vira suco concentrado, que sai em **navios-tanque de suco** para a Europa e os Estados Unidos (o Brasil é o maior exportador de suco de laranja).
+- **Açaí**: o peconheiro subindo na palmeira no Pará, o cacho, a polpa congelada; quanto é colhido da floresta e quanto é plantado (IBGE, extrativismo e lavoura).
+- **Soja**: o grão esmagado vira farelo (ração) e óleo; o grão sai em navios para a China. O farelo alimenta o frango e o porco: **as cadeias se ligam**, como nos Fios.
+- **Cana**: vira açúcar, etanol (liga com o posto do petróleo) e bagaço que gera energia.
+- **Milho**: ração, etanol de milho, exportação.
+- **Minério de ferro**: a mina em degraus, o trem de minério de quilômetros (Carajás), o navio, a siderúrgica, o aço, o carro.
+- **Algodão**: pluma → fio → tecido → camiseta.
+- **Leite**: a vaca, o laticínio, queijo, leite em pó, iogurte (IBGE, Pesquisa do Leite).
+- **Cacau**: o fruto, a amêndoa, o chocolate; o Brasil também importa cacau.
+Regra: a cena só mostra números com fonte; onde o dado oficial não existe, a cena não inventa (pode mostrar a etapa sem número).
