@@ -1,0 +1,268 @@
+---
+// AMOSTRA de direção visual ("mundos visuais", pedido do dono em 28 nov 2026: "quero impacto").
+// O Brasil em 3D, à noite: cada estado sobe como uma torre de luz com a altura do dado. Dados reais de dados/saude/.
+// Fora do Google (noindex e fora do mapa do site). Não é página do site ainda: serve para o dono ver e decidir.
+import fs from 'node:fs';
+import Base from '../../layouts/Base.astro';
+import { carregarDados } from '../../lib/dados';
+import cfgDemo from '../../config/temas/demografia-design.json';
+
+const rede = carregarDados<any>('saude', 'brasil-rede');
+const vital = carregarDados<any>('saude', 'brasil-vital');
+const planos = carregarDados<any>('saude', 'brasil-planos');
+const ano = String(vital.anoFinal);
+const geoTxt = fs.readFileSync(new URL('../../../public/demografia/js/geo-br.js', import.meta.url), 'utf8');
+const geo = JSON.parse(geoTxt.slice(geoTxt.indexOf('=') + 1).trim().replace(/;\s*$/, ''));
+const UNITS = (cfgDemo as any).UNITS as Record<string, [string, string]>;
+const r1 = (v: number | null | undefined) => (v == null ? null : Math.round(v * 10) / 10);
+const lugar = (k: string) => {
+  const x = rede.valores[k], v = vital.valores[ano][k];
+  return {
+    n: k === 'BR' ? 'Brasil' : UNITS[k][0], reg: k === 'BR' ? '' : UNITS[k][1],
+    leitos: r1((x.leitosSusPorMil + x.leitosNaoSusPorMil) * 10), sus: r1(x.leitosSusPorMil * 10), uti: r1(x.utiPor10mil),
+    med: r1(x.medicosPorMil * 10), enf: r1(x.enfermeirosPorMil * 10),
+    inf: v.mortalidadeInfantil, mort: v.mortesPadronizadas, planos: planos.valores[k]?.pctPopulacao ?? null,
+  };
+};
+const dados = {
+  geo: { w: geo.w, h: geo.h, states: Object.fromEntries(Object.entries<any>(geo.states).map(([k, s]) => [k, { d: s.d, c: s.c }])) },
+  uf: Object.fromEntries(['BR', ...Object.keys(geo.states)].map((k) => [k, lugar(k)])),
+  fontes: { cnes: `Ministério da Saúde, CNES ${rede.periodo}`, sim: `Ministério da Saúde, SIM/SINASC ${ano}`, ans: `ANS, ${planos.periodo}` },
+};
+---
+<Base titulo="Amostra · A saúde do Brasil em 3D" descricao="Amostra de direção visual do StatWorld." naoIndexar semAnuncios temaAtual="saude">
+  <section class="s3">
+    <canvas id="s3c" aria-hidden="true"></canvas>
+    <div class="s3-labels" id="s3l" aria-hidden="true"></div>
+    <div class="s3-hud">
+      <p class="s3-k"><span>Amostra · direção visual</span> dados reais</p>
+      <h1 id="s3h">Onde o Brasil tem mais leitos de hospital</h1>
+      <p class="s3-sub" id="s3s"></p>
+      <div class="s3-tabs" id="s3t" role="tablist" aria-label="Medida"></div>
+    </div>
+    <aside class="s3-card" id="s3k" aria-live="polite"></aside>
+    <p class="s3-hint" id="s3x">Arraste para girar · role para aproximar · toque num estado</p>
+    <p class="s3-src" id="s3f"></p>
+  </section>
+  <script type="application/json" id="s3d" set:html={JSON.stringify(dados)}></script>
+</Base>
+
+<style is:global>
+  .s3 { position: relative; height: calc(100vh - 64px); min-height: 560px; background: radial-gradient(120% 90% at 50% 10%, #0d1b33 0%, #070b14 55%, #04060b 100%); overflow: hidden; color: #eef2f8; }
+  #s3c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .s3-labels { position: absolute; inset: 0; pointer-events: none; }
+  .s3-labels span { position: absolute; transform: translate(-50%, -100%); font: 600 11px/1 ui-sans-serif, system-ui, sans-serif; letter-spacing: .06em; color: rgba(230, 238, 250, .72); text-shadow: 0 1px 4px #000; white-space: nowrap; transition: opacity .2s; }
+  .s3-labels span.on { color: #fff; font-size: 13px; }
+  .s3-labels span b { display: block; font-size: 15px; font-weight: 700; letter-spacing: 0; margin-top: 3px; text-align: center; }
+  .s3-hud { position: absolute; left: clamp(18px, 4vw, 56px); top: clamp(18px, 4vh, 44px); max-width: 560px; pointer-events: none; }
+  .s3-k { margin: 0; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #8fa3c4; }
+  .s3-k span { color: #ffcf6e; margin-right: 8px; }
+  .s3-hud h1 { font-size: clamp(30px, 4.4vw, 62px); line-height: 1.02; letter-spacing: -.03em; margin: 12px 0 10px; font-weight: 650; text-wrap: balance; }
+  .s3-sub { margin: 0; font-size: clamp(15px, 1.3vw, 19px); line-height: 1.5; color: #b8c5da; max-width: 46ch; }
+  .s3-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; pointer-events: auto; }
+  .s3-tabs button { font: inherit; font-size: 14px; color: #dbe4f2; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; padding: 8px 14px; cursor: pointer; backdrop-filter: blur(6px); }
+  .s3-tabs button.on { background: #eef2f8; color: #0a0f1a; border-color: #eef2f8; }
+  .s3-card { position: absolute; left: clamp(18px, 4vw, 56px); bottom: 58px; width: min(330px, calc(100% - 36px)); background: rgba(10, 16, 28, .72); border: 1px solid rgba(255, 255, 255, .12); border-radius: 16px; padding: 18px 20px; backdrop-filter: blur(10px); }
+  .s3-card .rg { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #8fa3c4; }
+  .s3-card .nm { font-size: 24px; font-weight: 650; margin: 4px 0 6px; }
+  .s3-card .big { font-size: 46px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+  .s3-card .big small { font-size: 14px; font-weight: 500; color: #b8c5da; margin-left: 6px; letter-spacing: 0; }
+  .s3-card .rk { margin-top: 8px; font-size: 14px; color: #b8c5da; }
+  .s3-card .rows { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; margin-top: 14px; font-size: 13.5px; }
+  .s3-card .rows span { color: #9fb0c8; } .s3-card .rows b { text-align: right; font-weight: 600; }
+  .s3-hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); margin: 0; font-size: 13px; color: #8193b0; pointer-events: none; transition: opacity .6s; }
+  .s3-src { position: absolute; left: clamp(18px, 4vw, 56px); bottom: 14px; margin: 0; font-size: 12px; color: #6f81a0; max-width: 40ch; }
+  @media (max-width: 760px) {
+    .s3 { height: calc(100svh - 56px); }
+    .s3-card { left: 12px; right: 12px; width: auto; bottom: 12px; padding: 14px 16px; }
+    .s3-card .big { font-size: 34px; } .s3-card .rows { display: none; }
+    .s3-hint, .s3-src { display: none; }
+  }
+</style>
+
+<script>
+  import * as THREE from 'three';
+  import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
+  import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+  import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+  import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+  import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+  import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+
+  const D = JSON.parse(document.getElementById('s3d')!.textContent!);
+  const U = D.uf, ids = Object.keys(D.geo.states);
+  const num = (v: number, d = 1) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Medidas: bad = "quanto maior, pior" (cores quentes); good = "quanto maior, melhor" (cores frias).
+  const M: Record<string, any> = {
+    leitos: { t: 'Leitos', h: 'Onde o Brasil tem mais leitos de hospital', s: 'Cada estado sobe com o número de leitos de internação (SUS e particulares) para cada 10 mil moradores.', u: 'leitos por 10 mil', d: 1, kind: 'good', src: 'cnes' },
+    uti: { t: 'UTI', h: 'Onde há mais leitos de UTI', s: 'Leitos de terapia intensiva, do SUS e particulares, para cada 10 mil moradores.', u: 'leitos de UTI por 10 mil', d: 1, kind: 'good', src: 'cnes' },
+    med: { t: 'Médicos', h: 'Quantos médicos há para cada 10 mil pessoas', s: 'Médicos com cadastro ativo em hospitais, clínicas e postos, para cada 10 mil moradores. O Distrito Federal tem quase o dobro do Maranhão.', u: 'médicos por 10 mil', d: 1, kind: 'good', src: 'cnes' },
+    inf: { t: 'Mortalidade infantil', h: 'Onde mais bebês morrem antes de 1 ano', s: `Bebês que morreram antes de completar 1 ano para cada mil que nasceram vivos. Quanto mais alta e mais vermelha a torre, pior.`, u: 'por mil nascidos vivos', d: 1, kind: 'bad', src: 'sim' },
+    mort: { t: 'Mortes', h: 'Onde se morre mais, com a idade igualada', s: 'Mortes por 100 mil habitantes, padronizadas por idade: um estado com mais idosos não sobe só por isso.', u: 'por 100 mil', d: 1, kind: 'bad', src: 'sim' },
+    planos: { t: 'Planos de saúde', h: 'Quem tem plano de saúde', s: 'Parte da população com plano de assistência médica. São Paulo passa de 40%; no Norte, fica perto de 10%.', u: '% da população', d: 1, kind: 'good', src: 'ans' },
+  };
+  let mk = 'leitos', sel: string | null = null, hov: string | null = null;
+
+  // ---------- cena ----------
+  const canvas = document.getElementById('s3c') as HTMLCanvasElement, box = canvas.parentElement!;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x05080f, 0.0011);
+  const camera = new THREE.PerspectiveCamera(38, 1, 1, 5000);
+  const mobile = () => box.clientWidth < 760;
+  const home = () => (mobile() ? new THREE.Vector3(0, 760, 980) : new THREE.Vector3(-240, 420, 920));
+  camera.position.copy(home());
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true; controls.dampingFactor = 0.06;
+  controls.maxPolarAngle = Math.PI * 0.46; controls.minDistance = 260; controls.maxDistance = 1500;
+  controls.autoRotate = !calmo; controls.autoRotateSpeed = 0.35;
+  const alvo = () => (mobile() ? new THREE.Vector3(0, 30, 60) : new THREE.Vector3(0, 70, 40));
+  controls.target.copy(alvo());
+
+  scene.add(new THREE.HemisphereLight(0x9fc0ff, 0x0b0f18, 0.55));
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-300, 700, 400); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x5f8cff, 1.1); rim.position.set(400, 200, -600); scene.add(rim);
+
+  // Chão: grade que some na neblina e um "oceano" escuro.
+  const grid = new THREE.GridHelper(3000, 120, 0x1b2c4a, 0x111c30); grid.position.y = -0.5; scene.add(grid);
+
+  const CX = D.geo.w / 2, CZ = D.geo.h / 2, loader = new SVGLoader();
+  const states: Record<string, { tower: THREE.Mesh; cap: THREE.Mesh; base: THREE.Mesh; edge: THREE.LineSegments; h: number; th: number; ch: number; tch: number; delay: number; mat: THREE.MeshStandardMaterial; ei: number; pmat: THREE.MeshStandardMaterial; top: THREE.Mesh }> = {};
+  const geomOf = (d: string) => {
+    const data = loader.parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${d}"/></svg>`);
+    const shapes = data.paths.flatMap((p) => SVGLoader.createShapes(p));
+    const g = new THREE.ExtrudeGeometry(shapes, { depth: 1, bevelEnabled: false, curveSegments: 1 });
+    g.rotateX(Math.PI / 2); g.translate(-CX, 1, -CZ); // topo em y=1, base em y=0; sul para perto da câmera
+    g.computeVertexNormals();
+    return g;
+  };
+  const FLAT = 5, PIL = new THREE.CylinderGeometry(5.5, 7, 1, 28).translate(0, 0.5, 0), TOP = new THREE.SphereGeometry(6, 20, 12);
+  const baseMat = new THREE.MeshStandardMaterial({ color: 0x14213a, roughness: 0.9, metalness: 0.1 });
+  for (const k of ids) {
+    const g = geomOf(D.geo.states[k].d);
+    const mat = new THREE.MeshStandardMaterial({ color: 0x3a6df0, roughness: 0.35, metalness: 0.15, emissive: 0x3a6df0, emissiveIntensity: 0.35 });
+    const tower = new THREE.Mesh(g, mat); tower.userData.k = k; tower.scale.y = 0.01;
+    // O pilar de luz: sai do centro do estado, a altura é o dado.
+    const pmat = new THREE.MeshStandardMaterial({ color: 0x9fd0ff, emissive: 0x9fd0ff, emissiveIntensity: 0.9, roughness: 0.25, transparent: true, opacity: 0.92 });
+    const cap = new THREE.Mesh(PIL, pmat); cap.userData.k = k; cap.scale.y = 0.01;
+    const top = new THREE.Mesh(TOP, new THREE.MeshBasicMaterial({ color: 0xffffff })); top.userData.k = k;
+    const base = new THREE.Mesh(g, baseMat); base.scale.y = 2; base.position.y = -2;
+    const edge = new THREE.LineSegments(new THREE.EdgesGeometry(g, 30), new THREE.LineBasicMaterial({ color: 0x9cc0ff, transparent: true, opacity: 0.35 }));
+    edge.scale.y = 0.01;
+    const [cx, cz] = D.geo.states[k].c;
+    cap.position.set(cx - CX, FLAT, cz - CZ); top.position.set(cx - CX, FLAT, cz - CZ);
+    scene.add(base, tower, cap, edge, top);
+    states[k] = { tower, cap, base, edge, h: 0.01, th: 0.01, ch: 0.01, tch: 0.01, delay: calmo ? 0 : Math.hypot(cx - CX, cz - CZ) * 2.2, mat, ei: 0.35, pmat, top };
+  }
+
+  // ---------- cores ----------
+  const ramp = (t: number, kind: string) => {
+    const c = new THREE.Color();
+    if (kind === 'bad') c.setHSL(0.13 - 0.13 * t, 0.95, 0.42 + 0.16 * t); // âmbar → vermelho
+    else c.setHSL(0.6 - 0.1 * t, 0.9, 0.42 + 0.3 * t); // azul profundo → ciano claro
+    return c;
+  };
+  const MAXH = 210;
+  function apply(first = false) {
+    const m = M[mk], vals = ids.map((k) => U[k][mk]).filter((v: number | null) => v != null) as number[];
+    const lo = Math.min(...vals), hi = Math.max(...vals);
+    for (const k of ids) {
+      const s = states[k], v = U[k][mk];
+      const t = v == null ? 0 : (v - lo) / (hi - lo || 1);
+      s.th = v == null ? 0.5 : Math.max(4, (v / hi) * MAXH);
+      s.tch = 0.01;
+      const c = ramp(t, m.kind); s.mat.color.copy(c).multiplyScalar(0.7); s.mat.emissive.copy(c).multiplyScalar(0.6); s.pmat.color.copy(c); s.pmat.emissive.copy(c);
+      s.ei = 0.12 + 0.55 * t;
+      if (!first) s.delay = 0;
+    }
+    (document.getElementById('s3h') as HTMLElement).textContent = m.h;
+    (document.getElementById('s3s') as HTMLElement).textContent = m.s;
+    (document.getElementById('s3f') as HTMLElement).textContent = `Fonte: ${D.fontes[m.src]}. Médicos e leitos ÷ população estimada pelo IBGE.`;
+    tabs(); card();
+  }
+  function tabs() {
+    const el = document.getElementById('s3t')!;
+    el.innerHTML = Object.entries(M).map(([k, m]) => `<button type="button" role="tab" aria-selected="${k === mk}" class="${k === mk ? 'on' : ''}" data-k="${k}">${m.t}</button>`).join('');
+  }
+  document.getElementById('s3t')!.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('button'); if (b) { mk = b.dataset.k!; sel = null; apply(); } });
+
+  // ---------- ficha ----------
+  const rankOf = (k: string) => { const o = ids.filter((x) => U[x][mk] != null).sort((a, b) => U[b][mk] - U[a][mk]); return o.indexOf(k) + 1; };
+  function card() {
+    const k = hov || sel || 'BR', x = U[k], m = M[mk], el = document.getElementById('s3k')!;
+    const b = U.BR[mk], v = x[mk];
+    const diff = k === 'BR' || v == null ? '' : `${v >= b ? '+' : ''}${num(v - b, m.d)} vs. Brasil`;
+    el.innerHTML = `<div class="rg">${k === 'BR' ? 'Toque num estado' : `${x.reg} · ${rankOf(k)}º de 27`}</div><div class="nm">${x.n}</div>
+      <div class="big">${v == null ? '—' : num(v, m.d)}<small>${m.u}</small></div>${diff ? `<div class="rk">${diff}</div>` : ''}
+      <div class="rows"><span>Leitos por 10 mil</span><b>${num(x.leitos)}</b><span>UTI por 10 mil</span><b>${num(x.uti)}</b><span>Médicos por 10 mil</span><b>${num(x.med)}</b>
+      <span>Mortalidade infantil (‰)</span><b>${num(x.inf)}</b><span>Com plano de saúde</span><b>${num(x.planos)}%</b></div>`;
+  }
+
+  // ---------- rótulos ----------
+  const lab = document.getElementById('s3l')!;
+  lab.innerHTML = ids.map((k) => `<span data-k="${k}">${k}<b></b></span>`).join('');
+  const labs = Object.fromEntries([...lab.children].map((e) => [(e as HTMLElement).dataset.k!, e as HTMLElement]));
+  const v3 = new THREE.Vector3();
+  function labels() {
+    const w = box.clientWidth, h = box.clientHeight;
+    for (const k of ids) {
+      const [cx, cz] = D.geo.states[k].c, s = states[k];
+      v3.set(cx - CX, FLAT + s.h + 14, cz - CZ).project(camera);
+      const e = labs[k], on = k === sel || k === hov;
+      e.style.left = `${(v3.x * 0.5 + 0.5) * w}px`; e.style.top = `${(-v3.y * 0.5 + 0.5) * h}px`;
+      e.style.opacity = v3.z > 1 ? '0' : on ? '1' : mobile() ? '0' : '.85';
+      e.classList.toggle('on', on);
+      (e.firstElementChild as HTMLElement).textContent = on && U[k][mk] != null ? num(U[k][mk], M[mk].d) : '';
+    }
+  }
+
+  // ---------- escolher um estado ----------
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+  const pick = (ev: PointerEvent) => {
+    const r = canvas.getBoundingClientRect(); ptr.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ptr, camera); const hit = ray.intersectObjects(ids.flatMap((k) => [states[k].tower, states[k].cap, states[k].top]))[0];
+    return hit ? (hit.object.userData.k as string) : null;
+  };
+  let down = { x: 0, y: 0 };
+  canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; controls.autoRotate = false; (document.getElementById('s3x') as HTMLElement).style.opacity = '0'; });
+  canvas.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const k = pick(e); if (k !== hov) { hov = k; canvas.style.cursor = k ? 'pointer' : ''; card(); } });
+  canvas.addEventListener('pointerup', (e) => { if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return; const k = pick(e); sel = k; hov = null; card(); if (k) fly(k); });
+  let flyT: { from: THREE.Vector3; to: THREE.Vector3; ct0: THREE.Vector3; ct1: THREE.Vector3; t: number } | null = null;
+  function fly(k: string) {
+    const [cx, cz] = D.geo.states[k].c, tgt = new THREE.Vector3(cx - CX, states[k].th * 0.6, cz - CZ);
+    const dir = camera.position.clone().sub(controls.target).normalize().multiplyScalar(mobile() ? 620 : 460);
+    flyT = { from: camera.position.clone(), to: tgt.clone().add(dir), ct0: controls.target.clone(), ct1: tgt, t: 0 };
+  }
+
+  // ---------- laço ----------
+  let comp: EffectComposer, bloom: UnrealBloomPass;
+  function size() {
+    const w = box.clientWidth, h = box.clientHeight;
+    // No computador, o mapa fica à direita do título (desloca a imagem, sem tirar o centro do giro).
+    renderer.setSize(w, h, false); camera.aspect = w / h; if (w >= 760) camera.setViewOffset(w, h, -w * 0.2, 0, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix();
+    if (!comp) { comp = new EffectComposer(renderer); comp.addPass(new RenderPass(scene, camera)); bloom = new UnrealBloomPass(new THREE.Vector2(w, h), 0.7, 0.5, 0.42); comp.addPass(bloom); comp.addPass(new OutputPass()); }
+    comp.setSize(w, h); bloom.setSize(w, h);
+  }
+  new ResizeObserver(size).observe(box); size();
+  const t0 = performance.now(); let last = t0;
+  function tick(now: number) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    for (const k of ids) {
+      const s = states[k];
+      if (now - t0 > s.delay) { s.h += (s.th - s.h) * (calmo ? 1 : 1 - Math.pow(0.0025, dt)); s.ch += (s.tch - s.ch) * (calmo ? 1 : 1 - Math.pow(0.0025, dt)); }
+      s.tower.scale.y = FLAT; s.edge.scale.y = FLAT;
+      s.cap.scale.y = s.h; s.top.position.y = FLAT + s.h; s.top.scale.setScalar(k === sel || k === hov ? 1.5 : 1);
+      const on = k === sel || k === hov;
+      s.edge.material.opacity = on ? 1 : 0.3;
+      s.mat.emissiveIntensity = on ? Math.max(s.ei, 1.1) : s.ei; s.pmat.emissiveIntensity = on ? 2.2 : 0.55 + s.ei;
+    }
+    if (flyT) { flyT.t = Math.min(1, flyT.t + dt / 1.2); const e = 1 - Math.pow(1 - flyT.t, 3); camera.position.lerpVectors(flyT.from, flyT.to, e); controls.target.lerpVectors(flyT.ct0, flyT.ct1, e); if (flyT.t >= 1) flyT = null; }
+    controls.update(); comp.render(); labels();
+    requestAnimationFrame(tick);
+  }
+  apply(true); requestAnimationFrame(tick);
+</script>

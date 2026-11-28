@@ -8,6 +8,7 @@ export default defineConfig({
   integrations: [
     // Mapa do site (sitemap-index.xml) para buscadores.
     // O painel do administrador (/admin) fica fora do mapa do site.
-    sitemap({ filter: (pagina) => !pagina.includes('/admin') && !pagina.includes('/fios/universo') }),
+    // As amostras de direção visual (/amostras) também: são testes para o dono ver, fora do Google.
+    sitemap({ filter: (pagina) => !pagina.includes('/admin') && !pagina.includes('/fios/universo') && !pagina.includes('/amostras') }),
   ],
 });
