@@ -1,0 +1,318 @@
+---
+// AMOSTRA de direção visual: o Agro do Brasil em 3D (pedido do dono, 28 nov 2026).
+// Cada planta ou animal desenhado vale R$ 250 milhões de produção real (IBGE e MAPA, 2025), no estado onde foi produzido.
+// Fora do Google (noindex e fora do mapa do site). Não é página do site ainda: serve para o dono ver e decidir.
+import fs from 'node:fs';
+import Base from '../../layouts/Base.astro';
+import { carregarDados } from '../../lib/dados';
+import cfgDemo from '../../config/temas/demografia-design.json';
+
+const lav = carregarDados<any>('agro', 'brasil-estados-lavouras');
+const pec = carregarDados<any>('agro', 'brasil-estados-pecuaria');
+const geoTxt = fs.readFileSync(new URL('../../../public/demografia/js/geo-br.js', import.meta.url), 'utf8');
+const geo = JSON.parse(geoTxt.slice(geoTxt.indexOf('=') + 1).trim().replace(/;\s*$/, ''));
+const UNITS = (cfgDemo as any).UNITS as Record<string, [string, string]>;
+// Os 10 produtos de maior valor no país (cerca de 80% de tudo), cada um com o seu desenho.
+const IDS = ['soja', 'bovinos', 'milho', 'frango', 'cana-de-acucar', 'cafe', 'leite', 'suinos', 'algodao-herbaceo', 'laranja'];
+const todos = [...lav.produtos, ...pec.produtos];
+const produtos = IDS.map((id) => { const p = todos.find((x: any) => x.id === id); return { id, nome: p.nome, valores: p.valores, pais: p.valorPais }; });
+const totalPais = todos.reduce((s: number, p: any) => s + (p.valorPais ?? 0), 0);
+const dados = {
+  geo: Object.fromEntries(Object.entries<any>(geo.states).map(([k, s]) => [k, { d: s.d, c: s.c }])), w: geo.w, h: geo.h,
+  nomes: Object.fromEntries(Object.keys(geo.states).map((k) => [k, UNITS[k][0]])),
+  produtos, totalPais, periodo: lav.periodo,
+};
+---
+<Base titulo="Amostra · O Agro do Brasil em 3D" descricao="Amostra de direção visual do StatWorld." naoIndexar semAnuncios temaAtual="economia">
+  <section class="a3">
+    <canvas id="a3c" aria-hidden="true"></canvas>
+    <div class="a3-labels" id="a3l" aria-hidden="true"></div>
+    <div class="a3-veu" aria-hidden="true"></div>
+    <div class="a3-hud">
+      <p class="a3-k"><span>Amostra · direção visual</span> dados reais · {dados.periodo}</p>
+      <h1 id="a3h">O campo do Brasil</h1>
+      <p class="a3-sub" id="a3s"></p>
+      <div class="a3-tabs" id="a3t" role="tablist" aria-label="Produto"></div>
+    </div>
+    <aside class="a3-card" id="a3k" aria-live="polite"></aside>
+    <p class="a3-hint" id="a3x">Arraste para girar · role para aproximar · toque num estado</p>
+  </section>
+  <script type="application/json" id="a3d" set:html={JSON.stringify(dados)}></script>
+</Base>
+
+<style is:global>
+  .a3 { position: relative; height: calc(100vh - 64px); min-height: 560px; overflow: hidden; color: #13231a;
+    background: linear-gradient(180deg, #bfe0f5 0%, #e6f2f6 46%, #f4efe2 100%); }
+  [data-theme=dark] .a3 { background: linear-gradient(180deg, #0c1a2b 0%, #16263a 50%, #1d2418 100%); color: #eef2ea; }
+  /* Véu claro à esquerda, para o título e os botões ficarem legíveis sobre a cena. */
+  .a3-veu { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(246, 243, 232, .92) 0, rgba(246, 243, 232, .7) 26%, transparent 46%); }
+  [data-theme=dark] .a3-veu { background: linear-gradient(90deg, rgba(12, 18, 14, .9) 0, rgba(12, 18, 14, .6) 26%, transparent 46%); }
+  @media (max-width: 760px) { .a3-veu { background: linear-gradient(180deg, rgba(246, 243, 232, .92) 0, rgba(246, 243, 232, .6) 34%, transparent 52%); } [data-theme=dark] .a3-veu { background: linear-gradient(180deg, rgba(12, 18, 14, .9) 0, transparent 52%); } }
+  #a3c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .a3-labels { position: absolute; inset: 0; pointer-events: none; }
+  .a3-labels span { position: absolute; transform: translate(-50%, -100%); font: 700 11px/1 ui-sans-serif, system-ui, sans-serif; letter-spacing: .08em; color: rgba(20, 40, 28, .7); text-shadow: 0 1px 3px rgba(255, 255, 255, .8); white-space: nowrap; }
+  [data-theme=dark] .a3-labels span { color: rgba(235, 242, 232, .75); text-shadow: 0 1px 3px #000; }
+  .a3-labels span.on { font-size: 14px; color: #0b1a10; }
+  [data-theme=dark] .a3-labels span.on { color: #fff; }
+  .a3-hud { position: absolute; left: clamp(18px, 4vw, 56px); top: clamp(18px, 4vh, 44px); max-width: 540px; pointer-events: none; }
+  .a3-k { margin: 0; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #4c6a57; }
+  .a3-k span { color: #b5651d; margin-right: 8px; }
+  [data-theme=dark] .a3-k { color: #9fb7a6; } [data-theme=dark] .a3-k span { color: #ffcf6e; }
+  .a3-hud h1 { font-size: clamp(32px, 4.6vw, 66px); line-height: 1; letter-spacing: -.035em; margin: 12px 0 10px; font-weight: 700; text-wrap: balance; }
+  .a3-sub { margin: 0; font-size: clamp(15px, 1.3vw, 19px); line-height: 1.5; color: #3d5546; max-width: 44ch; }
+  [data-theme=dark] .a3-sub { color: #b9c9bd; }
+  .a3-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 18px; pointer-events: auto; max-width: 520px; }
+  .a3-tabs button { font: inherit; font-size: 13.5px; display: flex; align-items: center; gap: 7px; color: #13231a; background: rgba(255, 255, 255, .72); border: 1px solid rgba(19, 35, 26, .14); border-radius: 999px; padding: 7px 12px; cursor: pointer; backdrop-filter: blur(6px); }
+  .a3-tabs button i { width: 10px; height: 10px; border-radius: 3px; display: block; }
+  .a3-tabs button.on { background: #13231a; color: #fff; border-color: #13231a; }
+  [data-theme=dark] .a3-tabs button { color: #eef2ea; background: rgba(20, 30, 24, .7); border-color: rgba(255, 255, 255, .16); }
+  [data-theme=dark] .a3-tabs button.on { background: #eef2ea; color: #13231a; }
+  .a3-card { position: absolute; left: clamp(18px, 4vw, 56px); bottom: 50px; width: min(340px, calc(100% - 36px)); background: rgba(255, 255, 255, .82); border: 1px solid rgba(19, 35, 26, .12); border-radius: 16px; padding: 16px 18px; backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(20, 40, 30, .12); }
+  [data-theme=dark] .a3-card { background: rgba(14, 20, 16, .78); border-color: rgba(255, 255, 255, .12); }
+  .a3-card .rg { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #5d7666; }
+  .a3-card .nm { font-size: 23px; font-weight: 700; margin: 3px 0 4px; }
+  .a3-card .big { font-size: 40px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+  .a3-card .big small { font-size: 14px; font-weight: 500; color: #5d7666; margin-left: 6px; letter-spacing: 0; }
+  .a3-card ol { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 5px; font-size: 13.5px; }
+  .a3-card li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; }
+  .a3-card li i { width: 10px; height: 10px; border-radius: 3px; display: block; }
+  .a3-card li b { font-weight: 600; }
+  .a3-card .src { font-size: 11.5px; color: #6c8274; margin: 10px 0 0; line-height: 1.45; }
+  .a3-hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); margin: 0; font-size: 13px; color: #557060; pointer-events: none; transition: opacity .6s; }
+  @media (max-width: 760px) {
+    .a3 { height: calc(100svh - 56px); }
+    .a3-tabs { max-width: none; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -18px; padding-right: 18px; }
+    .a3-tabs button { flex: none; }
+    .a3-card { left: 12px; right: 12px; width: auto; bottom: 12px; padding: 12px 14px; }
+    .a3-card .big { font-size: 30px; } .a3-card ol li:nth-child(n+4) { display: none; } .a3-card .src { display: none; }
+    .a3-hint { display: none; }
+  }
+</style>
+
+<script>
+  import * as THREE from 'three';
+  import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
+  import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+  import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+
+  const D = JSON.parse(document.getElementById('a3d')!.textContent!);
+  const ids = Object.keys(D.geo), CX = D.w / 2, CZ = D.h / 2;
+  const UNIT = 250e6; // cada desenho = R$ 250 milhões
+  const bi = (v: number) => `R$ ${(v / 1e9).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} bi`;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobile = () => box.clientWidth < 760;
+
+  // ---------- modelos (formas simples, uma cor por parte) ----------
+  const C = (hex: string) => new THREE.Color(hex);
+  const part = (g: THREE.BufferGeometry, cor: string, [x, y, z]: number[], s: number[] = [1, 1, 1], r: number[] = [0, 0, 0]) => {
+    g = g.toNonIndexed(); g.scale(s[0], s[1], s[2]); g.rotateX(r[0]); g.rotateY(r[1]); g.rotateZ(r[2]); g.translate(x, y, z);
+    const c = C(cor), n = g.attributes.position.count, a = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { a[i * 3] = c.r; a[i * 3 + 1] = c.g; a[i * 3 + 2] = c.b; }
+    g.setAttribute('color', new THREE.BufferAttribute(a, 3)); g.deleteAttribute('uv'); return g;
+  };
+  const box = document.querySelector('.a3') as HTMLElement;
+  const B = (w: number, h: number, d: number) => new THREE.BoxGeometry(w, h, d);
+  const S = (r: number, d = 1) => new THREE.IcosahedronGeometry(r, d);
+  const Cy = (r1: number, r2: number, h: number, s = 6) => new THREE.CylinderGeometry(r1, r2, h, s);
+  const Co = (r: number, h: number, s = 6) => new THREE.ConeGeometry(r, h, s);
+  const vaca = (corpo: string, cabeca: string, mancha?: string) => mergeGeometries([
+    part(B(5.2, 2.6, 2.4), corpo, [0, 3.2, 0]), part(B(1.8, 1.7, 1.6), cabeca, [3.2, 3.9, 0]),
+    ...(mancha ? [part(B(2, 1.4, 2.5), mancha, [-0.8, 3.6, 0]), part(B(1.2, 1.2, 2.5), mancha, [1.3, 2.8, 0])] : [part(B(1.6, 1, 1.4), corpo, [-0.6, 4.8, 0])]),
+    ...[[-1.8, -0.8], [-1.8, 0.8], [1.8, -0.8], [1.8, 0.8]].map(([x, z]) => part(B(0.6, 2, 0.6), cabeca, [x, 1, z])),
+  ]);
+  const MODEL: Record<string, { g: THREE.BufferGeometry; cor: string; campo?: string; passo: number; s: number; tipo: 'lav' | 'ani' }> = {
+    soja: { g: mergeGeometries([part(S(1.6, 1), '#5f9e3b', [0, 1.3, 0], [1.2, 0.8, 1.2]), part(S(1.1, 1), '#79b84c', [0.7, 1.9, 0.4])]), cor: '#5f9e3b', campo: '#a9b97a', passo: 3.4, s: 1, tipo: 'lav' },
+    milho: { g: mergeGeometries([part(Cy(0.25, 0.35, 6), '#6f9a3a', [0, 3, 0]), part(Co(1.3, 3.2), '#86b04a', [0, 4.6, 0]), part(Cy(0.55, 0.55, 1.6), '#f2c230', [0.45, 4.1, 0], [1, 1, 1], [0, 0, 0.35])]), cor: '#f2c230', campo: '#c8c08a', passo: 3, s: 1, tipo: 'lav' },
+    'cana-de-acucar': { g: mergeGeometries([part(Cy(0.3, 0.35, 8), '#7fb069', [0, 4, 0]), part(Cy(0.3, 0.35, 7), '#8cbf73', [0.9, 3.5, 0.5]), part(Cy(0.3, 0.35, 7.5), '#79a861', [-0.7, 3.7, 0.6]), part(Co(1.6, 2.6), '#9ccc7c', [0, 8.6, 0.3])]), cor: '#7fb069', campo: '#b7c79a', passo: 3, s: 1, tipo: 'lav' },
+    cafe: { g: mergeGeometries([part(S(2, 1), '#2f6b3a', [0, 2.2, 0], [1, 1.15, 1]), part(S(0.38, 0), '#c0392b', [1.5, 2.6, 1]), part(S(0.38, 0), '#c0392b', [-1.2, 3, 1.2]), part(S(0.38, 0), '#c0392b', [0.4, 3.6, -1.5])]), cor: '#7a4b2a', campo: '#a3876a', passo: 4.6, s: 1, tipo: 'lav' },
+    'algodao-herbaceo': { g: mergeGeometries([part(S(1.5, 1), '#4f7f3a', [0, 1.4, 0]), part(S(0.7, 0), '#ffffff', [0.6, 2.6, 0.3]), part(S(0.7, 0), '#ffffff', [-0.7, 2.4, -0.4]), part(S(0.6, 0), '#f6f6f6', [0.1, 2.9, -0.7])]), cor: '#f1f1ec', campo: '#c9b99a', passo: 3.4, s: 1, tipo: 'lav' },
+    laranja: { g: mergeGeometries([part(Cy(0.45, 0.6, 2.6), '#7a5230', [0, 1.3, 0]), part(S(2.6, 1), '#3e7f3a', [0, 4.2, 0]), part(S(0.5, 0), '#f28c1b', [1.9, 4.4, 1]), part(S(0.5, 0), '#f28c1b', [-1.5, 3.6, 1.6]), part(S(0.5, 0), '#f28c1b', [0.3, 5.6, -1.8]), part(S(0.5, 0), '#f28c1b', [-1, 5, -1.4])]), cor: '#f28c1b', campo: '#9fb27a', passo: 6.2, s: 1, tipo: 'lav' },
+    bovinos: { g: vaca('#ece8e0', '#cfc8bb'), cor: '#b5651d', campo: '#9fc06d', passo: 9, s: 1, tipo: 'ani' }, // Nelore: o boi de corte branco do Brasil
+    leite: { g: vaca('#fbfbf8', '#2a2a2a', '#2a2a2a'), cor: '#4f86c6', campo: '#a6c97a', passo: 9, s: 1, tipo: 'ani' }, // vaca holandesa
+    suinos: { g: mergeGeometries([part(S(2, 1), '#f2a7b5', [0, 2.2, 0], [1.4, 0.95, 1]), part(S(1.1, 1), '#f5b3c0', [2.6, 2.4, 0]), part(Cy(0.5, 0.5, 0.5, 8), '#e48a9c', [3.6, 2.3, 0], [1, 1, 1], [0, 0, Math.PI / 2]), ...[[-1.2, -0.8], [-1.2, 0.8], [1.2, -0.8], [1.2, 0.8]].map(([x, z]) => part(B(0.6, 1.2, 0.6), '#e48a9c', [x, 0.6, z]))]), cor: '#e48a9c', campo: '#b9a88a', passo: 6.5, s: 1, tipo: 'ani' },
+    frango: { g: mergeGeometries([part(S(1.3, 1), '#ffffff', [0, 1.8, 0], [1.2, 1, 1]), part(S(0.75, 1), '#ffffff', [1.3, 3, 0]), part(B(0.5, 0.6, 0.2), '#d62d20', [1.35, 3.8, 0]), part(Co(0.25, 0.7, 4), '#f0a500', [2.1, 3, 0], [1, 1, 1], [0, 0, -Math.PI / 2]), part(Cy(0.12, 0.12, 1, 4), '#f0a500', [0, 0.5, 0])]), cor: '#f0a500', campo: '#c9b98f', passo: 4, s: 1, tipo: 'ani' },
+  };
+
+  const ESC = 1.5; for (const M of Object.values(MODEL)) { M.g.scale(ESC, ESC, ESC); M.passo *= ESC; }
+
+  // ---------- cena ----------
+  const canvas = document.getElementById('a3c') as HTMLCanvasElement;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile() ? 1.5 : 2));
+  renderer.shadowMap.enabled = !mobile(); renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(36, 1, 1, 6000);
+  const home = () => (mobile() ? new THREE.Vector3(0, 760, 880) : new THREE.Vector3(-260, 430, 760));
+  camera.position.copy(home());
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true; controls.dampingFactor = 0.06; controls.maxPolarAngle = Math.PI * 0.44;
+  controls.minDistance = 90; controls.maxDistance = 1500; controls.target.set(0, 0, 30);
+  controls.autoRotate = !calmo; controls.autoRotateSpeed = 0.3;
+
+  scene.add(new THREE.HemisphereLight(0xeaf4ff, 0x8a7a55, 1.25));
+  const sun = new THREE.DirectionalLight(0xfff1d6, 2.2); sun.position.set(-260, 520, 300);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -480, right: 480, top: 480, bottom: -480, near: 10, far: 1600 }); sun.shadow.bias = -0.0008;
+  scene.add(sun);
+  const mar = new THREE.Mesh(new THREE.CircleGeometry(1400, 64), new THREE.MeshStandardMaterial({ color: 0x8fbfda, roughness: 0.6 }));
+  mar.rotation.x = -Math.PI / 2; mar.position.y = -3; mar.receiveShadow = true; scene.add(mar);
+
+  // Estados: chão levemente elevado, com bordas. Guarda o contorno para espalhar plantas e bichos dentro dele.
+  const loader = new SVGLoader(), polys: Record<string, THREE.Vector2[][]> = {}, terra: Record<string, THREE.Mesh> = {};
+  const chaoMat = (k: string) => new THREE.MeshStandardMaterial({ color: 0xd9dcb8, roughness: 0.95 });
+  for (const k of ids) {
+    const data = loader.parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${D.geo[k].d}"/></svg>`);
+    const shapes = data.paths.flatMap((p) => SVGLoader.createShapes(p));
+    polys[k] = shapes.map((s) => s.extractPoints(1).shape);
+    const g = new THREE.ExtrudeGeometry(shapes, { depth: 3, bevelEnabled: false, curveSegments: 1 });
+    g.rotateX(Math.PI / 2); g.translate(-CX, 0, -CZ);
+    const m = new THREE.Mesh(g, chaoMat(k)); m.receiveShadow = true; m.userData.k = k; terra[k] = m; scene.add(m);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(g, 40), new THREE.LineBasicMaterial({ color: 0x8b8f6a, transparent: true, opacity: 0.55 }));
+    scene.add(e);
+  }
+  const dentro = (k: string, x: number, z: number) => polys[k].some((pts) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const a = pts[i], b = pts[j]; if ((a.y > z) !== (b.y > z) && x < ((b.x - a.x) * (z - a.y)) / (b.y - a.y) + a.x) c = !c; } return c; });
+  // Sorteio com semente fixa: a mesma cena toda vez.
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const box3 = (k: string) => { const all = polys[k].flat(); return { x0: Math.min(...all.map((p) => p.x)), x1: Math.max(...all.map((p) => p.x)), z0: Math.min(...all.map((p) => p.y)), z1: Math.max(...all.map((p) => p.y)) }; };
+
+  // ---------- espalhar a produção ----------
+  type Item = { x: number; z: number; r: number; d: number };
+  const meshes: Record<string, THREE.InstancedMesh> = {}, items: Record<string, Item[]> = {}, porEstado: Record<string, Record<string, number>> = {};
+  const campos: THREE.Mesh[] = [], faltou: string[] = [];
+  for (const p of D.produtos) {
+    const M = MODEL[p.id], lista: Item[] = [];
+    for (const k of ids) {
+      const v = p.valores[k]; if (!v) continue;
+      let n = Math.round(v / UNIT); if (!n && v > UNIT * 0.3) n = 1; if (!n) continue;
+      (porEstado[k] ??= {})[p.id] = n;
+      const bb = box3(k), [cx, cz] = D.geo[k].c;
+      // Em "manchas" (lavouras em fileiras, rebanhos soltos), perto do centro do estado e espalhadas dentro dele.
+      const porMancha = M.tipo === 'lav' ? 36 : 14; let resta = n, tent = 0;
+      while (resta > 0 && tent++ < 3000) {
+        const mx = bb.x0 + rnd() * (bb.x1 - bb.x0), mz = bb.z0 + rnd() * (bb.z1 - bb.z0);
+        if (!dentro(k, mx, mz)) continue;
+        const q = Math.min(resta, porMancha), lado = Math.ceil(Math.sqrt(q)), ang = rnd() * Math.PI, ca = Math.cos(ang), sa = Math.sin(ang);
+        const pontos: Item[] = [];
+        for (let i = 0; i < q; i++) {
+          let ox: number, oz: number;
+          if (M.tipo === 'lav') { ox = ((i % lado) - lado / 2) * M.passo; oz = (Math.floor(i / lado) - lado / 2) * M.passo; }
+          else { const a = rnd() * 6.283, r = Math.sqrt(rnd()) * lado * M.passo * 0.6; ox = Math.cos(a) * r; oz = Math.sin(a) * r; }
+          const x = mx + ox * ca - oz * sa, z = mz + ox * sa + oz * ca;
+          if (!dentro(k, x, z)) continue;
+          pontos.push({ x: x - CX, z: z - CZ, r: M.tipo === 'lav' ? ang + (rnd() - 0.5) * 0.3 : rnd() * 6.283, d: Math.hypot(cx - CX, cz - CZ) * 2.4 + rnd() * 600 });
+        }
+        if (!pontos.length) continue;
+        lista.push(...pontos); resta -= pontos.length;
+        // O chão da plantação ou do pasto, debaixo da mancha.
+        const w = lado * M.passo + M.passo, cm = new THREE.Mesh(new THREE.PlaneGeometry(w, w), new THREE.MeshStandardMaterial({ color: M.campo, roughness: 1 }));
+        cm.rotation.x = -Math.PI / 2; cm.rotation.z = -ang; cm.position.set(mx - CX, 0.15, mz - CZ); cm.receiveShadow = true; cm.userData.p = p.id; scene.add(cm); campos.push(cm);
+      }
+      if (resta > 0) faltou.push(`${p.id} ${k}: ${resta} de ${n}`);
+    }
+    const im = new THREE.InstancedMesh(M.g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, flatShading: true }), lista.length);
+    im.castShadow = true; im.receiveShadow = true; im.userData.p = p.id; scene.add(im);
+    meshes[p.id] = im; items[p.id] = lista;
+  }
+  if (faltou.length) console.warn("Não couberam:", faltou.join(" | "));
+  const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), pos = new THREE.Vector3(), scl = new THREE.Vector3();
+  function pose(now: number) {
+    let mexeu = false;
+    for (const [id, im] of Object.entries(meshes)) {
+      const L = items[id];
+      for (let i = 0; i < L.length; i++) {
+        const it = L[i], t = calmo ? 1 : Math.min(1, Math.max(0, (now - t0 - it.d) / 700)); if (t < 1) mexeu = true;
+        const e = 1 - Math.pow(1 - t, 3), s = Math.max(0.0001, e * (1 + 0.15 * Math.sin(t * Math.PI)));
+        q.setFromAxisAngle(up, it.r); pos.set(it.x, 0.2, it.z); scl.set(s, s, s); mtx.compose(pos, q, scl); im.setMatrixAt(i, mtx);
+      }
+      im.instanceMatrix.needsUpdate = true;
+    }
+    return mexeu;
+  }
+
+  // ---------- botões e ficha ----------
+  let filtro = 'tudo', sel: string | null = null, hov: string | null = null;
+  const nomeCurto: Record<string, string> = { 'cana-de-acucar': 'Cana', 'algodao-herbaceo': 'Algodão', bovinos: 'Boi de corte', leite: 'Leite', suinos: 'Porcos', frango: 'Frango', cafe: 'Café', soja: 'Soja', milho: 'Milho', laranja: 'Laranja' };
+  const corDe = (id: string) => MODEL[id].cor;
+  const TITULO: Record<string, string> = { soja: 'a soja', milho: 'o milho', 'cana-de-acucar': 'a cana', cafe: 'o café', 'algodao-herbaceo': 'o algodão', laranja: 'a laranja', bovinos: 'o boi', leite: 'o leite', suinos: 'a carne de porco', frango: 'o frango' };
+  function tabs() {
+    document.getElementById('a3t')!.innerHTML = [`<button type="button" class="${filtro === 'tudo' ? 'on' : ''}" data-k="tudo">Tudo</button>`,
+      ...D.produtos.map((p: any) => `<button type="button" class="${filtro === p.id ? 'on' : ''}" data-k="${p.id}"><i style="background:${corDe(p.id)}"></i>${nomeCurto[p.id]}</button>`)].join('');
+  }
+  function aplicar() {
+    for (const [id, im] of Object.entries(meshes)) im.visible = filtro === 'tudo' || filtro === id;
+    for (const c of campos) c.visible = filtro === 'tudo' || filtro === c.userData.p;
+    const p = D.produtos.find((x: any) => x.id === filtro);
+    (document.getElementById('a3h') as HTMLElement).textContent = p ? `Onde nasce ${TITULO[p.id]} do Brasil` : 'O campo do Brasil';
+    (document.getElementById('a3s') as HTMLElement).textContent = p
+      ? `${bi(p.pais)} produzidos em ${D.periodo}. Cada ${MODEL[p.id].tipo === 'lav' ? 'pé' : 'animal'} desenhado vale R$ 250 milhões, no estado onde foi produzido.`
+      : `Cada planta e cada animal desenhado vale R$ 250 milhões da produção de ${D.periodo}, no estado onde foi produzida. Os 10 produtos de maior valor somam ${bi(D.produtos.reduce((s: number, x: any) => s + x.pais, 0))}.`;
+    tabs(); ficha();
+  }
+  document.getElementById('a3t')!.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('button'); if (b) { filtro = b.dataset.k!; aplicar(); } });
+  function ficha() {
+    const k = hov || sel, el = document.getElementById('a3k')!;
+    if (!k) {
+      const lista = D.produtos.slice(0, 5);
+      el.innerHTML = `<div class="rg">Brasil · ${D.periodo}</div><div class="nm">O que o campo produz</div>
+        <ol>${lista.map((p: any) => `<li><i style="background:${corDe(p.id)}"></i><span>${nomeCurto[p.id]}</span><b>${bi(p.pais)}</b></li>`).join('')}</ol>
+        <p class="src">Lavouras: IBGE, Produção Agrícola Municipal ${D.periodo}. Pecuária: IBGE (leite e ovos) e MAPA (bois, porcos e frangos, valor bruto da produção). Toque num estado.</p>`;
+      return;
+    }
+    const vals = D.produtos.map((p: any) => ({ p, v: p.valores[k] ?? 0 })).filter((x: any) => x.v > 0).sort((a: any, b: any) => b.v - a.v);
+    const f = filtro !== 'tudo' ? vals.find((x: any) => x.p.id === filtro) : null;
+    const tot = vals.reduce((s: number, x: any) => s + x.v, 0);
+    el.innerHTML = `<div class="rg">${filtro === 'tudo' ? 'Os 10 produtos principais' : nomeCurto[filtro]}</div><div class="nm">${D.nomes[k]}</div>
+      <div class="big">${bi(f ? f.v : tot).replace('R$ ', 'R$&nbsp;')}<small>${f ? `${Math.round((f.v / f.p.pais) * 100)}% do Brasil` : 'em ' + D.periodo}</small></div>
+      <ol>${vals.slice(0, 5).map((x: any) => `<li><i style="background:${corDe(x.p.id)}"></i><span>${nomeCurto[x.p.id]}</span><b>${bi(x.v)}</b></li>`).join('')}</ol>`;
+  }
+
+  // ---------- rótulos ----------
+  const lab = document.getElementById('a3l')!;
+  lab.innerHTML = ids.map((k) => `<span data-k="${k}">${k}</span>`).join('');
+  const labs = Object.fromEntries([...lab.children].map((e) => [(e as HTMLElement).dataset.k!, e as HTMLElement]));
+  const v3 = new THREE.Vector3();
+  function labels() {
+    const w = box.clientWidth, h = box.clientHeight;
+    for (const k of ids) {
+      const [cx, cz] = D.geo[k].c; v3.set(cx - CX, 14, cz - CZ).project(camera);
+      const e = labs[k], on = k === sel || k === hov;
+      e.style.left = `${(v3.x * 0.5 + 0.5) * w}px`; e.style.top = `${(-v3.y * 0.5 + 0.5) * h}px`;
+      e.style.opacity = v3.z > 1 ? '0' : on ? '1' : mobile() ? '0' : '.8'; e.classList.toggle('on', on);
+    }
+  }
+
+  // ---------- tocar num estado ----------
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+  const pick = (ev: PointerEvent) => { const r = canvas.getBoundingClientRect(); ptr.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera); const h = ray.intersectObjects(Object.values(terra))[0]; return h ? (h.object.userData.k as string) : null; };
+  let down = { x: 0, y: 0 };
+  canvas.addEventListener('pointerdown', (e) => { mexido = true; down = { x: e.clientX, y: e.clientY }; controls.autoRotate = false; (document.getElementById('a3x') as HTMLElement).style.opacity = '0'; });
+  canvas.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const k = pick(e); if (k !== hov) { hov = k; ficha(); realce(); } });
+  canvas.addEventListener('pointerup', (e) => { if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return; sel = pick(e); hov = null; ficha(); realce(); if (sel) voar(sel); });
+  function realce() { for (const k of ids) (terra[k].material as THREE.MeshStandardMaterial).color.set(k === sel || k === hov ? 0xf3e7b0 : 0xd9dcb8); }
+  let fly: any = null, mexido = false;
+  const voar = (k: string) => voarPara(D.geo[k].c, mobile() ? 420 : 300);
+  function voarPara([cx, cz]: number[], dist: number) {
+    const alvo = new THREE.Vector3(cx - CX, 0, cz - CZ);
+    const dir = camera.position.clone().sub(controls.target).normalize().multiplyScalar(dist);
+    fly = { a: camera.position.clone(), b: alvo.clone().add(dir), ta: controls.target.clone(), tb: alvo, t: 0 };
+  }
+
+  // ---------- laço ----------
+  function tamanho() {
+    const w = box.clientWidth, h = box.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    if (w >= 760) camera.setViewOffset(w, h, -w * 0.18, 0, w, h); else camera.clearViewOffset();
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(tamanho).observe(box); tamanho();
+  const t0 = performance.now(); let crescendo = true, last = t0;
+  function tick(now: number) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (crescendo) crescendo = pose(now);
+    if (fly) { fly.t = Math.min(1, fly.t + dt / 1.3); const e = 1 - Math.pow(1 - fly.t, 3); camera.position.lerpVectors(fly.a, fly.b, e); controls.target.lerpVectors(fly.ta, fly.tb, e); if (fly.t >= 1) fly = null; }
+    controls.update(); renderer.render(scene, camera); labels(); requestAnimationFrame(tick);
+  }
+  aplicar(); requestAnimationFrame(tick);
+  // Abertura: do Brasil inteiro, a câmera desce sobre o miolo produtivo (entre Goiás, Minas e São Paulo) enquanto tudo nasce.
+  if (!calmo) setTimeout(() => { if (!mexido) { const c = ["GO", "MG", "SP", "MT"].map((k) => D.geo[k].c); voarPara([c.reduce((s, x) => s + x[0], 0) / 4, c.reduce((s, x) => s + x[1], 0) / 4], mobile() ? 560 : 430); } }, 1600);
+</script>
