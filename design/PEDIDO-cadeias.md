@@ -28,6 +28,13 @@ O que **quero**:
 - **Decisões justificadas**: para cada tela, uma frase dizendo por que ela é assim.
 - Se a primeira ideia parecer comum, descarte e proponha outra.
 
+## Referências (só como nível e ideia; nada de copiar)
+- **Cadeias de produção em jogos**: Anno (cada produto feito de outros, em cadeias visíveis), Factorio e Satisfactory (fluxos de matéria-prima virando produto), Townscaper e Mini Motorways (acabamento e clareza), Monument Valley (composição).
+- **Jornalismo de dados**: as reportagens interativas do New York Times (desde "Snow Fall", 2012), da Reuters Graphics, do Financial Times, da Bloomberg e do The Pudding; o rigor de fonte do Our World in Data.
+- **Ilustração e animação explicativa**: o nível de acabamento dos vídeos do Kurzgesagt.
+- **O real**: fotos e vídeos de navios-plataforma (FPSO) da Bacia de Santos, de refinarias brasileiras, de cafezais do sul de Minas e do cerrado, de terminais de café em Santos e de navios graneleiros. Estudar o real antes de desenhar.
+- **Do próprio StatWorld**: o mapa do Agro (`/economia/agro`), com o ícone e a cor do produto em cada estado: é a tela de que o dono mais gosta, pela clareza.
+
 ## Como funciona (regras do dono)
 - **Interativo, nunca um vídeo.** A pessoa clica e a cena muda para o próximo passo. Ela escolhe o caminho (pode ir direto para a exportação, voltar, abrir outro derivado).
 - Depois de escolhida, a cena fica **viva mostrando o fluxo**: a plataforma puxando o petróleo do fundo do mar, o café sendo colhido, os navios saindo.
