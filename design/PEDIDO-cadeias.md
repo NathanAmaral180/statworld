@@ -42,6 +42,14 @@ O que **quero**:
 - **A história**: como a produção foi crescendo ao longo dos anos (um controle de tempo dentro da cena).
 - Cada número com fonte, data e selo; nada inventado (números de exemplo com o selo "exemplo").
 
+## Do mapa para a cadeia (como a pessoa entra)
+O mapa do Brasil continua sendo a porta de entrada, no espírito do mapa do Agro (o ícone e a cor do produto em cada estado). Quero que você proponha:
+- **O mapa**: onde cada produto acontece de verdade (o petróleo no mar do RJ, ES e SP; o café no sul de Minas, no cerrado mineiro, no Espírito Santo), com o tamanho pelo dado real.
+- **O mergulho**: a pessoa clica no petróleo ou no café do mapa e a câmera **desce do mapa até a cena** (a plataforma, o cafezal) sem trocar de página, e a jornada começa ali.
+- **A volta**: como voltar ao mapa e escolher outro produto ou outro estado; como ver no mapa por onde a cadeia passa (do cafezal em Minas ao porto de Santos, do porto ao Japão).
+- **No celular**: o mesmo, com toques.
+Se você tiver uma ideia melhor do que o mapa como porta de entrada, proponha.
+
 ## Piloto 1: petróleo
 1. **A plataforma, de lado, no mar.** Corte mostrando o mar, o fundo e a camada do pré-sal, e o petróleo subindo pelo duto. Contador ao vivo e a produção desde 2000.
 2. **Clique em "virar combustível" → a refinaria.** O petróleo entra e sai como gasolina, diesel, querosene de aviação, gás de cozinha… quanto de cada um.
