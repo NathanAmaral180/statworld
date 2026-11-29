@@ -14,8 +14,8 @@
       "nome": "Economia · Brasil",
       "detalhe": "10 abas no ar",
       "peso": 20,
-      "pct": 93,
-      "situacao": "Página de São Paulo no ar no molde do design (rodada 5): mapa dos 645 municípios, busca, região, ranking longo; 4 abas com mapa. Faltam outros estados, abas Agro/Indústria/Serviços/Preços/Contas por município, bloco \"Agora\", página de município, ICMS e arrecadação",
+      "pct": 94,
+      "situacao": "Página de São Paulo no ar no molde do design (rodada 5): mapa dos 645 municípios, busca, região, ranking longo; 4 abas com mapa. Faltam outros estados, abas Agro/Indústria/Serviços/Preços/Contas por município, bloco \"Agora\", página de município, ICMS e arrecadação. Dados novos: os ~3 mil produtos da indústria (IBGE, 2014–2024) com estimativa de 2025 e 2026 (base das futuras \"cadeias\")",
       "falta": [
         "Outros 26 estados (dados + cadastro)",
         "Agro, Indústria, Serviços, Preços e Contas públicas por município",
@@ -143,6 +143,17 @@
     }
   ],
   "historico": [
+    {
+      "data": "2026-11-28",
+      "titulo": "Cadeias: ideia, pedido ao design e todos os produtos da indústria",
+      "de": 67.4,
+      "para": 67.5,
+      "itens": [
+        "Ideia das cadeias registrada (a jornada de cada produto, por clique) e pedido ao Claude Design com exigência de qualidade profissional",
+        "Todos os produtos da indústria do IBGE (~3 mil, 2014–2024) e estimativa de 2025 e 2026 pela produção mensal (até set/2026)",
+        "Conta do GitHub marcada: envio ao site parado até o suporte liberar"
+      ]
+    },
     {
       "data": "2026-11-28",
       "titulo": "Saúde no ar (fase 1)",
