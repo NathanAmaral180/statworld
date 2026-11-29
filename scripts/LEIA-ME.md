@@ -41,3 +41,4 @@ Scripts existentes:
 - `eua-mapa-estados/`: contorno dos estados dos EUA
 - `eua-pib-estados/`: PIB por estado dos EUA
 - `eua-agro-estados/`: agro por estado e produto dos EUA (USDA)
+- `industria-produtos/` — todos os produtos da indústria (IBGE, PIA-Produto, 2014–2024) e estimativa de 2025 e 2026 com a produção mensal (PIM-PF). Gera `dados/industria/brasil-produtos.json`.

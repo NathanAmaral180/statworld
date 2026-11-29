@@ -52,3 +52,4 @@ Aqui ficam **todos os números do site**. Nenhuma página tem número escrito de
 | `saude/brasil-planos.json` · `saude/brasil-sp-planos.json` | Beneficiários de planos de saúde (ANS) | `scripts/saude-planos/` |
 | `saude/brasil-pns.json` | Pesquisa Nacional de Saúde 2019 (IBGE) | `scripts/saude-pns/` |
 | `infraestrutura/brasil-ferrovias.json` | Ferrovias: traçado (GeoJSON) e situação, bitola, concessão de cada trecho | `scripts/ferrovias/` |
+- `industria/brasil-produtos.json` — cada produto industrial do Brasil (IBGE, PIA-Produto), quantidade e valor por ano, e estimativa do StatWorld para os anos ainda não publicados. Quebra de série em 2024.

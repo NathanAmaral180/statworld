@@ -25,6 +25,7 @@ A rotina está em `.github/workflows/atualizar-dados.yml`. O programa que roda o
 | Empregos com carteira por município (Novo Caged) | segundas-feiras (só baixa os meses novos) | mensal |
 | Saúde: médicos, enfermeiros e leitos (CNES, TabNet) | segundas-feiras | mensal |
 | Saúde: planos de saúde (ANS TabNet) | segundas-feiras | mensal |
+| Indústria: todos os produtos (IBGE) + estimativa de 2025/2026 | segundas-feiras | anual + mensal |
 
 Rodar todo dia não faz mal: se a fonte ainda não publicou nada novo, nada muda no site.
 
