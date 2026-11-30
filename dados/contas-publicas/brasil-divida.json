@@ -1,8 +1,8 @@
 {
   "_explicacao": "Dívida bruta do governo geral, % do PIB, mês a mês. Gerado por scripts/contas-publicas/baixar.mjs. Não edite à mão.",
   "pais": "BR",
-  "baixadoEm": "2026-11-22",
-  "periodo": "set 2026",
+  "baixadoEm": "2026-11-30",
+  "periodo": "out 2026",
   "serie": {
     "nome": "Dívida bruta do governo geral, % do PIB",
     "unidade": "%",
@@ -12,7 +12,7 @@
         "nome": "Banco Central do Brasil",
         "publicacao": "Dívida bruta do governo geral (% PIB), metodologia a partir de 2008 (série 13762 do SGS)",
         "url": "https://dadosabertos.bcb.gov.br/dataset/13762",
-        "dataConsulta": "2026-11-22"
+        "dataConsulta": "2026-11-30"
       }
     ],
     "pontos": [
@@ -1140,6 +1140,11 @@
         "periodo": "2026-09",
         "nome": "set 2026",
         "valor": 82.95
+      },
+      {
+        "periodo": "2026-10",
+        "nome": "out 2026",
+        "valor": 83.7
       }
     ]
   }
