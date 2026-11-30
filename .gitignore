@@ -16,3 +16,4 @@ public/_temp/
 
 # Cache dos downloads do Universo dos Fios (grande; refeito por scripts/fios-universo/baixar.mjs)
 scripts/fios-universo/cache/
+public/_rev/
