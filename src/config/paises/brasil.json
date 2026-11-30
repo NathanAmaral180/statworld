@@ -92,7 +92,10 @@
       "vital": "brasil-vital",
       "rede": "brasil-rede",
       "planos": "brasil-planos",
-      "pns": "brasil-pns"
+      "pns": "brasil-pns",
+      "sus": "brasil-sus",
+      "gasto": "brasil-gasto",
+      "doencas": "brasil-doencas"
     }
   },
   "mapa": {
@@ -255,7 +258,10 @@
           "demografiaPiramides": "brasil-sp-piramides",
           "saudeVital": "brasil-sp-vital",
           "saudeRede": "brasil-sp-rede",
-          "saudePlanos": "brasil-sp-planos"
+          "saudePlanos": "brasil-sp-planos",
+          "saudeSus": "brasil-sp-sus",
+          "saudeGasto": "brasil-sp-gasto",
+          "saudeDoencas": "brasil-sp-doencas"
         },
         "demografiaDesign": true
       }

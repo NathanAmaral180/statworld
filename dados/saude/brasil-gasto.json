@@ -1,0 +1,301 @@
+{
+ "_explicacao": "Saúde: gasto público em saúde de estados e prefeituras, Brasil (BR) e estados. Gerado por scripts/saude-gasto/baixar.mjs. Não edite à mão.",
+ "periodo": "2025",
+ "frequencia": "anual",
+ "baixadoEm": "2026-11-30",
+ "fontes": {
+  "siconfi": {
+   "nome": "Tesouro Nacional",
+   "publicacao": "Siconfi, Declaração de Contas Anuais 2025, Anexo I-E (despesa por função), função 10 Saúde, despesas liquidadas",
+   "url": "https://siconfi.tesouro.gov.br/siconfi/pages/public/consulta_finbra/finbra_list.jsf"
+  },
+  "pop": {
+   "nome": "IBGE",
+   "publicacao": "Estimativas da população 2026",
+   "url": "https://sidra.ibge.gov.br/tabela/6579"
+  }
+ },
+ "calculo": "Despesas liquidadas na função Saúde em 2025, declaradas por cada governo ao Tesouro (Siconfi). No estado: governo do estado + prefeituras, divididos pela população. Quando alguma prefeitura não entregou a declaração, usamos o gasto por habitante das que entregaram. Inclui o dinheiro que a União repassa pelo SUS a estados e prefeituras; não inclui o que o Ministério da Saúde gasta diretamente, nem planos e consultas particulares.",
+ "valores": {
+  "RO": {
+   "governoEstado": 2253003468,
+   "prefeituras": 2487993235,
+   "prefeiturasEntregaram": 52,
+   "prefeiturasTotal": 52,
+   "porHabitante": 2698,
+   "estadoPorHabitante": 1282,
+   "prefeiturasPorHabitante": 1416,
+   "pctEstado": 47.5
+  },
+  "AC": {
+   "governoEstado": 2170412574,
+   "prefeituras": 721397055,
+   "prefeiturasEntregaram": 22,
+   "prefeiturasTotal": 22,
+   "porHabitante": 3257,
+   "estadoPorHabitante": 2445,
+   "prefeiturasPorHabitante": 813,
+   "pctEstado": 75.1
+  },
+  "AM": {
+   "governoEstado": 5269220861,
+   "prefeituras": 4823987474,
+   "prefeiturasEntregaram": 60,
+   "prefeiturasTotal": 62,
+   "porHabitante": 2331,
+   "estadoPorHabitante": 1208,
+   "prefeiturasPorHabitante": 1122,
+   "pctEstado": 51.8
+  },
+  "RR": {
+   "governoEstado": 1663995838,
+   "prefeituras": 824200111,
+   "prefeiturasEntregaram": 15,
+   "prefeiturasTotal": 15,
+   "porHabitante": 3270,
+   "estadoPorHabitante": 2187,
+   "prefeiturasPorHabitante": 1083,
+   "pctEstado": 66.9
+  },
+  "PA": {
+   "governoEstado": 6520277809,
+   "prefeituras": 9302323244,
+   "prefeiturasEntregaram": 132,
+   "prefeiturasTotal": 144,
+   "porHabitante": 1872,
+   "estadoPorHabitante": 745,
+   "prefeiturasPorHabitante": 1128,
+   "pctEstado": 39.8
+  },
+  "AP": {
+   "governoEstado": 2261099904,
+   "prefeituras": 823356520,
+   "prefeiturasEntregaram": 14,
+   "prefeiturasTotal": 16,
+   "porHabitante": 3870,
+   "estadoPorHabitante": 2792,
+   "prefeiturasPorHabitante": 1078,
+   "pctEstado": 72.1
+  },
+  "TO": {
+   "governoEstado": 3812166010,
+   "prefeituras": 2354042120,
+   "prefeiturasEntregaram": 134,
+   "prefeiturasTotal": 139,
+   "porHabitante": 3879,
+   "estadoPorHabitante": 2389,
+   "prefeiturasPorHabitante": 1490,
+   "pctEstado": 61.6
+  },
+  "MA": {
+   "governoEstado": 5318946778,
+   "prefeituras": 8850292050,
+   "prefeiturasEntregaram": 214,
+   "prefeiturasTotal": 217,
+   "porHabitante": 2025,
+   "estadoPorHabitante": 757,
+   "prefeiturasPorHabitante": 1268,
+   "pctEstado": 37.4
+  },
+  "PI": {
+   "governoEstado": 3607035098,
+   "prefeituras": 5279924614,
+   "prefeiturasEntregaram": 224,
+   "prefeiturasTotal": 224,
+   "porHabitante": 2619,
+   "estadoPorHabitante": 1063,
+   "prefeiturasPorHabitante": 1556,
+   "pctEstado": 40.6
+  },
+  "CE": {
+   "governoEstado": 7082818558,
+   "prefeituras": 13241225087,
+   "prefeiturasEntregaram": 184,
+   "prefeiturasTotal": 184,
+   "porHabitante": 2185,
+   "estadoPorHabitante": 761,
+   "prefeiturasPorHabitante": 1423,
+   "pctEstado": 34.8
+  },
+  "RN": {
+   "governoEstado": 2894724059,
+   "prefeituras": 5399688634,
+   "prefeiturasEntregaram": 166,
+   "prefeiturasTotal": 167,
+   "porHabitante": 2397,
+   "estadoPorHabitante": 836,
+   "prefeiturasPorHabitante": 1561,
+   "pctEstado": 34.9
+  },
+  "PB": {
+   "governoEstado": 3991868844,
+   "prefeituras": 6368046011,
+   "prefeiturasEntregaram": 219,
+   "prefeiturasTotal": 223,
+   "porHabitante": 2491,
+   "estadoPorHabitante": 954,
+   "prefeiturasPorHabitante": 1536,
+   "pctEstado": 38.3
+  },
+  "PE": {
+   "governoEstado": 11019883935,
+   "prefeituras": 10264303693,
+   "prefeiturasEntregaram": 184,
+   "prefeiturasTotal": 185,
+   "porHabitante": 2221,
+   "estadoPorHabitante": 1150,
+   "prefeiturasPorHabitante": 1071,
+   "pctEstado": 51.8
+  },
+  "AL": {
+   "governoEstado": 2930995475,
+   "prefeituras": 4914105480,
+   "prefeiturasEntregaram": 102,
+   "prefeiturasTotal": 102,
+   "porHabitante": 2436,
+   "estadoPorHabitante": 910,
+   "prefeiturasPorHabitante": 1526,
+   "pctEstado": 37.4
+  },
+  "SE": {
+   "governoEstado": 3328813564,
+   "prefeituras": 2600644712,
+   "prefeiturasEntregaram": 75,
+   "prefeiturasTotal": 75,
+   "porHabitante": 2570,
+   "estadoPorHabitante": 1443,
+   "prefeiturasPorHabitante": 1127,
+   "pctEstado": 56.1
+  },
+  "BA": {
+   "governoEstado": 14552113710,
+   "prefeituras": 18124960214,
+   "prefeiturasEntregaram": 413,
+   "prefeiturasTotal": 417,
+   "porHabitante": 2204,
+   "estadoPorHabitante": 977,
+   "prefeiturasPorHabitante": 1226,
+   "pctEstado": 44.3
+  },
+  "MG": {
+   "governoEstado": 14181720932,
+   "prefeituras": 43188762955,
+   "prefeiturasEntregaram": 853,
+   "prefeiturasTotal": 853,
+   "porHabitante": 2673,
+   "estadoPorHabitante": 661,
+   "prefeiturasPorHabitante": 2012,
+   "pctEstado": 24.7
+  },
+  "ES": {
+   "governoEstado": 5424395976,
+   "prefeituras": 4941118058,
+   "prefeiturasEntregaram": 78,
+   "prefeiturasTotal": 78,
+   "porHabitante": 2497,
+   "estadoPorHabitante": 1307,
+   "prefeiturasPorHabitante": 1190,
+   "pctEstado": 52.3
+  },
+  "RJ": {
+   "governoEstado": 10726347712,
+   "prefeituras": 26400420911,
+   "prefeiturasEntregaram": 87,
+   "prefeiturasTotal": 92,
+   "porHabitante": 2191,
+   "estadoPorHabitante": 623,
+   "prefeiturasPorHabitante": 1568,
+   "pctEstado": 28.4
+  },
+  "SP": {
+   "governoEstado": 42153192469,
+   "prefeituras": 78715764005,
+   "prefeiturasEntregaram": 644,
+   "prefeiturasTotal": 645,
+   "porHabitante": 2618,
+   "estadoPorHabitante": 913,
+   "prefeiturasPorHabitante": 1705,
+   "pctEstado": 34.9
+  },
+  "PR": {
+   "governoEstado": 9215059688,
+   "prefeituras": 18932140582,
+   "prefeiturasEntregaram": 390,
+   "prefeiturasTotal": 399,
+   "porHabitante": 2370,
+   "estadoPorHabitante": 771,
+   "prefeiturasPorHabitante": 1599,
+   "pctEstado": 32.5
+  },
+  "SC": {
+   "governoEstado": 8324306644,
+   "prefeituras": 12541252004,
+   "prefeiturasEntregaram": 293,
+   "prefeiturasTotal": 295,
+   "porHabitante": 2511,
+   "estadoPorHabitante": 1001,
+   "prefeiturasPorHabitante": 1510,
+   "pctEstado": 39.9
+  },
+  "RS": {
+   "governoEstado": 10847921813,
+   "prefeituras": 17536133346,
+   "prefeiturasEntregaram": 497,
+   "prefeiturasTotal": 497,
+   "porHabitante": 2527,
+   "estadoPorHabitante": 966,
+   "prefeiturasPorHabitante": 1561,
+   "pctEstado": 38.2
+  },
+  "MS": {
+   "governoEstado": 2433740845,
+   "prefeituras": 5658620299,
+   "prefeiturasEntregaram": 79,
+   "prefeiturasTotal": 79,
+   "porHabitante": 2747,
+   "estadoPorHabitante": 826,
+   "prefeiturasPorHabitante": 1921,
+   "pctEstado": 30.1
+  },
+  "MT": {
+   "governoEstado": 4921722723,
+   "prefeituras": 7245069024,
+   "prefeiturasEntregaram": 139,
+   "prefeiturasTotal": 142,
+   "porHabitante": 3097,
+   "estadoPorHabitante": 1246,
+   "prefeiturasPorHabitante": 1851,
+   "pctEstado": 40.2
+  },
+  "GO": {
+   "governoEstado": 6082405536,
+   "prefeituras": 10673265150,
+   "prefeiturasEntregaram": 246,
+   "prefeiturasTotal": 246,
+   "porHabitante": 2236,
+   "estadoPorHabitante": 812,
+   "prefeiturasPorHabitante": 1424,
+   "pctEstado": 36.3
+  },
+  "DF": {
+   "governoEstado": 5850093973,
+   "prefeituras": 0,
+   "prefeiturasEntregaram": 0,
+   "prefeiturasTotal": 1,
+   "porHabitante": null,
+   "estadoPorHabitante": 1944,
+   "prefeiturasPorHabitante": null,
+   "pctEstado": null
+  },
+  "BR": {
+   "governoEstado": 198838284796,
+   "prefeituras": 322213036588,
+   "prefeiturasEntregaram": 5516,
+   "prefeiturasTotal": 5571,
+   "porHabitante": 2441,
+   "estadoPorHabitante": 928,
+   "prefeiturasPorHabitante": 1513,
+   "pctEstado": 38
+  }
+ }
+}

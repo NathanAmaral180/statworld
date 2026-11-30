@@ -32,6 +32,8 @@ const SCRIPTS = [
   { nome: 'Saúde: médicos, enfermeiros e leitos (CNES, mensal)', script: 'saude-rede', quando: 'semanal', arquivos: ['dados/saude/brasil-rede.json', 'dados/saude/brasil-sp-rede.json'] },
   { nome: 'Indústria: todos os produtos (IBGE, PIA-Produto) + estimativa com a produção mensal', script: 'industria-produtos', quando: 'semanal', arquivos: ['dados/industria/brasil-produtos.json'] },
   { nome: 'Saúde: planos de saúde (ANS, mensal)', script: 'saude-planos', quando: 'semanal', arquivos: ['dados/saude/brasil-planos.json', 'dados/saude/brasil-sp-planos.json'] },
+  { nome: 'Saúde: internações no SUS (SIH, mensal)', script: 'saude-sus', quando: 'semanal', arquivos: ['dados/saude/brasil-sus.json', 'dados/saude/brasil-sp-sus.json'] },
+  { nome: 'Saúde: dengue, chikungunya e tuberculose (SINAN, semanal)', script: 'saude-doencas', quando: 'semanal', arquivos: ['dados/saude/brasil-doencas.json', 'dados/saude/brasil-sp-doencas.json'] },
   { nome: 'EUA: Trabalho e renda (BLS, BEA)', script: 'eua-trabalho', quando: 'diario', arquivos: ['dados/trabalho/eua-estados.json', 'dados/trabalho/eua-series.json'] },
   { nome: 'EUA: Preços (BLS, BEA)', script: 'eua-precos', quando: 'diario', arquivos: ['dados/precos/eua-ipca.json', 'dados/precos/eua-estados.json'] },
   { nome: 'EUA: Dinheiro e juros (Fed, Tesouro, Freddie Mac)', script: 'eua-dinheiro', quando: 'diario', arquivos: ['dados/dinheiro/eua-series.json'] },

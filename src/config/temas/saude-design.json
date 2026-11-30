@@ -1,5 +1,5 @@
 {
- "_explicacao": "Configuração das telas de Saúde fiéis ao design da rodada 7 (design/rodada-7-saude/codigo/config-saude.js), sem os números de exemplo. Os números vêm de dados/saude/ (src/lib/saude-design.ts). Abas com emBreve ainda não têm dado.",
+ "_explicacao": "Configuração das telas de Saúde fiéis ao design da rodada 7 (design/rodada-7-saude/codigo/config-saude.js), sem os números de exemplo. Os números vêm de dados/saude/ (src/lib/saude-design.ts). Abas em emBreve ainda não têm dado (Vacinação; tempo até o hospital).",
  "theme": "Saúde",
  "links": {
   "demografia": "/demografia",
@@ -149,7 +149,8 @@
   "ans": "ANS, Beneficiários",
   "pns": "IBGE, Pesquisa Nacional de Saúde",
   "pop": "IBGE, Estimativas de população",
-  "calc": "StatWorld, cálculo com CNES e IBGE"
+  "calc": "StatWorld, cálculo com CNES e IBGE",
+  "siconfi": "Tesouro Nacional, Siconfi"
  },
  "measures": {
   "mort": {
@@ -253,16 +254,17 @@
   },
   "gasto": {
    "l": "Gasto público",
-   "long": "Gasto público em saúde por habitante",
+   "long": "Gasto de estado e prefeituras com saúde por habitante",
    "h": "Gasto público em saúde por habitante em 2025",
    "unit": "por habitante",
    "col": "R$ por hab.",
    "ph": "R$ 0.000",
-   "src": "siops",
+   "src": "siconfi",
    "ref": "2025",
    "f": "anual",
-   "what": "Quanto União, estado e município gastaram com saúde no lugar, dividido pela população. Não inclui o que as pessoas e as empresas pagam em planos e consultas particulares.",
-   "emBreve": true
+   "what": "Quanto o governo do estado e as prefeituras gastaram com saúde (despesas liquidadas na função Saúde), dividido pela população. Inclui o dinheiro que a União repassa pelo SUS; não inclui o que o Ministério da Saúde gasta diretamente, nem planos e consultas particulares.",
+   "whatMun": "Quanto a prefeitura gastou com saúde (despesas liquidadas na função Saúde), dividido pela população. Inclui o dinheiro que a União e o estado repassam à prefeitura; não inclui o que o governo do estado gasta direto na cidade (como hospitais estaduais).",
+   "longMun": "Gasto da prefeitura com saúde por habitante"
   },
   "planos": {
    "l": "Planos de saúde",
@@ -301,15 +303,14 @@
    "ref": "semanas 00 a 00",
    "f": "semanal",
    "prel": true,
-   "what": "Casos prováveis notificados nas últimas quatro semanas epidemiológicas, por 100 mil habitantes.",
-   "emBreve": true
+   "what": "Casos prováveis notificados nas últimas quatro semanas epidemiológicas, por 100 mil habitantes."
   }
  },
  "overview": [
   "mort",
   "inf",
   "med",
-  "planos"
+  "gasto"
  ],
  "causes": [
   {
@@ -569,7 +570,10 @@
    "nasc": "/saude/nascimentos",
    "pns": "/saude/como-as-pessoas-estao",
    "rede": "/saude/rede-de-saude",
-   "planos": "/saude/planos-de-saude"
+   "planos": "/saude/planos-de-saude",
+   "doencas": "/saude/doencas-acompanhadas",
+   "sus": "/saude/internacoes",
+   "gasto": "/saude/gasto-publico"
   },
   "SP": {
    "geral": "/sp/saude",
@@ -579,14 +583,14 @@
    "pns": "/sp/saude/como-as-pessoas-estao",
    "rede": "/sp/saude/rede-de-saude",
    "planos": "/sp/saude/planos-de-saude",
-   "ficha": "/sp/saude/municipio"
+   "ficha": "/sp/saude/municipio",
+   "doencas": "/sp/saude/doencas-acompanhadas",
+   "sus": "/sp/saude/internacoes",
+   "gasto": "/sp/saude/gasto-publico"
   }
  },
  "emBreve": {
-  "vac": "SI-PNI (Ministério da Saúde)",
-  "doencas": "SINAN e InfoDengue",
-  "sus": "SIH/SUS e SIA/SUS",
-  "gasto": "SIOPS",
+  "vac": "SI-PNI (Ministério da Saúde). O TabNet aberto do Ministério só tem coberturas até 2022; os anos seguintes estão num painel sem arquivo para baixar.",
   "rede_tempo": "cálculo com CNES e IBGE"
  },
  "notaCovid": "No Brasil, as mortes por covid-19 são registradas no SIM com o código B34.2, do capítulo de doenças infecciosas. Por isso elas aparecem dentro de Infecciosas.",
@@ -594,7 +598,7 @@
   "BR": {
    "geral": [
     "A saúde do Brasil",
-    "Mortes por idade padronizada, mortalidade infantil, médicos e planos de saúde em cada estado, com dados do Ministério da Saúde, da ANS e do IBGE."
+    "Mortes por idade padronizada, mortalidade infantil, médicos e gasto público em saúde em cada estado, com dados do Ministério da Saúde, do Tesouro e do IBGE."
    ],
    "obitos": [
     "Causas de morte · A saúde do Brasil",
@@ -619,6 +623,18 @@
    "planos": [
     "Planos de saúde · A saúde do Brasil",
     "Parte da população com plano de assistência médica em cada estado, pelos dados da ANS."
+   ],
+   "doencas": [
+    "Doenças acompanhadas · A saúde do Brasil",
+    "Dengue e chikungunya semana a semana e tuberculose por ano em cada estado, pelo SINAN do Ministério da Saúde."
+   ],
+   "sus": [
+    "Internações · A saúde do Brasil",
+    "Por que as pessoas são internadas no SUS em cada estado: internações por grupo de causa e mês a mês desde 2019, pelo SIH/SUS."
+   ],
+   "gasto": [
+    "Gasto público · A saúde do Brasil",
+    "Quanto governos estaduais e prefeituras gastam com saúde por habitante em cada estado, pelas contas entregues ao Tesouro Nacional."
    ]
   },
   "SP": {
@@ -653,7 +669,96 @@
    "ficha": [
     "Ficha de saúde do município · São Paulo",
     "Os números de saúde de um município de São Paulo ao lado do estado e do Brasil: mortes, nascimentos, rede de saúde e planos."
+   ],
+   "doencas": [
+    "Doenças acompanhadas · A saúde de São Paulo",
+    "Dengue e chikungunya semana a semana e tuberculose por ano em cada município de São Paulo, pelo SINAN do Ministério da Saúde."
+   ],
+   "sus": [
+    "Internações · A saúde de São Paulo",
+    "Por que as pessoas são internadas no SUS em cada município de São Paulo: internações por grupo de causa e mês a mês desde 2019, pelo SIH/SUS."
+   ],
+   "gasto": [
+    "Gasto público · A saúde de São Paulo",
+    "Quanto cada prefeitura de São Paulo gasta com saúde por habitante, pelas contas entregues ao Tesouro Nacional."
    ]
   }
- }
+ },
+ "hosp": [
+  [
+   "Gravidez e parto",
+   "O00–O99",
+   "15"
+  ],
+  [
+   "Lesões e acidentes",
+   "S00–T98",
+   "19"
+  ],
+  [
+   "Respiratórias",
+   "J00–J99",
+   "10"
+  ],
+  [
+   "Coração e circulação",
+   "I00–I99",
+   "09"
+  ],
+  [
+   "Digestivas",
+   "K00–K93",
+   "11"
+  ],
+  [
+   "Infecciosas",
+   "A00–B99",
+   "01"
+  ],
+  [
+   "Câncer",
+   "C00–D48",
+   "02"
+  ],
+  [
+   "Urinárias e genitais",
+   "N00–N99",
+   "14"
+  ]
+ ],
+ "payers": [
+  [
+   "Governo do estado",
+   "var(--r4)"
+  ],
+  [
+   "Prefeituras",
+   "var(--r1)"
+  ]
+ ],
+ "diseases": [
+  {
+   "k": "dengue",
+   "n": "Dengue",
+   "f": "semanal",
+   "src": "sinan",
+   "unit": "casos prováveis",
+   "weekly": true
+  },
+  {
+   "k": "chik",
+   "n": "Chikungunya",
+   "f": "semanal",
+   "src": "sinan",
+   "unit": "casos prováveis",
+   "weekly": true
+  },
+  {
+   "k": "tb",
+   "n": "Tuberculose",
+   "f": "anual",
+   "src": "sinan",
+   "unit": "casos confirmados"
+  }
+ ]
 }

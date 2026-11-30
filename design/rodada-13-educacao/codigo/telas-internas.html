@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<script src="config-educacao.js"></script>
+<style>
+body{margin:0}
+a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:oklch(0.45 0.15 262)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid oklch(0.6 0.15 262);outline-offset:2px}
+</style>
+</helmet>
+<div style="{{ vars }}">
+<div style="container-type:inline-size;background:var(--bg);color:var(--ink);font-family:Archivo,'Helvetica Neue',Helvetica,sans-serif;font-weight:450;min-height:100vh;-webkit-font-smoothing:antialiased">
+
+<header style="border-bottom:2px solid var(--ink);background:var(--bg)">
+  <div style="max-width:1280px;margin:0 auto;padding:14px clamp(16px,3cqi,40px) 0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 32px">
+    <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:12px">
+      <div style="font-weight:900;font-stretch:72%;font-size:28px;letter-spacing:-.02em;line-height:1">StatWorld</div>
+      <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;color:var(--muted)">Os números do mundo, explicados.</div></sc-if>
+    </div>
+    <nav aria-label="Temas" style="display:flex;gap:clamp(14px,2cqi,28px);overflow-x:auto;scrollbar-width:none;flex:1 1 auto;justify-content:flex-start">
+      <sc-for list="{{ temas }}" as="t" hint-placeholder-count="4">
+        <a href="#" aria-current="{{ t.cur }}" style="text-decoration:none;padding:0 0 10px;border-bottom:4px solid {{ t.bc }};color:{{ t.col }};font-weight:700;font-stretch:88%;font-size:16px;white-space:nowrap">{{ t.rotulo }}</a>
+      </sc-for>
+    </nav>
+    <button onClick="{{ toggleTema }}" style="margin-bottom:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;padding:6px 10px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;cursor:pointer">{{ temaBtn }}</button>
+  </div>
+</header>
+
+<div style="border-bottom:1.5px solid var(--line)">
+  <div style="max-width:1280px;margin:0 auto;padding:12px clamp(16px,3cqi,40px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px">
+    <nav aria-label="Você está em" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px">
+      <sc-for list="{{ crumbs }}" as="c" hint-placeholder-count="2">
+        <div style="display:flex;align-items:center;gap:8px">
+          <sc-if value="{{ c.sep }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="color:var(--muted)">›</span></sc-if>
+          <button onClick="{{ c.onClick }}" aria-current="{{ c.cur }}" style="border:0;background:none;padding:2px 0;color:var(--ink);font-family:inherit;font-size:15px;font-weight:{{ c.w }};cursor:pointer">{{ c.rotulo }}</button>
+        </div>
+      </sc-for>
+    </nav>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <div role="group" aria-label="Nível" style="display:inline-flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden">
+        <sc-for list="{{ niveisSeg }}" as="o" hint-placeholder-count="2">
+          <button onClick="{{ o.onClick }}" aria-pressed="{{ o.pressed }}" style="border:0;padding:7px 12px;font-family:inherit;font-size:14px;font-weight:650;cursor:pointer;background:{{ o.bg }};color:{{ o.col }}">{{ o.rotulo }}</button>
+        </sc-for>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:4px;padding:0 10px;height:34px;background:var(--surface)">
+        <span aria-hidden="true" style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted)">⌕</span>
+        <input type="search" aria-label="Buscar estado ou município" placeholder="Buscar estado ou município" style="border:0;background:transparent;color:var(--ink);font-family:inherit;font-size:14px;width:min(220px,40cqi);outline:none">
+      </label>
+    </div>
+  </div>
+</div>
+
+<sc-if value="{{ showTabs }}" hint-placeholder-val="{{ true }}">
+<div style="max-width:1280px;margin:0 auto;padding:18px clamp(16px,3cqi,40px) 0">
+  <div role="tablist" aria-label="Grupos de Educação" style="display:flex;gap:clamp(16px,2.4cqi,36px);border-bottom:1.5px solid var(--line);overflow-x:auto;scrollbar-width:none">
+    <sc-for list="{{ grupos }}" as="g" hint-placeholder-count="4">
+      <button role="tab" aria-selected="{{ g.sel }}" onClick="{{ g.onClick }}" style="border:0;background:none;padding:0 0 10px;margin-bottom:-1.5px;border-bottom:4px solid {{ g.bc }};color:{{ g.col }};font-family:inherit;font-weight:800;font-stretch:80%;font-size:clamp(17px,1.6cqi,21px);white-space:nowrap;cursor:pointer">{{ g.rotulo }}</button>
+    </sc-for>
+  </div>
+  <div role="tablist" aria-label="Abas" style="display:flex;gap:8px;padding:12px 0 0;overflow-x:auto;scrollbar-width:none">
+    <sc-for list="{{ abas }}" as="a" hint-placeholder-count="4">
+      <button role="tab" aria-selected="{{ a.sel }}" onClick="{{ a.onClick }}" style="display:flex;align-items:center;gap:8px;border:1.5px solid {{ a.bd }};border-radius:999px;background:{{ a.bg }};color:{{ a.col }};padding:7px 14px;font-family:inherit;font-weight:650;font-size:14.5px;white-space:nowrap;cursor:pointer">
+        <span>{{ a.rotulo }}</span>
+        <sc-if value="{{ a.has }}" hint-placeholder-val="{{ false }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;opacity:.8">{{ a.badge }}</span></sc-if>
+      </button>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+<main style="max-width:1280px;margin:0 auto;padding:clamp(22px,3cqi,40px) clamp(16px,3cqi,40px) 64px;display:flex;flex-direction:column;gap:clamp(28px,4cqi,56px)">
+
+<sc-if value="{{ showTabs }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">{{ nivelRot }}</div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600">
+      <span>Mostrar</span>
+      <select value="{{ lugar }}" onChange="{{ onLugar }}" style="font-family:inherit;font-size:14px;font-weight:650;color:var(--ink);background:var(--surface);border:1.5px solid var(--ink);border-radius:4px;padding:6px 8px">
+        <sc-for list="{{ lugOpts }}" as="o" hint-placeholder-count="1"><option value="{{ o.v }}">{{ o.r }}</option></sc-for>
+      </select>
+    </label>
+  </div>
+</sc-if>
+
+<!-- SITUAÇÃO (só estado / sem dado / em breve) -->
+<sc-if value="{{ sit }}" hint-placeholder-val="{{ false }}">
+  <section style="border:1.5px solid var(--line);border-radius:6px;padding:clamp(20px,4cqi,56px);background:repeating-linear-gradient(135deg, var(--hatch) 0 1.5px, transparent 1.5px 9px);display:flex;flex-direction:column;gap:18px">
+    <div style="display:flex;flex-direction:column;gap:14px;background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:clamp(18px,3cqi,32px);max-width:720px">
+      <span style="align-self:flex-start;display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px solid var(--ink);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">{{ sitInfo.selo }}</span>
+      <h2 style="margin:0;font-weight:800;font-stretch:76%;font-size:clamp(30px,3.6cqi,48px);line-height:1">{{ sitAba }}: {{ sitInfo.titulo }}</h2>
+      <p style="margin:0;font-size:16px;line-height:1.45;max-width:58ch">{{ sitInfo.texto }}</p>
+      <sc-if value="{{ sitEstado }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;border-top:1.5px solid var(--line);padding-top:16px">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="font-weight:650;font-size:14px">{{ ufNome }} · matrículas no ensino superior</div>
+            <div style="font-weight:820;font-stretch:72%;font-size:56px;line-height:.9">0,0 mi</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center"><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px solid var(--ink);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Anual</span><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px dashed var(--muted);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Exemplo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;color:var(--muted)">INEP · Censo da Educação Superior · 0000</span></div>
+        </div>
+      </sc-if>
+      <button onClick="{{ voltarPais }}" style="align-self:flex-start;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:4px;padding:9px 14px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer">Ver todos os estados →</button>
+    </div>
+  </section>
+</sc-if>
+
+<!-- VISÃO GERAL · PAÍS -->
+<sc-if value="{{ v_visaoPais }}" hint-placeholder-val="{{ true }}">
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(28px,4cqi,64px);align-items:start">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <h1 style="margin:0;font-weight:820;font-stretch:72%;font-size:clamp(38px,5.4cqi,76px);line-height:.94;letter-spacing:-.015em;text-wrap:balance">De cada 100 crianças que entram no 1º ano, <span style="color:var(--acc)">00</span> terminam o ensino médio na idade certa.</h1>
+      <div style="display:flex;gap:clamp(16px,2.4cqi,32px);align-items:flex-end;flex-wrap:wrap">
+        <div aria-label="Grade de 100 crianças: exemplo" role="img" style="display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr);grid-auto-flow:column;gap:3px;width:clamp(200px,24cqi,300px);aspect-ratio:1">
+          <sc-for list="{{ final }}" as="c" hint-placeholder-count="100"><div style="border-radius:2px;background:{{ c.bg }};box-shadow:inset 0 0 0 1.5px {{ c.bd }}"></div></sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:14px;font-weight:550">
+          <div style="display:flex;gap:8px;align-items:center"><span style="width:14px;height:14px;border-radius:2px;background:var(--acc)"></span>Na idade certa</div>
+          <div style="display:flex;gap:8px;align-items:center"><span style="width:14px;height:14px;border-radius:2px;background:var(--c3)"></span>Atrasados, ainda na escola</div>
+          <div style="display:flex;gap:8px;align-items:center"><span style="width:14px;height:14px;border-radius:2px;box-shadow:inset 0 0 0 1.5px var(--line)"></span>Saíram da escola</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center"><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px solid var(--ink);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Anual</span><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px dashed var(--muted);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Exemplo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;color:var(--muted)">INEP · Indicadores de fluxo · 0000</span></div>
+      <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:15px;line-height:1.45;max-width:56ch;color:var(--muted)">Caminho simulado com as taxas de aprovação, reprovação e abandono de um mesmo ano. Não acompanha alunos reais.</p></sc-if>
+      <button onClick="{{ goCaminho }}" style="align-self:flex-start;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;padding:9px 14px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer">Ver o caminho inteiro →</button>
+    </div>
+
+    <div style="background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:clamp(16px,2.4cqi,32px);display:flex;flex-direction:column;gap:18px;min-width:0">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <h2 style="margin:0;font-weight:780;font-stretch:80%;font-size:clamp(22px,2.2cqi,30px);line-height:1.05">Onde o caminho perde mais gente</h2>
+        <p style="margin:0;font-size:15px;line-height:1.4;max-width:46ch">Etapa com a maior soma de reprovação e abandono, em cada estado.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+        <div role="group" aria-label="Estados" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;width:min(100%,400px)">
+          <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="27">
+            <button aria-label="{{ t.label }}" aria-pressed="{{ t.pressed }}" onClick="{{ t.onClick }}" style="grid-column:{{ t.gc }};grid-row:{{ t.gr }};aspect-ratio:1;border:0;border-radius:4px;background:{{ t.bg }};color:var(--oncat);font-family:inherit;font-weight:800;font-stretch:80%;font-size:clamp(12px,1.2cqi,16px);outline:{{ t.ring }};outline-offset:2px;cursor:pointer;padding:0">{{ t.sigla }}</button>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;flex:1 1 180px;min-width:0">
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:550">
+            <sc-for list="{{ cats }}" as="c" hint-placeholder-count="3"><div style="display:flex;gap:8px;align-items:center"><span style="width:14px;height:14px;border-radius:3px;background:{{ c.cor }}"></span>{{ c.rotulo }}</div></sc-for>
+            <div style="display:flex;gap:8px;align-items:center"><span style="width:14px;height:14px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--line);background:repeating-linear-gradient(135deg, var(--hatch) 0 1.5px, transparent 1.5px 4px)"></span>Sem dado</div>
+          </div>
+          <div style="border-top:1.5px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px">
+            <div style="font-weight:800;font-stretch:82%;font-size:22px;line-height:1.05">{{ selUF.nome }}</div>
+            <div style="display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600"><span style="width:12px;height:12px;border-radius:2px;background:{{ selUF.cor }}"></span>{{ selUF.cat }}</div>
+            <sc-if value="{{ selIsDest }}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{ irUF }}" style="align-self:flex-start;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:4px;padding:8px 12px;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer">Ver os {{ nMun }} municípios →</button>
+            </sc-if>
+            <sc-if value="{{ selNaoDest }}" hint-placeholder-val="{{ false }}"><div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted)">Municípios deste estado: em breve</div></sc-if>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center"><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px solid var(--ink);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Anual</span><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px dashed var(--muted);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Exemplo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;color:var(--muted)">INEP · Taxas de rendimento · 0000</span></div>
+    </div>
+  </section>
+</sc-if>
+
+<!-- VISÃO GERAL · ESTADO POR MUNICÍPIO -->
+<sc-if value="{{ v_visaoUF }}" hint-placeholder-val="{{ false }}">
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <h1 style="margin:0;font-weight:820;font-stretch:72%;font-size:clamp(36px,5cqi,70px);line-height:.95;letter-spacing:-.015em;text-wrap:balance;max-width:18ch">Quem cuida dos anos finais em cada município de {{ ufNome }}</h1>
+    <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:17px;line-height:1.45;max-width:62ch">Do 6º ao 9º ano, a escola pode ser da prefeitura ou do estado. O mapa mostra qual rede tem a maior parte das matrículas.</p></sc-if>
+  </section>
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3cqi,40px);align-items:start">
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div role="img" aria-label="Mapa dos municípios" style="position:relative;aspect-ratio:1.45;border:1.5px solid var(--line);border-radius:6px;background:repeating-linear-gradient(135deg, var(--soft) 0 10px, var(--surface) 10px 20px);display:flex;align-items:center;justify-content:center;padding:16px;text-align:center">
+        <div style="display:flex;flex-direction:column;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);background:var(--surface);padding:10px 14px;border-radius:4px;border:1.5px solid var(--line)">
+          <span>mapa dos {{ nMun }} municípios · malha IBGE</span>
+          <span>componente do site · cor por categoria</span>
+          <span style="color:var(--flag);font-weight:600">● {{ munNome }} na cor da bandeira</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;font-weight:550">
+        <sc-for list="{{ catsRede }}" as="c" hint-placeholder-count="3"><div style="display:flex;gap:8px;align-items:center"><span style="width:14px;height:14px;border-radius:3px;background:{{ c.cor }}"></span>{{ c.rotulo }}</div></sc-for>
+        <div style="display:flex;gap:8px;align-items:center"><span style="width:14px;height:14px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--line);background:repeating-linear-gradient(135deg, var(--hatch) 0 1.5px, transparent 1.5px 4px)"></span>Sem dado</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center"><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px solid var(--ink);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Anual</span><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px dashed var(--muted);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Exemplo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;color:var(--muted)">INEP · Censo Escolar · 0000</span></div>
+    </div>
+    <div style="background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:clamp(16px,2cqi,24px);display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <h2 style="margin:0;font-weight:780;font-stretch:82%;font-size:21px;line-height:1.1">Anos finais na rede municipal</h2>
+        <div style="font-size:14px;color:var(--muted)">% das matrículas do 6º ao 9º ano</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input type="search" value="{{ busca }}" onChange="{{ onBusca }}" aria-label="Buscar município" placeholder="Buscar município" style="flex:1 1 160px;min-width:0;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);padding:8px 10px;font-family:inherit;font-size:14px">
+        <select value="{{ regiao }}" onChange="{{ onRegiao }}" aria-label="Filtrar por região" style="flex:1 1 140px;min-width:0;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);padding:8px;font-family:inherit;font-size:14px">
+          <sc-for list="{{ regOpts }}" as="o" hint-placeholder-count="1"><option value="{{ o.id }}">{{ o.rotulo }}</option></sc-for>
+        </select>
+      </div>
+      <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;max-height:420px;overflow-y:auto">
+        <sc-for list="{{ lista }}" as="m" hint-placeholder-count="8">
+          <li>
+            <button onClick="{{ m.onClick }}" style="width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) 52px;gap:10px;align-items:center;border:0;border-bottom:1px solid var(--line);border-left:4px solid {{ m.bd }};background:transparent;color:var(--ink);padding:9px 6px;font-family:inherit;text-align:left;cursor:pointer">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)">000º</span>
+              <span style="display:flex;flex-direction:column;gap:5px;min-width:0">
+                <span style="font-size:14.5px;font-weight:{{ m.fw }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.nome }}</span>
+                <span style="height:6px;background:var(--soft);border-radius:1px;position:relative;overflow:hidden"><span style="position:absolute;left:0;top:0;bottom:0;width:{{ m.w }}%;background:{{ m.bg }}"></span></span>
+                <sc-if value="{{ m.pequeno }}" hint-placeholder-val="{{ false }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)">△ poucos alunos · média de 3 anos</span></sc-if>
+              </span>
+              <span style="font-weight:750;font-size:15px;text-align:right;font-variant-numeric:tabular-nums">00%</span>
+            </button>
+          </li>
+        </sc-for>
+      </ol>
+      <sc-if value="{{ listaVazia }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:var(--muted)">Nenhum município com esse nome nesta região.</div></sc-if>
+      <div style="font-size:14px;font-weight:650;border-top:1.5px solid var(--ink);padding-top:10px"><span style="color:var(--flag)">●</span> {{ munNome }}: 000º de {{ nMun }}</div>
+    </div>
+  </section>
+</sc-if>
+
+<!-- NÚMEROS DE PARTIDA (visão geral, os dois níveis) -->
+<sc-if value="{{ v_visao }}" hint-placeholder-val="{{ true }}">
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <h2 style="margin:0;font-weight:780;font-stretch:80%;font-size:clamp(22px,2.2cqi,30px)">Os números de partida · {{ lugarNome }}</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1.5px;background:var(--line);border:1.5px solid var(--line);border-radius:6px;overflow:hidden">
+      <sc-for list="{{ cards }}" as="c" hint-placeholder-count="5">
+        <button onClick="{{ c.onClick }}" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-align:left;border:0;background:var(--surface);color:var(--ink);padding:18px;font-family:inherit;cursor:pointer;min-height:170px" style-hover="background:var(--soft)">
+          <span style="font-size:14px;font-weight:650;line-height:1.25">{{ c.rotulo }}</span>
+          <span style="font-weight:820;font-stretch:72%;font-size:46px;line-height:.9;font-variant-numeric:tabular-nums">{{ c.valor }}</span>
+          <span style="font-size:13px;color:var(--muted)">{{ c.nota }}</span>
+          <span style="margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px solid var(--ink);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">{{ c.selo }}</span><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px dashed var(--muted);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Exemplo</span></span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)">{{ c.fonte }}</span>
+        </button>
+      </sc-for>
+    </div>
+  </section>
+</sc-if>
+
+<!-- QUEM ESTÁ NA ESCOLA -->
+<sc-if value="{{ v_matriculas }}" hint-placeholder-val="{{ false }}">
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-weight:800;font-stretch:76%;font-size:clamp(34px,4.4cqi,60px);line-height:.96;letter-spacing:-.012em">Quem está na escola</h2>
+    <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:17px;line-height:1.45;max-width:62ch">Matrículas por etapa, em todas as redes. As taxas dividem as matrículas pelas pessoas da idade de cada etapa, para comparar lugares de tamanhos diferentes.</p></sc-if>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center"><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px solid var(--ink);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Anual</span><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px dashed var(--muted);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Exemplo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;color:var(--muted)">INEP · Censo Escolar · 0000</span></div>
+  </section>
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <h3 style="margin:0;font-weight:760;font-stretch:84%;font-size:22px">Como se dividem as 00,0 mi matrículas</h3>
+    <div role="img" aria-label="Barra 100% das matrículas por etapa" style="display:flex;height:64px;gap:2px;border-radius:4px;overflow:hidden">
+      <sc-for list="{{ matSegs }}" as="s" hint-placeholder-count="7"><div style="flex:0 0 calc({{ s.w }}% - 2px);background:{{ s.bg }};color:{{ s.col }};display:flex;align-items:flex-end;padding:8px;font-weight:700;font-size:13px;overflow:hidden;white-space:nowrap">{{ s.lab }}</div></sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px">
+      <sc-for list="{{ matLeg }}" as="l" hint-placeholder-count="7"><div style="display:flex;gap:7px;align-items:center"><span style="width:12px;height:12px;border-radius:2px;background:{{ l.bg }};box-shadow:inset 0 0 0 1px var(--line)"></span><span style="font-weight:600">{{ l.rot }}</span><span style="color:var(--muted)">00%</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)">ISCED {{ l.isced }}</span></div></sc-for>
+    </div>
+    <div style="font-size:13.5px;color:var(--muted)">{{ especial }}</div>
+  </section>
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(24px,3cqi,48px);align-items:start">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <h3 style="margin:0;font-weight:760;font-stretch:84%;font-size:22px">De cada 100 pessoas da idade, quantas estão matriculadas</h3>
+      <sc-for list="{{ taxas }}" as="t" hint-placeholder-count="7">
+        <div style="display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr) 40px;gap:12px;align-items:center">
+          <div style="display:flex;flex-direction:column"><span style="font-weight:700;font-size:14.5px">{{ t.rot }}</span><span style="font-size:12px;color:var(--muted)">{{ t.idade }}</span></div>
+          <sc-if value="{{ t.has }}" hint-placeholder-val="{{ true }}">
+            <div style="height:22px;background:var(--soft);position:relative;border-radius:2px"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ t.w }}%;background:var(--acc);border-radius:2px"></div></div>
+          </sc-if>
+          <sc-if value="{{ t.no }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:var(--muted)">não se aplica</div></sc-if>
+          <span style="font-weight:750;font-size:15px;text-align:right">{{ t.val }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <h3 style="margin:0;font-weight:760;font-stretch:84%;font-size:22px">Desde 2007 <span style="font-weight:500;font-size:15px;color:var(--muted)">(2007 = 100)</span></h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 18px">
+        <sc-for list="{{ series }}" as="s" hint-placeholder-count="7">
+          <div style="display:flex;flex-direction:column;gap:4px;border-top:1.5px solid var(--ink);padding-top:8px">
+            <span style="font-weight:700;font-size:14px">{{ s.rot }}</span>
+            <svg viewBox="0 0 200 60" preserveAspectRatio="none" style="width:100%;height:56px;overflow:visible" aria-hidden="true">
+              <line x1="0" x2="200" y1="{{ s.ref }}" y2="{{ s.ref }}" style="stroke:var(--line);stroke-width:1.5" vector-effect="non-scaling-stroke"></line>
+              <polyline points="{{ s.pts }}" style="fill:none;stroke:var(--acc);stroke-width:2.5" vector-effect="non-scaling-stroke"></polyline>
+            </svg>
+            <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)"><span>2007</span><span>000</span></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+</sc-if>
+
+<!-- PÚBLICA E PRIVADA -->
+<sc-if value="{{ v_rede }}" hint-placeholder-val="{{ false }}">
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-weight:800;font-stretch:76%;font-size:clamp(34px,4.4cqi,60px);line-height:.96;letter-spacing:-.012em">Quem cuida de cada etapa</h2>
+    <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:17px;line-height:1.45;max-width:62ch">Cada barra soma 100% das matrículas da etapa. A criança passa da escola da prefeitura para a do estado; no ensino superior, a maior parte estuda na rede privada.</p></sc-if>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center"><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px solid var(--ink);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Anual</span><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px dashed var(--muted);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Exemplo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;color:var(--muted)">INEP · Censo Escolar e Censo da Educação Superior · 0000</span></div>
+  </section>
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;font-weight:600">
+      <sc-for list="{{ redes }}" as="r" hint-placeholder-count="4"><div style="display:flex;gap:8px;align-items:center"><span style="width:14px;height:14px;border-radius:3px;background:{{ r.cor }}"></span>{{ r.rotulo }}</div></sc-for>
+    </div>
+    <sc-for list="{{ redeRows }}" as="row" hint-placeholder-count="6">
+      <div style="display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:8px 0;border-top:{{ row.bt }}">
+        <div style="flex:0 0 160px;display:flex;flex-direction:column"><span style="font-weight:750;font-size:15.5px">{{ row.rot }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)">{{ row.nota }}</span></div>
+        <div style="flex:1 1 280px;display:flex;height:40px;gap:2px;border-radius:3px;overflow:hidden">
+          <sc-for list="{{ row.segs }}" as="s" hint-placeholder-count="4"><div title="{{ s.nome }}" style="flex:0 0 calc({{ s.w }}% - 2px);background:{{ s.bg }};color:var(--oncat);display:flex;align-items:center;padding:0 8px;font-weight:750;font-size:13px;overflow:hidden;white-space:nowrap">{{ s.t }}</div></sc-for>
+        </div>
+      </div>
+    </sc-for>
+    <div style="display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--ink);border-radius:4px;padding:12px 14px;max-width:760px;font-size:14.5px;line-height:1.4">
+      <span style="font-family:'IBM Plex Mono',monospace;font-weight:600">△</span>
+      <span>Redes atendem públicos diferentes. Compare uma rede com ela mesma em outro lugar, na mesma etapa.</span>
+    </div>
+  </section>
+</sc-if>
+
+<!-- O CAMINHO -->
+<sc-if value="{{ v_caminho }}" hint-placeholder-val="{{ false }}">
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-weight:800;font-stretch:76%;font-size:clamp(34px,4.4cqi,60px);line-height:.96;letter-spacing:-.012em;text-wrap:balance;max-width:20ch">100 crianças entram no 1º ano. Onde cada uma está 12 anos depois?</h2>
+    <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:17px;line-height:1.45;max-width:64ch">Um caminho simulado com as taxas de um mesmo ano: quantos seguiriam na idade certa, quantos estariam atrasados e quantos teriam saído da escola. Não acompanha alunos reais.</p></sc-if>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center"><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px solid var(--ink);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Anual</span><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px dashed var(--muted);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Exemplo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;color:var(--muted)">INEP · Indicadores de fluxo · 0000</span></div>
+  </section>
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:clamp(14px,2cqi,28px);position:relative">
+      <sc-for list="{{ marcos }}" as="m" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+          <div style="display:flex;align-items:baseline;gap:8px"><span style="font-weight:820;font-stretch:72%;font-size:clamp(36px,3.8cqi,52px);line-height:.9">{{ m.num }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)">de 100</span></div>
+          <div style="font-weight:650;font-size:14.5px;line-height:1.25;min-height:2.5em">{{ m.rotulo }}</div>
+          <div role="img" aria-label="{{ m.rotulo }}: grade de 100, exemplo" style="display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr);grid-auto-flow:column;gap:2.5px;aspect-ratio:1">
+            <sc-for list="{{ m.cells }}" as="c" hint-placeholder-count="100"><div style="border-radius:1.5px;background:{{ c.bg }};box-shadow:inset 0 0 0 1.5px {{ c.bd }}"></div></sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;font-weight:550">
+      <div style="display:flex;gap:8px;align-items:center"><span style="width:14px;height:14px;border-radius:2px;background:var(--acc)"></span>Na idade certa</div>
+      <div style="display:flex;gap:8px;align-items:center"><span style="width:14px;height:14px;border-radius:2px;background:var(--c3)"></span>Atrasados 2 anos ou mais, ainda na escola</div>
+      <div style="display:flex;gap:8px;align-items:center"><span style="width:14px;height:14px;border-radius:2px;box-shadow:inset 0 0 0 1.5px var(--line)"></span>Saíram da escola</div>
+    </div>
+  </section>
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(24px,3cqi,48px);align-items:start">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <h3 style="margin:0;font-weight:760;font-stretch:84%;font-size:22px">Em cada etapa, de cada 100 alunos</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;font-weight:550">
+        <div style="display:flex;gap:7px;align-items:center"><span style="width:12px;height:12px;border-radius:2px;background:var(--acc)"></span>Aprovados</div>
+        <div style="display:flex;gap:7px;align-items:center"><span style="width:12px;height:12px;border-radius:2px;background:var(--c3)"></span>Reprovados</div>
+        <div style="display:flex;gap:7px;align-items:center"><span style="width:12px;height:12px;border-radius:2px;background:var(--c4)"></span>Abandonaram</div>
+      </div>
+      <sc-for list="{{ fluxo }}" as="f" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:14.5px"><span style="font-weight:750">{{ f.rot }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)">00,0 · 0,0 · 0,0</span></div>
+          <div style="display:flex;height:26px;gap:2px;border-radius:3px;overflow:hidden"><sc-for list="{{ f.segs }}" as="s" hint-placeholder-count="3"><div style="flex:0 0 calc({{ s.w }}% - 2px);background:{{ s.bg }}"></div></sc-for></div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <h3 style="margin:0;font-weight:760;font-stretch:84%;font-size:22px">Alunos 2 anos ou mais atrasados, por série</h3>
+      <div role="img" aria-label="Distorção idade-série por série, exemplo" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:160px;border-bottom:1.5px solid var(--ink)">
+        <sc-for list="{{ dist }}" as="d" hint-placeholder-count="12"><div style="height:{{ d.h }}%;background:{{ d.bg }};border-radius:2px 2px 0 0"></div></sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);text-align:center">
+        <sc-for list="{{ dist }}" as="d" hint-placeholder-count="12"><span>{{ d.s }}</span></sc-for>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span>Ensino fundamental</span><span>Médio</span></div>
+    </div>
+  </section>
+</sc-if>
+
+<!-- IDEB -->
+<sc-if value="{{ v_ideb }}" hint-placeholder-val="{{ false }}">
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-weight:800;font-stretch:76%;font-size:clamp(34px,4.4cqi,60px);line-height:.96;letter-spacing:-.012em">Quanto falta para a meta</h2>
+    <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:17px;line-height:1.45;max-width:64ch">O IDEB junta o que os alunos aprendem (notas do SAEB) com quantos são aprovados. Vai de 0 a 10. As metas foram definidas até 2021.</p></sc-if>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center"><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px solid var(--ink);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">A cada 2 anos</span><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px dashed var(--muted);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Exemplo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;color:var(--muted)">INEP · IDEB · 2005–2023</span></div>
+  </section>
+  <section aria-label="Como o IDEB é calculado" style="display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;font-variant-numeric:tabular-nums">
+    <div style="flex:1 1 180px;border:1.5px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;background:var(--surface)"><span style="font-size:13.5px;font-weight:650">Aprendizado · SAEB</span><span style="font-weight:820;font-stretch:72%;font-size:40px;line-height:.9">0,00</span><span style="font-size:12.5px;color:var(--muted)">português e matemática, de 0 a 10</span></div>
+    <div aria-hidden="true" style="align-self:center;font-weight:800;font-size:30px">×</div>
+    <div style="flex:1 1 180px;border:1.5px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;background:var(--surface)"><span style="font-size:13.5px;font-weight:650">Fluxo · aprovação</span><span style="font-weight:820;font-stretch:72%;font-size:40px;line-height:.9">0,00</span><span style="font-size:12.5px;color:var(--muted)">de 0 a 1</span></div>
+    <div aria-hidden="true" style="align-self:center;font-weight:800;font-size:30px">=</div>
+    <div style="flex:1 1 180px;border:1.5px solid var(--ink);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;background:var(--ink);color:var(--bg)"><span style="font-size:13.5px;font-weight:650">IDEB</span><span style="font-weight:820;font-stretch:72%;font-size:40px;line-height:.9">0,0</span><span style="font-size:12.5px;opacity:.8">{{ lugarNome }} · anos iniciais · 2023</span></div>
+  </section>
+
+  <sc-if value="{{ v_ideUF }}" hint-placeholder-val="{{ false }}">
+    <section style="display:flex;flex-direction:column;gap:14px;background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:clamp(16px,2.4cqi,32px)">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <h3 style="margin:0;font-weight:780;font-stretch:80%;font-size:clamp(22px,2.4cqi,32px);line-height:1.05">Os {{ nMun }} municípios na mesma régua</h3>
+          <div style="font-size:14.5px;max-width:60ch">Cada ponto é um município, rede pública. Ponto vazado: poucos alunos avaliados, o valor pode variar muito.</div>
+        </div>
+        <div role="group" aria-label="Etapa" style="display:inline-flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden">
+          <sc-for list="{{ ideEtapaSeg }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.onClick }}" aria-pressed="{{ o.pressed }}" style="border:0;padding:7px 12px;font-family:inherit;font-size:14px;font-weight:650;cursor:pointer;background:{{ o.bg }};color:{{ o.col }}">{{ o.rotulo }}</button></sc-for>
+        </div>
+      </div>
+      <div role="img" aria-label="Distribuição dos municípios no IDEB, exemplo" style="position:relative;height:{{ swH }}px;margin:24px 0 6px">
+        <div style="position:absolute;left:{{ swEst }}%;top:-18px;bottom:0;border-left:2px solid var(--ink)"><span style="position:absolute;top:-4px;left:6px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;white-space:nowrap">Estado 0,0</span></div>
+        <div style="position:absolute;left:{{ swBr }}%;top:6px;bottom:0;border-left:2px dashed var(--muted)"><span style="position:absolute;bottom:-2px;right:6px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);white-space:nowrap">Brasil 0,0</span></div>
+        <sc-for list="{{ swarm }}" as="d" hint-placeholder-count="0"><div style="position:absolute;left:{{ d.l }}%;top:calc(50% + {{ d.t }}px);width:{{ d.s }}px;height:{{ d.s }}px;margin:{{ d.m }}px 0 0 {{ d.m }}px;border-radius:50%;background:{{ d.bg }};box-shadow:inset 0 0 0 1.25px {{ d.bd }}"></div></sc-for>
+        <div style="position:absolute;left:{{ swSel.l }}%;top:calc(50% + {{ swSel.t }}px);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--flag);box-shadow:0 0 0 2px var(--surface)"></div>
+        <div style="position:absolute;left:{{ swSel.l }}%;top:0;transform:translate(-50%,-100%);background:var(--flag);color:#fff;font-weight:750;font-size:12.5px;padding:3px 7px;border-radius:3px;white-space:nowrap">{{ munNome }} · 0,0</div>
+      </div>
+      <div style="position:relative;height:20px;border-top:1.5px solid var(--ink)">
+        <sc-for list="{{ swAxis }}" as="a" hint-placeholder-count="7"><span style="position:absolute;left:{{ a.l }}%;top:4px;transform:translateX(-50%);font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)">{{ a.t }}</span></sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+        <div style="display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:4px;padding:8px 12px;background:repeating-linear-gradient(135deg, var(--hatch) 0 1.5px, transparent 1.5px 7px)">
+          <span style="background:var(--surface);padding:2px 6px;font-weight:750;font-size:14px">00 municípios sem dado</span>
+        </div>
+        <div style="font-size:13.5px;color:var(--muted);max-width:56ch">O INEP não divulga o IDEB quando há poucos alunos avaliados. Isso é sem dado, não zero.</div>
+      </div>
+    </section>
+  </sc-if>
+
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+      <h3 style="margin:0;font-weight:760;font-stretch:84%;font-size:22px">{{ lugarNome }} · por etapa, desde 2005</h3>
+      <div role="group" aria-label="Rede" style="display:inline-flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden">
+        <sc-for list="{{ ideRedeSeg }}" as="o" hint-placeholder-count="4"><button onClick="{{ o.onClick }}" aria-pressed="{{ o.pressed }}" style="border:0;padding:7px 12px;font-family:inherit;font-size:14px;font-weight:650;cursor:pointer;background:{{ o.bg }};color:{{ o.col }}">{{ o.rotulo }}</button></sc-for>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(16px,2.4cqi,32px)">
+      <sc-for list="{{ ideCharts }}" as="c" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:10px;border-top:2px solid var(--ink);padding-top:12px;min-width:0">
+          <div style="font-weight:780;font-stretch:84%;font-size:19px">{{ c.rot }}</div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;font-variant-numeric:tabular-nums">
+            <div style="display:flex;flex-direction:column"><span style="font-size:12px;color:var(--muted)">2023</span><span style="font-weight:820;font-stretch:72%;font-size:34px;line-height:1">{{ c.valor }}</span></div>
+            <div style="display:flex;flex-direction:column"><span style="font-size:12px;color:var(--muted)">meta 2021</span><span style="font-weight:820;font-stretch:72%;font-size:34px;line-height:1;color:var(--muted)">{{ c.meta }}</span></div>
+            <div style="display:flex;flex-direction:column"><span style="font-size:12px;color:var(--muted)">falta</span><span style="font-weight:820;font-stretch:72%;font-size:34px;line-height:1;color:var(--acc)">{{ c.dist }}</span></div>
+          </div>
+          <svg viewBox="0 0 410 172" style="width:100%;height:auto;overflow:visible" role="img" aria-label="{{ c.rot }}: evolução e meta, exemplo">
+            <defs><pattern id="h{{ uid }}{{ c.i }}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.5" height="7" style="fill:var(--hatch)"></rect></pattern></defs>
+            <sc-for list="{{ ideGrid }}" as="g" hint-placeholder-count="6"><line x1="24" x2="400" y1="{{ g.y }}" y2="{{ g.y }}" style="stroke:var(--line);stroke-width:1"></line><text x="0" y="{{ g.ty }}" style="fill:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:10px">{{ g.t }}</text></sc-for>
+            <sc-for list="{{ c.holes }}" as="h" hint-placeholder-count="0"><rect x="{{ h.x }}" y="20" width="{{ h.w }}" height="130" fill="url(#h{{ uid }}{{ c.i }})"></rect></sc-for>
+            <polyline points="{{ c.metas }}" style="fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4"></polyline>
+            <sc-for list="{{ c.linhas }}" as="l" hint-placeholder-count="1"><polyline points="{{ l.p }}" style="fill:none;stroke:var(--acc);stroke-width:3;stroke-linejoin:round"></polyline></sc-for>
+            <sc-for list="{{ c.dots }}" as="d" hint-placeholder-count="0"><circle cx="{{ d.cx }}" cy="{{ d.cy }}" r="{{ d.r }}" style="fill:var(--acc);stroke:var(--surface);stroke-width:1.5"></circle></sc-for>
+            <circle cx="{{ c.mx }}" cy="{{ c.my }}" r="5" style="fill:var(--surface);stroke:var(--muted);stroke-width:2"></circle>
+            <sc-if value="{{ c.hasGap }}" hint-placeholder-val="{{ false }}"><path d="{{ c.gapPath }}" style="fill:none;stroke:var(--acc);stroke-width:2"></path></sc-if>
+            <sc-for list="{{ ideAnos }}" as="a" hint-placeholder-count="10"><text x="{{ a.x }}" y="168" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:10px">{{ a.t }}</text></sc-for>
+          </svg>
+          <sc-if value="{{ c.semTudo }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:var(--muted)">A rede municipal quase não oferece esta etapa. Sem dado, não zero.</div></sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13.5px;font-weight:550">
+      <div style="display:flex;gap:8px;align-items:center"><span style="width:22px;height:3px;background:var(--acc)"></span>IDEB</div>
+      <div style="display:flex;gap:8px;align-items:center"><span style="width:22px;border-top:2px dashed var(--muted)"></span>Meta</div>
+      <div style="display:flex;gap:8px;align-items:center"><span style="width:14px;height:14px;box-shadow:inset 0 0 0 1px var(--line);background:repeating-linear-gradient(135deg, var(--hatch) 0 1.5px, transparent 1.5px 4px)"></span>Sem dado (poucos alunos ou rede sem a etapa)</div>
+    </div>
+  </section>
+</sc-if>
+
+<!-- ALFABETIZAÇÃO -->
+<sc-if value="{{ v_alfabetizacao }}" hint-placeholder-val="{{ false }}">
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(24px,4cqi,64px);align-items:start">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <h2 style="margin:0;font-weight:800;font-stretch:76%;font-size:clamp(34px,4.4cqi,60px);line-height:.96;letter-spacing:-.012em;text-wrap:balance">De cada 100 crianças do 2º ano, <span style="color:var(--acc)">00</span> estão alfabetizadas</h2>
+      <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:17px;line-height:1.45;max-width:56ch">Indicador Criança Alfabetizada: alunos da rede pública no fim do 2º ano que alcançam o nível definido como alfabetizado na avaliação de leitura e escrita.</p></sc-if>
+      <div style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center"><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px solid var(--ink);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Anual</span><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px dashed var(--muted);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Exemplo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;color:var(--muted)">INEP · Indicador Criança Alfabetizada · 0000</span></div>
+      <div role="img" aria-label="Grade de 100 crianças, exemplo" style="display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:520px">
+        <sc-for list="{{ alfCells }}" as="c" hint-placeholder-count="100"><div style="aspect-ratio:1;border-radius:50%;background:{{ c.bg }};box-shadow:inset 0 0 0 1.5px {{ c.bd }}"></div></sc-for>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:clamp(16px,2.4cqi,28px)">
+      <h3 style="margin:0;font-weight:760;font-stretch:84%;font-size:22px">Cada ano, comparado à meta do ano</h3>
+      <div role="img" aria-label="Resultado por ano e meta, exemplo" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;height:220px;border-bottom:1.5px solid var(--ink)">
+        <sc-for list="{{ alfCols }}" as="c" hint-placeholder-count="4">
+          <div style="position:relative;height:100%;display:flex;align-items:flex-end">
+            <div style="width:100%;height:{{ c.h }}%;background:{{ c.bg }};box-shadow:inset 0 0 0 1.5px {{ c.bd }};border-radius:2px 2px 0 0"></div>
+            <div style="position:absolute;left:-4px;right:-4px;bottom:{{ c.m }}%;border-top:2.5px dashed var(--ink)"></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;text-align:center">
+        <sc-for list="{{ alfCols }}" as="c" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:750;font-size:15px">{{ c.v }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)">{{ c.ano }}</span></div></sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;font-weight:550">
+        <div style="display:flex;gap:7px;align-items:center"><span style="width:12px;height:12px;background:var(--acc);border-radius:2px"></span>Resultado</div>
+        <div style="display:flex;gap:7px;align-items:center"><span style="width:12px;height:12px;box-shadow:inset 0 0 0 1.5px var(--acc);border-radius:2px"></span>Ainda não medido</div>
+        <div style="display:flex;gap:7px;align-items:center"><span style="width:18px;border-top:2.5px dashed var(--ink)"></span>Meta do ano</div>
+      </div>
+    </div>
+  </section>
+</sc-if>
+
+<!-- ENEM -->
+<sc-if value="{{ v_enem }}" hint-placeholder-val="{{ false }}">
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-weight:800;font-stretch:76%;font-size:clamp(34px,4.4cqi,60px);line-height:.96;letter-spacing:-.012em">ENEM: as notas {{ lugarDe }}, área por área</h2>
+    <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:17px;line-height:1.45;max-width:64ch">Médias de quem fez a prova. Sem ranking: os traços mostram como os {{ unidades }} se distribuem, sem nome. A média depende de quem se inscreve, não é a da população.</p></sc-if>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center"><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px solid var(--ink);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Anual</span><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px dashed var(--muted);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Exemplo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;color:var(--muted)">INEP · Microdados do ENEM · 0000</span></div>
+  </section>
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:stretch">
+    <div style="display:flex;flex-direction:column;gap:10px;border:1.5px solid var(--ink);border-radius:6px;padding:16px">
+      <span style="font-size:14px;font-weight:650">Quem fez a prova</span>
+      <div style="display:flex;align-items:baseline;gap:8px"><span style="font-weight:820;font-stretch:72%;font-size:44px;line-height:.9">00</span><span style="font-size:14px">de cada 100 concluintes do médio</span></div>
+      <div aria-hidden="true" style="display:grid;grid-template-columns:repeat(10,1fr);gap:3px"><sc-for list="{{ enemPart }}" as="p" hint-placeholder-count="10"><div style="height:18px;border-radius:2px;background:{{ p.bg }};box-shadow:inset 0 0 0 1.5px var(--ink)"></div></sc-for></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;justify-content:center">
+      <span style="font-size:14px;font-weight:650">Contar pelo município</span>
+      <div role="group" aria-label="Contar pelo município" style="display:inline-flex;align-self:flex-start;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden">
+        <sc-for list="{{ enemSeg }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.onClick }}" aria-pressed="{{ o.pressed }}" style="border:0;padding:7px 12px;font-family:inherit;font-size:14px;font-weight:650;cursor:pointer;background:{{ o.bg }};color:{{ o.col }}">{{ o.rotulo }}</button></sc-for>
+      </div>
+      <span style="font-size:13px;color:var(--muted)">Residência conta onde o participante mora; escola, onde ele estudou.</span>
+    </div>
+  </section>
+  <section style="display:flex;flex-direction:column;gap:6px">
+    <div style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13.5px;font-weight:550;padding-bottom:8px">
+      <div style="display:flex;gap:8px;align-items:center"><span style="width:4px;height:18px;background:var(--ink)"></span>Brasil</div>
+      <sc-if value="{{ hasEst }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:8px;align-items:center"><span style="width:4px;height:18px;background:var(--acc)"></span>{{ ufNome }}</div></sc-if>
+      <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:8px;align-items:center"><span style="width:14px;height:14px;border-radius:50%;background:{{ selCor }}"></span>{{ selNome }}</div></sc-if>
+      <div style="display:flex;gap:8px;align-items:center"><span style="width:2px;height:16px;background:var(--dot)"></span>Outros {{ unidades }}, sem nome</div>
+    </div>
+    <sc-for list="{{ enem }}" as="a" hint-placeholder-count="5">
+      <div style="display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;border-top:1.5px solid var(--line);padding:14px 0">
+        <div style="flex:0 0 190px;display:flex;justify-content:space-between;gap:8px"><span style="font-weight:750;font-size:15.5px">{{ a.rot }}</span><span style="font-weight:750;font-size:15.5px;font-variant-numeric:tabular-nums">000,0</span></div>
+        <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:2px">
+          <div role="img" aria-label="{{ a.rot }}: régua, exemplo" style="position:relative;height:40px">
+            <div style="position:absolute;left:0;right:0;top:20px;border-top:1.5px solid var(--line)"></div>
+            <sc-for list="{{ a.ticks }}" as="t" hint-placeholder-count="0"><div style="position:absolute;left:{{ t.l }}%;top:11px;width:2px;height:18px;margin-left:-1px;background:var(--dot);opacity:{{ a.op }}"></div></sc-for>
+            <sc-if value="{{ hasEst }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:{{ a.est }}%;top:3px;width:4px;height:34px;margin-left:-2px;background:var(--acc)"></div></sc-if>
+            <div style="position:absolute;left:{{ a.pais }}%;top:3px;width:4px;height:34px;margin-left:-2px;background:var(--ink)"></div>
+            <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:{{ a.sel }}%;top:12px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:{{ selCor }};box-shadow:0 0 0 2px var(--bg)"></div></sc-if>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)"><span>{{ a.min }}</span><span>{{ a.max }} pontos</span></div>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+</sc-if>
+
+<!-- AS ESCOLAS -->
+<sc-if value="{{ v_escolas }}" hint-placeholder-val="{{ false }}">
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-weight:800;font-stretch:76%;font-size:clamp(34px,4.4cqi,60px);line-height:.96;letter-spacing:-.012em;text-wrap:balance">A escola típica {{ lugarDe }}</h2>
+    <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:17px;line-height:1.45;max-width:64ch">A planta é a mesma para todo lugar. O que muda é quanto de cada sala está preenchido: a parte das escolas que tem aquele item. Na escola típica, entra o que mais da metade das escolas tem.</p></sc-if>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center"><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px solid var(--ink);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Anual</span><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px dashed var(--muted);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Exemplo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;color:var(--muted)">INEP · Censo Escolar · 0000</span></div>
+  </section>
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:clamp(20px,3cqi,48px);align-items:start">
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <div role="group" aria-label="Modo" style="display:inline-flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden"><sc-for list="{{ escModoSeg }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.onClick }}" aria-pressed="{{ o.pressed }}" style="border:0;padding:7px 12px;font-family:inherit;font-size:14px;font-weight:650;cursor:pointer;background:{{ o.bg }};color:{{ o.col }}">{{ o.rotulo }}</button></sc-for></div>
+        <div role="group" aria-label="Rede" style="display:inline-flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden"><sc-for list="{{ escRedeSeg }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.onClick }}" aria-pressed="{{ o.pressed }}" style="border:0;padding:7px 12px;font-family:inherit;font-size:14px;font-weight:650;cursor:pointer;background:{{ o.bg }};color:{{ o.col }}">{{ o.rotulo }}</button></sc-for></div>
+      </div>
+      <div role="img" aria-label="Planta da escola típica, exemplo" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:clamp(52px,5cqi,64px) clamp(120px,13cqi,170px) clamp(110px,11cqi,150px);grid-template-areas:'net net net net' 'sala bib lab acess' 'quadra quadra agua esgoto';gap:6px;padding:6px;border:3px solid var(--ink);border-radius:4px;background:var(--bg)">
+        <sc-for list="{{ plan }}" as="c" hint-placeholder-count="8">
+          <div style="grid-area:{{ c.area }};position:relative;overflow:hidden;border:2px {{ c.bs }} var(--ink);border-radius:2px;background:{{ c.bgc }};padding:clamp(6px,1cqi,12px);display:flex;flex-direction:column;justify-content:space-between;gap:4px;min-width:0">
+            <div style="position:absolute;left:0;right:0;bottom:0;height:{{ c.fill }};background:color-mix(in oklch, var(--acc) 30%, var(--surface))"></div>
+            <div style="position:relative;font-weight:720;font-stretch:84%;font-size:clamp(12px,1.25cqi,15.5px);line-height:1.1">{{ c.rot }}</div>
+            <div style="position:relative;font-weight:820;font-stretch:72%;font-size:clamp(20px,2.4cqi,34px);line-height:1">{{ c.val }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;flex-direction:column;gap:4px;border-top:2px solid var(--ink);padding-top:12px">
+        <span style="font-size:14px;font-weight:650">Escolas de educação básica</span>
+        <span style="font-weight:820;font-stretch:72%;font-size:48px;line-height:.9">000 mil</span>
+        <span style="font-size:13.5px;color:var(--muted)">0,0 escolas por 1.000 alunos</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.4">
+        <div style="display:flex;gap:10px;align-items:center"><span style="width:28px;height:16px;border:2px solid var(--ink);background:linear-gradient(to top, color-mix(in oklch, var(--acc) 30%, var(--surface)) 60%, var(--surface) 60%)"></span>Preenchido: parte das escolas que tem</div>
+        <div style="display:flex;gap:10px;align-items:center"><span style="width:28px;height:16px;border:2px dashed var(--ink)"></span>Tracejado: falta na escola típica</div>
+      </div>
+      <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:14px;line-height:1.45;color:var(--muted);max-width:44ch">Mude o lugar em “Mostrar” para ver a planta de outro estado. Pública e privada não se somam: cada uma tem a sua planta.</p></sc-if>
+    </div>
+  </section>
+</sc-if>
+
+<!-- PROFESSORES -->
+<sc-if value="{{ v_professores }}" hint-placeholder-val="{{ false }}">
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-weight:800;font-stretch:76%;font-size:clamp(34px,4.4cqi,60px);line-height:.96;letter-spacing:-.012em">Quem ensina, e para quantos</h2>
+    <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:17px;line-height:1.45;max-width:64ch">Formação de quem dá aula, pela disciplina que ensina, e o tamanho médio das turmas.</p></sc-if>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center"><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px solid var(--ink);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Anual</span><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px dashed var(--muted);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Exemplo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;color:var(--muted)">INEP · Censo Escolar · Adequação da formação docente · 0000</span></div>
+  </section>
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(24px,3cqi,48px);align-items:start">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <h3 style="margin:0;font-weight:760;font-stretch:84%;font-size:22px">De cada 100 professores</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;font-weight:550">
+        <sc-for list="{{ formacao }}" as="f" hint-placeholder-count="3"><div style="display:flex;gap:7px;align-items:center"><span style="width:12px;height:12px;border-radius:2px;background:{{ f.cor }};box-shadow:inset 0 0 0 1px var(--line)"></span>{{ f.rotulo }}</div></sc-for>
+      </div>
+      <sc-for list="{{ formRows }}" as="f" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;justify-content:space-between;font-size:14.5px"><span style="font-weight:750">{{ f.rot }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)">00 · 00 · 00</span></div>
+          <div style="display:flex;height:28px;gap:2px;border-radius:3px;overflow:hidden"><sc-for list="{{ f.segs }}" as="s" hint-placeholder-count="3"><div style="flex:0 0 calc({{ s.w }}% - 2px);background:{{ s.bg }}"></div></sc-for></div>
+        </div>
+      </sc-for>
+      <div style="display:flex;flex-direction:column;gap:4px;border-top:2px solid var(--ink);padding-top:12px;margin-top:6px">
+        <span style="font-size:14px;font-weight:650">Professores na educação básica</span>
+        <span style="font-weight:820;font-stretch:72%;font-size:44px;line-height:.9">0,0 mi</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <h3 style="margin:0;font-weight:760;font-stretch:84%;font-size:22px">A turma típica</h3>
+      <sc-for list="{{ turmas }}" as="t" hint-placeholder-count="3">
+        <div style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;border-top:1.5px solid var(--line);padding-top:12px">
+          <div style="flex:0 0 130px;display:flex;flex-direction:column;gap:2px"><span style="font-weight:750;font-size:15px">{{ t.rot }}</span><span style="font-weight:820;font-stretch:72%;font-size:32px;line-height:1">00</span><span style="font-size:12.5px;color:var(--muted)">alunos por turma</span></div>
+          <div role="img" aria-label="{{ t.rot }}: carteiras, exemplo" style="flex:1 1 220px;display:grid;grid-template-columns:repeat(8,22px);gap:6px 8px">
+            <sc-for list="{{ t.desks }}" as="d" hint-placeholder-count="24"><div style="width:22px;height:14px;border-radius:2px;background:var(--ink)"></div></sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</sc-if>
+
+<!-- GASTO POR ALUNO -->
+<sc-if value="{{ v_gasto }}" hint-placeholder-val="{{ false }}">
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-weight:800;font-stretch:76%;font-size:clamp(34px,4.4cqi,60px);line-height:.96;letter-spacing:-.012em">Quanto se gasta por aluno, por ano</h2>
+    <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:17px;line-height:1.45;max-width:64ch">Gasto das redes públicas declarado ao SIOPE, dividido pelos alunos matriculados. Valores em reais de 0000, corrigidos pela inflação.</p></sc-if>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center"><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px solid var(--ink);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Anual</span><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px dashed var(--muted);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Exemplo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;color:var(--muted)">FNDE · SIOPE · 0000</span></div>
+  </section>
+  <section style="display:flex;flex-direction:column;gap:6px">
+    <sc-for list="{{ gasto }}" as="a" hint-placeholder-count="3">
+      <div style="display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;border-top:1.5px solid var(--line);padding:14px 0">
+        <div style="flex:0 0 220px;display:flex;justify-content:space-between;gap:8px"><span style="font-weight:750;font-size:15.5px">{{ a.rot }}</span><span style="font-weight:750;font-size:15.5px;font-variant-numeric:tabular-nums">R$ 00.000</span></div>
+        <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:2px">
+          <div role="img" aria-label="{{ a.rot }}: régua, exemplo" style="position:relative;height:40px">
+            <div style="position:absolute;left:0;right:0;top:20px;border-top:1.5px solid var(--line)"></div>
+            <sc-for list="{{ a.ticks }}" as="t" hint-placeholder-count="0"><div style="position:absolute;left:{{ t.l }}%;top:11px;width:2px;height:18px;margin-left:-1px;background:var(--dot);opacity:{{ a.op }}"></div></sc-for>
+            <sc-if value="{{ hasEst }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:{{ a.est }}%;top:3px;width:4px;height:34px;margin-left:-2px;background:var(--acc)"></div></sc-if>
+            <div style="position:absolute;left:{{ a.pais }}%;top:3px;width:4px;height:34px;margin-left:-2px;background:var(--ink)"></div>
+            <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:{{ a.sel }}%;top:12px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:{{ selCor }};box-shadow:0 0 0 2px var(--bg)"></div></sc-if>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)"><span>R$ 0</span><span>R$ 20 mil</span></div>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3cqi,40px);align-items:start">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h3 style="margin:0;font-weight:760;font-stretch:84%;font-size:22px">De onde vem o dinheiro do FUNDEB</h3>
+      <div role="img" aria-label="Composição do FUNDEB, exemplo" style="display:flex;height:48px;gap:2px;border-radius:3px;overflow:hidden">
+        <sc-for list="{{ fundeb }}" as="f" hint-placeholder-count="2"><div style="flex:0 0 calc({{ f.w }}% - 2px);background:{{ f.bg }};color:var(--oncat);display:flex;align-items:center;padding:0 10px;font-weight:750;font-size:14px">00%</div></sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;font-weight:550">
+        <sc-for list="{{ fundeb }}" as="f" hint-placeholder-count="2"><div style="display:flex;gap:7px;align-items:center"><span style="width:12px;height:12px;border-radius:2px;background:{{ f.bg }}"></span>{{ f.rot }}</div></sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center"><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px solid var(--ink);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Anual</span><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px dashed var(--muted);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Exemplo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;color:var(--muted)">FNDE · FUNDEB · 0000</span></div>
+    </div>
+    <a href="#" style="display:flex;flex-direction:column;gap:8px;text-decoration:none;border:1.5px solid var(--ink);border-radius:6px;padding:18px;color:var(--ink)">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted)">ECONOMIA · CONTAS PÚBLICAS · COFOG 09</span>
+      <span style="font-size:15px;font-weight:650">Educação no gasto público {{ lugarDe }}</span>
+      <span style="font-weight:820;font-stretch:72%;font-size:44px;line-height:.9">00,0%</span>
+      <span style="font-size:14px;font-weight:700">Ver em Contas públicas →</span>
+    </a>
+  </section>
+</sc-if>
+
+<!-- ENSINO SUPERIOR -->
+<sc-if value="{{ v_superior }}" hint-placeholder-val="{{ false }}">
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-weight:800;font-stretch:76%;font-size:clamp(34px,4.4cqi,60px);line-height:.96;letter-spacing:-.012em">Onde se faz faculdade</h2>
+    <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:17px;line-height:1.45;max-width:64ch">Matrículas em cursos de graduação, pela rede e pelo jeito de estudar. A área de cada quadrado é proporcional às matrículas.</p></sc-if>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center"><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px solid var(--ink);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Anual</span><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px dashed var(--muted);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Exemplo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;color:var(--muted)">INEP · Censo da Educação Superior · 0000</span></div>
+  </section>
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(24px,3cqi,48px);align-items:start">
+    <div style="display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end">
+      <span></span><span style="font-weight:700;font-size:14px">Presencial</span><span style="font-weight:700;font-size:14px">A distância</span>
+      <span style="writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:14px;align-self:center">Pública</span>
+      <sc-for list="{{ quadA }}" as="q" hint-placeholder-count="2"><div style="aspect-ratio:1;display:flex;align-items:flex-end;justify-content:flex-start;border-left:1.5px solid var(--line);border-bottom:1.5px solid var(--line)"><div style="width:{{ q.side }}%;aspect-ratio:1;background:{{ q.bg }};color:var(--oncat);display:flex;align-items:flex-start;padding:6px;font-weight:780;font-size:15px">00%</div></div></sc-for>
+      <span style="writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:14px;align-self:center">Privada</span>
+      <sc-for list="{{ quadB }}" as="q" hint-placeholder-count="2"><div style="aspect-ratio:1;display:flex;align-items:flex-end;justify-content:flex-start;border-left:1.5px solid var(--line);border-bottom:1.5px solid var(--line)"><div style="width:{{ q.side }}%;aspect-ratio:1;background:{{ q.bg }};color:var(--oncat);display:flex;align-items:flex-start;padding:6px;font-weight:780;font-size:15px">00%</div></div></sc-for>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <h3 style="margin:0;font-weight:760;font-stretch:84%;font-size:22px">Quem entra: presencial e a distância</h3>
+      <svg viewBox="0 0 400 150" style="width:100%;height:auto;overflow:visible" role="img" aria-label="Ingressantes por modalidade, exemplo">
+        <line x1="10" x2="390" y1="130" y2="130" style="stroke:var(--ink);stroke-width:1.5"></line>
+        <polyline points="{{ supPres }}" style="fill:none;stroke:var(--c1);stroke-width:3"></polyline>
+        <polyline points="{{ supEad }}" style="fill:none;stroke:var(--c3);stroke-width:3"></polyline>
+        <text x="10" y="146" style="fill:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:10px">2010</text>
+        <text x="390" y="146" text-anchor="end" style="fill:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:10px">0000</text>
+      </svg>
+      <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;font-weight:550">
+        <div style="display:flex;gap:7px;align-items:center"><span style="width:18px;height:3px;background:var(--c1)"></span>Presencial</div>
+        <div style="display:flex;gap:7px;align-items:center"><span style="width:18px;height:3px;background:var(--c3)"></span>A distância</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-top:2px solid var(--ink);padding-top:12px">
+        <div style="display:flex;flex-direction:column"><span style="font-size:13px;color:var(--muted)">Matrículas</span><span style="font-weight:820;font-stretch:72%;font-size:32px">0,0 mi</span></div>
+        <div style="display:flex;flex-direction:column"><span style="font-size:13px;color:var(--muted)">Concluintes por ano</span><span style="font-weight:820;font-stretch:72%;font-size:32px">0,0 mi</span></div>
+      </div>
+      <div style="font-size:13px;color:var(--muted)">O curso a distância é contado no município do polo, não onde o aluno mora.</div>
+    </div>
+  </section>
+</sc-if>
+
+<!-- GERAÇÕES -->
+<sc-if value="{{ v_geracoes }}" hint-placeholder-val="{{ false }}">
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="margin:0;font-weight:800;font-stretch:76%;font-size:clamp(34px,4.4cqi,60px);line-height:.96;letter-spacing:-.012em;text-wrap:balance;max-width:22ch">Quem nasceu antes de 1943 e quem nasceu a partir de 2003</h2>
+    <sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:17px;line-height:1.45;max-width:64ch">Pessoas que não sabem ler e escrever um bilhete simples, por idade. Cada faixa é uma geração: a escola chegou a cada uma de um jeito.</p></sc-if>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center"><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px solid var(--ink);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">{{ gerSelo }}</span><span style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px dashed var(--muted);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Exemplo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;color:var(--muted)">{{ gerFonteTxt }}</span></div>
+    <div role="group" aria-label="Fonte" style="display:inline-flex;align-self:flex-start;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden"><sc-for list="{{ gerSeg }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.onClick }}" aria-pressed="{{ o.pressed }}" style="border:0;padding:7px 12px;font-family:inherit;font-size:14px;font-weight:650;cursor:pointer;background:{{ o.bg }};color:{{ o.col }}">{{ o.rotulo }}</button></sc-for></div>
+    <sc-if value="{{ gerPnadUF }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:var(--muted)">A PNAD não tem número por município. Mostrando o estado.</div></sc-if>
+  </section>
+  <section style="display:flex;flex-direction:column;gap:2px">
+    <div style="display:grid;grid-template-columns:minmax(0,88px) minmax(0,1fr) minmax(0,120px);gap:12px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);padding-bottom:6px">
+      <span>Idade</span><span>Não sabem ler e escrever</span><span style="text-align:right">Anos de estudo</span>
+    </div>
+    <sc-for list="{{ idades }}" as="g" hint-placeholder-count="9">
+      <div style="display:grid;grid-template-columns:minmax(0,88px) minmax(0,1fr) minmax(0,120px);gap:12px;align-items:center;border-top:1px solid var(--line);padding:7px 0">
+        <div style="display:flex;flex-direction:column"><span style="font-weight:750;font-size:15px">{{ g.rot }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted)">{{ g.nasc }}</span></div>
+        <div style="display:flex;align-items:center;gap:8px;min-width:0">
+          <div style="flex:0 0 auto;width:{{ g.w }}%;height:22px;background:var(--ink);border-radius:0 2px 2px 0"></div>
+          <span aria-hidden="true" style="font-size:12px;line-height:1;margin-left:-8px;color:var(--ink)">▶</span>
+          <span style="font-weight:750;font-size:14.5px;font-variant-numeric:tabular-nums">00,0%</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end">
+          <div style="width:60px;height:6px;background:var(--soft);position:relative;border-radius:1px"><div style="position:absolute;left:0;top:0;bottom:0;width:{{ g.anosL }}%;background:var(--acc)"></div></div>
+          <span style="font-weight:650;font-size:14px;font-variant-numeric:tabular-nums">0,0</span>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+</sc-if>
+
+<!-- FICHA DO MUNICÍPIO -->
+<sc-if value="{{ v_ficha }}" hint-placeholder-val="{{ false }}">
+  <section style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:3px solid var(--flag);padding-bottom:18px">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Ficha do município · Educação</div>
+      <h1 style="margin:0;font-weight:850;font-stretch:72%;font-size:clamp(44px,6cqi,88px);line-height:.9;letter-spacing:-.015em">{{ munNome }}</h1>
+      <div style="font-size:15px">{{ ufNome }} · 000 escolas · 00 mil alunos</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button onClick="{{ voltarUF }}" style="border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:4px;padding:8px 12px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer">← Voltar ao mapa</button>
+      <button onClick="{{ irEscola }}" style="border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:4px;padding:8px 12px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer">Escolas daqui</button>
+    </div>
+  </section>
+  <section style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(20px,3cqi,48px);align-items:start">
+    <div style="display:flex;flex-direction:column;gap:28px;min-width:0;grid-column:{{ fichaCol }}">
+      <div style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13.5px;font-weight:550">
+        <div style="display:flex;gap:7px;align-items:center"><span style="width:14px;height:14px;border-radius:50%;background:var(--flag)"></span>{{ munNome }}</div>
+        <div style="display:flex;gap:7px;align-items:center"><span style="width:4px;height:16px;background:var(--acc)"></span>{{ ufNome }}</div>
+        <div style="display:flex;gap:7px;align-items:center"><span style="width:4px;height:16px;background:var(--ink)"></span>Brasil</div>
+        <div style="display:flex;gap:7px;align-items:center"><span style="width:22px;height:10px;background:color-mix(in oklch, var(--flag) 25%, transparent);border-radius:5px"></span>Faixa provável</div>
+      </div>
+      <sc-for list="{{ fichaGrupos }}" as="g" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column">
+          <h2 style="margin:0 0 6px;font-weight:800;font-stretch:80%;font-size:22px">{{ g.titulo }}</h2>
+          <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="3">
+            <div style="display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;border-top:1.5px solid var(--line);padding:12px 0">
+              <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:3px;min-width:0">
+                <span style="font-weight:700;font-size:15px;line-height:1.25">{{ r.rot }}</span>
+                <span style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span style="display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1.5px solid var(--ink);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">{{ r.selo }}</span><span style="display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1.5px dashed var(--muted);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Exemplo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)">{{ r.fonte }}</span></span>
+              </div>
+              <div style="flex:0 0 96px;display:flex;flex-direction:column;align-items:flex-end"><span style="font-weight:820;font-stretch:74%;font-size:28px;line-height:1;font-variant-numeric:tabular-nums">{{ r.valor }}</span><span style="font-size:11.5px;color:var(--muted)">{{ r.unidade }}</span></div>
+              <div style="flex:2 1 260px;display:flex;flex-direction:column;gap:4px;min-width:0">
+                <sc-if value="{{ r.ok }}" hint-placeholder-val="{{ true }}">
+                  <div role="img" aria-label="{{ r.rot }}: régua, exemplo" style="position:relative;height:30px">
+                    <div style="position:absolute;left:0;right:0;top:15px;border-top:1.5px solid var(--line)"></div>
+                    <sc-if value="{{ r.pequeno }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:{{ r.fl }}%;width:{{ r.fw }}%;top:9px;height:12px;border-radius:6px;background:color-mix(in oklch, var(--flag) 25%, transparent)"></div></sc-if>
+                    <div style="position:absolute;left:{{ r.e }}%;top:2px;width:4px;height:26px;margin-left:-2px;background:var(--acc)"></div>
+                    <div style="position:absolute;left:{{ r.b }}%;top:2px;width:4px;height:26px;margin-left:-2px;background:var(--ink)"></div>
+                    <div style="position:absolute;left:{{ r.m }}%;top:8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--flag);box-shadow:0 0 0 2px var(--bg)"></div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ r.semdado }}" hint-placeholder-val="{{ false }}"><div style="height:30px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--line);background:repeating-linear-gradient(135deg, var(--hatch) 0 1.5px, transparent 1.5px 7px);display:flex;align-items:center;padding:0 8px"><span style="background:var(--bg);padding:1px 6px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600">SEM DADO</span></div></sc-if>
+                <sc-if value="{{ r.soestado }}" hint-placeholder-val="{{ false }}"><div style="height:30px;border-radius:3px;border:1.5px dashed var(--line);display:flex;align-items:center;padding:0 8px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600">SÓ O NÚMERO DO ESTADO</div></sc-if>
+                <sc-if value="{{ r.hasNota }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;color:var(--muted)">{{ r.nota }}</span></sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+    <aside style="display:flex;flex-direction:column;gap:20px;grid-column:{{ asideCol }}">
+      <div style="display:flex;flex-direction:column;gap:10px;border:1.5px solid var(--line);border-radius:6px;padding:16px;background:var(--surface)">
+        <span style="font-weight:780;font-stretch:84%;font-size:18px;line-height:1.15">De cada 100 que entram no 1º ano, 00 terminam o médio na idade certa</span>
+        <div role="img" aria-label="Grade de 100, exemplo" style="display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr);grid-auto-flow:column;gap:2.5px;aspect-ratio:1;max-width:240px">
+          <sc-for list="{{ final }}" as="c" hint-placeholder-count="100"><div style="border-radius:1.5px;background:{{ c.bg }};box-shadow:inset 0 0 0 1.5px {{ c.bd }}"></div></sc-for>
+        </div>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted)">Média de 3 anos · INEP · Fluxo · 0000</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;border:1.5px solid var(--line);border-radius:6px;padding:16px;background:var(--surface)">
+        <span style="font-weight:780;font-stretch:84%;font-size:18px">A escola pública típica daqui</span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ temL }}" as="t" hint-placeholder-count="3"><span style="border:2px solid var(--ink);background:color-mix(in oklch, var(--acc) 30%, var(--surface));border-radius:3px;padding:4px 8px;font-size:13px;font-weight:650">{{ t }}</span></sc-for></div>
+        <div style="font-size:13px;font-weight:650;color:var(--muted)">Falta</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ faltaL }}" as="t" hint-placeholder-count="3"><span style="border:2px dashed var(--ink);border-radius:3px;padding:4px 8px;font-size:13px;font-weight:650">{{ t }}</span></sc-for></div>
+      </div>
+    </aside>
+  </section>
+</sc-if>
+
+<!-- NÍVEL ESCOLA (esboço futuro) -->
+<sc-if value="{{ v_escola }}" hint-placeholder-val="{{ false }}">
+  <section style="display:flex;flex-direction:column;gap:10px;border-bottom:3px solid var(--ink);padding-bottom:18px">
+    <span style="align-self:flex-start;display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px dashed var(--ink);border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase">Esboço · nível futuro</span>
+    <h1 style="margin:0;font-weight:850;font-stretch:72%;font-size:clamp(40px,5.4cqi,80px);line-height:.92">{{ escNome }}</h1>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px"><span>Rede {{ escRede }} · {{ munNome }}</span><sc-for list="{{ escEtapas }}" as="e" hint-placeholder-count="2"><span style="border:1.5px solid var(--ink);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:650">{{ e }}</span></sc-for></div>
+  </section>
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3cqi,48px);align-items:start">
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <h2 style="margin:0;font-weight:780;font-stretch:80%;font-size:24px">O que esta escola tem</h2>
+      <div role="img" aria-label="Planta da escola, exemplo" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:clamp(52px,5cqi,64px) clamp(110px,12cqi,150px) clamp(100px,10cqi,130px);grid-template-areas:'net net net net' 'sala bib lab acess' 'quadra quadra agua esgoto';gap:6px;padding:6px;border:3px solid var(--ink);border-radius:4px;background:var(--bg)">
+        <sc-for list="{{ plan }}" as="c" hint-placeholder-count="8">
+          <div style="grid-area:{{ c.area }};position:relative;overflow:hidden;border:2px {{ c.bs }} var(--ink);border-radius:2px;background:{{ c.bgc }};padding:clamp(6px,1cqi,12px);display:flex;flex-direction:column;justify-content:space-between;gap:4px;min-width:0">
+            <div style="position:absolute;left:0;right:0;bottom:0;height:{{ c.fill }};background:color-mix(in oklch, var(--acc) 30%, var(--surface))"></div>
+            <div style="position:relative;font-weight:720;font-stretch:84%;font-size:clamp(12px,1.25cqi,15.5px);line-height:1.1">{{ c.rot }}</div>
+            <div style="position:relative;font-weight:820;font-stretch:72%;font-size:clamp(18px,2cqi,28px);line-height:1">{{ c.val }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted)">Anual · Exemplo · INEP · Censo Escolar · 0000</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <h2 style="margin:0;font-weight:780;font-stretch:80%;font-size:24px">IDEB da escola · anos finais</h2>
+      <svg viewBox="0 0 410 172" style="width:100%;height:auto;overflow:visible" role="img" aria-label="IDEB da escola, exemplo">
+        <defs><pattern id="hs{{ uid }}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.5" height="7" style="fill:var(--hatch)"></rect></pattern></defs>
+        <sc-for list="{{ ideGrid }}" as="g" hint-placeholder-count="6"><line x1="24" x2="400" y1="{{ g.y }}" y2="{{ g.y }}" style="stroke:var(--line);stroke-width:1"></line><text x="0" y="{{ g.ty }}" style="fill:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:10px">{{ g.t }}</text></sc-for>
+        <sc-for list="{{ escIde.holes }}" as="h" hint-placeholder-count="0"><rect x="{{ h.x }}" y="20" width="{{ h.w }}" height="130" fill="url(#hs{{ uid }})"></rect></sc-for>
+        <sc-for list="{{ escIde.linhas }}" as="l" hint-placeholder-count="1"><polyline points="{{ l.p }}" style="fill:none;stroke:var(--acc);stroke-width:3"></polyline></sc-for>
+        <sc-for list="{{ escIde.dots }}" as="d" hint-placeholder-count="0"><circle cx="{{ d.cx }}" cy="{{ d.cy }}" r="{{ d.r }}" style="fill:var(--acc);stroke:var(--surface);stroke-width:1.5"></circle></sc-for>
+        <sc-for list="{{ ideAnos }}" as="a" hint-placeholder-count="10"><text x="{{ a.x }}" y="168" text-anchor="middle" style="fill:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:10px">{{ a.t }}</text></sc-for>
+      </svg>
+      <div style="font-size:13.5px;color:var(--muted)">Anos hachurados: poucos alunos avaliados, o INEP não divulgou.</div>
+      <div style="display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--ink);border-radius:4px;padding:12px 14px;font-size:14px;line-height:1.4">
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:600">△</span>
+        <span>No nível escola: sem ranking de escolas, sem fotos, e média de vários anos para escolas pequenas.</span>
+      </div>
+    </div>
+  </section>
+</sc-if>
+
+</main>
+
+<footer style="border-top:2px solid var(--ink)">
+  <div style="max-width:1280px;margin:0 auto;padding:20px clamp(16px,3cqi,40px) 32px;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.5;color:var(--muted)">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;color:var(--ink)">FONTES</span>
+    <span>INEP: Censo Escolar, Indicadores Educacionais, IDEB, SAEB, Indicador Criança Alfabetizada, ENEM, Censo da Educação Superior. IBGE: Censo 2022, PNAD Contínua. FNDE: SIOPE, FUNDEB.</span>
+    <span>Todos os números desta versão são de exemplo, marcados com o selo Exemplo.</span>
+  </div>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;tema&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;claro&quot;,&quot;escuro&quot;],&quot;default&quot;:&quot;claro&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;dispositivo&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;desktop&quot;,&quot;celular&quot;],&quot;default&quot;:&quot;desktop&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;nivel&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;pais&quot;,&quot;uf&quot;,&quot;municipio&quot;,&quot;escola&quot;],&quot;default&quot;:&quot;pais&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;aba&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;visao&quot;,&quot;matriculas&quot;,&quot;rede&quot;,&quot;caminho&quot;,&quot;ideb&quot;,&quot;alfabetizacao&quot;,&quot;enem&quot;,&quot;escolas&quot;,&quot;professores&quot;,&quot;gasto&quot;,&quot;superior&quot;,&quot;geracoes&quot;],&quot;default&quot;:&quot;visao&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  uid = 'e' + Math.random().toString(36).slice(2, 8);
+  state = { cfg: window.STATWORLD_EDU || null, aba: null, nivel: null, tema: null, lugar: null, busca: '', regiao: '', ideRede: 'publica', ideEtapa: 'ef1', enemBase: 'residencia', escModo: 'pct', escRede: 'publica', gerFonte: 'censo' };
+  componentDidMount() {
+    if (!this.state.cfg) this.t = setInterval(() => { if (window.STATWORLD_EDU) { clearInterval(this.t); this.setState({ cfg: window.STATWORLD_EDU }); } }, 60);
+  }
+  componentWillUnmount() { clearInterval(this.t); }
+  h(s) { s = String(s); let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } x ^= x >>> 13; x = Math.imul(x, 1540483477); x ^= x >>> 15; return (x >>> 0) / 4294967296; }
+  r(k, a, b) { return a + (b - a) * this.h(k); }
+  seg(opts, cur, key) { return opts.map(o => { const on = o.v === cur; return { rotulo: o.r, bg: on ? 'var(--ink)' : 'transparent', col: on ? 'var(--bg)' : 'var(--ink)', pressed: on ? 'true' : 'false', onClick: () => this.setState({ [key]: o.v }) }; }); }
+  vars(tema, cfg) {
+    const d = tema === 'escuro', f = cfg && cfg.destaque.corBandeira;
+    const flag = f ? (d ? f.escuro : f.claro) : (d ? 'oklch(0.7 0.17 27)' : 'oklch(0.53 0.2 27)');
+    const L = { '--bg': 'oklch(0.972 0.007 85)', '--surface': 'oklch(0.995 0.004 85)', '--ink': 'oklch(0.21 0.014 60)', '--muted': 'oklch(0.45 0.012 60)', '--line': 'oklch(0.86 0.012 80)', '--soft': 'oklch(0.925 0.012 80)', '--hatch': 'oklch(0.62 0.012 70)', '--acc': 'oklch(0.45 0.15 262)', '--onacc': '#fff', '--c1': 'oklch(0.5 0.12 262)', '--c2': 'oklch(0.5 0.1 155)', '--c3': 'oklch(0.6 0.12 70)', '--c4': 'oklch(0.5 0.13 350)', '--oncat': '#fff', '--dot': 'oklch(0.66 0.012 70)' };
+    const D = { '--bg': 'oklch(0.175 0.008 60)', '--surface': 'oklch(0.215 0.009 60)', '--ink': 'oklch(0.95 0.008 85)', '--muted': 'oklch(0.75 0.01 80)', '--line': 'oklch(0.34 0.01 60)', '--soft': 'oklch(0.28 0.01 60)', '--hatch': 'oklch(0.52 0.01 70)', '--acc': 'oklch(0.8 0.1 262)', '--onacc': 'oklch(0.18 0.01 60)', '--c1': 'oklch(0.76 0.1 262)', '--c2': 'oklch(0.76 0.1 155)', '--c3': 'oklch(0.8 0.11 75)', '--c4': 'oklch(0.76 0.11 350)', '--oncat': 'oklch(0.18 0.01 60)', '--dot': 'oklch(0.52 0.01 70)' };
+    return Object.assign({}, d ? D : L, { '--flag': flag, colorScheme: d ? 'dark' : 'light' });
+  }
+  ideSerie(key, e, ajuste, missFn) {
+    const I = this.state.cfg.ideb, X = i => 30 + i * (350 / 9), Y = v => 150 - v / 10 * 130;
+    const vals = I.edicoes.map((y, i) => missFn(i) ? null : Math.min(9.6, e.ini + (e.fim - e.ini) * (i / 9) + ajuste + (this.h(key + i) - 0.5) * 0.35));
+    const linhas = []; let cur = [];
+    vals.forEach((v, i) => { if (v == null) { if (cur.length) linhas.push({ p: cur.join(' ') }); cur = []; } else cur.push(X(i).toFixed(1) + ',' + Y(v).toFixed(1)); });
+    if (cur.length) linhas.push({ p: cur.join(' ') });
+    return {
+      vals, linhas,
+      holes: vals.map((v, i) => v == null ? { x: (X(i) - 17).toFixed(1), w: 34 } : null).filter(Boolean),
+      dots: vals.map((v, i) => v == null ? null : { cx: X(i).toFixed(1), cy: Y(v).toFixed(1), r: i === 9 ? 6 : 3.5 }).filter(Boolean), X, Y
+    };
+  }
+  renderVals() {
+    const P = this.props, S = this.state, cfg = S.cfg;
+    const tema = S.tema ?? P.tema ?? 'claro';
+    const mob = (P.dispositivo ?? 'desktop') === 'celular';
+    const out = { vars: this.vars(tema, cfg), uid: this.uid, desk: !mob, mob, temaBtn: tema === 'claro' ? 'Tema escuro' : 'Tema claro', toggleTema: () => this.setState({ tema: tema === 'claro' ? 'escuro' : 'claro' }) };
+    if (!cfg) return out;
+    const nivel = S.nivel ?? P.nivel ?? 'pais';
+    const aba = S.aba ?? P.aba ?? 'visao';
+    const D = cfg.destaque, go = o => () => this.setState(o);
+    const etN = id => { const e = cfg.etapas.find(x => x.id === id); return e ? (mob ? e.curto : e.rotulo) : id; };
+    out.temas = cfg.temas.map(t => { const on = t.id === cfg.tema; return { rotulo: t.rotulo, bc: on ? 'var(--acc)' : 'transparent', col: on ? 'var(--ink)' : 'var(--muted)', cur: on ? 'page' : 'false' }; });
+    const crumbs = [{ rotulo: cfg.pais.nome, onClick: go({ nivel: 'pais', lugar: null }) }];
+    if (nivel !== 'pais') crumbs.push({ rotulo: D.nome, onClick: go({ nivel: 'uf', lugar: null }) });
+    if (nivel === 'municipio' || nivel === 'escola') crumbs.push({ rotulo: D.municipio, onClick: go({ nivel: 'municipio' }) });
+    if (nivel === 'escola') crumbs.push({ rotulo: 'Escola', onClick: go({}) });
+    out.crumbs = crumbs.map((c, i) => Object.assign(c, { sep: i > 0, w: i === crumbs.length - 1 ? 800 : 500, cur: i === crumbs.length - 1 ? 'page' : 'false' }));
+    out.niveisSeg = [{ v: 'pais', r: mob ? 'Estados' : cfg.pais.nome + ' por estado' }, { v: 'uf', r: mob ? 'Municípios' : D.nome + ' por município' }].map(o => { const on = o.v === nivel; return { rotulo: o.r, bg: on ? 'var(--ink)' : 'transparent', col: on ? 'var(--bg)' : 'var(--ink)', pressed: on ? 'true' : 'false', onClick: go({ nivel: o.v, lugar: null }) }; });
+
+    const showTabs = nivel === 'pais' || nivel === 'uf';
+    out.showTabs = showTabs;
+    const gA = cfg.grupos.find(g => g.abas.includes(aba)) || cfg.grupos[0];
+    out.grupos = cfg.grupos.map(g => { const on = g === gA; return { rotulo: mob ? g.curto : g.rotulo, bc: on ? 'var(--ink)' : 'transparent', col: on ? 'var(--ink)' : 'var(--muted)', sel: on ? 'true' : 'false', onClick: go({ aba: g.abas[0] }) }; });
+    out.abas = gA.abas.map(id => { const a = cfg.abas[id], on = id === aba, st = a.niveis[nivel], has = !!st && st !== 'ok'; return { rotulo: mob ? a.curto : a.rotulo, bg: on ? 'var(--ink)' : 'transparent', col: on ? 'var(--bg)' : 'var(--ink)', bd: on ? 'var(--ink)' : 'var(--line)', sel: on ? 'true' : 'false', has, badge: has ? cfg.situacoes[st].curto : '', onClick: go({ aba: id }) }; });
+    const st = showTabs ? cfg.abas[aba].niveis[nivel] : 'ok';
+    const sit = st && st !== 'ok' ? cfg.situacoes[st] : null;
+    out.sit = !!sit; out.sitInfo = sit || {}; out.sitEstado = st === 'so-estado'; out.sitAba = cfg.abas[aba].rotulo;
+    out.voltarPais = go({ nivel: 'pais', lugar: null });
+
+    const lugOpts = nivel === 'pais' ? [{ v: 'BR', r: cfg.pais.nome }].concat(cfg.ufs.map(u => ({ v: u.sigla, r: u.nome }))) : [{ v: D.uf, r: D.nome }].concat(D.amostra.map(m => ({ v: m.nome, r: m.nome })));
+    const lugar = lugOpts.some(o => o.v === S.lugar) ? S.lugar : lugOpts[0].v;
+    const lugarNome = lugOpts.find(o => o.v === lugar).r;
+    out.lugarDe = lugar === 'BR' ? cfg.pais.de : ((cfg.deUF && cfg.deUF[lugar]) || 'de') + ' ' + lugarNome;
+    Object.assign(out, { lugOpts, lugar, lugarNome, onLugar: e => this.setState({ lugar: e.target.value }), nivelRot: nivel === 'pais' ? cfg.pais.nome + ' por estado' : D.nome + ' por município', ufNome: D.nome, munNome: D.municipio, nMun: String(D.municipios), unidades: nivel === 'pais' ? cfg.pais.unidades : 'municípios', especial: cfg.especial });
+    const k = nivel + ':' + lugar;
+    const ufSel = nivel === 'pais' && lugar !== 'BR' ? lugar : null;
+    const selKey = nivel === 'pais' ? ufSel : (lugar !== D.uf ? lugar : null);
+    Object.assign(out, { hasSel: !!selKey, selNome: selKey ? lugarNome : '', selCor: nivel === 'pais' ? 'var(--acc)' : 'var(--flag)', hasEst: nivel === 'uf' });
+
+    Object.keys(cfg.abas).forEach(id => { out['v_' + id] = showTabs && !sit && aba === id; });
+    out.v_visaoPais = out.v_visao && nivel === 'pais'; out.v_visaoUF = out.v_visao && nivel === 'uf';
+    out.v_ideUF = out.v_ideb && nivel === 'uf';
+    out.v_ficha = nivel === 'municipio'; out.v_escola = nivel === 'escola';
+    out.goCaminho = go({ aba: 'caminho' });
+
+    if (out.v_visaoPais || out.v_caminho || out.v_ficha) {
+      const kk = out.v_ficha ? 'mun:' + D.municipio : k;
+      const c1 = Math.round(this.r(kk + 'c1', 80, 92)), a1 = Math.round(this.r(kk + 'a1', 5, 11));
+      const c2 = c1 - Math.round(this.r(kk + 'c2', 8, 16)), a2 = Math.round(this.r(kk + 'a2', 12, 20));
+      const c3 = c2 - Math.round(this.r(kk + 'c3', 10, 20)), a3 = Math.round(this.r(kk + 'a3', 6, 12));
+      const sty = { certa: ['var(--acc)', 'var(--acc)'], atras: ['var(--c3)', 'var(--c3)'], fora: ['transparent', 'var(--line)'] };
+      const mk = (c, a) => Array.from({ length: 100 }, (_, i) => { const s = i < c ? 'certa' : i < c + a ? 'atras' : 'fora'; return { bg: sty[s][0], bd: sty[s][1] }; });
+      const v = [[100, 0], [c1, a1], [c2, a2], [c3, a3]];
+      out.marcos = cfg.marcos.map((m, i) => ({ rotulo: mob ? m.curto : m.rotulo, num: i === 0 ? '100' : '00', cells: mk(v[i][0], v[i][1]) }));
+      out.final = out.marcos[3].cells;
+    }
+    if (out.v_visaoPais) {
+      const cats = cfg.categoriasCaminho, catOf = s => cats[Math.floor(this.h('cat' + s) * cats.length)];
+      out.cats = cats;
+      out.tiles = cfg.ufs.map(u => { const c = catOf(u.sigla), on = u.sigla === ufSel; return { sigla: u.sigla, gc: u.col + 1, gr: u.row + 1, bg: c.cor, ring: on ? '3px solid var(--ink)' : '0 solid transparent', label: u.nome + ': ' + c.rotulo, pressed: on ? 'true' : 'false', onClick: go({ lugar: on ? 'BR' : u.sigla }) }; });
+      const su = cfg.ufs.find(u => u.sigla === (ufSel || D.uf)), sc = catOf(su.sigla);
+      out.selUF = { nome: su.nome, cat: sc.rotulo, cor: sc.cor };
+      out.selIsDest = su.sigla === D.uf; out.selNaoDest = !out.selIsDest;
+      out.irUF = go({ nivel: 'uf', lugar: null });
+    }
+    if (out.v_visao) {
+      out.cards = [
+        { rotulo: 'Matrículas na educação básica', valor: '00,0 mi', nota: '0,0 por 100 habitantes', selo: cfg.selos.anual, fonte: 'INEP · Censo Escolar · 0000', onClick: go({ aba: 'matriculas' }) },
+        { rotulo: 'Escolas', valor: '000 mil', nota: '0,0 por 1.000 alunos', selo: cfg.selos.anual, fonte: 'INEP · Censo Escolar · 0000', onClick: go({ aba: 'escolas' }) },
+        { rotulo: 'Professores', valor: '0,0 mi', nota: '00 alunos por professor', selo: cfg.selos.anual, fonte: 'INEP · Censo Escolar · 0000', onClick: go({ aba: 'professores' }) },
+        { rotulo: 'IDEB, anos iniciais, rede pública', valor: '0,0', nota: 'meta de 2021: 0,0', selo: cfg.selos.bienal, fonte: 'INEP · IDEB · 2023', onClick: go({ aba: 'ideb' }) },
+        { rotulo: 'Não sabem ler e escrever, 15 anos ou mais', valor: '0,0%', nota: 'da população da idade', selo: cfg.selos.censo, fonte: 'IBGE · Censo · 2022', onClick: go({ aba: 'geracoes' }) }
+      ];
+    }
+    if (out.v_visaoUF) {
+      out.catsRede = cfg.categoriasRede;
+      Object.assign(out, { regOpts: D.regioes, regiao: S.regiao, onRegiao: e => this.setState({ regiao: e.target.value }), busca: S.busca, onBusca: e => this.setState({ busca: e.target.value }) });
+      const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), q = norm(S.busca || '');
+      let L = D.amostra.map(m => Object.assign({}, m, { v: this.r('rk' + m.nome, 20, 70) })).sort((a, b) => b.v - a.v);
+      const max = Math.max.apply(null, L.map(m => m.v));
+      L = L.filter(m => (!S.regiao || m.reg === S.regiao) && (!q || norm(m.nome).includes(q)));
+      out.lista = L.map(m => { const sel = m.nome === D.municipio; return { nome: m.nome, w: (m.v / max * 100).toFixed(1), pequeno: !!m.pequeno, bg: sel ? 'var(--flag)' : m.pequeno ? 'var(--dot)' : 'var(--ink)', bd: sel ? 'var(--flag)' : 'transparent', fw: sel ? 800 : 550, onClick: go({ nivel: 'municipio' }) }; });
+      out.listaVazia = L.length === 0;
+    }
+    if (out.v_matriculas) {
+      const et = cfg.etapas, ws = et.map(e => e.peso * this.r(k + e.id, 0.85, 1.15)), tot = ws.reduce((a, b) => a + b, 0);
+      out.matSegs = et.map((e, i) => { const p = 100 - i * 12; return { w: (ws[i] / tot * 100).toFixed(2), bg: 'color-mix(in oklch, var(--acc) ' + p + '%, var(--surface))', col: p > 55 ? 'var(--onacc)' : 'var(--ink)', lab: ws[i] / tot > (mob ? 0.2 : 0.09) ? e.curto : '' }; });
+      out.matLeg = et.map((e, i) => ({ rot: mob ? e.curto : e.rotulo, bg: out.matSegs[i].bg, isced: e.isced }));
+      out.taxas = et.map(e => { const has = e.taxa != null; return { rot: mob ? e.curto : e.rotulo, idade: e.idade, has, no: !has, w: has ? Math.min(100, e.taxa * this.r(k + 't' + e.id, 0.92, 1.04)).toFixed(1) : '0', val: has ? '00' : '' }; });
+      const n = 19, all = et.map(e => { const raw = Array.from({ length: n }, (_, i) => e.serie[0] + (e.serie[1] - e.serie[0]) * (i / (n - 1)) + (this.h(k + e.id + 's' + i) - 0.5) * 0.04); return raw.map(v => v / raw[0] * 100); });
+      const lo = Math.min.apply(null, all.flat()), hi = Math.max.apply(null, all.flat()), Y = v => (56 - (v - lo) / (hi - lo) * 52).toFixed(1);
+      out.series = et.map((e, j) => ({ rot: mob ? e.curto : e.rotulo, ref: Y(100), pts: all[j].map((v, i) => (i / (n - 1) * 200).toFixed(1) + ',' + Y(v)).join(' ') }));
+    }
+    if (out.v_rede) {
+      out.redes = cfg.redes;
+      const rows = cfg.etapas.filter(e => cfg.redePesos[e.id]).map(e => ({ id: e.id, rot: mob ? e.curto : e.rotulo, nota: 'Censo Escolar' })).concat([{ id: 'sup', rot: mob ? 'Superior' : 'Ensino superior', nota: 'Censo da Ed. Superior', sup: true }]);
+      out.redeRows = rows.map(r => { const p = cfg.redePesos[r.id].map((w, i) => w * this.r(k + r.id + i, 0.85, 1.15)), t = p.reduce((a, b) => a + b, 0); return { rot: r.rot, nota: r.nota, bt: r.sup ? '2px solid var(--ink)' : '1px solid var(--line)', segs: p.map((w, i) => ({ w: (w / t * 100).toFixed(2), bg: cfg.redes[i].cor, t: w / t > (mob ? 0.18 : 0.08) ? '00%' : '', nome: cfg.redes[i].rotulo })) }; });
+    }
+    if (out.v_caminho) {
+      out.fluxo = ['ef1', 'ef2', 'em'].map(e => { const rep = this.r(k + e + 'r', e === 'ef1' ? 2 : 4, e === 'em' ? 9 : 7), ab = this.r(k + e + 'a', e === 'ef1' ? 0.4 : 1.2, e === 'em' ? 6 : 3); return { rot: etN(e), segs: [{ w: (100 - rep - ab).toFixed(2), bg: 'var(--acc)' }, { w: rep.toFixed(2), bg: 'var(--c3)' }, { w: ab.toFixed(2), bg: 'var(--c4)' }] }; });
+      const base = [8, 12, 15, 17, 18, 24, 25, 25, 24, 32, 28, 24];
+      out.dist = cfg.series.map((s, i) => ({ s, h: (base[i] * this.r(k + 'd' + i, 0.8, 1.2) / 40 * 100).toFixed(1), bg: i >= 9 ? 'var(--c1)' : 'var(--acc)' }));
+    }
+    if (out.v_ideb || out.v_escola) {
+      const X = i => 30 + i * (350 / 9), Y = v => 150 - v / 10 * 130;
+      out.ideAnos = cfg.ideb.edicoes.map((y, i) => ({ x: X(i).toFixed(1), t: mob ? (i % 3 === 0 || i === 9 ? String(y) : '') : String(y) }));
+      out.ideGrid = [0, 2, 4, 6, 8, 10].map(v => ({ y: Y(v).toFixed(1), ty: (Y(v) + 3).toFixed(1), t: String(v) }));
+    }
+    if (out.v_ideb) {
+      const I = cfg.ideb, R = I.redes.find(x => x.id === S.ideRede);
+      out.ideRedeSeg = this.seg(I.redes.map(x => ({ v: x.id, r: x.rotulo })), S.ideRede, 'ideRede');
+      out.ideCharts = I.etapas.map((e, ei) => {
+        const allMissing = S.ideRede === 'municipal' && e.id === 'em';
+        const s = this.ideSerie(k + e.id + S.ideRede, e, R.ajuste, i => allMissing || (S.ideRede === 'privada' && (i === 0 || i === 6)) || this.h(k + e.id + S.ideRede + 'm' + i) < 0.04);
+        const mv = e.meta[1] + R.ajuste * 0.8;
+        const metas = I.edicoes.map((y, i) => i >= 1 && y <= I.ultimaMeta ? s.X(i).toFixed(1) + ',' + s.Y(e.meta[0] + (e.meta[1] - e.meta[0]) * ((i - 1) / 7) + R.ajuste * 0.8).toFixed(1) : null).filter(Boolean).join(' ');
+        const lv = s.vals[9] != null ? s.vals[9] : s.vals[8];
+        const gx = s.X(9) + 14, y1 = s.Y(lv != null ? Math.max(lv, mv) : 0), y2 = s.Y(lv != null ? Math.min(lv, mv) : 0);
+        return { i: ei, rot: e.rotulo, linhas: s.linhas, metas: allMissing ? '' : metas, holes: s.holes, dots: s.dots, mx: s.X(8).toFixed(1), my: s.Y(mv).toFixed(1), hasGap: lv != null, gapPath: 'M' + (gx - 5) + ' ' + y1.toFixed(1) + ' H' + gx + ' V' + y2.toFixed(1) + ' H' + (gx - 5), semTudo: allMissing, valor: allMissing ? '—' : '0,0', meta: allMissing ? '—' : '0,0', dist: allMissing ? '—' : '0,0' };
+      });
+    }
+    if (out.v_ideUF) {
+      out.ideEtapaSeg = this.seg(cfg.ideb.etapas.map(e => ({ v: e.id, r: mob ? etN(e.id) : e.rotulo })), S.ideEtapa, 'ideEtapa');
+      const mean = { ef1: 6.3, ef2: 5.1, em: 4.3 }[S.ideEtapa], lo = 3, hi = 9, step = 0.1, dot = mob ? 4 : 7, gp = 1;
+      const bins = {}; let maxN = 0, sel = null; const dots = [];
+      for (let i = 0; i < D.municipios; i++) {
+        if (i > 0 && this.h('sd' + i + S.ideEtapa) < 0.045) continue;
+        const u1 = this.h('u' + i + S.ideEtapa) + 1e-6, u2 = this.h('w' + i + S.ideEtapa);
+        let v = mean + Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2) * 0.55;
+        v = Math.max(lo + 0.05, Math.min(hi - 0.05, v));
+        const b = Math.round((v - lo) / step), n = (bins[b] = (bins[b] || 0) + 1); maxN = Math.max(maxN, n);
+        const off = (n % 2 ? 1 : -1) * Math.floor(n / 2) * (dot + gp), small = this.h('p' + i) < 0.16;
+        const d = { l: (b * step / (hi - lo) * 100).toFixed(2), t: off, s: dot, m: -dot / 2, bg: small ? 'transparent' : 'var(--dot)', bd: small ? 'var(--ink)' : 'var(--dot)' };
+        if (i === 0) sel = d; else dots.push(d);
+      }
+      out.swarm = dots; out.swSel = sel; out.swH = Math.ceil(maxN / 2 + 2) * (dot + gp) * 2;
+      out.swAxis = [3, 4, 5, 6, 7, 8, 9].map(v => ({ l: ((v - lo) / (hi - lo) * 100).toFixed(2), t: String(v) }));
+      out.swEst = ((mean + 0.1 - lo) / (hi - lo) * 100).toFixed(2); out.swBr = ((mean - 0.2 - lo) / (hi - lo) * 100).toFixed(2);
+    }
+    if (out.v_alfabetizacao) {
+      const n = Math.round(this.r(k + 'alf', 50, 66));
+      out.alfCells = Array.from({ length: 100 }, (_, i) => ({ bg: i < n ? 'var(--acc)' : 'transparent', bd: i < n ? 'var(--acc)' : 'var(--line)' }));
+      out.alfCols = [0, 1, 2, 3].map(i => { const fut = i === 3; return { h: (n + i * 3 + this.r(k + 'ac' + i, -3, 3)).toFixed(1), m: (n + 3 + i * 4).toFixed(1), bg: fut ? 'transparent' : 'var(--acc)', bd: 'var(--acc)', v: fut ? '—' : '00%', ano: fut ? 'próximo' : '0000' }; }).map((c, i) => i === 3 ? Object.assign(c, { h: '0' }) : c);
+    }
+    if (out.v_enem) {
+      out.enemSeg = this.seg([{ v: 'residencia', r: mob ? 'Residência' : 'Onde mora' }, { v: 'escola', r: mob ? 'Escola' : 'Onde estudou' }], S.enemBase, 'enemBase');
+      out.enemPart = Array.from({ length: 10 }, (_, i) => ({ bg: i < Math.round(this.r(k + 'part', 4, 7)) ? 'var(--ink)' : 'transparent' }));
+      const units = nivel === 'pais' ? cfg.ufs.map(u => u.sigla) : Array.from({ length: D.municipios }, (_, i) => 'm' + i);
+      out.enem = cfg.enem.map((a, ai) => {
+        const span = a.max - a.min, c = a.min + span * (ai === 4 ? 0.5 : 0.42), pos = v => Math.max(1, Math.min(99, (v - a.min) / span * 100)).toFixed(2);
+        const jit = u => c + (this.h(u + ai + S.enemBase) - 0.5) * span * (nivel === 'pais' ? 0.4 : 0.6);
+        return { rot: a.rotulo, ticks: units.map(u => ({ l: pos(jit(u)) })), op: nivel === 'pais' ? 1 : 0.25, pais: pos(c), est: pos(c + span * 0.03), sel: selKey ? pos(jit(selKey)) : '0', min: String(a.min), max: String(a.max) };
+      });
+    }
+    if (out.v_escolas || out.v_escola) {
+      const pri = S.escRede === 'privada', tip = S.escModo === 'tipica' || out.v_escola, kk = out.v_escola ? 'escola' : k;
+      out.escModoSeg = this.seg([{ v: 'pct', r: mob ? '% que têm' : '% das escolas que têm' }, { v: 'tipica', r: mob ? 'Típica' : 'A escola típica' }], S.escModo, 'escModo');
+      out.escRedeSeg = this.seg([{ v: 'publica', r: 'Pública' }, { v: 'privada', r: 'Privada' }], S.escRede, 'escRede');
+      out.plan = cfg.infra.map(it => {
+        const rot = mob ? it.curto : it.rotulo;
+        if (it.estrutura) return { area: it.area, rot, val: '', fill: '0%', bs: 'solid', bgc: 'var(--soft)' };
+        const p = Math.max(3, Math.min(99, (pri ? it.pri : it.pub) * this.r(kk + it.id + S.escRede, 0.72, 1.2))), tem = p >= 50;
+        if (tip) return { area: it.area, rot, val: tem ? 'tem' : 'falta', fill: tem ? '100%' : '0%', bs: tem ? 'solid' : 'dashed', bgc: 'var(--surface)' };
+        return { area: it.area, rot, val: '00%', fill: p.toFixed(1) + '%', bs: 'solid', bgc: 'var(--surface)' };
+      });
+    }
+    if (out.v_professores) {
+      out.formacao = cfg.formacao;
+      out.formRows = ['ef1', 'ef2', 'em'].map(e => { const a = this.r(k + e + 'fa', e === 'ef1' ? 55 : 60, e === 'em' ? 72 : 68), b = this.r(k + e + 'fb', 12, 22); return { rot: etN(e), segs: [{ w: a.toFixed(1), bg: 'var(--acc)' }, { w: b.toFixed(1), bg: 'var(--c3)' }, { w: (100 - a - b).toFixed(1), bg: 'var(--soft)' }] }; });
+      out.turmas = ['ef1', 'ef2', 'em'].map(e => ({ rot: etN(e), desks: Array.from({ length: Math.round(this.r(k + e + 'tu', e === 'ef1' ? 19 : 25, e === 'em' ? 34 : 30)) }, (_, i) => i) }));
+    }
+    if (out.v_gasto) {
+      const units = nivel === 'pais' ? cfg.ufs.map(u => u.sigla) : Array.from({ length: D.municipios }, (_, i) => 'm' + i);
+      out.gasto = cfg.gasto.map((g, gi) => { const c = [0.42, 0.36, 0.4][gi], pos = v => (Math.max(0.01, Math.min(0.99, v)) * 100).toFixed(2), jit = u => c + (this.h(u + 'g' + gi) - 0.5) * (nivel === 'pais' ? 0.4 : 0.6); return { rot: g.rotulo, ticks: units.map(u => ({ l: pos(jit(u)) })), op: nivel === 'pais' ? 1 : 0.25, pais: pos(c), est: pos(c + 0.05), sel: selKey ? pos(jit(selKey)) : '0' }; });
+      out.fundeb = cfg.fundeb.map(f => ({ rot: f.rotulo, w: f.peso, bg: f.cor }));
+    }
+    if (out.v_superior) {
+      const sh = [18, 4, 32, 46].map((w, i) => w * this.r(k + 'sup' + i, 0.85, 1.15)), mx = Math.max.apply(null, sh);
+      const q = sh.map((w, i) => ({ side: (Math.sqrt(w / mx) * 100).toFixed(1), bg: i < 2 ? 'var(--c1)' : 'var(--c3)' }));
+      out.quadA = q.slice(0, 2); out.quadB = q.slice(2);
+      const n = 15, X = i => 10 + i * (380 / (n - 1)), Y = v => 130 - v * 110;
+      out.supPres = Array.from({ length: n }, (_, i) => X(i).toFixed(1) + ',' + Y(0.72 - i * 0.026 + (this.h(k + 'p' + i) - 0.5) * 0.03).toFixed(1)).join(' ');
+      out.supEad = Array.from({ length: n }, (_, i) => X(i).toFixed(1) + ',' + Y(0.14 + Math.pow(i / (n - 1), 1.4) * 0.76 + (this.h(k + 'e' + i) - 0.5) * 0.03).toFixed(1)).join(' ');
+    }
+    if (out.v_geracoes) {
+      const censo = S.gerFonte === 'censo', ref = cfg.anoCenso;
+      out.gerSeg = this.seg([{ v: 'censo', r: mob ? 'Censo 2022' : 'Censo 2022 · por município' }, { v: 'pnad', r: mob ? 'PNAD' : 'PNAD Contínua · por estado, anual' }], S.gerFonte, 'gerFonte');
+      const vals = cfg.idades.map(a => a.base * this.r(k + 'ger' + a.de + S.gerFonte, 0.8, 1.2)), mx = Math.max.apply(null, vals) * 1.15;
+      out.idades = cfg.idades.map((a, i) => ({ rot: a.rotulo, nasc: censo ? (a.de >= 80 ? 'nasceu até ' + (ref - a.de) : 'nasceu ' + (ref - a.ate) + '–' + (ref - a.de)) : '', w: (vals[i] / mx * 100).toFixed(1), anosL: (a.anos / 14 * 100).toFixed(1) }));
+      Object.assign(out, { gerSelo: censo ? cfg.selos.censo : cfg.selos.anual, gerFonteTxt: censo ? 'IBGE · Censo · 2022' : 'IBGE · PNAD Contínua · 0000', gerPnadUF: !censo && nivel === 'uf' });
+    }
+    if (out.v_ficha) {
+      const gs = [];
+      cfg.ficha.forEach((f, i) => {
+        let g = gs.find(x => x.titulo === f.grupo); if (!g) gs.push(g = { titulo: f.grupo, rows: [] });
+        const t = f.tipo || 'ok', m = this.r('fm' + i, 0.2, 0.8);
+        g.rows.push({ rot: f.rotulo, unidade: f.unidade || '', selo: cfg.selos[f.selo], fonte: f.fonte, nota: f.nota || '', hasNota: !!f.nota, ok: t === 'ok' || t === 'pequeno', semdado: t === 'semdado', soestado: t === 'soestado', pequeno: t === 'pequeno', m: (m * 100).toFixed(1), e: (this.r('fe' + i, 0.35, 0.65) * 100).toFixed(1), b: (this.r('fb' + i, 0.35, 0.65) * 100).toFixed(1), fl: ((m - 0.13) * 100).toFixed(1), fw: '26', valor: t === 'semdado' ? '—' : '00,0' });
+      });
+      out.fichaGrupos = gs;
+      const itens = cfg.infra.filter(i => !i.estrutura);
+      out.temL = itens.filter(it => this.h('ft' + it.id) > 0.35).map(it => it.curto);
+      out.faltaL = itens.filter(it => this.h('ft' + it.id) <= 0.35).map(it => it.curto);
+      out.fichaCol = mob ? '1 / -1' : 'auto'; out.asideCol = mob ? '1 / -1' : 'auto';
+      out.voltarUF = go({ nivel: 'uf', lugar: null }); out.irEscola = go({ nivel: 'escola' });
+    }
+    if (out.v_escola) {
+      Object.assign(out, { escNome: D.escola.nome, escRede: D.escola.rede.toLowerCase(), escEtapas: D.escola.etapas });
+      const e = cfg.ideb.etapas[1], s = this.ideSerie('escola', e, 0.2, i => i === 0 || i === 1 || i === 6);
+      out.escIde = { linhas: s.linhas, holes: s.holes, dots: s.dots };
+    }
+    return out;
+  }
+}
+</script>
+</body>
+</html>

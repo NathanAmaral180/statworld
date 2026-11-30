@@ -13,7 +13,7 @@ const { pais, aba, uf } = Astro.props;
 const lv = uf ?? 'BR';
 const config = configSaude(pais, uf);
 const [titulo, descricao] = config.paginas[lv][aba];
-const dados = dadosSaude(pais, uf);
+const dados = dadosSaude(pais, uf, aba);
 // Estados (sigla: [nome, região]): a mesma lista das telas de Demografia.
 const UNITS = (demoCfg as any).UNITS;
 const json = (o: any) => JSON.stringify(o).replace(/</g, '\\u003c');

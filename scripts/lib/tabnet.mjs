@@ -16,7 +16,7 @@ export async function tabnet(def, campos, filtros = {}, base = 'http://tabnet.da
   for (const [k, vs] of Object.entries(filtros)) for (const v of [].concat(vs)) add(k, v);
   add('formato', 'prn'); add('mostre', 'Mostra'); add('zeradas', 'exibe');
   const corpo = partes.join('&');
-  for (let t = 1; t <= 5; t++) {
+  for (let t = 1; t <= 8; t++) { // o DATASUS cai às vezes: tenta por uns 3 minutos
     try {
       const r = await fetch(`${base}?${def}`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: corpo });
       if (r.ok) {
@@ -26,7 +26,7 @@ export async function tabnet(def, campos, filtros = {}, base = 'http://tabnet.da
         if (/Nenhum registro selecionado|n.o h. dados/i.test(html)) return { cabecalho: [], linhas: [], total: null };
       }
     } catch { /* tenta de novo */ }
-    await espera(3000 * t);
+    await espera(Math.min(30000, 3000 * t * t));
   }
   throw new Error(`O TabNet não respondeu: ${def} (${JSON.stringify(campos)})`);
 }
@@ -42,4 +42,19 @@ function ler(txt) {
   const dados = linhas.map((l) => [l[0], ...l.slice(1).map(num)]);
   const total = dados.find((l) => /^Total$/i.test(l[0])) ?? null;
   return { cabecalho, linhas: dados.filter((l) => !/^Total$/i.test(l[0])), total };
+}
+
+// Igual a tabnet(), mas guarda a resposta numa pasta temporária do computador por 2 dias: se o DATASUS cair no meio,
+// rodar o script de novo não repete as consultas que já deram certo.
+import { createHash } from 'node:crypto';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { readFile as _ler, writeFile as _gravar, mkdir as _pasta, stat as _stat } from 'node:fs/promises';
+export async function tabnetGuardado(def, campos, filtros = {}, base) {
+  const dir = join(tmpdir(), 'statworld-tabnet');
+  const arq = join(dir, createHash('sha1').update(JSON.stringify([def, campos, filtros, base ?? ''])).digest('hex') + '.json');
+  try { const s = await _stat(arq); if (Date.now() - s.mtimeMs < 2 * 864e5) return JSON.parse(await _ler(arq, 'utf8')); } catch { /* ainda não baixado */ }
+  const t = await tabnet(def, campos, filtros, base);
+  await _pasta(dir, { recursive: true }); await _gravar(arq, JSON.stringify(t));
+  return t;
 }

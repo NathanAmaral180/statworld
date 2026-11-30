@@ -26,7 +26,7 @@ export function configSaude(pais: any, uf?: string) {
   return c;
 }
 
-export function dadosSaude(pais: any, uf?: string) {
+export function dadosSaude(pais: any, uf?: string, aba?: string) {
   const cfg = configSaude(pais, uf);
   const A = pais.arquivos.saude;
   const vital = carregarDados<any>('saude', A.vital), rede = carregarDados<any>('saude', A.rede);
@@ -94,6 +94,35 @@ export function dadosSaude(pais: any, uf?: string) {
         { ...redeDe(rm.valores[m]), planos: pm.valores[m]?.pctPopulacao ?? null, beneficiarios: pm.valores[m]?.beneficiarios ?? null }, pq);
     }
   }
+  // ---------- fase 2: internações (SIH), gasto público (Siconfi), doenças acompanhadas (SINAN) ----------
+  const arqM = uf ? pais.estados.comPagina[uf].arquivos : null;
+  const sus = carregarDados<any>('saude', A.sus), susM = arqM ? carregarDados<any>('saude', arqM.saudeSus) : null;
+  const gasto = carregarDados<any>('saude', A.gasto), gastoM = arqM ? carregarDados<any>('saude', arqM.saudeGasto) : null;
+  const doe = carregarDados<any>('saude', A.doencas), doeM = arqM ? carregarDados<any>('saude', arqM.saudeDoencas) : null;
+  // Chave do arquivo de cada lugar da página: "__BR" → BR, "__p" → o estado, o resto é ele mesmo.
+  const fonteDe = (k: string) => (k === '__BR' ? 'BR' : k === '__p' ? uf! : k);
+  const deUF = (k: string) => k === '__BR' || k === '__p' || !uf;
+  const S = doe.dengue, ATUAL = S.atual, SEM = S.ultimaSemana;
+  // Últimas 4 semanas publicadas do ano atual (as mais recentes ainda recebem notificações).
+  const ult4 = (a: number[] | undefined, sem: number) => (a ? a.slice(Math.max(0, sem - 4), sem).reduce((s, x) => s + x, 0) : null);
+  for (const k of Object.keys(v)) {
+    const f = fonteDe(k), daUF = deUF(k), p = v[k].pop;
+    const s = (daUF ? sus : susM).valores[f];
+    Object.assign(v[k], s ? { int: s.porMil ?? null, intN: s.internacoes, intCap: s.porCapitulo, ...(aba === 'sus' ? { intMes: s.porMes ?? null } : {}) } : { int: null });
+    const g = (daUF ? gasto : gastoM).valores[f];
+    Object.assign(v[k], { gasto: g?.porHabitante ?? null, gastoEst: daUF ? g?.estadoPorHabitante ?? null : null, gastoMun: daUF ? g?.prefeiturasPorHabitante ?? null : g?.porHabitante ?? null, gastoPctEst: daUF ? g?.pctEstado ?? null : null });
+    const D0 = daUF ? doe : doeM;
+    for (const d of ['dengue', 'chik']) {
+      const anosD = D0[d].valores[f];
+      const cur = anosD?.[ATUAL] as number[] | undefined;
+      const sem = doe[d].ultimaSemana as number, n4 = ult4(cur, sem);
+      Object.assign(v[k], { [d]: n4 != null && p ? r1((n4 / p) * 1e5) : null, [d + 'N4']: n4, [d + 'Ano']: cur ? cur.slice(0, sem).reduce((a, b) => a + b, 0) : null });
+      if (aba === 'doencas') v[k][d + 'Sem'] = anosD ? Object.fromEntries(D0[d].anos.map((a: number) => [a, (anosD[a] ?? null)?.slice(0, a === ATUAL ? sem : 52) ?? null])) : null;
+    }
+    const tbA = D0.tb.valores[f], TBY = D0.tb.anos.at(-1);
+    Object.assign(v[k], { tb: tbA && p ? r1(((tbA[TBY] ?? 0) / p) * 1e5) : null, tbN: tbA?.[TBY] ?? null, ...(aba === 'doencas' ? { tbAnos: tbA ? D0.tb.anos.map((a: number) => tbA[a] ?? 0) : null } : {}) });
+  }
+
   // Pesquisa Nacional de Saúde: só país e estados.
   const P: any = {};
   for (const [id, a] of Object.entries<any>(pns.assuntos)) P[id] = { BR: a.valores.BR, ...(uf ? { [uf]: a.valores[uf] } : a.valores) };
@@ -104,9 +133,12 @@ export function dadosSaude(pais: any, uf?: string) {
     datas: {
       sim: consultado(vital.baixadoEm), sinasc: consultado(vital.baixadoEm), cnes: consultado(rede.baixadoEm), ans: consultado(planos.baixadoEm),
       pns: consultado(pns.baixadoEm), pop: consultado(vital.baixadoEm),
+      sih: consultado(sus.baixadoEm), siconfi: consultado(gasto.baixadoEm), sinan: consultado(doe.baixadoEm),
     },
-    refs: { cnes: rede.periodo, ans: planos.periodo, pns: pns.periodo, pop: popUF.estimativa.periodo },
-    fontes: [vital.fontes.sim, vital.fontes.sinasc, rede.fontes.cnes, planos.fontes.ans, { nome: 'IBGE', publicacao: 'Pesquisa Nacional de Saúde 2019', url: 'https://sidra.ibge.gov.br/pesquisa/pns' }, vital.fontes.pop],
-    calculos: { ...vital.calculos, rede: rede.calculo, planos: planos.calculo },
+    refs: { cnes: rede.periodo, ans: planos.periodo, pns: pns.periodo, pop: popUF.estimativa.periodo, sih: sus.periodo, siconfi: gasto.periodo },
+    sus: { ano: Number(sus.periodo), meses: (susM ?? sus).meses, prel: sus.mesesPreliminares },
+    doencas: { atual: ATUAL, semana: SEM, semanaChik: doe.chik.ultimaSemana, anos: doe.dengue.anos, tbAnos: doe.tb.anos },
+    fontes: [vital.fontes.sim, vital.fontes.sinasc, rede.fontes.cnes, planos.fontes.ans, { nome: 'IBGE', publicacao: 'Pesquisa Nacional de Saúde 2019', url: 'https://sidra.ibge.gov.br/pesquisa/pns' }, vital.fontes.pop, sus.fontes.sih, gasto.fontes.siconfi, doe.fontes.sinan],
+    calculos: { ...vital.calculos, rede: rede.calculo, planos: planos.calculo, sus: sus.calculo, gasto: gasto.calculo, doencas: doe.calculo },
   };
 }

@@ -153,8 +153,9 @@ const CH=[]; const reg=(el,f)=>{ el._r=f; if(!CH.includes(el)) CH.push(el); f();
 H.reflow=()=>CH.forEach(el=>el.isConnected&&el._r());
 // linha: {n, series:[{n,vals,main}], xl(i), ticks:[i], bands:[{a,b,label}], prel, h, mini, aria, yl, tipx(i)}
 function line(el,o){ reg(el,()=>{
-  const W=Math.max(240,Math.round(el.clientWidth||600)), Hh=o.h||(MOB()?200:280), L0=2, R=o.mini?26:40, T=o.bands&&!o.mini?26:8, B=22, n=o.n;
+  const W=Math.max(240,Math.round(el.clientWidth||600)), Hh=o.h||(MOB()?200:280), L0=2, T=o.bands&&!o.mini?26:8, B=22, n=o.n;
   const hv0=Math.max(...o.series.flatMap(s=>s.vals.filter(v=>v!=null))), hi=niceTop(Number.isFinite(hv0)&&hv0>0?hv0:1,o.mini?2:4);
+  const R=Math.max(o.mini?26:40,String((o.fyAxis||(v=>SW.num(v,v%1===0?0:1)))(hi)).length*7+10);
   const x=i=>L0+i/(n-1)*(W-L0-R), y=v=>T+(1-v/hi)*(Hh-T-B), st=(W-L0-R)/(n-1);
   let g=''; const gl=o.mini?2:4;
   const fy=o.fy||(v=>SW.num(v,v>=100?0:1)), ax=v=>SW.num(v,v%1===0?0:1);
@@ -178,8 +179,8 @@ function line(el,o){ reg(el,()=>{
 });}
 // colunas: {n, vals, band:[[lo,hi]], med, prel, xl, ticks, tipx, aria, h}
 function cols(el,o){ reg(el,()=>{
-  const W=Math.max(240,Math.round(el.clientWidth||600)), Hh=o.h||(MOB()?220:300), L0=2, R=40, T=8, B=22, n=o.n, id='pc'+(++mseq);
-  const hi=niceTop(Math.max(...o.vals.filter(v=>v!=null),...(o.band||[]).map(b=>b[1]))||1,4), bw=(W-L0-R)/n, x=i=>L0+i*bw, y=v=>T+(1-v/hi)*(Hh-T-B);
+  const W=Math.max(240,Math.round(el.clientWidth||600)), Hh=o.h||(MOB()?220:300), L0=2, T=8, B=22, n=o.n, id='pc'+(++mseq); let R=40;
+  const hi=niceTop(Math.max(...o.vals.filter(v=>v!=null),...(o.band||[]).map(b=>b[1]))||1,4); R=Math.max(40,String((o.fy||(v=>SW.num(v,v>=100?0:1)))(hi)).length*7+10); const bw=(W-L0-R)/n, x=i=>L0+i*bw, y=v=>T+(1-v/hi)*(Hh-T-B);
   let g=`<defs><pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--sub);stroke-width:1.2"/></pattern></defs>`;
   const fy=o.fy||(v=>SW.num(v,v>=100?0:1));
   for(let j=0;j<=4;j++){ const v=hi*j/4; g+=`<line class="${j?'gl':'ax'}" x1="${L0}" x2="${W-R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text x="${W-R+6}" y="${(y(v)+4).toFixed(1)}">${j?fy(v):'0'}</text>`; }
@@ -249,7 +250,10 @@ function shell(){
 }
 H.mount=()=>{ C=window.SW_CFG; L=mkLevel();
   // Período de referência de cada medida: o dos nossos arquivos (não o do design).
-  const R=D().refs; Object.values(C.measures).forEach(m=>{ if(m.src==='cnes') m.ref=R.cnes; else if(m.src==='ans') m.ref=R.ans; });
+  const R=D().refs; Object.values(C.measures).forEach(m=>{ if(m.src==='cnes') m.ref=R.cnes; else if(m.src==='ans') m.ref=R.ans; else if(m.src==='siconfi') m.ref=R.siconfi; });
+  const G=C.measures.gasto; G.h=`Gasto público em saúde por habitante em ${R.siconfi}`;
+  if(S.lv!=='BR'){ G.long=G.longMun; G.what=G.whatMun; G.h=`Gasto da prefeitura com saúde por habitante em ${R.siconfi}`; G.l='Gasto da prefeitura'; }
+  const DG=D().doencas; if(DG){ C.measures.dengue.ref=`semanas ${Math.max(1,DG.semana-3)} a ${DG.semana} de ${DG.atual}`; }
   C.measures.mort.ref=C.measures.inf.ref=String(D().final); C.measures.mort.h=`Mortes por 100 mil habitantes em ${D().final}`; C.measures.inf.h=`Mortalidade infantil em ${D().final}`;
   C.measures.mat.ref=`${D().final-2}–${D().final}`; C.measures.mat.h=`Mortalidade materna, média de ${D().final-2} a ${D().final}`;
   C.years={first:Y0(),last:Y1(),prel:Y1()>D().final?1:0,final:D().final};
@@ -305,8 +309,77 @@ const TAB={};
 TAB.geral=()=>mapTab({measures:C.overview,cur:'mort',facts:C.overview});
 // Abas que o design desenhou mas que ainda não têm dado no site.
 const soonTab=k=>()=>{ $('body').innerHTML=`<div style="margin-top:24px">${soonBox('Em breve',`Esta parte ainda não tem dado no StatWorld. Fonte prevista: ${esc(C.emBreve[k]||'a definir')}.`)}</div>`; };
-['vac','doencas','sus','gasto'].forEach(k=>TAB[k]=soonTab(k));
+TAB.vac=soonTab('vac');
 const n1=v=>v==null?'sem dado':SW.num(v,1);
+
+/* ---------- fase 2: doenças, internações e gasto (dados do SINAN, SIH/SUS e Siconfi) ---------- */
+const MESN=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const medianOf=a=>{ const b=a.slice().sort((x,y)=>x-y), n=b.length; return n?(n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2):null; };
+TAB.doencas=()=>{
+  const ds=C.diseases, DD=D().doencas, st={d:ds.some(d=>d.k===S.d)?S.d:'dengue', pl:startPlace()};
+  $('body').innerHTML=`<div class="ctrl"><div class="prods" id="dz" role="tablist" aria-label="Doença"></div></div><div class="ctrl2">${placeSel('pl',st.pl)}</div>
+    <div class="grid"><div id="db"></div><aside class="side"><div id="dw"></div><div id="rank"></div></aside></div>`;
+  const paint=()=>$('dz').innerHTML=ds.map(d=>`<button class="prod ${d.k===st.d?'on':''}" role="tab" aria-selected="${d.k===st.d}" data-k="${d.k}">${d.n}<span class="freq" style="${d.k===st.d?'color:inherit;border-color:currentColor':''}">${FQ[d.f]}</span></button>`).join('');
+  paint(); $('dz').onclick=e=>{const b=e.target.closest('button'); if(b){st.d=b.dataset.k; paint(); render();}};
+  $('pl').onchange=e=>{st.pl=e.target.value;render();};
+  const rank=new Rank($('rank'),{onHover:()=>{},onClick:u=>{st.pl=u; $('pl').value=u; render();}});
+  const pw=3, A=DD.atual;
+  const render=()=>{ const d=ds.find(x=>x.k===st.d), pn=esc(pname(st.pl)), wk=d.weekly, sw=d.k==='chik'?DD.semanaChik:DD.semana, few=L.flag(st.pl,{avg3:true})==='few';
+    if(wk){ const sem=V(st.pl,d.k+'Sem')||{}, cur=sem[A]||[], prev=DD.anos.filter(a=>a<A), p0=prev[0], p1=prev[prev.length-1];
+      const band=[], med=[]; for(let i=0;i<52;i++){ const xs=prev.map(a=>(sem[a]||[])[i]).filter(x=>x!=null); band.push(xs.length?[Math.min(...xs),Math.max(...xs)]:[0,0]); med.push(xs.length?medianOf(xs):0); }
+      $('db').innerHTML=`<div class="vh"><div><h2>${t2(`${d.n} semana a semana em ${A}, ${pn}`,`${d.n} por semana, ${pn}`)}</h2><p>${t2(`Casos prováveis por semana epidemiológica dos primeiros sintomas. A faixa cinza mostra de quanto a quanto variou de ${p0} a ${p1}; a linha tracejada é o valor do meio.`,`Casos por semana e faixa de ${p0} a ${p1}.`)}</p></div></div>
+        <div style="margin-top:8px">${stamp(d.src,`semana ${sw} de ${A}`,'semanal',{prel:true})}</div>
+        <div class="lgd" style="margin-top:12px"><span><i class="bd" style="background:var(--bar);box-shadow:none"></i>${A}</span><span><i class="bd" style="background:var(--bar);opacity:.5;box-shadow:none"></i>Últimas ${pw} semanas, preliminar</span><span><i class="bd"></i>Faixa de ${p0} a ${p1}</span><span><i class="gl"></i>Valor do meio, ${p0} a ${p1}</span></div>
+        <div id="ep" style="margin-top:8px"></div>
+        ${note(`<b>As últimas ${pw} semanas ainda estão incompletas.</b> Os casos são notificados com atraso e esses números devem subir nas próximas atualizações. Caso provável é o notificado que não foi descartado por exame.`)}`;
+      cols($('ep'),{n:52,vals:cur,band,med,prel:Math.min(pw,cur.length),xl:i=>'sem. '+(i+1),ticks:MOB()?[0,25,51]:[0,9,19,29,39,51],tipx:i=>`Semana ${i+1} de ${A}`,fy:v=>SW.num(v,0),yu:'casos prováveis',aria:`${d.n}, casos prováveis por semana em ${A}`});
+    } else { const anos=DD.tbAnos, v=V(st.pl,'tbAnos')||anos.map(()=>null), n=anos.length, Y=anos[n-1];
+      $('db').innerHTML=`<div class="vh"><div><h2>${t2(`${d.n} por ano, ${anos[0]} a ${Y}, ${pn}`,`${d.n} por ano, ${pn}`)}</h2><p>${d.unit[0].toUpperCase()+d.unit.slice(1)} por ano do diagnóstico. Esta doença é acompanhada por ano: não há selo semanal.</p></div></div>
+        <div style="margin-top:8px">${stamp(d.src,`${anos[0]}–${Y}`,'anual',{prel:true})}</div><div id="ep" style="margin-top:16px"></div>
+        ${note(`${Y} é preliminar: casos diagnosticados no fim do ano ainda entram no sistema.`)}`;
+      cols($('ep'),{n,vals:v,prel:1,xl:i=>String(anos[i]),ticks:MOB()?[0,n-1]:[0,Math.round(n/4),Math.round(n/2),Math.round(3*n/4),n-1],tipx:i=>String(anos[i]),fy:x=>SW.num(x,0),yu:d.unit,aria:`${d.n} por ano`}); }
+    const Y=DD.tbAnos[DD.tbAnos.length-1], rate=V(st.pl,d.k);
+    $('dw').innerHTML=`<div class="card"><div class="meta">${wk?`Últimas 4 semanas (até a semana ${sw})`:`Em ${Y}`} · ${pn}</div>
+      <div class="row1">${few?`<div class="nodata"><i class="sw-h dots" style="background-color:transparent"></i>Poucos casos para comparar</div>`:`<div class="big">${n1(rate)}<small>por 100 mil</small></div>`}</div>
+      <div class="facts"><div class="fact"><span>${wk?'Casos prováveis nas últimas 4 semanas':d.unit[0].toUpperCase()+d.unit.slice(1)+` em ${Y}`}</span><b>${int(V(st.pl,wk?d.k+'N4':'tbN'))}</b></div>${wk?`<div class="fact"><span>Casos prováveis em ${A}, até a semana ${sw}</span><b>${int(V(st.pl,d.k+'Ano'))}</b></div>`:''}${cmpOf(st.pl).slice(1).map(p=>`<div class="fact"><span>${esc(p.n)}, por 100 mil</span><b>${n1(V(p.k,d.k))}</b></div>`).join('')}</div>
+      <div style="margin-top:8px">${stamp(d.src,wk?`semanas ${Math.max(1,sw-3)} a ${sw} de ${A}`:String(Y),d.f,{prel:true})}</div></div>`;
+    rank.render({rows:L.ids.map(id=>{const fl=L.flag(id,{avg3:true}), v=V(id,d.k); return {id,v,nd:v==null,few:fl==='few',avg:false,txt:n1(v)};}),sel:st.pl,hov:null,col:wk?'Por 100 mil, 4 sem.':'Por 100 mil'});
+  };
+  render();
+};
+
+TAB.sus=()=>{
+  const views=[['int','Internações'],['onde',t2('Onde são atendidos','Onde')]], st={v:views.some(x=>x[0]===S.v)?S.v:'int', pl:startPlace()}, SU=D().sus;
+  $('body').innerHTML=`${viewSeg()}<div class="ctrl2" id="sc"></div><div id="sb"></div>`;
+  bindViews(views,st.v,k=>{st.v=k;render();});
+  const render=()=>{ const pn=esc(pname(st.pl)), Y=SU.ano;
+    if(st.v==='int'){ $('sc').innerHTML=placeSel('pl',st.pl); $('pl').onchange=e=>{st.pl=e.target.value;render();};
+      const cap=V(st.pl,'intCap')||{}, tot=V(st.pl,'intN'), p=V(st.pl,'pop');
+      const it=C.hosp.map(([n,cid,c])=>({n,cid,c:cap[c]??0})).map(r=>({...r,v:p?r.c/p*1000:null,s:tot?r.c/tot*100:null})).sort((a,b)=>b.c-a.c), mx=it[0]&&it[0].c||1;
+      const ms=SU.meses, nm=ms.length, mv=V(st.pl,'intMes')||ms.map(()=>null), lab=i=>{ const [a,m]=ms[i].split('-'); return {a:+a,m:+m}; };
+      const ia=ms.indexOf('2020-03'), ib=ms.indexOf('2021-12');
+      $('sb').innerHTML=`<div class="two"><div><div class="vh"><div><h2>${t2(`Por que as pessoas de ${pn} são internadas no SUS`,`Internações no SUS, ${pn}`)}</h2><p>${t2(`Internações por mil habitantes em ${Y}, pelo diagnóstico principal. Os 8 grupos mais comuns; a parte é do total de internações.`,`Por mil habitantes, em ${Y}.`)}</p></div></div>
+        <div class="bl-h" style="margin-top:16px"><span></span><span>Motivo</span><span></span><span style="text-align:right">Por mil hab.</span><span style="text-align:right">Parte</span></div>
+        <ol class="bl">${it.map((r,i)=>`<li><span class="n">${i+1}</span><span>${r.n} <small style="color:var(--faint);font-size:12px">${r.cid}</small></span><span class="bar"><i style="width:${r.c/mx*100}%"></i></span><span class="v">${n1(r.v)}</span><span class="s">${r.s==null?'—':pctTxt(r.s)}</span></li>`).join('')}</ol>
+        <div class="blk"><div class="vh"><div><h2>${t2('Internações por mês','Internações por mês')}</h2><p>Internações no SUS de moradores de ${pn}, pelo mês do atendimento. Os ${SU.prel} últimos meses ainda recebem contas e vão subir.</p></div></div><div id="ml" style="margin-top:12px"></div></div></div>
+        <aside class="what"><h3>O que conta</h3><div class="kv"><b>${int(tot)}</b><span>internações no SUS de moradores de ${pn} em ${Y}</span></div>${stamp('sih',String(Y),'mensal',{prel:true})}
+          <p>Cada internação paga pelo SUS gera uma autorização (AIH). Contamos pelo município onde a pessoa mora, não onde foi atendida.</p><p class="s">Internações em hospitais privados pagas por planos ou particulares não entram.</p><p class="s">O ano ${Y} soma as contas apresentadas de janeiro a dezembro.</p></aside></div>`;
+      line($('ml'),{n:nm,series:[{n:pn,main:true,vals:mv}],xl:i=>{const l=lab(i); return `${MESN[l.m-1]} ${String(l.a).slice(2)}`;},tipx:i=>{const l=lab(i); return `${MESN[l.m-1]} ${l.a}`;},ticks:MOB()?[0,Math.round(nm/2),nm-1]:[0,24,48,72,nm-1].filter(i=>i<nm),prel:SU.prel,bands:ia>=0&&ib>ia?[{a:ia,b:ib,label:t2('Pandemia de covid-19','Pandemia')}]:[],fy:v=>SW.num(v,0),yu:'internações',aria:'Internações no SUS por mês'}); }
+    else { $('sc').innerHTML=''; $('sb').innerHTML=`<div style="margin-top:24px">${sit('soon','Em breve','Onde os moradores de cada lugar são internados (no próprio município, em outro do estado ou em outro estado) depende de cruzar o lugar da casa com o do hospital em cada internação. O TabNet não faz esse cruzamento; vamos calcular com os arquivos completos do SIH/SUS.')}</div>`; }
+  };
+  render();
+};
+
+TAB.gasto=()=>mapTab({measures:['gasto'],cur:'gasto',facts:[],side:id=>{
+  if(L.key!=='BR') return `<div class="card"><div class="meta">Só a prefeitura</div><p class="line" style="color:var(--sub);font-size:14px;margin-top:6px">Por município, o número é o gasto da prefeitura de ${esc(L.units[id].n)}. O que o governo de ${esc(L.name)} gasta na cidade (hospitais estaduais, por exemplo) não é separado por município nas contas entregues ao Tesouro.</p>
+    <div class="facts"><div class="fact"><span>${esc(L.name)}: governo do estado e prefeituras, por habitante</span><b>${fmt(C.measures.gasto,V('__p','gasto'))}</b></div><div class="fact"><span>Só as prefeituras de ${esc(L.name)}, por habitante</span><b>${fmt(C.measures.gasto,V('__p','gastoMun'))}</b></div></div>
+    <div style="margin-top:6px">${stamp('siconfi',D().refs.siconfi,'anual')}</div></div>`;
+  const pe=V(id,'gastoPctEst'), pay=C.payers.map(([n,c],i)=>({k:'p'+i,n,s:n,c,p:pe==null?0:i===0?pe:100-pe}));
+  return `<div class="card"><div class="meta">Quem gasta, ${esc(L.units[id].n)}</div>${pe==null?`<div class="nodata"><i class="sw-h"></i>Sem dado</div>`:b100(pay,{dim:true,aria:'Quanto do gasto público em saúde é do governo do estado e quanto é das prefeituras'})}${keys(pay).replace('class="keys"','class="keys" style="grid-template-columns:minmax(0,1fr);gap:2px;margin-top:10px"')}
+    <div class="facts"><div class="fact"><span>Governo do estado, por habitante</span><b>${fmt(C.measures.gasto,V(id,'gastoEst'))}</b></div><div class="fact"><span>Prefeituras, por habitante</span><b>${fmt(C.measures.gasto,V(id,'gastoMun'))}</b></div></div>
+    <p class="srcnote" style="margin-top:6px">Os dois incluem o dinheiro que a União repassa pelo SUS.</p>
+    <div style="margin-top:6px">${stamp('siconfi',D().refs.siconfi,'anual')}</div>
+    <a class="lnk" style="margin-top:8px" href="${C.links.contas}">Saúde nas Contas públicas, função COFOG 07 ${OUT}</a></div>`; }});
 
 TAB.obitos=()=>{
   const views=[['causa','Por causa'],['idade',t2('Por idade e sexo','Idade e sexo')],['tempo',t2('Ao longo do tempo','No tempo')]];
@@ -433,15 +506,15 @@ TAB.ficha=()=>{
      {k:'ado',l:'Mães com até 19 anos',what:'Parte dos nascidos vivos de mães com até 19 anos.',ph:'0,0%',unit:'dos nascidos',src:'sinasc',ref:yr,f:'anual'},
      {k:'bp',l:'Baixo peso ao nascer',what:'Parte dos bebês que nasceram com menos de 2,5 kg.',ph:'0,0%',unit:'dos nascidos',src:'sinasc',ref:yr,f:'anual'},
      {l:'Esperança de vida ao nascer',what:'Já está no tema Demografia.',link:C.links.expvida}]},
-   {k:'prev',g:'Prevenção e hábitos',rows:[sn('Vacinação infantil','Cobertura das vacinas do calendário até 1 ano (SI-PNI).'),sn('Dengue','Casos prováveis por 100 mil habitantes (SINAN).'),sn('Tuberculose','Casos novos por 100 mil habitantes (SINAN).'),
+   {k:'prev',g:'Prevenção e hábitos',rows:[sn('Vacinação infantil','Cobertura das vacinas do calendário até 1 ano (SI-PNI).'),{k:'dengue',l:'Dengue',what:'Casos prováveis nas últimas 4 semanas publicadas, por 100 mil habitantes.',ph:'0,0',unit:'por 100 mil',src:'sinan',ref:C.measures.dengue.ref,f:'semanal',prel:true,fewRule:true},{k:'tb',l:'Tuberculose',what:'Casos confirmados no último ano, por 100 mil habitantes.',ph:'0,0',unit:'por 100 mil',src:'sinan',ref:String(D().doencas.tbAnos.slice(-1)[0]),f:'anual',prel:true,fewRule:true},
      {pns:'autoavaliacao-boa',l:'Saúde boa ou muito boa',what:'Pessoas de 18 anos ou mais que avaliam a própria saúde como boa ou muito boa.',src:'pns',ref:C.pns.year,f:'estimativa',sit:'state'},
      {pns:'fumam',l:'Fumam',what:'Pessoas de 18 anos ou mais que fumam cigarro ou outro produto do tabaco.',src:'pns',ref:C.pns.year,f:'estimativa',sit:'state'}]},
-   {k:'cuid',g:'Atendimento',rows:[R({m:'med'}),R({m:'enf'}),R({m:'leitos'}),R({m:'uti'}),sn('Internações no SUS','Internações de moradores, pagas pelo SUS, por mil habitantes (SIH/SUS).'),
+   {k:'cuid',g:'Atendimento',rows:[R({m:'med'}),R({m:'enf'}),R({m:'leitos'}),R({m:'uti'}),{k:'int',l:'Internações no SUS',what:'Internações de moradores, pagas pelo SUS, por mil habitantes.',ph:'0,0',unit:'por mil hab.',src:'sih',ref:String(D().sus.ano),f:'mensal'},
      sn('Internados no próprio município','Parte das internações de moradores feitas em hospital daqui (SIH/SUS).'),sn('Consultas e exames no SUS','Procedimentos ambulatoriais por habitante (SIA/SUS).'),
      sn('Tempo até o hospital mais perto','A conta ainda está sendo feita e conferida.')]},
-   {k:'rec',g:'Gasto e planos',rows:[sn('Gasto público em saúde por habitante','Quanto União, estado e município gastaram com saúde no lugar (SIOPS).'),R({m:'planos'})]}];
+   {k:'rec',g:'Gasto e planos',rows:[{k:'gastoMun',l:'Gasto da prefeitura com saúde por habitante',what:'Despesas da prefeitura na função Saúde, divididas pela população. No estado e no país, a soma das prefeituras. Inclui repasses do SUS.',ph:'R$ 0.000',unit:'por habitante',src:'siconfi',ref:D().refs.siconfi,f:'anual'},R({m:'planos'})]}];
   // Partes dos nascidos (pré-natal, cesáreas...) também seguem a regra dos poucos casos.
-  const row=r=>{ const m=r.m?{...M[r.m],l:M[r.m].long}:r, fl=r.m?L.flag(id,M[r.m]):(r.src==='sinasc'&&!r.nocmp&&L.flag(id,{avg3:true})==='few'?'few':''), lab=`<div class="l"><b>${m.l}</b>${r.m?'':`<p>${m.what}</p>`}${m.src?stamp(m.src,m.ref,m.f==='estimativa'?'anual':m.f,{prel:m.prel,est:m.f==='estimativa'}):''}</div>`;
+  const row=r=>{ const m=r.m?{...M[r.m],l:M[r.m].long}:r, fl=r.m?L.flag(id,M[r.m]):((r.src==='sinasc'||r.fewRule)&&!r.nocmp&&L.flag(id,{avg3:true})==='few'?'few':''), lab=`<div class="l"><b>${m.l}</b>${r.m?'':`<p>${m.what}</p>`}${m.src?stamp(m.src,m.ref,m.f==='estimativa'?'anual':m.f,{prel:m.prel,est:m.f==='estimativa'}):''}</div>`;
     const ml=t=>`<span class="ml" style="font-size:12px;color:var(--faint)">${t}</span>`;
     if(r.link) return `<div class="fr">${lab}<div class="m" style="grid-column:span 4;text-align:left"><a class="lnk" href="${r.link}">Ver em Demografia ${OUT}</a></div></div>`;
     if(r.sit==='soon') return `<div class="fr">${lab}<div class="m"><span class="nd"><i style="background:var(--track)"></i>em breve</span></div><div class="e">${ml(L.name)}<span class="nd">em breve</span></div><div class="p">${ml(C.country.name)}<span class="nd">em breve</span></div><span></span></div>`;
