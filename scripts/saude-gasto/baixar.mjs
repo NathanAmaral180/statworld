@@ -76,7 +76,8 @@ for (const e of estados) {
   // População das prefeituras que entregaram: o gasto delas por habitante vale para o estado inteiro (aproximação quando falta alguma).
   const popEnt = entregues.reduce((s, m) => s + (pMun.valores[String(m.id)] ?? 0), 0);
   const p = pUF.valores[e.sigla];
-  const munEst = popEnt ? (somaMun / popEnt) * p : null;
+  // Distrito Federal: não tem prefeitura (Brasília não entrega declaração própria); o governo do DF faz o papel dos dois.
+  const munEst = e.sigla === "DF" && !entregues.length ? 0 : popEnt ? (somaMun / popEnt) * p : null;
   const est = gEst[e.sigla];
   valores[e.sigla] = {
     governoEstado: r0(est), prefeituras: r0(somaMun), prefeiturasEntregaram: entregues.length, prefeiturasTotal: ms.length,

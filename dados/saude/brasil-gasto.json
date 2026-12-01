@@ -2,7 +2,7 @@
  "_explicacao": "Saúde: gasto público em saúde de estados e prefeituras, Brasil (BR) e estados. Gerado por scripts/saude-gasto/baixar.mjs. Não edite à mão.",
  "periodo": "2025",
  "frequencia": "anual",
- "baixadoEm": "2026-11-30",
+ "baixadoEm": "2026-12-01",
  "fontes": {
   "siconfi": {
    "nome": "Tesouro Nacional",
@@ -282,10 +282,10 @@
    "prefeituras": 0,
    "prefeiturasEntregaram": 0,
    "prefeiturasTotal": 1,
-   "porHabitante": null,
+   "porHabitante": 1944,
    "estadoPorHabitante": 1944,
-   "prefeiturasPorHabitante": null,
-   "pctEstado": null
+   "prefeiturasPorHabitante": 0,
+   "pctEstado": 100
   },
   "BR": {
    "governoEstado": 198838284796,

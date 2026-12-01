@@ -92,15 +92,14 @@
       "nome": "Saúde (3º tema)",
       "detalhe": "12 abas do design (rodada 7), Brasil por estado e SP por município",
       "peso": 15,
-      "pct": 50,
-      "situacao": "Fase 1 no ar e fiel ao design: Visão geral, Causas de morte, Mortalidade infantil e materna, Nascimentos, Como as pessoas estão, Rede de saúde e Planos, no Brasil e em SP, com a ficha de cada município",
+      "pct": 75,
+      "situacao": "Fases 1 e 2 no ar e fiéis ao design: Visão geral (com gasto público), Causas de morte, Mortalidade infantil e materna, Nascimentos, Doenças acompanhadas (dengue e chikungunya semana a semana, tuberculose), Como as pessoas estão, Rede de saúde, Internações (SIH/SUS mês a mês), Gasto público (Tesouro) e Planos, no Brasil e em SP, com a ficha de cada município",
       "falta": [
-        "Vacinação (SI-PNI)",
-        "Doenças semana a semana (dengue)",
-        "Internações e procedimentos (SIH/SIA)",
-        "Gasto público (SIOPS)",
+        "Vacinação (o Ministério não publica arquivo com 2023 em diante)",
+        "Onde os moradores são internados (cruzar casa × hospital)",
         "Tempo até o hospital",
         "Causas de morte por idade e sexo",
+        "Aids e sífilis congênita",
         "Série dos planos 2000–2026",
         "Outros estados por município"
       ]
@@ -143,6 +142,17 @@
     }
   ],
   "historico": [
+    {
+      "data": "2026-11-30",
+      "titulo": "Saúde fase 2 no ar e amostra de página cinematográfica",
+      "de": 67.5,
+      "para": 70.3,
+      "itens": [
+        "Saúde: Doenças acompanhadas (dengue e chikungunya semana a semana, tuberculose), Internações no SUS mês a mês desde 2019 e Gasto público de estados e prefeituras (Tesouro), no Brasil e em SP",
+        "Pedido de Educação escrito e design recebido (rodada 13), guardado para converter",
+        "Amostra: a soja do Brasil numa página que anda com a rolagem (/amostras/agro-rolagem), com números reais do IBGE"
+      ]
+    },
     {
       "data": "2026-11-28",
       "titulo": "Cadeias: ideia, pedido ao design e todos os produtos da indústria",
