@@ -1,7 +1,7 @@
 {
   "_explicacao": "Os 10 principais produtos exportados (classificação CUCI/SITC, posição) e os 10 principais países compradores, no último ano completo. Gerado por scripts/comercio/baixar.mjs. Não edite à mão.",
   "pais": "BR",
-  "baixadoEm": "2026-11-23",
+  "baixadoEm": "2026-12-04",
   "periodo": "2025",
   "total": 348278462500,
   "frequencia": "anual",
@@ -10,7 +10,7 @@
       "nome": "Secex/MDIC",
       "publicacao": "Comex Stat, exportações de 2025",
       "url": "https://comexstat.mdic.gov.br",
-      "dataAtualizacao": "2026-11-06"
+      "dataAtualizacao": "2026-12-04"
     }
   ],
   "produtos": [

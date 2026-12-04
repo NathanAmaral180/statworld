@@ -1,20 +1,20 @@
 {
   "_explicacao": "Balança comercial do ano em curso (janeiro até o último mês com dado) e o mesmo período do ano anterior, em US$ FOB. Gerado por scripts/comercio/baixar.mjs. Não edite à mão.",
   "pais": "BR",
-  "baixadoEm": "2026-11-23",
-  "periodo": "2026, janeiro a outubro",
+  "baixadoEm": "2026-12-04",
+  "periodo": "2026, janeiro a novembro",
   "frequencia": "mensal",
   "fontes": [
     {
       "nome": "Secex/MDIC",
-      "publicacao": "Comex Stat, balança comercial, 2026, janeiro a outubro",
+      "publicacao": "Comex Stat, balança comercial, 2026, janeiro a novembro",
       "url": "https://comexstat.mdic.gov.br",
-      "dataAtualizacao": "2026-11-06"
+      "dataAtualizacao": "2026-12-04"
     }
   ],
-  "exportacoes": 321884033807,
-  "importacoes": 250844064584,
-  "saldo": 71039969223,
-  "saldoAnoAnterior": 52984606211,
+  "exportacoes": 356746596269,
+  "importacoes": 278274157014,
+  "saldo": 78472439255,
+  "saldoAnoAnterior": 58745162475,
   "anoAnterior": 2025
 }

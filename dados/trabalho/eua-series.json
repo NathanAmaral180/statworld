@@ -1,7 +1,7 @@
 {
   "_explicacao": "EUA: desemprego e salário médio por hora, mês a mês (BLS). Gerado por scripts/eua-trabalho/baixar.mjs. Não edite à mão.",
   "pais": "US",
-  "baixadoEm": "2026-11-23",
+  "baixadoEm": "2026-12-04",
   "series": {
     "desemprego": {
       "nome": "Taxa de desemprego, %",
@@ -12,7 +12,7 @@
           "nome": "BLS (EUA)",
           "publicacao": "Current Population Survey, taxa de desemprego com ajuste sazonal (série LNS14000000)",
           "url": "https://www.bls.gov/cps/",
-          "dataConsulta": "2026-11-23"
+          "dataConsulta": "2026-12-04"
         }
       ],
       "pontos": [
@@ -905,6 +905,11 @@
           "periodo": "202610",
           "nome": "out 2026",
           "valor": 4.1
+        },
+        {
+          "periodo": "202611",
+          "nome": "nov 2026",
+          "valor": 4
         }
       ]
     },
@@ -918,7 +923,7 @@
           "nome": "BLS (EUA)",
           "publicacao": "Current Employment Statistics, salário médio por hora no setor privado (série CES0500000003)",
           "url": "https://www.bls.gov/ces/",
-          "dataConsulta": "2026-11-23"
+          "dataConsulta": "2026-12-04"
         }
       ],
       "pontos": [
@@ -1805,12 +1810,17 @@
         {
           "periodo": "202609",
           "nome": "set 2026",
-          "valor": 37.86
+          "valor": 37.88
         },
         {
           "periodo": "202610",
           "nome": "out 2026",
-          "valor": 38
+          "valor": 38.02
+        },
+        {
+          "periodo": "202611",
+          "nome": "nov 2026",
+          "valor": 38.1
         }
       ]
     }

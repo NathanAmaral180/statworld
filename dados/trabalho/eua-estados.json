@@ -3,7 +3,7 @@
   "pais": "US",
   "nivel": "estado",
   "periodo": "outubro de 2026",
-  "baixadoEm": "2026-11-23",
+  "baixadoEm": "2026-12-04",
   "indicadores": {
     "desemprego": {
       "nome": "Taxa de desemprego",
@@ -15,7 +15,7 @@
           "nome": "BLS (EUA)",
           "publicacao": "Local Area Unemployment Statistics, outubro de 2026, com ajuste sazonal",
           "url": "https://www.bls.gov/lau/",
-          "dataConsulta": "2026-11-23"
+          "dataConsulta": "2026-12-04"
         }
       ],
       "calculo": "Valor publicado pelo BLS: parte das pessoas na força de trabalho que procuraram emprego e não encontraram, com ajuste sazonal. O mês mais recente é preliminar e pode ser revisado.",
@@ -153,11 +153,11 @@
           "nome": "BLS (EUA)",
           "publicacao": "Current Employment Statistics (estados), outubro de 2026",
           "url": "https://www.bls.gov/sae/",
-          "dataConsulta": "2026-11-23"
+          "dataConsulta": "2026-12-04"
         }
       ],
       "calculo": "Cálculo do StatWorld com números do BLS: empregos na folha de pagamento (total, sem a agropecuária) no mês menos no mês anterior. O mês mais recente é preliminar.",
-      "valorPais": 165000,
+      "valorPais": 144000,
       "valores": {
         "DE": 1700,
         "DC": 700,

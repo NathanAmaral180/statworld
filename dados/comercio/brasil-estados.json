@@ -3,7 +3,7 @@
   "pais": "BR",
   "nivel": "estado",
   "periodo": "2025",
-  "baixadoEm": "2026-11-23",
+  "baixadoEm": "2026-12-04",
   "indicadores": {
     "exportacoes": {
       "nome": "Exportações em 2025",
@@ -15,7 +15,7 @@
           "nome": "Secex/MDIC",
           "publicacao": "Comex Stat, exportações de 2025",
           "url": "https://comexstat.mdic.gov.br",
-          "dataAtualizacao": "2026-11-06"
+          "dataAtualizacao": "2026-12-04"
         }
       ],
       "calculo": "Valor publicado pela Secex: o que empresas de cada estado venderam ao exterior (US$, FOB). O total do país (US$ 348.3 bi) inclui US$ 2.3 bi sem estado declarado.",
@@ -60,7 +60,7 @@
           "nome": "Secex/MDIC",
           "publicacao": "Comex Stat, exportações de 2025",
           "url": "https://comexstat.mdic.gov.br",
-          "dataAtualizacao": "2026-11-06"
+          "dataAtualizacao": "2026-12-04"
         }
       ],
       "calculo": "Cálculo do StatWorld: exportações do estado ÷ exportações do país × 100.",
