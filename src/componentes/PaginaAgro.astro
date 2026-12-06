@@ -5,6 +5,8 @@ import Base from '../layouts/Base.astro';
 import Abas from './Abas.astro';
 import MapaRanking from './mapa-ranking/MapaRanking.astro';
 import EspacoAnuncio from './EspacoAnuncio.astro';
+import AberturaAba from './formas/AberturaAba.astro';
+import { aberturaDaAba } from '../lib/abertura-abas';
 import { construirVisaoLider, construirVisaoProduto, temCor, iconeDoProduto } from './mapa-ranking/construir-producao';
 import { preencher } from './mapa-ranking/visao';
 import site from '../config/site.json';
@@ -65,6 +67,8 @@ const titulo = preencher(tema.titulo, vars);
 const trilha = tema.trilha.map((t) => preencher(t, vars));
 // Abas de Economia (com grupos) vêm do cadastro; as que o país ainda não tem aparecem "em breve".
 const abas = abasDe('economia', pais);
+// Abertura no molde novo (frase-resposta + número grande + cartão do país), quando o tema tem "abertura".
+const abertura = aberturaDaAba(pais, tema);
 ---
 <Base titulo={`${trilha.at(-1)} · ${titulo}`} descricao={tema.descricao ? preencher(tema.descricao, { dePais: pais.dePais, pais: pais.nome }) : undefined} temaAtual="economia" naoIndexar={teste}>
   <section class="conteudo pagina">
@@ -72,6 +76,7 @@ const abas = abasDe('economia', pais);
     <p class="trilha">{trilha.join(' / ')}</p>
     <h1>{titulo}</h1>
     <Abas itens={abas} atual={temaId} rotulo="Economia" emBreve={site.textos.emBreve} />
+    {abertura && <AberturaAba a={abertura} />}
     <MapaRanking geo={geo} mapa={mapa} ctx={ctx} opcoes={opcoes} opcaoInicial="lider" visoes={visoes} anos={anos} mapaOpcional={tema.mapa === 'opcao'} />
     <EspacoAnuncio posicao="abaixo-ranking" />
   </section>

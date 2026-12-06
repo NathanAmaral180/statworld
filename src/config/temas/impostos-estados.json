@@ -1,5 +1,38 @@
 {
   "_explicacao": "Aba Impostos (molde PaginaEconomia). A medida 'impostos sobre produtos' mora aqui (saiu da Visão geral por decisão do dono, para não repetir). Os números vêm do mesmo arquivo da Visão geral (dados/economia/brasil-estados.json). Sem faixa \"… hoje\" (o dono tirou). O molde ainda aceita 'faixaHoje' e medidas escritas pelo id da Visão geral.",
+  "_abertura": "Abertura no molde novo (rodada 14): frase-resposta, número grande e cartão do país. As contas ficam em src/lib/abertura-abas.ts (tipo); aqui só os textos. {chaves} são preenchidas com os dados.",
+  "abertura": {
+    "tipo": "impostos",
+    "medida": "impostos-produtos",
+    "textos": {
+      "oficial": "Oficial",
+      "fonte": "Fonte: {fonte}, {publicacao}{quando}.",
+      "kick": "Impostos sobre produtos em {periodo}",
+      "frase": "{Maior} é o estado onde os impostos sobre produtos pesam mais na economia: {vMaior} do PIB, contra {vPais} {dePais}.",
+      "lado": "{maior}. O menor peso é o {doMenor}, {vMenor}. Em {ano0}, {oPais} tinha {vPais0}.",
+      "ladoSemAno": "{maior}. O menor peso é o {doMenor}, {vMenor}.",
+      "pergunta": "Em que estados os impostos pesam mais no PIB?",
+      "desc": "Impostos sobre produtos não são a arrecadação: são a parte do PIB que vem dos impostos cobrados sobre bens e serviços. Passe o mouse ou toque num estado para ver a ficha dele."
+    },
+    "cartao": {
+      "selo": "Oficial",
+      "sobre": "País · {n} estados",
+      "rotulo": "Impostos sobre produtos, {periodo}",
+      "sufixo": " do PIB",
+      "titCoracao": "De cada {moeda} 100 do PIB {dePais}",
+      "grupos": [
+        "Impostos sobre produtos",
+        "Valor adicionado"
+      ],
+      "aria": "De cada {moeda} 100 do PIB, {moeda} {a} são impostos sobre produtos.",
+      "fatos": [
+        "Peso mais alto",
+        "Peso mais baixo",
+        "{OPais} em {ano0}"
+      ],
+      "fonte": "{fonte}, {publicacao}"
+    }
+  },
   "aba": "impostos",
   "titulo": "A economia {dePais}",
   "trilha": [

@@ -10,6 +10,8 @@
     { "id": "economia-industria", "caminho": "/economia/industria", "nome": "Economia · Indústria" },
     { "id": "economia-trabalho", "caminho": "/economia/trabalho", "nome": "Economia · Trabalho e renda" },
     { "id": "economia-precos", "caminho": "/economia/precos", "nome": "Economia · Preços" },
+    { "id": "economia-impostos", "caminho": "/economia/impostos", "nome": "Economia · Impostos" },
+    { "id": "economia-servicos", "caminho": "/economia/servicos", "nome": "Economia · Serviços" },
     { "id": "economia-comercio", "caminho": "/economia/comercio-exterior", "nome": "Economia · Comércio exterior" },
     { "id": "economia-dinheiro", "caminho": "/economia/dinheiro-e-juros", "nome": "Economia · Dinheiro e juros (só séries)" },
     { "id": "economia-contas", "caminho": "/economia/contas-publicas", "nome": "Economia · Contas públicas (cada R$ 100)" },

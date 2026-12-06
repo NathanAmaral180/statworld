@@ -1,0 +1,33 @@
+---
+// Coração "de cada 100" do cartão (rodada 14, FormaCada100): 100 quadradinhos repartidos entre 2 ou 3 grupos,
+// com o valor de cada grupo embaixo. O primeiro grupo é o assunto da aba (aceso, em azul forte).
+// Serve para "de cada 100 pessoas que querem trabalhar", "de cada R$ 100 do PIB", "de cada R$ 100 da indústria"...
+import './formas.css';
+
+interface Grupo { r: string; parte: number | null; rotParte: string; rot?: string }
+interface Props { grupos: Grupo[]; aria: string }
+const { grupos, aria } = Astro.props;
+const TONS = ['var(--rampa-5)', 'var(--rampa-3)', 'var(--bar)'];
+const tom = (k: number) => (k === grupos.length - 1 && grupos.length > 1 ? 'var(--track)' : TONS[k]);
+
+// Arredonda as partes pelo maior resto, para somarem exatamente 100.
+const partes = grupos.map((g) => g.parte ?? 0);
+const soma = partes.reduce((a, b) => a + b, 0) || 1;
+const brutos = partes.map((p) => (p / soma) * 100);
+const inteiros = brutos.map(Math.floor);
+let falta = 100 - inteiros.reduce((a, b) => a + b, 0);
+brutos.map((b, k) => [b - Math.floor(b), k]).sort((a, b) => b[0] - a[0]).forEach(([, k]) => { if (falta-- > 0) inteiros[k]++; });
+const cem: string[] = grupos.some((g) => g.parte == null) ? Array(100).fill('') : inteiros.flatMap((q, k) => Array(q).fill(tom(k)));
+---
+<div class="fm-cem" role="img" aria-label={aria}>
+  {cem.map((c) => <span style={c ? `--cor:${c}` : undefined} class={c ? undefined : 'fm-hachura'}></span>)}
+</div>
+<div class="fm-setores" style={`grid-template-columns: repeat(${grupos.length}, minmax(0, 1fr))`}>
+  {grupos.map((g, k) => (
+    <div><span><i style={`--cor:${tom(k)}`} class={k === grupos.length - 1 && grupos.length > 1 ? 'fm-borda' : undefined}></i>{g.r}</span><b>{g.rotParte}</b>{g.rot && <small>{g.rot}</small>}</div>
+  ))}
+</div>
+
+<style>
+  .fm-borda { box-shadow: inset 0 0 0 1px var(--line2); }
+</style>

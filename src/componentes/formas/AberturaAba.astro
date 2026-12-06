@@ -1,0 +1,36 @@
+---
+// Abertura de uma aba no molde novo (rodada 14): à esquerda a resposta em uma frase, o número grande e a fonte;
+// à direita o cartão do país, com o "de cada 100" do assunto e três fatos. Embaixo, a pergunta que as barras respondem.
+// Os textos e números chegam prontos de src/lib/abertura-abas.ts (configuração "abertura" de cada aba).
+import FormaCartao from './FormaCartao.astro';
+import CoracaoCem from './CoracaoCem.astro';
+import './formas.css';
+
+interface Props { a: any }
+const { a } = Astro.props;
+const c = a.cartao;
+---
+<section class="fm ab" aria-label={a.kick}>
+  <div class="fm-cols">
+    <div>
+      <div class="fm-kick">{a.kick}</div>
+      <p class="fm-frase">{a.frase}</p>
+      <div class="fm-grande"><b>{a.grande}</b><span>{a.lado}</span></div>
+      <div class="fm-carimbo">{a.selos.map((s: string) => <span class="fm-selo">{s}</span>)}<span>{a.fonte}</span></div>
+    </div>
+    <FormaCartao selo={c.selo} sobre={c.sobre} lugar={c.lugar} numero={c.numero} unidade={c.unidade} rotulo={c.rotulo}
+      titCoracao={c.titCoracao} fatos={c.fatos} fonte={c.fonte} textos={{ fechar: '' }}>
+      <CoracaoCem grupos={c.grupos} aria={c.aria} />
+    </FormaCartao>
+  </div>
+  {a.pergunta && <h2 class="ab-pergunta">{a.pergunta}</h2>}
+  {a.desc && <p class="ab-desc">{a.desc}</p>}
+</section>
+
+<style>
+  .ab { margin: 36px 0 28px; }
+  .ab-pergunta { margin: 56px 0 0; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -.015em; }
+  .ab-desc { margin: 8px 0 0; font-size: 16px; color: var(--sub); max-width: 70ch; }
+  @media (max-width: 900px) { .ab-pergunta { margin-top: 40px; font-size: 23px; } }
+  @media (max-width: 640px) { .ab { margin-top: 24px; } }
+</style>

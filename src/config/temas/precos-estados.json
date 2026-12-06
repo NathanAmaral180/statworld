@@ -1,5 +1,39 @@
 {
   "_explicacao": "Aba Preços e poder de compra (molde PaginaEconomia). Dados: dados/precos/ (scripts/precos/). Três vistas: inflação em 12 meses com a meta (painel largo, sem dado por estado), cesta básica por capital (mapa e ranking) e salário mínimo em cestas (painel largo, colunas por ano). Cortes da cesta: faixas de R$ 50 que repartem bem as 27 capitais.",
+  "_abertura": "Abertura no molde novo (rodada 14): frase-resposta, número grande e cartão do país. As contas ficam em src/lib/abertura-abas.ts (tipo); aqui só os textos. {chaves} são preenchidas com os dados.",
+  "abertura": {
+    "tipo": "inflacao",
+    "textos": {
+      "oficial": "Oficial",
+      "fonte": "Fonte: {fonte}, {publicacao}{quando}.",
+      "kick": "Inflação em 12 meses, até {periodo}",
+      "frase": {
+        "acima": "A inflação {dePais} está acima do teto da meta: {v} nos 12 meses até {periodo}, para um teto de {max}.",
+        "dentro": "A inflação {dePais} está dentro do intervalo da meta: {v} nos 12 meses até {periodo}, com meta de {meta}.",
+        "abaixo": "A inflação {dePais} está abaixo do piso da meta: {v} nos 12 meses até {periodo}, para um piso de {min}."
+      },
+      "lado": "{pais}. Meta de {meta}, com tolerância de {min} a {max}.",
+      "pergunta": "Inflação, cesta básica e o que o salário mínimo compra",
+      "desc": "Escolha a vista nos botões. Na cesta básica, passe o mouse ou toque numa capital para ver a ficha dela."
+    },
+    "cartao": {
+      "selo": "Oficial",
+      "sobre": "Salário mínimo e cesta básica",
+      "rotulo": "Salário mínimo em vigor",
+      "titCoracao": "De cada {moeda} 100 do salário mínimo, em {cara} (a cesta mais cara)",
+      "grupos": [
+        "Vão na cesta",
+        "Sobram"
+      ],
+      "aria": "Em {cara}, a cesta básica leva {moeda} {a} de cada {moeda} 100 do salário mínimo.",
+      "fatos": [
+        "Cesta mais cara",
+        "Cesta mais barata",
+        "Cestas que o salário mínimo compra, {ano}"
+      ],
+      "fonte": "{fonte}, {publicacao}"
+    }
+  },
   "aba": "precos",
   "titulo": "A economia {dePais}",
   "trilha": [

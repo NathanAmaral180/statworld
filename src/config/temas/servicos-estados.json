@@ -1,5 +1,40 @@
 {
   "_explicacao": "Mapa de Serviços por estado (mesmo molde do Agro e da Indústria). Ícones e cores das atividades vêm do Claude Design (src/config/icones/servicos.json e src/estilos/cores-servicos.css). 'textosMolde' troca as palavras do molde (produto -> atividade). 'cortesParticipacao' = faixas de participação no total do país (%), 5 limites = 6 cores. Notas sobre a fonte ficam no arquivo do país (servicos.notas).",
+  "_abertura": "Abertura no molde novo (rodada 14): frase-resposta, número grande e cartão do país. As contas ficam em src/lib/abertura-abas.ts (tipo); aqui só os textos. {chaves} são preenchidas com os dados.",
+  "abertura": {
+    "tipo": "setores",
+    "dados": "servicos",
+    "frequencia": "anual",
+    "textos": {
+      "oficial": "Oficial",
+      "fonte": "Fonte: {fonte}, {publicacao}{quando}.",
+      "kick": "Serviços em {periodo}",
+      "frase": "{Setor} é a maior atividade dos serviços {dePais}: {aoMenos}{parte} do valor, e lidera em {k} dos {n} estados.",
+      "aoMenos": "pelo menos ",
+      "lado": "{Setor}: {valorSetor}, de um total de {total}.",
+      "pergunta": "Qual atividade lidera em cada estado?",
+      "desc": "Escolha \"Setor líder\" ou uma atividade. Passe o mouse ou toque num estado para ver a ficha dele."
+    },
+    "cartao": {
+      "selo": "Oficial",
+      "sobre": "País · {n} estados",
+      "rotulo": "Tamanho dos serviços, {periodo}",
+      "titCoracao": "De cada {moeda} 100 dos serviços {dePais}",
+      "outros": "Outras atividades",
+      "aria": "De cada {moeda} 100 dos serviços, {moeda} {a} vêm de {s1} e {moeda} {b} de {s2}.",
+      "fatos": [
+        "Estado com mais serviços",
+        "Estados em que é a maior",
+        "Atividades medidas"
+      ],
+      "deN": "{k} de {n}",
+      "fonte": "{fonte}, {publicacao}"
+    },
+    "ignorar": [
+      "outros-servicos"
+    ],
+    "_ignorar": "Atividades que juntam muitas coisas (\"Outros serviços\") não entram na frase nem viram grupo próprio no cartão: ficam em \"Outras atividades\"."
+  },
   "mapa": "opcao",
   "_mapa": "\"principal\": a aba abre no mapa (o lugar é a história). \"opcao\": abre nas barras em ordem e o mapa fica num botão.",
   "titulo": "A economia {dePais}",

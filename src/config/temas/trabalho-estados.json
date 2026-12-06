@@ -1,5 +1,37 @@
 {
   "_explicacao": "Aba Trabalho e renda (molde PaginaEconomia). Dados: dados/trabalho/ (scripts/trabalho-estados/). 'dados' = pasta de dados/ e chave em arquivos.<pasta> do país. 'extras' = outros números do mesmo arquivo mostrados na ficha. 'paineis' = vistas com gráficos no tempo no lugar do mapa (ficha e ranking continuam; com 'largo', o painel ocupa tudo). Cortes do guia de design (rodada 4).",
+  "_abertura": "Abertura no molde novo (rodada 14): frase-resposta, número grande e cartão do país. As contas ficam em src/lib/abertura-abas.ts (tipo); aqui só os textos. {chaves} são preenchidas com os dados.",
+  "abertura": {
+    "tipo": "desemprego",
+    "textos": {
+      "oficial": "Oficial",
+      "fonte": "Fonte: {fonte}, {publicacao}{quando}.",
+      "kick": "Desemprego, {periodo}",
+      "frase": "O desemprego {dePais} está em {vPais}, mas muda muito de um estado para outro: vai de {vMenor} em {menor} a {vMaior} em {maior}.",
+      "lado": "{pais}. {acima} dos {n} estados estão acima da média.",
+      "pergunta": "Onde o desemprego é maior?",
+      "desc": "Passe o mouse ou toque num estado para ver a ficha dele; clique para fixar."
+    },
+    "cartao": {
+      "selo": "Oficial",
+      "sobre": "País · {n} estados",
+      "rotulo": "Desemprego, {periodo}",
+      "titCoracao": "De cada 100 pessoas que querem trabalhar",
+      "grupos": [
+        "Sem emprego",
+        "Com emprego"
+      ],
+      "aria": "De cada 100 pessoas que querem trabalhar, {a} estão sem emprego.",
+      "fatos": [
+        "",
+        "",
+        "Estados acima da média"
+      ],
+      "deN": "{k} de {n}",
+      "fonte": "{fonte}, {publicacao}",
+      "_fatos": "Os dois primeiros fatos (renda e empregos com carteira) vêm dos \"extras\" da medida desemprego; aqui só o terceiro."
+    }
+  },
   "aba": "trabalho-renda",
   "titulo": "A economia {dePais}",
   "trilha": [

@@ -13,6 +13,8 @@ import PainelSeries from './PainelSeries.astro';
 import CadaCem from './CadaCem.astro';
 import Vistas from './Vistas.astro';
 import EspacoAnuncio from './EspacoAnuncio.astro';
+import AberturaAba from './formas/AberturaAba.astro';
+import { aberturaDaAba } from '../lib/abertura-abas';
 import { construirVisaoIndicador, type Medida } from './mapa-ranking/construir-indicador';
 import { preencher, dataCurta, formatar, quandoCurto } from './mapa-ranking/visao';
 import site from '../config/site.json';
@@ -148,7 +150,9 @@ const hoje = arqHoje ? carregarDados<any>(tema.faixaHoje.grupo, arqHoje) : null;
 const vars = { pais: pais.nome, dePais: pais.dePais };
 const titulo = preencher(tema.titulo, vars);
 const trilha = tema.trilha.map((t: string) => preencher(t, vars));
-const cabMapa = tema.cabecalhoMapa;
+// Abertura no molde novo (frase-resposta + número grande + cartão do país), quando a aba tem "abertura".
+const abertura = aberturaDaAba(pais, tema);
+const cabMapa = abertura ? null : tema.cabecalhoMapa;
 const indPrincipal = cabMapa ? economia.indicadores[medidas[0]?.id] : null;
 const fontePrincipal = indPrincipal?.fontes?.[0];
 // Abas de Economia (com grupos) vêm do cadastro; as que o país ainda não tem aparecem "em breve".
@@ -161,6 +165,7 @@ const tituloPagina = aba === 'visao-geral' ? titulo : `${abas.find((a: any) => a
     <p class="trilha">{trilha.join(' / ')}</p>
     <h1>{titulo}</h1>
     <Abas itens={abas} atual={aba} rotulo="Economia" emBreve={site.textos.emBreve} />
+    {abertura && <AberturaAba a={abertura} />}
     {cabMapa && (
       <div class="cab-mapa">
         <div><h2>{cabMapa.titulo}</h2><p><span data-periodo-do-ano>{indPrincipal?.periodo}</span>. {cabMapa.descricao}</p></div>
