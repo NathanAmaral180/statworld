@@ -1,5 +1,5 @@
 {
-  "_explicacao": "Páginas do site que viram print para o Design System StatWorld (Claude Design). id = nome do arquivo; caminho = endereço no site; nome = como aparece no README do Design System. Para incluir uma página nova, acrescente uma linha. Regra do dono (6 dez 2026): de estados, só São Paulo (é a base para todos); de países, só o Brasil, a não ser que outro país tenha um tema ou dado que o Brasil não tem (aí entra só essa página).",
+  "_explicacao": "Páginas do site que viram print para o Design System StatWorld (Claude Design). id = nome do arquivo; caminho = endereço no site; nome = como aparece no README do Design System. Para incluir uma página nova, acrescente uma linha. Regra do dono (6 dez 2026): de estados, só São Paulo (é a base para todos); de países, só o Brasil, a não ser que outro país tenha um tema ou dado que o Brasil não tem (aí entra só essa página). Cidades: Campinas é a cidade modelo (todas as cidades usam as mesmas telas) e Borá, a menor de SP, mostra como ficam \"poucos casos\" e \"sem dado\".",
   "site": "https://statworld.nathanjulho180.workers.dev",
   "paginas": [
     { "id": "inicio", "caminho": "/", "nome": "Página inicial" },
@@ -19,6 +19,12 @@
     { "id": "saude-causas", "caminho": "/saude/causas-de-morte", "nome": "Saúde · Causas de morte" },
     { "id": "saude-doencas", "caminho": "/saude/doencas-acompanhadas", "nome": "Saúde · Doenças acompanhadas (semana a semana)" },
     { "id": "sp-saude", "caminho": "/sp/saude", "nome": "São Paulo por município · Saúde" },
+    { "id": "cidade-economia", "caminho": "/sp/economia#cidade=3509502", "nome": "Cidade modelo (Campinas) · Economia: a cidade escolhida no mapa de SP" },
+    { "id": "cidade-demografia", "caminho": "/sp/demografia/municipio/?m=3509502", "nome": "Cidade modelo (Campinas) · Ficha da Demografia" },
+    { "id": "cidade-saude", "caminho": "/sp/saude/municipio/?m=3509502", "nome": "Cidade modelo (Campinas) · Ficha da Saúde" },
+    { "id": "cidade-educacao", "caminho": "/sp/educacao/municipio/?m=3509502", "nome": "Cidade modelo (Campinas) · Ficha da Educação" },
+    { "id": "cidade-pequena-saude", "caminho": "/sp/saude/municipio/?m=3507209", "nome": "Cidade pequena (Borá, a menor de SP) · Ficha da Saúde: como ficam \"poucos casos\" e \"sem dado\"" },
+    { "id": "cidade-pequena-educacao", "caminho": "/sp/educacao/municipio/?m=3507209", "nome": "Cidade pequena (Borá) · Ficha da Educação: como ficam \"poucos alunos\" e \"sem dado\"" },
     { "id": "educacao", "caminho": "/educacao", "nome": "Educação · Visão geral (as 100 crianças)" },
     { "id": "educacao-ideb", "caminho": "/educacao/ideb", "nome": "Educação · IDEB e metas" },
     { "id": "educacao-escolas", "caminho": "/educacao/as-escolas", "nome": "Educação · As escolas (planta da escola)" },
