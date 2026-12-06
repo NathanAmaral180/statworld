@@ -73,7 +73,20 @@ const resp3 = topI.k === topG.k
   ? `Maior IDEB dos anos iniciais e maior gasto por aluno: ${nome(topI.k)} (${n1(topI.i)}; R$ ${n0(topI.g)}). ${conclusao}`
   : `Maior IDEB dos anos iniciais: ${nome(topI.k)} (${n1(topI.i)}), só o ${rankG}º em gasto por aluno (R$ ${n0(topI.g)}). Quem mais gasta, ${nome(topG.k)} (R$ ${n0(topG.g)}), tem IDEB ${n1(topG.i)}. ${conclusao}`;
 
+// ---------- 4. Ano a ano: peso de cada estado no PIB do Brasil ----------
+const anosP = ecoAnos.anos as string[];
+const pesoAno = (a: string) => ecoAnos.porAno[a]['peso-pib'].valores as Record<string, number | null>;
+const p0 = pesoAno(anosP[0]), p1 = pesoAno(anosP[anosP.length - 1]);
+const ordem = (v: Record<string, number | null>) => UFS.filter((k) => v[k] != null).sort((a, b) => (v[b] as number) - (v[a] as number));
+const o0 = ordem(p0), o1 = ordem(p1);
+const difs = UFS.filter((k) => p0[k] != null && p1[k] != null).map((k) => ({ k, d: (p1[k] as number) - (p0[k] as number), sobe: o0.indexOf(k) - o1.indexOf(k) }));
+const ganhou = [...difs].sort((a, b) => b.d - a.d)[0], perdeu = [...difs].sort((a, b) => a.d - b.d)[0], subiu = [...difs].sort((a, b) => b.sobe - a.sobe)[0];
+const resp4 = `De ${anosP[0]} a ${anosP[anosP.length - 1]}, quem mais ganhou espaço na economia foi ${nome(ganhou.k)} (${n1(p0[ganhou.k] as number)}% → ${n1(p1[ganhou.k] as number)}% do PIB). ${nome(perdeu.k)} ${o0[0] === perdeu.k && o1[0] === perdeu.k ? 'continua em 1º, mas perdeu' : 'foi quem mais perdeu:'} ${n1(-perdeu.d)} pontos. ${nome(subiu.k)} foi quem mais subiu no ranking: do ${o0.indexOf(subiu.k) + 1}º para o ${o1.indexOf(subiu.k) + 1}º lugar.`;
+const fp = ecoAnos.porAno[anosP[anosP.length - 1]]['peso-pib'].fontes[0];
+const fonte4 = `${fp.nome}, ${fp.publicacao} (divulgado em ${dataBr(fp.dataDivulgacao)}). ${ecoAnos.porAno[anosP[anosP.length - 1]]['peso-pib'].calculo}`;
+
 const dados = {
+  anos: { lista: anosP, v: Object.fromEntries(anosP.map((a) => [a, pesoAno(a)])) },
   geo: { w: geo.w, h: geo.h, states: Object.fromEntries(UFS.map((k) => [k, { d: geo.states[k].d, c: geo.states[k].c, a: geo.states[k].a }])) },
   nomes: Object.fromEntries(UFS.map((k) => [k, UNITS[k][0]])), total: UFS.length,
   cresc: { ano: anoCresc, br: crescBR, cortes: cortesCresc, v: Object.fromEntries(UFS.map((k) => [k, cresc.valores[k]])) },
@@ -140,6 +153,32 @@ const casos = [
         <p class="mf-fonte">Fonte: {c.fonte}</p>
       </section>
     ))}
+
+    <section class="mf-caso" id="c4">
+      <p class="mf-tema"><b>4</b> Ano a ano · Peso de cada estado no PIB do Brasil, {anosP[0]}–{anosP[anosP.length - 1]}</p>
+      <h2>Quem ganhou e quem perdeu espaço na economia?</h2>
+      <p class="mf-resp">{resp4}</p>
+      <figure class="mf-fig mf-prop mf-corrida">
+        <figcaption><span class="mf-tag mf-tag-nova">Proposta</span> Ranking que anda ano a ano · aperte ▶</figcaption>
+        <div class="mf-ctrl">
+          <button type="button" class="mf-play" aria-label="Ver a evolução">▶</button>
+          <input type="range" class="mf-ano-r" min="0" max={anosP.length - 1} value={anosP.length - 1} aria-label="Ano" />
+          <span class="mf-ano" aria-live="polite">{anosP[anosP.length - 1]}</span>
+        </div>
+        <div class="mf-barras" role="img" aria-label="Ranking dos estados pelo peso no PIB"></div>
+        <p class="mf-nota">O tracinho em cada barra marca onde o estado estava em {anosP[0]}. Azul: ganhou espaço desde então; vermelho: perdeu; cinza: ficou igual.</p>
+      </figure>
+      <p class="mf-info" aria-live="polite">&nbsp;</p>
+      <div class="mf-porque">
+        <h3>Por que muda</h3>
+        <ul>
+          <li>Hoje o site já tem ▶ no mapa, mas o olho não consegue acompanhar 27 cores mudando ao mesmo tempo.</li>
+          <li>Aqui cada estado é uma barra que cresce, encolhe e troca de lugar: dá para ver quem passou quem.</li>
+          <li>Vale para tudo que tem série de anos: PIB, mortes, IDEB, população, exportações.</li>
+        </ul>
+      </div>
+      <p class="mf-fonte">Fonte: {fonte4}</p>
+    </section>
 
     <footer class="mf-fim">
       <h2>A regra que esta amostra propõe</h2>
@@ -226,7 +265,26 @@ const casos = [
   .mf-uf.foco { stroke: var(--ink); stroke-width: 2.4; }
   .mf-pt.foco { fill-opacity: 1; stroke: var(--ink); stroke-width: 2; }
 
+  /* Ranking que anda ano a ano */
+  .mf-corrida { max-width: 860px; }
+  .mf-ctrl { display: flex; align-items: center; gap: 12px; margin: 4px 0 14px; }
+  .mf-play { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--accent); color: var(--bg); font-size: 15px; cursor: pointer; flex: none; }
+  .mf-ano-r { flex: 1; accent-color: var(--accent); min-width: 0; }
+  .mf-ano { font-size: clamp(28px, 4vw, 44px); font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; min-width: 2.6em; text-align: right; }
+  .mf-barras { position: relative; }
+  .mf-lin { position: absolute; left: 0; right: 0; height: 20px; display: grid; grid-template-columns: var(--rot, 132px) 1fr; align-items: center; gap: 8px; transition: top .55s cubic-bezier(.3, .7, .3, 1); cursor: pointer; font-size: 12.5px; }
+  .mf-lin .n { text-align: right; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mf-lin .t { position: relative; height: 14px; }
+  .mf-lin .b { position: absolute; left: 0; top: 0; bottom: 0; background: var(--bar); border-radius: 2px; transition: width .55s cubic-bezier(.3, .7, .3, 1), background .3s; }
+  .mf-lin .g { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); opacity: .55; transition: left .55s; }
+  .mf-lin .v { position: absolute; top: -1px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; transition: left .55s cubic-bezier(.3, .7, .3, 1); }
+  .mf-lin.ganha .b { background: var(--accent); }
+  .mf-lin.perde .b { background: var(--down); opacity: .75; }
+  #c4.tem-foco .mf-lin:not(.foco) { opacity: .3; }
+  .mf-nota { font-size: 12.5px; color: var(--faint); margin: 10px 0 0; }
+
   @media (max-width: 760px) {
+    .mf-lin { --rot: 112px; font-size: 12px; }
     .mf-troca { display: flex; }
     .mf-par { grid-template-columns: 1fr; }
     .mf-par[data-ver="proposta"] .mf-hoje, .mf-par[data-ver="hoje"] .mf-prop { display: none; }
@@ -448,4 +506,68 @@ const casos = [
     let espera = 0;
     window.addEventListener('resize', () => { clearTimeout(espera); espera = window.setTimeout(desenhar, 150); });
   }
+
+  // 4. Ranking que anda ano a ano (barras trocam de lugar; tracinho = primeiro ano).
+  (() => {
+    const sec = document.getElementById('c4')!;
+    const A = D.anos.lista as string[], V = D.anos.v as Record<string, Record<string, number | null>>;
+    const caixa = sec.querySelector<HTMLElement>('.mf-barras')!;
+    const range = sec.querySelector<HTMLInputElement>('.mf-ano-r')!;
+    const rotAno = sec.querySelector('.mf-ano')!;
+    const play = sec.querySelector<HTMLButtonElement>('.mf-play')!;
+    const saida = sec.querySelector('.mf-info')!;
+    const ufs = Object.keys(D.nomes), rowH = 22;
+    const max = Math.max(...A.flatMap((a) => ufs.map((k) => V[a][k] ?? 0)));
+    caixa.style.height = ufs.length * rowH + 'px';
+    const pct = (v: number) => (v / max) * 84; // sobra espaço para o número no fim da maior barra
+    const lin: Record<string, HTMLElement> = {};
+    for (const k of ufs) {
+      const d = document.createElement('div'); d.className = 'mf-lin'; d.dataset.uf = k;
+      d.innerHTML = `<span class="n">${D.nomes[k]}</span><span class="t"><span class="b"></span><span class="g"></span><span class="v"></span></span>`;
+      const v0 = V[A[0]][k]; (d.querySelector('.g') as HTMLElement).style.left = v0 == null ? '-99px' : `calc(${pct(v0)}% - 1px)`;
+      caixa.append(d); lin[k] = d;
+    }
+    let i = A.length - 1, foco: string | null = null;
+    const texto = (k: string) => {
+      const v = V[A[i]][k], v0 = V[A[0]][k];
+      if (v == null) return `<b>${D.nomes[k]}</b>: sem dado em ${A[i]}`;
+      const pos = ufs.filter((x) => V[A[i]][x] != null).sort((a, b) => (V[A[i]][b] as number) - (V[A[i]][a] as number)).indexOf(k) + 1;
+      return `<b>${D.nomes[k]}</b>: ${nf(v, 2)}% do PIB em ${A[i]} · ${pos}º lugar` + (v0 != null && i > 0 ? ` · ${A[0]}: ${nf(v0, 2)}%` : '');
+    };
+    const pintar = () => {
+      const a = A[i]; rotAno.textContent = a; range.value = String(i);
+      const ord = [...ufs].sort((x, y) => (V[a][y] ?? -1) - (V[a][x] ?? -1));
+      ord.forEach((k, pos) => {
+        const v = V[a][k], v0 = V[A[0]][k], d = lin[k];
+        d.style.top = pos * rowH + 'px';
+        (d.querySelector('.b') as HTMLElement).style.width = v == null ? '0' : pct(v) + '%';
+        const t = d.querySelector('.v') as HTMLElement;
+        t.textContent = v == null ? 'sem dado' : nf(v, v < 10 ? 2 : 1) + '%';
+        t.style.left = `calc(${v == null ? 0 : Math.max(pct(v), v0 == null ? 0 : pct(v0))}% + 6px)`;
+        d.classList.toggle('ganha', i > 0 && v != null && v0 != null && v - v0 > 0.05);
+        d.classList.toggle('perde', i > 0 && v != null && v0 != null && v0 - v > 0.05);
+      });
+      if (foco) saida.innerHTML = texto(foco);
+    };
+    let timer = 0;
+    const parar = () => { clearInterval(timer); timer = 0; play.textContent = '▶'; play.setAttribute('aria-label', 'Ver a evolução'); };
+    play.addEventListener('click', () => {
+      if (timer) return parar();
+      if (i >= A.length - 1) { i = 0; pintar(); }
+      play.textContent = '⏸'; play.setAttribute('aria-label', 'Pausar');
+      timer = window.setInterval(() => { if (i >= A.length - 1) return parar(); i++; pintar(); }, 700);
+    });
+    range.addEventListener('input', () => { parar(); i = Number(range.value); pintar(); });
+    const focar = (k: string | null) => {
+      foco = k; sec.classList.toggle('tem-foco', !!k);
+      Object.values(lin).forEach((d) => d.classList.toggle('foco', d.dataset.uf === k));
+      saida.innerHTML = k ? texto(k) : '&nbsp;';
+    };
+    let fixo: string | null = null;
+    const ufDe = (t: EventTarget | null) => (t as Element | null)?.closest?.('[data-uf]')?.getAttribute('data-uf') ?? null;
+    caixa.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse' && !fixo) focar(ufDe(e.target)); });
+    caixa.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !fixo) focar(null); });
+    caixa.addEventListener('click', (e) => { const k = ufDe(e.target); if (!k) return; fixo = fixo === k ? null : k; focar(fixo); });
+    pintar();
+  })();
 </script>
