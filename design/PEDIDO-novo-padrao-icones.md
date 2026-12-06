@@ -44,7 +44,7 @@ Uma página HTML de prévia com:
 3. Em cada direção, um **pedaço de mapa do Brasil** (alguns estados, números de exemplo) com os ícones pequenos dentro dos estados, como no mapa do Agro, e uma **linha de lista** (ícone + nome + valor), para ver no lugar de verdade.
 4. Lado a lado, os **pares que hoje se confundem**: romã × maçã, cenoura × banana, laranja × tangerina × limão.
 
-Depois que o dono escolher uma direção, vem uma segunda rodada para redesenhar os cerca de 120 ícones e os das causas de morte no estilo escolhido. Depois virão os produtos da indústria. São 3 mil produtos em 274 grupos, então o plano é um ícone por grupo e um ícone próprio só para os produtos mais importantes. Por isso o estilo precisa ser fácil de repetir em grande quantidade sem perder a qualidade: diga, em cada direção, se ela aguentaria centenas de ícones iguais em acabamento.
+Depois que o dono escolher uma direção, vem uma segunda rodada para redesenhar os cerca de 120 ícones e os das causas de morte no estilo escolhido. Depois virão os produtos da indústria. São 3 mil produtos. O plano é dar **um ícone próprio a cada produto que a pessoa reconhece na prateleira ou em casa** (comida, bebida, higiene, roupa, móveis, eletrodomésticos, veículos, remédios genéricos: cerca de 1.100) e **um ícone de grupo só para os insumos industriais**, que ninguém distingue a olho, como os 91 químicos orgânicos (acetona, ácido acético, acetato de etila…), que seriam 91 frascos iguais. Por isso o estilo precisa ser fácil de repetir em grande quantidade sem perder a qualidade: diga, em cada direção, se ela aguentaria centenas de ícones iguais em acabamento.
 
 ---
 
