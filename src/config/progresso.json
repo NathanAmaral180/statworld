@@ -14,7 +14,7 @@
       "nome": "Economia · Brasil",
       "detalhe": "10 abas no ar",
       "peso": 20,
-      "pct": 98,
+      "pct": 99,
       "situacao": "\"O Brasil agora\" no ar (rodada 15, 6 dez 2026): 6 contadores ao vivo (população, nascimentos, mortes, exportações, impostos federais, dívida), cada um partindo do último dado oficial com fonte e data, o ano até agora (dengue e internações por cima dos anos anteriores, com o trecho em apuração), inflação, empregos e dólar do ano, e \"Como o contador acerta\" com o erro de cada contador. Visão geral no molde novo (rodada 14, 6 dez 2026): frase-resposta escrita a partir dos dados, cartão do país e de cada estado (de cada R$ 100: agro, indústria, serviços), barras em ordem, antes e agora, mapa como opção, ranking do peso no PIB que anda de 2002 a 2024 e PIB por pessoa contra a média do Brasil. Página de São Paulo no ar no molde do design (rodada 5): mapa dos 645 municípios, busca, região, ranking longo; 4 abas com mapa. Faltam outros estados, abas Agro/Indústria/Serviços/Preços/Contas por município, bloco \"Agora\", página de município, ICMS e arrecadação. Dados novos: os ~3 mil produtos da indústria (IBGE, 2014–2024) com estimativa de 2025 e 2026 (base das futuras \"cadeias\")",
       "falta": [
         "Levar o molde novo para as outras 9 abas da Economia",
@@ -30,7 +30,7 @@
       "nome": "Economia · Estados Unidos",
       "detalhe": "10 abas no ar",
       "peso": 15,
-      "pct": 90,
+      "pct": 91,
       "situacao": "No ar"
     },
     {
@@ -156,6 +156,19 @@
     }
   ],
   "historico": [
+    {
+      "data": "2026-12-06",
+      "titulo": "Molde novo em 5 abas da Economia",
+      "de": 71.1,
+      "para": 71.3,
+      "itens": [
+        "Trabalho, Preços, Impostos, Indústria e Serviços abrem com a resposta em uma frase, escrita a partir dos dados (ex.: o desemprego do Brasil e o estado com menos e com mais)",
+        "Número grande com fonte e data, e um cartão do país ao lado com 100 quadradinhos (\"de cada 100\") e três fatos",
+        "Embaixo, a pergunta que as barras respondem; o mapa continua no botão",
+        "Estados Unidos: Trabalho e Indústria também ganharam a abertura (Preços e Impostos dos EUA ficam como estavam, faltam dados)",
+        "Prints novos das 5 abas no Design System"
+      ]
+    },
     {
       "data": "2026-12-06",
       "titulo": "Menos mapa, Agora no topo",
