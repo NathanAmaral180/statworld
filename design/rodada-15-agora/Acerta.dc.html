@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Como o contador acerta</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Agora" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Agora / Brasil / Como o contador acerta</nav>
+<h1 class="sw-h1" style="margin: 8px 0 16px">Como o contador acerta</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: var(--sub); max-width: 860px">Todo contador do StatWorld é uma estimativa. Quando sai o número oficial, comparamos e mostramos aqui quanto ele errou, mês a mês. Sem esconder.</p>
+
+<div class="sw-grade-agora" style="margin-top: 32px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr))">
+<sc-for list="{{passos}}" as="p" hint-placeholder-count="5">
+<div style="border-top: 2px solid var(--ink); padding-top: 12px"><div style="font-size: 13px; color: var(--faint)">{{p.n}}</div><div style="font-size: 18px; font-weight: 700; margin: 2px 0 6px">{{p.t}}</div><div style="font-size: 15px; line-height: 1.5; color: var(--sub)">{{p.d}}</div></div>
+</sc-for>
+</div>
+
+<section style="margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">O erro de cada mês</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<div role="group" aria-label="Contador" class="sw-scroll" style="display: flex; gap: 8px; margin: 18px 0 24px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="4"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="{{c.estilo}}">{{c.nome}}</button></sc-for>
+</div>
+<div class="sw-cols">
+<div>
+<div role="img" aria-label="{{aria}}" style="position: relative; height: 260px; border-left: 1px solid var(--line2)">
+<span style="{{faixaEstilo}}"></span>
+<span style="position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--ink)"></span>
+<span style="position: absolute; left: 6px; top: 4px; font-size: 12px; color: var(--sub)">↑ o contador marcou mais que o oficial</span>
+<span style="position: absolute; left: 6px; bottom: 4px; font-size: 12px; color: var(--sub)">↓ marcou menos</span>
+<div style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; padding: 0 6px">
+<sc-for list="{{barras}}" as="b" hint-placeholder-count="12"><div style="position: relative"><span style="{{b.estilo}}"></span></div></sc-for>
+</div>
+</div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; padding: 6px 6px 0; font-size: 12px; color: var(--faint); text-align: center">
+<sc-for list="{{barras}}" as="b" hint-placeholder-count="12"><span>{{b.mes}}</span></sc-for>
+</div>
+<div style="display: flex; gap: 18px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; color: var(--sub)"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 14px; height: 10px; background: var(--r4)"></span>erro do mês</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 14px; height: 10px; background: var(--r2); opacity: .6"></span>{{faixaRot}}</span></div>
+</div>
+<aside class="sw-lado" style="display: flex; flex-direction: column; gap: 14px">
+<div style="border: 1px solid var(--line2); border-radius: 16px; padding: 18px 20px">
+<div style="font-size: 14px; color: var(--sub)">Erro médio nos últimos 12 meses</div>
+<div style="font-size: 52px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; margin: 6px 0">0,0%</div>
+<div style="font-size: 14px; color: var(--sub)">{{maior}}</div>
+</div>
+<dc-import name="FormaConferencia" mes="outubro" proximo="novembro" hint-size="100%,420px"></dc-import>
+</aside>
+</div>
+</section>
+
+<section style="margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">Mês a mês</h2>
+<div class="sw-scroll" style="margin-top: 20px; border: 1px solid var(--line); border-radius: 12px">
+<table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px">
+<thead><tr style="text-align: left"><th style="padding: 12px 16px; font-size: 13px; letter-spacing: .08em; color: var(--sub); border-bottom: 1px solid var(--line2)">MÊS</th><th style="padding: 12px 16px; font-size: 13px; letter-spacing: .08em; color: var(--sub); border-bottom: 1px solid var(--line2); text-align: right">O CONTADOR MARCOU</th><th style="padding: 12px 16px; font-size: 13px; letter-spacing: .08em; color: var(--sub); border-bottom: 1px solid var(--line2); text-align: right">O OFICIAL VEIO</th><th style="padding: 12px 16px; font-size: 13px; letter-spacing: .08em; color: var(--sub); border-bottom: 1px solid var(--line2); text-align: right">ERRO</th></tr></thead>
+<tbody>
+<sc-for list="{{linhas}}" as="l" hint-placeholder-count="12">
+<tr><td style="padding: 10px 16px; border-bottom: 1px solid var(--line)">{{l.mes}}</td><td class="sw-est" style="padding: 10px 16px; border-bottom: 1px solid var(--line); text-align: right">≈ {{l.marcou}}</td><td style="padding: 10px 16px; border-bottom: 1px solid var(--line); text-align: right; font-weight: 600">{{l.oficial}}</td><td style="padding: 10px 16px; border-bottom: 1px solid var(--line); text-align: right">{{l.erro}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">{{fonte}} Valores de exemplo nesta tela.</p>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":2300}}'>
+const MES=['dez','jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov'];
+const MESL=['dezembro de 2025','janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro'];
+const IND={
+  exp:{nome:'Exportações',un:'US$ 000,0 bi',seed:3,pico:-1,faixa:0,fonte:'Fonte do oficial: Secex/MDIC, Comex Stat.'},
+  pop:{nome:'População',un:'000.000.000',seed:5,pico:-1,faixa:0,fonte:'Fonte do oficial: IBGE, estimativas de população e Registro Civil.'},
+  imp:{nome:'Impostos',un:'R$ 000,0 bi',seed:7,pico:4,faixa:1,fonte:'Fonte do oficial: Receita Federal, arrecadação mensal (a puxar).'},
+  div:{nome:'Dívida do governo',un:'R$ 0,00 tri',seed:9,pico:-1,faixa:0,fonte:'Fonte do oficial: Banco Central, dívida bruta do governo geral.'}
+};
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { ind: 'exp' }; }
+  renderVals(){
+    const tema=this.props.tema ?? 'claro'; const k=this.state.ind; const I=IND[k]; const r=rng(I.seed);
+    const erros=MES.map((m,i)=>i===I.pico?0.85:(r()-.5)*0.5);
+    const faixaW=I.faixa?0.9:0.35;
+    const barras=erros.map((e,i)=>{const h=Math.abs(e)*50;return {mes:MES[i],estilo:'position:absolute;left:0;right:0;border-radius:2px;background:var(--r4);'+(e>=0?'bottom:50%;height:'+h+'%':'top:50%;height:'+h+'%')};});
+    const chips=Object.keys(IND).map(id=>({nome:IND[id].nome,on:id===k?'true':'false',pick:()=>this.setState({ind:id}),estilo:'min-height:40px;padding:0 14px;border-radius:20px;font-size:15px;white-space:nowrap;cursor:pointer;'+(id===k?'border:1px solid var(--ink);background:var(--ink);color:var(--bg)':'border:1px solid var(--line2);background:var(--bg);color:var(--sub)')}));
+    const passos=[
+      {n:'1',t:'Âncora',d:'O contador começa no último número oficial e diz qual é, com fonte e data.'},
+      {n:'2',t:'Ritmo',d:'Anda como o mesmo mês andou nos anos anteriores, ajustado pelo quanto o ano atual está acima ou abaixo deles.'},
+      {n:'3',t:'Conferência',d:'Os dados são atualizados todo dia. Quando sai o oficial, o contador se acerta e a diferença fica registrada aqui.'},
+      {n:'4',t:'Faixa',d:'Onde o erro passado foi grande, o número vem com "entre 00 e 00" em vez de um valor só.'},
+      {n:'—',t:'Sem ritmo, sem contador',d:'Educação, PIB por estado e Censo são anuais: mostram só quando sai o próximo dado.'}
+    ];
+    return { tema, temaRot: tema==='escuro'?'Tema claro':'Tema escuro', passos, chips, barras,
+      faixaEstilo:'position:absolute;left:0;right:0;top:'+(50-faixaW*25)+'%;height:'+(faixaW*50)+'%;background:var(--r2);opacity:.45',
+      faixaRot: I.faixa ? 'erro comum: por isso o contador de impostos vem com "entre 00 e 00"' : 'erro comum (dentro dele, o contador mostra um valor só)',
+      maior: I.pico>=0 ? 'Maior erro: abril, quando entra o Imposto de Renda (0,0%).' : 'Maior erro: '+MESL[erros.map(Math.abs).indexOf(Math.max.apply(null,erros.map(Math.abs)))]+' (0,0%).',
+      linhas: MESL.map(m=>({mes:m,marcou:I.un,oficial:I.un,erro:'±0,0%'})).reverse(),
+      aria:'Erro do contador de '+I.nome.toLowerCase()+' em cada um dos últimos 12 meses', fonte:I.fonte };
+  }
+}
+</script>
+</body>
+</html>

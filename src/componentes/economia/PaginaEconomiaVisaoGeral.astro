@@ -1,0 +1,117 @@
+---
+// Economia · Visão geral no molde novo (rodada 14 do Claude Design: design/rodada-14-formas/Main.dc.html).
+// Frase-resposta + número grande + cartão do país; depois uma pergunta por bloco, cada uma com a forma que responde
+// (o mapa virou uma opção do seletor). Dados: src/lib/economia-visao-geral.ts; textos: src/config/temas/economia-visao-geral.json.
+import Base from '../../layouts/Base.astro';
+import Abas from '../Abas.astro';
+import EspacoAnuncio from '../EspacoAnuncio.astro';
+import FormaBarras from '../formas/FormaBarras.astro';
+import FormaAntesAgora from '../formas/FormaAntesAgora.astro';
+import FormaRankingAnda from '../formas/FormaRankingAnda.astro';
+import FormaMapa from '../formas/FormaMapa.astro';
+import FormaCartao from '../formas/FormaCartao.astro';
+import CoracaoEconomia from '../formas/CoracaoEconomia.astro';
+import Seletor from '../formas/Seletor.astro';
+import site from '../../config/site.json';
+import { abasDe } from '../../lib/catalogo';
+import { dadosVisaoGeral } from '../../lib/economia-visao-geral';
+
+interface Props { pais: any }
+const { pais } = Astro.props;
+const d = dadosVisaoGeral(pais);
+const abas = abasDe('economia', pais);
+const { abertura: a, cartaoPais: cp, bloco1: b1, bloco2: b2, bloco3: b3, textos: t } = d;
+---
+<Base titulo={d.titulo} descricao={d.descricao} temaAtual="economia">
+  <section class="conteudo pagina" data-fm-pagina data-fixo-inicial={d.fixoInicial}>
+    <p class="trilha">{d.trilha.join(' / ')}</p>
+    <h1>{d.titulo}</h1>
+    <Abas itens={abas} atual="visao-geral" rotulo="Economia" emBreve={site.textos.emBreve} />
+
+    <section class="fm fm-abre abertura">
+      <div>
+        <div class="fm-kick">{a.kick}</div>
+        <p class="fm-frase">{a.frase}</p>
+        <div class="fm-grande"><b>{a.grande}</b><span>{a.lado}</span></div>
+        <div class="fm-carimbo">{a.selos.map((s) => <span class="fm-selo">{s}</span>)}<span>{a.fonte}</span></div>
+      </div>
+      <FormaCartao selo={cp.selo} sobre={cp.sobre} lugar={cp.lugar} numero={cp.numero} unidade={cp.unidade} rotulo={cp.rotulo}
+        titCoracao={cp.titCoracao} fatos={cp.fatos} fonte={cp.fonte} textos={{ fechar: t.fechar }}>
+        <CoracaoEconomia {...cp.coracao} />
+      </FormaCartao>
+    </section>
+
+    <section class="fm fm-bloco" data-forma-grupo>
+      <h2>{b1.titulo}</h2>
+      <p class="fm-bloco-desc">{b1.desc}</p>
+      <Seletor opcoes={b1.opcoes} atual="barras" rotulo={t.rotuloSeletor} />
+      <div class="fm-cols" style="margin-top:24px">
+        <div data-fm-area>
+          <div data-forma-painel="barras">
+            <FormaBarras itens={b1.barras} referencia={b1.refBarras} rotuloEixo={d.rotuloEixoPct} aria={b1.aria.barras} textos={d.textosListas} />
+          </div>
+          <div data-forma-painel="antes" hidden>
+            <FormaAntesAgora itens={b1.antes} referencia={b1.refAntes} legA={b1.anoA} legB={b1.anoB} aria={b1.aria.antes} textos={d.textosListas} />
+          </div>
+          <div data-forma-painel="mapa" hidden>
+            <FormaMapa {...b1.mapa} aria={b1.aria.mapa} />
+          </div>
+          <p class="fm-nota">{b1.nota}</p>
+        </div>
+        <button type="button" class="fm-fundo" data-fm-fundo aria-label={t.fechar}></button>
+        <aside class="fm-lado" data-fm-lado aria-live="polite">
+          <div class="fm-lado-vazio" data-fm-vazio>{t.vazio}</div>
+          {d.cartoesEstados.map((c) => (
+            <FormaCartao foco={c.foco} oculto selo={c.selo} sobre={c.sobre} lugar={c.lugar} numero={c.numero} unidade={c.unidade}
+              rotulo={c.rotulo} titCoracao={c.titCoracao} fatos={c.fatos} fonte={c.fonte} link={c.link} textos={{ fechar: t.fechar }}>
+              <CoracaoEconomia {...c.coracao} />
+            </FormaCartao>
+          ))}
+        </aside>
+      </div>
+    </section>
+
+    <section class="fm fm-bloco">
+      <h2>{b2.titulo}</h2>
+      <p class="fm-bloco-desc">{b2.desc}</p>
+      <div class="fm-cols">
+        <div data-fm-area>
+          <FormaRankingAnda itens={b2.itens} anos={b2.anos} top={b2.top} aria={b2.aria} textos={b2.textos} />
+        </div>
+        <div class="fm-so-pc fm-como-ler"><div class="fm-kick" style="margin-bottom:8px">{b2.comoLerTit}</div>{b2.comoLer}</div>
+      </div>
+      <p class="fm-nota">{b2.nota}</p>
+    </section>
+
+    <section class="fm fm-bloco">
+      <h2>{b3.titulo}</h2>
+      <p class="fm-bloco-desc">{b3.desc}</p>
+      <div class="fm-cols">
+        <div data-fm-area>
+          <FormaBarras itens={b3.itens} referencia={b3.ref} limite={b3.limite} aria={b3.aria} textos={d.textosListas} />
+        </div>
+        <div></div>
+      </div>
+      <p class="fm-nota">{b3.nota}</p>
+    </section>
+
+    <div class="anuncio"><EspacoAnuncio posicao="abaixo-ranking" /></div>
+  </section>
+</Base>
+
+<script>
+  import '../formas/formas-cliente.ts';
+</script>
+
+<style>
+  .pagina { padding-top: 40px; padding-bottom: 80px; }
+  .trilha { margin: 0 0 12px; color: var(--sub); font-size: 17px; }
+  h1 { margin: 0 0 24px; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; }
+  .abertura { margin-top: 36px; }
+  .anuncio { margin-top: 72px; }
+  @media (max-width: 640px) {
+    .pagina { padding-top: 16px; }
+    .trilha { font-size: 14px; margin-bottom: 4px; }
+    h1 { font-size: 28px; }
+  }
+</style>

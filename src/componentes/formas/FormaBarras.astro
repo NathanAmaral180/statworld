@@ -1,0 +1,68 @@
+---
+// Forma "Barras em ordem com a linha de referência" (rodada 14: FormaBarras).
+// Do maior para o menor; negativos do outro lado do zero; "sem dado" no fim, com hachura; "Ver todos" com limite.
+// Cada linha participa do foco da página (data-foco = id do lugar): ver formas-cliente.ts.
+import './formas.css';
+import { escala, marcas, type Item, type Referencia } from './escala';
+
+interface Props {
+  itens: Item[];
+  referencia?: Referencia;
+  limite?: number;
+  // Rótulo das marcas do eixo (ex.: v => `${v}%`); sem ele, só o zero.
+  rotuloEixo?: (v: number) => string;
+  aria: string;
+  textos: { semDado: string; verTodos: string; mostrarMenos: string };
+}
+const { itens, referencia, limite = 0, rotuloEixo, aria, textos } = Astro.props;
+
+const com = itens.filter((i) => i.v != null).sort((a, b) => (b.v as number) - (a.v as number));
+const sem = itens.filter((i) => i.v == null);
+const lista = [...com, ...sem];
+const vals = [...com.map((i) => i.v as number), 0, ...(referencia ? [referencia.v] : [])];
+const { min, max, X } = escala(vals);
+const z = X(0);
+const r = referencia ? X(referencia.v) : null;
+const ticks = rotuloEixo ? marcas(min, max).map((t) => ({ x: X(t), rot: rotuloEixo(t) })) : [{ x: z, rot: '0' }];
+const temMais = limite > 0 && lista.length > limite;
+const cor = (v: number) => (v < 0 ? 'var(--down)' : referencia && v >= referencia.v ? 'var(--rampa-5)' : 'var(--bar)');
+---
+<div class="fm fm-lista fm-barras">
+  {referencia && (
+    <div class="fm-cab" aria-hidden="true" style="height:24px">
+      <span></span>
+      <span style="position:relative;display:block;height:24px"><span class="fm-ref-rot" style={`left:${r}%`}>{referencia.nome} {referencia.rot}</span></span>
+      <span></span>
+    </div>
+  )}
+  <div role="list" aria-label={aria}>
+    {lista.map((i, k) => {
+      const sd = i.v == null;
+      const pv = sd ? z : X(i.v as number);
+      return (
+        <button type="button" role="listitem" class:list={['fm-linha', { 'fm-sem': sd }]} data-foco={i.id}
+          data-extra={temMais && k >= limite ? '' : undefined} aria-pressed="false"
+          aria-label={`${i.nome}: ${sd ? textos.semDado : i.rot}`}>
+          <span class="fm-nome">{i.nome}</span>
+          <span class="fm-trilho">
+            {sd && <span class="fm-hachura" style="position:absolute;inset:0;border-radius:2px"></span>}
+            <span class="fm-zero" style={`left:${z}%`}></span>
+            {!sd && <span class="fm-barra" style={`left:${Math.min(z, pv)}%;width:${Math.abs(pv - z)}%;--cor:${cor(i.v as number)}`}></span>}
+            {r != null && <span class="fm-ref" style={`left:${r}%`}></span>}
+          </span>
+          <span class="fm-val">{sd ? textos.semDado : i.rot}</span>
+        </button>
+      );
+    })}
+  </div>
+  <div class="fm-cab" aria-hidden="true" style="height:22px;margin-top:4px">
+    <span></span>
+    <span style="position:relative;display:block;height:22px;border-top:1px solid var(--line)">
+      {ticks.map((t) => <span class="fm-tick" style={`left:${t.x}%`}>{t.rot}</span>)}
+    </span>
+    <span></span>
+  </div>
+  {temMais && (
+    <button type="button" class="fm-mais" data-fm-todos data-rot-mais={textos.verTodos} data-rot-menos={textos.mostrarMenos}>{textos.verTodos}</button>
+  )}
+</div>

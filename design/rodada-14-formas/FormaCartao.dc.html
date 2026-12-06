@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cartão do lugar</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<article class="sw sw-card" aria-label="{{aria}}" style="background: var(--bg); border: 1px solid var(--line2); border-radius: 16px; padding: 20px 24px 20px; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{folha}}" hint-placeholder-val="{{ false }}"><button type="button" class="sw-alca" aria-label="Fechar o cartão (ou arraste para baixo)" onClick="{{fechar}}" onTouchStart="{{toqueIni}}" onTouchEnd="{{toqueFim}}" style="justify-content: center; align-items: center; width: 100%; height: 22px; margin: -10px 0 -6px; border: 0; background: transparent; cursor: grab"><span style="width: 40px; height: 4px; border-radius: 2px; background: var(--line2)"></span></button></sc-if>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+<span class="sw-selo" style="{{seloEstilo}}">{{d.selo}}</span>
+<span style="font-size: 15px; color: var(--sub)">{{d.sobre}}</span>
+<sc-if value="{{temFechar}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{fechar}}" aria-label="Fechar o cartão" style="margin-left: auto; width: 36px; height: 36px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"></path></svg></button></sc-if>
+</div>
+<div>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em">{{d.lugar}}</h3>
+<div style="display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-top: 8px"><span style="font-size: 52px; line-height: 1; font-weight: 700; letter-spacing: -0.02em">{{d.numero}}</span><span style="font-size: 18px; color: var(--sub)">{{d.unidade}}</span></div>
+<div style="font-size: 15px; color: var(--sub); margin-top: 6px">{{d.rotulo}}</div>
+</div>
+
+<div style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; min-height: 260px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sub)">{{titDesenho}}</span><sc-if value="{{exDesenho}}" hint-placeholder-val="{{ false }}"><span class="sw-selo sw-selo-ex">Exemplo</span></sc-if></div>
+
+<sc-if value="{{eco}}" hint-placeholder-val="{{ true }}">
+<div role="img" aria-label="{{ariaCem}}" style="display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px">
+<sc-for list="{{cem}}" as="q" hint-placeholder-count="100"><span style="{{q}}"></span></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{setores}}" as="s" hint-placeholder-count="3"><div><div style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--sub)"><span style="{{s.ponto}}"></span>{{s.r}}</div><div style="font-size: 26px; font-weight: 700; letter-spacing: -0.01em; margin-top: 2px">{{s.v}}</div></div></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 4px">
+<span style="font-size: 13px; color: var(--sub)">{{d.setasRot}}</span>
+<sc-for list="{{setas}}" as="s" hint-placeholder-count="2">
+<div style="display: grid; grid-template-columns: minmax(0, 132px) minmax(0, 1fr) 56px; gap: 10px; align-items: center; min-height: 24px; font-size: 14px">
+<span style="color: var(--sub); line-height: 1.25">{{s.r}}</span>
+<span style="{{s.linha}}"><span style="{{s.haste}}"></span><span style="{{s.ponta}}"></span></span>
+<b style="text-align: right">{{s.t}}</b>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{demo}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; font-size: 12px; color: var(--faint)"><span></span><span>hoje, desde a meia-noite</span></div>
+<sc-for list="{{relogio}}" as="c" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end">
+<div style="min-width: 0">
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><b style="{{c.nomeEstilo}}">{{c.r}}</b><span style="color: var(--sub)">{{c.cada}}</span></div>
+<div style="position: relative; height: 10px; margin-top: 5px; background: var(--track); border-radius: 2px; overflow: hidden"><span class="sw-enche" style="{{c.barra}}"></span></div>
+</div>
+<b style="{{c.hojeEstilo}}">{{c.hoje}}</b>
+</div>
+</sc-for>
+<div style="font-size: 13px; color: var(--sub); margin-top: 6px">A linha da vida da população</div>
+<div style="position: relative; height: 104px">
+<svg aria-hidden="true" width="100%" height="104" viewBox="0 0 100 100" preserveAspectRatio="none" style="position: absolute; inset: 0"><polyline points="{{vida.passado}}" fill="none" vector-effect="non-scaling-stroke" style="stroke: var(--r5)" stroke-width="2.5"></polyline><polyline points="{{vida.futuro}}" fill="none" vector-effect="non-scaling-stroke" style="stroke: var(--r5)" stroke-width="2" stroke-dasharray="5 4"></polyline></svg>
+<sc-for list="{{vida.censos}}" as="p" hint-placeholder-count="5"><span style="{{p}}"></span></sc-for>
+<span style="{{vida.picoLinha}}"></span>
+<span style="{{vida.picoRot}}">pico em 20XX</span>
+<span class="sw-pulsa" style="{{vida.hoje}}"></span>
+<span style="{{vida.hojeRot}}">hoje</span>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--faint)"><span>1980</span><span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--ink)"></span>Censos</span><span>projeção · 2070</span></div>
+</sc-if>
+
+<sc-if value="{{saude}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 14px; font-size: 13px; color: var(--sub)"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--sub)"></span>{{d.anoA}}</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 11px; height: 11px; border-radius: 50%; background: var(--accent)"></span>{{d.anoB}}</span></div>
+<sc-for list="{{comp}}" as="c" hint-placeholder-count="2">
+<div>
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span style="{{c.nomeEstilo}}">{{c.r}}</span><span style="white-space: nowrap">{{c.t}}</span></div>
+<div style="position: relative; height: 22px; margin-top: 4px"><span style="position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: var(--track)"></span><span style="{{c.l}}"></span><span style="{{c.a}}"></span><span style="{{c.b}}"></span></div>
+</div>
+</sc-for>
+<div style="margin-top: 4px">
+<div style="font-size: 13px; color: var(--sub); margin-bottom: 6px">{{d.sparkRot}}</div>
+<svg aria-hidden="true" width="100%" height="64" viewBox="0 0 100 40" preserveAspectRatio="none" style="display: block"><polygon points="0,38 10,35 20,22 28,10 36,6 44,12 54,26 66,34 80,37 100,38 100,39 80,39 66,38 54,35 44,30 36,27 28,29 20,33 10,37 0,39" style="fill: var(--r2); opacity: .7"></polygon><polyline points="0,39 10,38 20,33 28,26 36,24 44,28 54,34 66,37 80,38 92,38" fill="none" vector-effect="non-scaling-stroke" style="stroke: var(--r5)" stroke-width="2.5" stroke-linejoin="round"></polyline></svg>
+<div style="display: flex; gap: 14px; font-size: 12px; color: var(--faint); margin-top: 4px"><span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 14px; height: 3px; background: var(--r5)"></span>2026, parcial</span><span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 14px; height: 8px; background: var(--r2)"></span>faixa 2021 a 2025</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{edu}}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; height: 150px">
+<span style="{{regua.metaRot}}">{{regua.rotMeta}}</span>
+<span style="{{regua.lugarRot}}">{{regua.rotLugar}}</span>
+<span style="position: absolute; left: 0; right: 0; top: 64px; height: 22px; background: var(--track); border-radius: 3px"></span>
+<span style="{{regua.fill}}"></span>
+<span style="{{regua.meta}}"></span>
+<span style="{{regua.br}}"></span>
+<span style="{{regua.dot}}"></span>
+<span style="{{regua.brRot}}">{{regua.rotBr}}</span>
+<span style="position: absolute; left: 0; right: 0; top: 128px; display: flex; justify-content: space-between; font-size: 12px; color: var(--faint)"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></span>
+</div>
+<div style="font-size: 13px; color: var(--sub)">{{d.reguaNota}}</div>
+</sc-if>
+
+<sc-if value="{{cidade}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{tres}}" as="t" hint-placeholder-count="3">
+<div>
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span style="{{t.nomeEstilo}}">{{t.r}}</span><b>{{t.rot}}</b></div>
+<div style="position: relative; height: 18px; margin-top: 4px; background: var(--track); border-radius: 2px"><span style="{{t.barra}}"></span></div>
+</div>
+</sc-for>
+<div style="font-size: 13px; color: var(--sub); margin-top: 4px">{{d.faixaRot}}</div>
+<div style="position: relative; height: 22px">
+<sc-for list="{{mini}}" as="m" hint-placeholder-count="40"><span style="{{m}}"></span></sc-for>
+</div>
+</sc-if>
+</div>
+
+<dl style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0">
+<sc-for list="{{fatos}}" as="f" hint-placeholder-count="3"><div style="min-width: 0; background: var(--surf); border-radius: 10px; padding: 10px 12px"><dt style="font-size: 13px; line-height: 1.3; color: var(--sub)">{{f.r}}</dt><dd style="margin: 4px 0 0; font-size: 16px; font-weight: 600">{{f.v}}</dd><sc-if value="{{f.temSelo}}" hint-placeholder-val="{{ false }}"><span class="sw-selo sw-selo-ex" style="margin-top: 6px">{{f.selo}}</span></sc-if></div></sc-for>
+</dl>
+<p style="margin: 0; font-size: 13px; color: var(--faint)">{{d.fonte}}</p>
+</article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dados":{"editor":null},"$preview":{"width":460,"height":800}}'>
+const PAD={coracao:'economia',selo:'Oficial',sobre:'Nordeste · 1º de 27 em crescimento',lugar:'Paraíba',numero:'+6,5',unidade:'%',rotulo:'Crescimento do PIB em 2024',setores:[{r:'Agro',v:'R$ 00',w:14},{r:'Indústria',v:'R$ 00',w:22},{r:'Serviços',v:'R$ 00',w:64}],setasRot:'Crescimento em 2024',setas:[{r:'Paraíba',v:6.5,t:'+6,5%'},{r:'Brasil',v:3.4,t:'+3,4%'}],fatos:[{r:'Posição',v:'1º de 27'},{r:'Peso no PIB',v:'00,0%'},{r:'PIB por pessoa',v:'R$ 00 mil'}],fonte:'Crescimento em 2024 · IBGE, Contas Regionais do Brasil 2024',exemplo:true};
+const TONS=['var(--bar)','var(--r3)','var(--r5)'];
+const VIDA=[[1980,.14],[1991,.36],[2000,.53],[2010,.68],[2022,.80],[2026,.83],[2035,.89],[2042,.91],[2055,.87],[2070,.76]];
+const CENSOS=[1980,1991,2000,2010,2022];
+const VX=a=>(a-1980)/90*100, VY=f=>(1-f)*84+8;
+const vf=a=>{for(let i=1;i<VIDA.length;i++){if(a<=VIDA[i][0]){const p=VIDA[i-1],q=VIDA[i],t=(a-p[0])/(q[0]-p[0]);return p[1]+(q[1]-p[1])*t;}}return VIDA[VIDA.length-1][1];};
+class Component extends DCLogic {
+  constructor(p){ super(p); this.y0 = null; }
+  renderVals() {
+    const d = Object.assign({}, PAD, this.props.dados || {});
+    const c = d.coracao;
+    const fechar = () => { if (typeof d.fechar === 'function') d.fechar(); };
+    const cem = []; (d.setores || []).forEach((s, k) => { for (let j = 0; j < Math.round(s.w); j++) cem.push('aspect-ratio:1;border-radius:2px;background:' + TONS[k % 3]); });
+    while (cem.length < 100) cem.push('aspect-ratio:1;border-radius:2px;background:var(--track)');
+    const setores = (d.setores || []).map((s, k) => ({ r: s.r, v: s.v, ponto: 'width:10px;height:10px;border-radius:2px;background:' + TONS[k % 3] }));
+    const mx = Math.max.apply(null, (d.setas || [{ v: 1 }]).map(s => Math.abs(s.v))) || 1;
+    const setas = (d.setas || []).map((s, k) => {
+      const cor = s.v < 0 ? 'var(--down)' : (k === 0 ? 'var(--r5)' : 'var(--sub)');
+      return { r: s.r, t: s.t, linha: 'display:flex;align-items:center;' + (s.v < 0 ? 'flex-direction:row-reverse;justify-content:flex-end' : ''),
+        haste: 'height:3px;border-radius:2px;background:' + cor + ';width:' + (Math.abs(s.v) / mx * 86) + '%',
+        ponta: 'width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;' + (s.v < 0 ? 'border-right:7px solid ' : 'border-left:7px solid ') + cor };
+    });
+    const relogio = (d.relogio || [{ r: 'Nasce', cada: '1 a cada 00 s', hoje: '000.000', dur: 3 }, { r: 'Morre', cada: '1 a cada 00 s', hoje: '000.000', dur: 5 }, { r: 'Muda de país', cada: '1 a cada 00 min', hoje: '000', dur: 9 }, { r: 'Total', cada: '+1 a cada 00 s', hoje: '+000.000', dur: 4, total: true }]).map((x, k) => ({
+      r: x.r, cada: x.cada, hoje: x.hoje,
+      nomeEstilo: x.total ? 'font-weight:700' : 'font-weight:600',
+      hojeEstilo: 'min-width:86px;text-align:right;font-size:' + (x.total ? '20px' : '16px') + ';letter-spacing:-0.01em',
+      barra: 'position:absolute;left:0;top:0;bottom:0;width:' + (35 + k * 13) + '%;animation-duration:' + (x.dur || 4) + 's;background:' + (x.total ? 'var(--ink)' : 'var(--r4)')
+    }));
+    const pts = []; for (let a = 1980; a <= 2026; a += 2) pts.push(VX(a).toFixed(1) + ',' + VY(vf(a)).toFixed(1));
+    const fut = []; for (let a = 2026; a <= 2070; a += 2) fut.push(VX(a).toFixed(1) + ',' + VY(vf(a)).toFixed(1));
+    const vida = { passado: pts.join(' '), futuro: fut.join(' '),
+      censos: CENSOS.map(a => 'position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ink);left:' + VX(a) + '%;top:' + VY(vf(a)) + '%'),
+      hoje: 'position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--r5);left:' + VX(2026) + '%;top:' + VY(vf(2026)) + '%',
+      hojeRot: 'position:absolute;font-size:12px;font-weight:600;white-space:nowrap;transform:translate(-50%,-160%);left:' + VX(2026) + '%;top:' + VY(vf(2026)) + '%',
+      picoLinha: 'position:absolute;bottom:0;border-left:1.5px dashed var(--sub);left:' + VX(2042) + '%;top:' + VY(vf(2042)) + '%',
+      picoRot: 'position:absolute;font-size:12px;color:var(--sub);white-space:nowrap;left:calc(' + VX(2042) + '% + 5px);top:' + (VY(vf(2042)) + 14) + '%' };
+    let lo = 1e9, hi = -1e9; (d.comp || []).forEach(x => { lo = Math.min(lo, x.a, x.b); hi = Math.max(hi, x.a, x.b); }); const pd = (hi - lo) * .15 || 1; lo -= pd; hi += pd;
+    const CX = v => (v - lo) / (hi - lo) * 100;
+    const comp = (d.comp || []).map((x, k) => ({ r: x.r, t: x.t, nomeEstilo: 'line-height:1.25;' + (k === 0 ? 'font-weight:600' : 'color:var(--sub)'),
+      l: 'position:absolute;top:10px;height:2px;background:' + (k === 0 ? 'var(--ink)' : 'var(--line2)') + ';left:' + Math.min(CX(x.a), CX(x.b)) + '%;width:' + Math.abs(CX(x.a) - CX(x.b)) + '%',
+      a: 'position:absolute;top:11px;left:' + CX(x.a) + '%;width:16px;height:16px;transform:translate(-50%,-50%);border-radius:50%;background:var(--bg);border:2px solid var(--sub)',
+      b: 'position:absolute;top:11px;left:' + CX(x.b) + '%;width:16px;height:16px;transform:translate(-50%,-50%);border-radius:50%;background:' + (k === 0 ? 'var(--accent)' : 'var(--ink)') }));
+    const rg = Object.assign({ v: 5.4, brasil: 5.8, meta: 6, rotLugar: 'Aqui 00,0', rotBr: 'Brasil 00,0', rotMeta: 'Última meta (2021): 00,0' }, d.regua || {});
+    const lab = 'position:absolute;font-size:13px;white-space:nowrap;transform:translateX(-50%);';
+    const cl = x => 'left:clamp(70px,' + x * 10 + '%,calc(100% - 70px))';
+    const regua = { rotMeta: rg.rotMeta, rotLugar: rg.rotLugar, rotBr: rg.rotBr,
+      metaRot: lab + 'top:0;color:var(--ink);' + cl(rg.meta),
+      lugarRot: lab + 'top:24px;font-weight:700;font-size:15px;' + cl(rg.v),
+      fill: 'position:absolute;left:0;top:64px;height:22px;border-radius:3px;background:var(--r3);width:' + rg.v * 10 + '%',
+      meta: 'position:absolute;top:18px;height:76px;border-left:2px dashed var(--ink);left:' + rg.meta * 10 + '%',
+      br: rg.semBr ? 'display:none' : 'position:absolute;top:58px;height:34px;width:3px;margin-left:-1.5px;background:var(--ink);left:' + rg.brasil * 10 + '%',
+      dot: 'position:absolute;top:75px;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--bg);left:' + rg.v * 10 + '%',
+      brRot: rg.semBr ? 'display:none' : lab + 'top:98px;color:var(--sub);' + cl(rg.brasil) };
+    const tmax = Math.max.apply(null, (d.tres || [{ v: 1 }]).map(t => t.v)) || 1;
+    const tres = (d.tres || []).map((t, k) => ({ r: t.r, rot: t.rot, nomeEstilo: k === 0 ? 'font-weight:600' : 'color:var(--sub)',
+      barra: t.sd ? 'position:absolute;inset:0;border-radius:2px;background-image:radial-gradient(var(--sub) 1px,transparent 1.2px);background-size:4px 4px' : 'position:absolute;left:0;top:0;bottom:0;border-radius:2px;width:' + (t.v / tmax * 100) + '%;background:' + (k === 0 ? 'var(--accent)' : 'var(--bar)') }));
+    const mini = []; const q = d.q ?? .8;
+    for (let k = 0; k < 48; k++) { const x = 1 + k / 47 * 98; mini.push('position:absolute;top:8px;left:' + x + '%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--r4);opacity:.5'); }
+    mini.push(d.poucos ? 'position:absolute;top:3px;right:0;width:16px;height:16px;border-radius:50%;border:2px dashed var(--sub)' : 'position:absolute;top:3px;left:' + (1 + q * 98) + '%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)');
+    const TIT = { economia: 'De cada R$ 100 da economia daqui', demografia: 'O relógio da população', saude: d.compRot || 'Antes e agora, ao lado do Brasil', educacao: d.reguaRot || 'A régua do IDEB, de 0 a 10', cidade: d.tresRot || 'Ao lado do estado e do país' };
+    const aoVivo = /vivo/i.test(d.selo || '');
+    return {
+      d, eco: c === 'economia', demo: c === 'demografia', saude: c === 'saude', edu: c === 'educacao', cidade: c === 'cidade',
+      titDesenho: TIT[c] || '', exDesenho: !!d.exemplo, folha: !!d.folha, temFechar: typeof d.fechar === 'function', fechar,
+      toqueIni: e => { this.y0 = e.touches && e.touches[0] ? e.touches[0].clientY : null; },
+      toqueFim: e => { const t = e.changedTouches && e.changedTouches[0]; if (this.y0 != null && t && t.clientY - this.y0 > 50) fechar(); this.y0 = null; },
+      seloEstilo: aoVivo ? 'border-color:var(--up);color:var(--up)' : '',
+      cem, ariaCem: 'De cada R$ 100: ' + (d.setores || []).map(s => s.r + ' ' + s.v).join(', '),
+      setores, setas, relogio, vida, comp, regua, tres, mini,
+      fatos: (d.fatos || []).map(f => ({ r: f.r, v: f.v, selo: f.selo || '', temSelo: !!f.selo })), aria: 'Cartão de ' + d.lugar
+    };
+  }
+}
+</script>
+</body>
+</html>

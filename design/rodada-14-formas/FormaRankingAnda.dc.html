@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Forma · Ranking que anda ano a ano</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw" style="width: 100%">
+<div style="display: flex; align-items: center; gap: 16px; margin: 0 0 18px">
+<button type="button" onClick="{{tocar}}" aria-label="{{tocarRot}}" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line2); background: var(--bg); display: inline-flex; align-items: center; justify-content: center; cursor: pointer">
+<sc-if value="{{parado}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"></path></svg></sc-if>
+<sc-if value="{{tocando}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"></path></svg></sc-if>
+</button>
+<label style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ano</span>
+<input type="range" min="0" max="{{ultimo}}" step="1" value="{{i}}" onChange="{{arrastar}}" aria-valuetext="{{ano}}" style="width: 100%; accent-color: var(--accent); height: 28px">
+<span style="display: flex; justify-content: space-between; font-size: 12px; color: var(--faint)"><span>{{ano0}}</span><span>{{anoN}}</span></span>
+</label>
+<span aria-live="polite" style="flex: none; font-size: 52px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; min-width: 132px; text-align: right">{{ano}}</span>
+</div>
+<sc-if value="{{exemplo}}" hint-placeholder-val="{{ false }}"><div style="margin: 0 0 8px"><span class="sw-selo sw-selo-ex">Exemplo · valores e ordem ilustrativos</span></div></sc-if>
+<div role="list" aria-label="{{aria}}" style="{{caixa}}">
+<sc-for list="{{linhas}}" as="l" hint-placeholder-count="10">
+<button type="button" role="listitem" class="sw-anda sw-linha sw-mov" style="{{l.estilo}}" onClick="{{l.fixar}}" onMouseEnter="{{l.previa}}" onFocus="{{l.previa}}" aria-pressed="{{l.ativo}}" aria-label="{{l.aria}}" tabindex="{{l.tab}}">
+<span style="font-size: 14px; color: var(--faint); text-align: right">{{l.pos}}</span>
+<span style="{{l.nomeEstilo}}">{{l.nome}}</span>
+<span style="position: relative; display: block; height: 16px; background: var(--track); border-radius: 2px">
+<span class="sw-mov" style="{{l.barra}}"></span>
+<span style="{{l.tick}}"></span>
+</span>
+<span style="{{l.valEstilo}}">{{l.rot}}</span>
+<span style="{{l.dEstilo}}">{{l.d}}</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{temExtra}}" hint-placeholder-val="{{ false }}">
+<div class="sw-anda" style="margin-top: 6px; padding: 8px; border-top: 1px dashed var(--line2); background: var(--surf); border-radius: 0 0 8px 8px; box-shadow: inset 3px 0 0 var(--accent)">
+<span style="font-size: 13px; color: var(--sub); text-align: right">{{extra.pos}}</span>
+<span style="font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{extra.nome}}</span>
+<span style="font-size: 13px; color: var(--sub)">{{extra.txt}}</span>
+<span style="font-size: 14px; font-weight: 700">{{extra.rot}}</span>
+<span></span>
+</div>
+</sc-if>
+<div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; color: var(--sub)"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 2px; height: 14px; background: var(--ink)"></span>onde estava em {{ano0}}</span><span>▲ ▼ posições ganhas ou perdidas desde {{ano0}}</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"itens":{"editor":null},"anos":{"editor":null},"foco":{"editor":null},"onFoco":{"editor":null},"top":{"editor":"int","default":10},"total":{"editor":null},"unidade":{"editor":null},"exemplo":{"editor":"boolean","default":true},"$preview":{"width":760,"height":560}}'>
+const UFS=[['AC','Acre'],['AL','Alagoas'],['AP','Amapá'],['AM','Amazonas'],['BA','Bahia'],['CE','Ceará'],['DF','Distrito Federal'],['ES','Espírito Santo'],['GO','Goiás'],['MA','Maranhão'],['MT','Mato Grosso'],['MS','Mato Grosso do Sul'],['MG','Minas Gerais'],['PA','Pará'],['PB','Paraíba'],['PR','Paraná'],['PE','Pernambuco'],['PI','Piauí'],['RJ','Rio de Janeiro'],['RN','Rio Grande do Norte'],['RS','Rio Grande do Sul'],['RO','Rondônia'],['RR','Roraima'],['SC','Santa Catarina'],['SP','São Paulo'],['SE','Sergipe'],['TO','Tocantins']];
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+const H=34;
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { i: null, tocando: false, foco: null }; this.timer = null; }
+  componentWillUnmount(){ if (this.timer) clearInterval(this.timer); }
+  renderVals() {
+    const p = this.props;
+    let anos = p.anos; if (!anos) { anos = []; for (let y = 2005; y <= 2025; y += 2) anos.push(y); }
+    const n = anos.length; const r = rng(41);
+    const itens = p.itens ?? UFS.map(u => { let v = 3 + r() * 3; const d = (r() - .5) * .12; return { id: u[0], nome: u[1], serie: anos.map(() => (v = v + d + (r() - .4) * .25)) }; });
+    const i = this.state.i == null ? n - 1 : this.state.i;
+    const top = Number(p.top ?? 10), exemplo = p.exemplo ?? true, total = p.total ?? itens.length, un = p.unidade ?? '';
+    const foco = p.foco !== undefined ? p.foco : this.state.foco;
+    const onFoco = p.onFoco ?? ((id, modo) => { if (modo === 'fixar') this.setState(s => ({ foco: s.foco === id ? null : id })); else if (modo === 'previa') this.setState({ foco: id }); });
+    const ordem = k => itens.slice().sort((a, b) => b.serie[k] - a.serie[k]).map(x => x.id);
+    const agora = ordem(i), antes = ordem(0);
+    let max = 0; itens.forEach(x => x.serie.forEach(v => { if (v > max) max = v; }));
+    const fmt = v => exemplo ? '00,0' + un : v.toFixed(1).replace('.', ',') + un;
+    const linhas = itens.map(x => {
+      const pos = agora.indexOf(x.id), vis = pos < top, ativo = x.id === foco;
+      const d = antes.indexOf(x.id) - pos;
+      return {
+        nome: x.nome, pos: (pos + 1) + 'º', rot: fmt(x.serie[i]), ativo: ativo ? 'true' : 'false', tab: vis ? '0' : '-1',
+        d: d > 0 ? '▲' + d : (d < 0 ? '▼' + (-d) : '='),
+        aria: (pos + 1) + 'º ' + x.nome + ', ' + fmt(x.serie[i]),
+        estilo: 'position:absolute;left:0;right:0;top:0;height:' + (H - 4) + 'px;transform:translateY(' + (vis ? pos : top) * H + 'px);opacity:' + (vis ? 1 : 0) + ';pointer-events:' + (vis ? 'auto' : 'none') + (ativo ? ';background:var(--surf);box-shadow:inset 3px 0 0 var(--accent)' : ''),
+        nomeEstilo: 'font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' + (ativo ? 'font-weight:700' : ''),
+        barra: 'position:absolute;left:0;top:0;bottom:0;border-radius:2px;width:' + (x.serie[i] / max * 100) + '%;background:' + (ativo ? 'var(--accent)' : 'var(--bar)'),
+        tick: 'position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);left:' + (x.serie[0] / max * 100) + '%',
+        valEstilo: 'font-size:14px;text-align:right' + (ativo ? ';font-weight:700' : ''),
+        dEstilo: 'font-size:12px;color:' + (d > 0 ? 'var(--up)' : (d < 0 ? 'var(--down)' : 'var(--faint)')),
+        fixar: () => onFoco(x.id, 'fixar'), previa: () => onFoco(x.id, 'previa')
+      };
+    });
+    const fp = foco ? agora.indexOf(foco) : -1; const fx = itens.find(x => x.id === foco);
+    const parar = () => { if (this.timer) clearInterval(this.timer); this.timer = null; this.setState({ tocando: false }); };
+    const tocar = () => {
+      if (this.state.tocando) return parar();
+      const ini = i >= n - 1 ? 0 : i; this.setState({ i: ini, tocando: true });
+      this.timer = setInterval(() => { const k = (this.state.i ?? 0) + 1; if (k >= n) parar(); else this.setState({ i: k }); }, 700);
+    };
+    return {
+      linhas, ano: String(anos[i]), ano0: String(anos[0]), anoN: String(anos[n - 1]), i, ultimo: n - 1, exemplo,
+      tocando: this.state.tocando, parado: !this.state.tocando, tocar, tocarRot: this.state.tocando ? 'Pausar' : 'Ver os anos andando',
+      arrastar: e => { if (this.timer) parar(); this.setState({ i: Number(e.target.value) }); },
+      caixa: 'position:relative;height:' + (top * H) + 'px',
+      temExtra: fp >= top, extra: fx ? { pos: exemplo ? '00ª' : (fp + 1) + 'ª', nome: fx.nome, txt: 'de ' + total, rot: fmt(fx.serie[i]) } : {},
+      aria: 'Ranking em ' + anos[i]
+    };
+  }
+}
+</script>
+</body>
+</html>

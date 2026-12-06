@@ -1,0 +1,104 @@
+{
+  "_explicacao": "Economia · Visão geral no molde novo (rodada 14 do Claude Design, design/rodada-14-formas/Main.dc.html): frase-resposta + número grande + cartão do país; depois uma pergunta por bloco, cada uma com a forma que responde. Os números vêm de dados/economia/brasil-estados.json e brasil-estados-anos.json (scripts/pib-estados/). Os textos entre {chaves} são preenchidos com os dados; nenhum número fica escrito aqui. Medidas e cortes de cor: os mesmos de economia-estados.json (pelo id).",
+  "titulo": "A economia {dePais}",
+  "trilha": ["Economia", "{pais}"],
+  "descricao": "A economia {dePais} em uma página: quem mais cresceu, o tamanho da economia, de onde vem cada R$ 100 em cada estado, quem pesa mais no PIB e o PIB por pessoa, com fonte e data.",
+  "medidas": {
+    "crescimento": "crescimento",
+    "pib": "pib",
+    "peso": "peso-pib",
+    "porPessoa": "pib-por-pessoa",
+    "setores": ["parte-agro", "parte-industria", "parte-servicos"]
+  },
+  "textos": {
+    "kick": "Crescimento do PIB em {ano}",
+    "frase": "{Lider} foi o estado que mais cresceu em {ano}: {ritmo} {dePais}.",
+    "ritmo": {
+      "dobroQuase": "quase o dobro do ritmo",
+      "dobro": "o dobro do ritmo",
+      "maisDobro": "mais que o dobro do ritmo",
+      "vezes": "{n} vezes o ritmo",
+      "acima": "acima do ritmo"
+    },
+    "ladoGrande": "{lider}. {OPais} cresceu {cresceuPais}. {encolheram}",
+    "encolheuUm": "Um estado encolheu: {lista}.",
+    "encolheramVarios": "{n} estados encolheram: {lista}.",
+    "nenhumEncolheu": "Nenhum estado encolheu.",
+    "e": " e ",
+    "selos": ["Anual", "Oficial"],
+    "fonte": "Fonte: {fonte}, {publicacao}, divulgada em {data}.",
+    "fonteCurta": "{fonte}, {publicacao} · divulgada em {data}",
+    "cartaoPais": {
+      "selo": "Oficial",
+      "sobre": "País · {n} estados",
+      "rotulo": "Tamanho da economia em {ano}",
+      "titCoracao": "De cada R$ 100 da economia daqui",
+      "setasRot": "Crescimento em {ano}",
+      "quemMais": "Quem mais cresceu ({lider})",
+      "fatos": ["Crescimento em {ano}", "Estados que encolheram", "PIB por pessoa"],
+      "deN": "{k} de {n}"
+    },
+    "cartaoEstado": {
+      "selo": "Oficial",
+      "sobre": "{regiao} · {pos}º de {n} em crescimento",
+      "rotulo": "Crescimento do PIB em {ano}",
+      "titCoracao": "De cada R$ 100 da economia daqui",
+      "setasRot": "Crescimento em {ano}",
+      "fatos": ["Posição", "Peso no PIB", "PIB por pessoa"],
+      "posicao": "{pos}º de {n}",
+      "fonte": "Crescimento em {ano} · {fonte}, {publicacao}",
+      "verCidades": "Ver as cidades {de} {nome}"
+    },
+    "setores": ["Agro", "Indústria", "Serviços"],
+    "cemAria": "De cada R$ 100 do valor adicionado: R$ {a} do agro, R$ {i} da indústria e R$ {s} dos serviços.",
+    "cemNota": "Valor adicionado: o PIB sem os impostos sobre produtos.",
+    "fechar": "Fechar o cartão",
+    "vazio": "Passe o mouse ou toque num estado para ver a ficha dele aqui.",
+    "semDado": "sem dado",
+    "verTodos": "Ver todos os {n}",
+    "mostrarMenos": "Mostrar menos",
+    "de": "de",
+    "para": "para",
+    "rotuloSeletor": "Como mostrar",
+    "blocoCrescimento": {
+      "titulo": "Quem cresceu mais e quem ficou para trás?",
+      "desc": "Passe o mouse ou toque num estado para ver a ficha dele; clique para fixar.",
+      "opcoes": [
+        { "id": "barras", "rot": "Barras em ordem", "curto": "Barras" },
+        { "id": "antes", "rot": "Antes e agora", "curto": "Antes/agora" },
+        { "id": "mapa", "rot": "Mapa", "curto": "Mapa" }
+      ],
+      "ariaBarras": "Crescimento do PIB em {ano}, do maior para o menor, com a linha {dePais}",
+      "ariaAntes": "Crescimento do PIB em {anoA} e em {anoB}",
+      "ariaMapa": "Mapa do crescimento do PIB em {ano} por estado",
+      "legEncolheu": "Encolheu",
+      "legAte": "até {b}",
+      "legEntre": "{a} a {b}",
+      "legMais": "mais de {a}",
+      "nota": "Fonte: {fonte}, {publicacao}, divulgada em {data}. {pais}: a linha \"{pais}\" da mesma publicação."
+    },
+    "blocoPeso": {
+      "titulo": "Quem pesa mais no PIB, e quem passou quem",
+      "desc": "Os {top} estados com maior peso no PIB do país, de {ano0} a {ano1}. O tracinho mostra onde cada um estava em {ano0}.",
+      "comoLerTit": "Como ler",
+      "comoLer": "Cada linha é um estado. A barra é o peso dele no PIB {dePais} naquele ano. ▲ e ▼ dizem quantas posições ele subiu ou caiu desde {ano0}.",
+      "aria": "Peso de cada estado no PIB {dePais}, ano a ano",
+      "tocar": "Ver os anos andando",
+      "pausar": "Pausar",
+      "ano": "Ano",
+      "ondeEstava": "onde estava em {ano}",
+      "posicoes": "▲ ▼ posições ganhas ou perdidas desde {ano}",
+      "deTotal": "de {total}",
+      "nota": "Fonte: {fonte}, {publicacao}, série de {ano0} a {ano1}, divulgada em {data}."
+    },
+    "blocoPorPessoa": {
+      "titulo": "PIB por pessoa: quem está acima da média {dePais}",
+      "desc": "A linha é a média {dePais}: o PIB do país dividido pela população. Acima dela, em azul forte.",
+      "aria": "PIB por pessoa em {ano}, do maior para o menor, com a linha {dePais}",
+      "nota": "Fonte: {fonte}, {publicacao}, divulgada em {data}, e população estimada do IBGE. PIB por pessoa: conta nossa (PIB ÷ população); {pais}: PIB do país ÷ soma da população dos estados."
+    }
+  },
+  "fixoInicial": "lider",
+  "limitePorPessoa": 10,
+  "topPeso": 10
+}

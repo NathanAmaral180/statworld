@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Contador ao vivo · estimativa</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw" style="{{caixa}}">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+<span class="sw-selo sw-selo-vivo">Ao vivo · estimativa</span>
+<sc-if value="{{exemplo}}" hint-placeholder-val="{{ false }}"><span class="sw-selo sw-selo-ex">Exemplo</span></sc-if>
+<sc-if value="{{temPuxar}}" hint-placeholder-val="{{ false }}"><span class="sw-selo sw-selo-ex">A puxar</span></sc-if>
+</div>
+<div style="{{rotEstilo}}">{{rotulo}}</div>
+<div aria-hidden="true" class="sw-est" style="{{numEstilo}}"><span style="opacity: .55; font-weight: 400; margin-right: .08em">≈</span>{{prefixo}}{{numero}}<span style="{{sufEstilo}}">{{sufixo}}</span></div>
+<span class="sw-so-leitor" aria-live="polite">{{leitor}}</span>
+<sc-if value="{{temFaixa}}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; color: var(--sub)">{{faixa}}</div></sc-if>
+<div style="display: flex; gap: 6px 16px; flex-wrap: wrap; font-size: 14px; color: var(--sub)"><span>A cada minuto: <b style="color: var(--ink)">{{porMinuto}}</b></span><sc-if value="{{lento}}" hint-placeholder-val="{{ false }}"><span>Movimento reduzido: atualiza a cada minuto</span></sc-if></div>
+<div style="font-size: 13px; line-height: 1.45; color: var(--faint)"><b style="font-weight: 600; color: var(--sub)">Parte de:</b> {{ancora}}</div>
+<div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center">
+<a href="#" style="font-size: 14px">Como o contador acerta →</a>
+<sc-if value="{{temIr}}" hint-placeholder-val="{{ false }}"><a href="#" style="font-size: 14px; color: var(--sub)">{{ir}}</a></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rotulo":{"editor":"text","default":"Exportações do Brasil em 2026"},"prefixo":{"editor":"text","default":"US$ "},"sufixo":{"editor":"text","default":""},"digitos":{"editor":"int","default":12},"ritmo":{"editor":"float","default":7},"ancora":{"editor":"text","default":"exportações oficiais até 00 de novembro · Secex/MDIC, Comex Stat · atualizado em 00 dez 2026"},"porMinuto":{"editor":"text","default":"US$ 0,0 mi"},"faixa":{"editor":"text","default":""},"tamanho":{"editor":"enum","options":["grande","medio","pequeno"],"default":"medio"},"cartao":{"editor":"boolean","default":true},"puxar":{"editor":"boolean","default":false},"ir":{"editor":"text","default":""},"exemplo":{"editor":"boolean","default":true},"$preview":{"width":460,"height":330}}'>
+const TAM={grande:['clamp(30px, 6.2vw, 88px)',26,true],medio:['clamp(26px, 2.6vw, 40px)',18,false],pequeno:['clamp(24px, 2.2vw, 32px)',15,false]};
+function fmt(v,dig){let s=String(Math.floor(v)).padStart(dig,'0');let out='';for(let i=0;i<s.length;i++){const r=s.length-i;out+=s[i];if(r>1&&(r-1)%3===0)out+='.';}return out;}
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { v: 0, min: 0 }; this.t = null; }
+  componentDidMount(){
+    let lento = false; try { lento = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    const passo = lento ? 60000 : 1000; const ritmo = Number(this.props.ritmo ?? 7);
+    let seg = 0;
+    this.t = setInterval(() => { seg += passo / 1000; const v = this.state.v + ritmo * passo / 1000; const upd = { v: v }; if (seg >= 60) { seg = 0; upd.min = v; } this.setState(upd); }, passo);
+    this.lento = lento;
+  }
+  componentWillUnmount(){ if (this.t) clearInterval(this.t); }
+  renderVals() {
+    const p = this.props; const t = TAM[p.tamanho ?? 'medio'] || TAM.medio; const dig = Number(p.digitos ?? 12);
+    const cartao = p.cartao ?? true;
+    return {
+      rotulo: p.rotulo ?? 'Exportações do Brasil em 2026', prefixo: p.prefixo ?? 'US$ ', sufixo: p.sufixo ?? '',
+      numero: fmt(this.state.v, dig), ancora: p.ancora ?? 'exportações oficiais até 00 de novembro · Secex/MDIC, Comex Stat · atualizado em 00 dez 2026',
+      porMinuto: p.porMinuto ?? 'US$ 0,0 mi', faixa: p.faixa ?? '', temFaixa: !!p.faixa, exemplo: p.exemplo ?? true, temPuxar: !!p.puxar,
+      ir: p.ir ?? '', temIr: !!p.ir, lento: !!this.lento,
+      leitor: (p.rotulo ?? 'Estimativa') + ': cerca de ' + (p.prefixo ?? '') + fmt(this.state.min, dig) + (p.sufixo ?? '') + ', estimativa atualizada a cada minuto',
+      caixa: 'display:flex;flex-direction:column;gap:10px;min-width:0;' + (cartao ? 'background:var(--bg);border:1px dashed var(--r5);border-radius:16px;padding:20px 22px' : ''),
+      rotEstilo: 'font-size:' + (t[2] ? 18 : 16) + 'px;font-weight:600;line-height:1.3',
+      numEstilo: 'font-size:' + t[0] + ';line-height:1;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:100%',
+      sufEstilo: 'font-size:' + t[1] + 'px;font-weight:400;color:var(--sub);margin-left:6px'
+    };
+  }
+}
+</script>
+</body>
+</html>

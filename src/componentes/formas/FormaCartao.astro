@@ -1,0 +1,53 @@
+---
+// O cartão do lugar (rodada 14: FormaCartao). Esqueleto igual em todos os temas:
+// selo, lugar, um número forte, o "coração" (desenho próprio do tema, no <slot />), três fatos e a fonte.
+// Com "foco", é o cartão de um estado: fica escondido até o estado ser aceso (formas-cliente.ts);
+// no celular, sobe de baixo como uma folha.
+import './formas.css';
+
+interface Fato { r: string; v: string; selo?: string }
+interface Props {
+  foco?: string;
+  oculto?: boolean;
+  selo: string;
+  sobre: string;
+  lugar: string;
+  numero: string;
+  unidade?: string;
+  rotulo: string;
+  titCoracao: string;
+  fatos: Fato[];
+  fonte: string;
+  link?: { href: string; rot: string };
+  textos: { fechar: string };
+}
+const { foco, oculto = false, selo, sobre, lugar, numero, unidade, rotulo, titCoracao, fatos, fonte, link, textos } = Astro.props;
+---
+<article class="fm fm-cartao" aria-label={`${lugar}: ${numero}${unidade ? ' ' + unidade : ''}, ${rotulo}`} data-cartao={foco} hidden={oculto}>
+  {foco && <button type="button" class="fm-alca" aria-label={textos.fechar} data-fm-fechar><span></span></button>}
+  <div class="fm-cartao-topo">
+    <span class="fm-selo">{selo}</span>
+    <span class="fm-cartao-sobre">{sobre}</span>
+    {foco && (
+      <button type="button" class="fm-fechar" aria-label={textos.fechar} data-fm-fechar>
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"></path></svg>
+      </button>
+    )}
+  </div>
+  <div>
+    <h3>{lugar}</h3>
+    <div class="fm-cartao-num"><b>{numero}</b>{unidade && <span>{unidade}</span>}</div>
+    <div class="fm-cartao-rot">{rotulo}</div>
+  </div>
+  <div class="fm-coracao">
+    <span class="fm-coracao-tit">{titCoracao}</span>
+    <slot />
+  </div>
+  <dl class="fm-fatos">
+    {fatos.map((f) => (
+      <div><dt>{f.r}</dt><dd>{f.v}</dd>{f.selo && <span class="fm-selo fm-selo-puxar">{f.selo}</span>}</div>
+    ))}
+  </dl>
+  {link && <a class="fm-cartao-link" href={link.href}>{link.rot} →</a>}
+  <p class="fm-fonte">{fonte}</p>
+</article>

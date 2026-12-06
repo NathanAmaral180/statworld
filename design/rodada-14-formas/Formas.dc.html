@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>As formas · componentes do Design System</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Economia" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<span class="sw-kick" style="color: var(--accent)">Rodada 14 · item 2 · Design System</span>
+<h1 class="sw-h1" style="margin: 8px 0 16px">As formas</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: var(--sub); max-width: 860px">Um código só para cada forma, usado por todos os temas e níveis. O que muda vem de configuração: os lugares, o "pai" para comparar (Brasil, São Paulo), as medidas, o formato dos números.</p>
+
+<div class="sw-2" style="margin-top: 28px">
+<div style="border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px">
+<div class="sw-kick" style="margin-bottom: 10px">Regras de todas as formas</div>
+<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.6; color: var(--sub)">
+<li><b style="color: var(--ink)">Foco</b>: recebem o mesmo estado aceso e avisam quando a pessoa passa o mouse (prévia) ou clica (fixa).</li>
+<li><b style="color: var(--ink)">Sem dado</b>: linha vazia com hachura e "sem dado" no fim da lista. Nunca zero.</li>
+<li><b style="color: var(--ink)">Exemplo</b>: selo tracejado "Exemplo" e números "00,0" até o dado real entrar.</li>
+<li><b style="color: var(--ink)">Movimento</b>: só depois do ▶; com "reduzir movimento", troca sem animar.</li><li><b style="color: var(--ink)">Celular</b>: nenhum lugar vem fixado; o cartão só sobe quando a pessoa toca, e desce no ✕, ao arrastar ou ao tocar fora.</li>
+<li><b style="color: var(--ink)">Acesso</b>: cada linha é um botão; Tab e Enter funcionam; pontos têm a lista "Destacar" para teclado e leitor de tela.</li>
+</ul>
+</div>
+<div style="border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px">
+<div class="sw-kick" style="margin-bottom: 10px">A configuração (separada do código)</div>
+<pre style="margin: 0; font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); white-space: pre-wrap">nivel: "estado"        // país · estado · cidade
+pai:   "Brasil"        // a linha de referência
+lugares: 27            // 645 → troca barras por faixa
+medidas: ["crescimento", "peso", "porPessoa"]
+formato: "pct"         // vírgula, sinal +, moeda do país
+semDadoAqui: ["desemprego"]  // "só existe por estado"</pre>
+</div>
+</div>
+
+<sc-for list="{{fichas}}" as="f" hint-placeholder-count="8">
+<section style="margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line)">
+<div class="sw-cols" style="grid-template-columns: 340px minmax(0, 1fr)">
+<div>
+<div style="font: 600 12px ui-monospace, Menlo, monospace; color: var(--faint)">{{f.arq}}</div>
+<h2 class="sw-h2" style="margin-top: 6px; font-size: 28px">{{f.nome}}</h2>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.5"><b>Responde:</b> <span style="color: var(--sub)">{{f.resp}}</span></p>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5"><b>Recebe:</b> <span style="color: var(--sub)">{{f.props}}</span></p>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5"><b>Estados:</b> <span style="color: var(--sub)">{{f.estados}}</span></p>
+</div>
+<div>
+<sc-if value="{{f.seletor}}" hint-placeholder-val="{{ false }}"><dc-import name="Seletor" hint-size="100%,54px"></dc-import></sc-if>
+<sc-if value="{{f.barras}}" hint-placeholder-val="{{ false }}"><dc-import name="FormaBarras" itens="{{barrasEx}}" referencia="{{refEx}}" exemplo="{{ true }}" hint-size="100%,420px"></dc-import></sc-if>
+<sc-if value="{{f.antes}}" hint-placeholder-val="{{ false }}"><dc-import name="FormaAntesAgora" limite="8" hint-size="100%,380px"></dc-import></sc-if>
+<sc-if value="{{f.pontos}}" hint-placeholder-val="{{ false }}"><dc-import name="FormaPontos" foco="PB" hint-size="100%,520px"></dc-import></sc-if>
+<sc-if value="{{f.anda}}" hint-placeholder-val="{{ false }}"><dc-import name="FormaRankingAnda" top="8" hint-size="100%,440px"></dc-import></sc-if>
+<sc-if value="{{f.faixa}}" hint-placeholder-val="{{ false }}"><dc-import name="FormaFaixa" hint-size="100%,260px"></dc-import></sc-if>
+<sc-if value="{{f.ano}}" hint-placeholder-val="{{ false }}"><dc-import name="FormaAnoAtual" hint-size="100%,440px"></dc-import></sc-if>
+<sc-if value="{{f.cada}}" hint-placeholder-val="{{ false }}"><dc-import name="FormaCada100" foco="SP" hint-size="100%,320px"></dc-import></sc-if>
+</div>
+</div>
+</section>
+</sc-for>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">As 4 formas aprovadas em cada nível</h2>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub)">O molde é o mesmo nos três níveis. Muda quantos lugares há para comparar, e a forma segue isso.</p>
+<div class="sw-scroll" style="border: 1px solid var(--line); border-radius: 12px">
+<table style="width: 100%; min-width: 820px; border-collapse: collapse; font-size: 15px; line-height: 1.45">
+<thead><tr style="text-align: left"><th style="padding: 14px 16px; font-size: 13px; letter-spacing: .08em; color: var(--sub); border-bottom: 1px solid var(--line2)">BRASIL POR ESTADO (27)</th><th style="padding: 14px 16px; font-size: 13px; letter-spacing: .08em; color: var(--sub); border-bottom: 1px solid var(--line2)">SÃO PAULO POR CIDADE (645)</th><th style="padding: 14px 16px; font-size: 13px; letter-spacing: .08em; color: var(--sub); border-bottom: 1px solid var(--line2)">A CIDADE (FICHA)</th></tr></thead>
+<tbody>
+<sc-for list="{{niveis}}" as="n" hint-placeholder-count="4">
+<tr><td style="padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; font-weight: 600">{{n.a}}</td><td style="padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--sub)">{{n.b}}</td><td style="padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--sub)">{{n.c}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":4900}}'>
+class Component extends DCLogic {
+  renderVals(){
+    const tema=this.props.tema ?? 'claro';
+    const F=(id,arq,nome,resp,props,estados)=>{const o={arq,nome,resp,props,estados};['seletor','barras','antes','pontos','anda','faixa','ano','cada'].forEach(k=>o[k]=k===id);return o;};
+    const fichas=[
+      F('seletor','Seletor.dc.html','Seletor de forma','Como quero ver este dado? Troca a forma sem trocar o dado.','opções (id, rótulo, rótulo curto), atual, ao trocar','selecionado; no celular, ícone + rótulo curto e rolagem dentro do controle (a página não rola de lado)'),
+      F('barras','FormaBarras.dc.html','Barras em ordem com referência','Quem está acima e quem está abaixo?','itens (lugar, valor, rótulo), referência (Brasil, SP, média), limite, exemplo','acima da linha em azul forte; abaixo em cinza-azulado; negativo para o outro lado do zero; aceso com fundo e barra de ação; sem dado no fim com hachura; "Ver todos"'),
+      F('antes','FormaAntesAgora.dc.html','Antes e agora','Como mudou entre dois momentos? Também serve para "IDEB 2025 × última meta (2021)" e para índice (2010 = 100), com cada lugar na sua própria escala.','itens (a, b), anos ou legendas, referência, limite','círculo vazio = antes, cheio = agora; aceso em preto e azul de ação; sem dado com hachura'),
+      F('pontos','FormaPontos.dc.html','Duas medidas cruzadas','Uma coisa tem a ver com a outra?','pontos (x, y), nomes dos eixos, frases dos 4 cantos, quais rotular','rótulos que não se atropelam (o aceso primeiro; cada rótulo tenta direita, esquerda, abaixo e acima; se não cabe, some); com 645 pontos vira nuvem leve'),
+      F('anda','FormaRankingAnda.dc.html','Ranking que anda','Quem passou quem ao longo dos anos?','itens com série, anos, quantos mostrar, total, unidade','▶ e pausa; faixa de arrastar; ano grande; tracinho no 1º ano; ▲▼ posições; o lugar aceso fora do topo aparece embaixo ("00ª de 645")'),
+      F('faixa','FormaFaixa.dc.html','Faixa com uma bolinha por cidade','Onde a minha cidade fica entre todas?','quantas cidades, a cidade escolhida, a linha do estado, nomes das pontas, busca','cidade acesa com nome e posição; cidade pequena fica fora da faixa, com contorno tracejado e "poucos casos"'),
+      F('ano','FormaAnoAtual.dc.html','O ano atual crescendo','Este ano está acima ou abaixo do normal?','ano atual, anos anteriores, semana ou mês fechado, unidade','selo "parcial · até <mês>"; ▶ desenha semana a semana; faixa e média dos anos anteriores'),
+      F('cada','FormaCada100.dc.html','De cada 100','Como o todo se divide?','grupos (lugar, quantos de 100)','grupo aceso em azul de ação; "os outros" em contorno; mesma lógica para barras 100%')
+    ];
+    const barrasEx=[['A','Lugar A',8],['B','Lugar B',6.5],['C','Lugar C',5],['D','Lugar D',3.8],['E','Lugar E',2.2],['F','Lugar F',-1.5],['G','Lugar G',null]].map(x=>({id:x[0],nome:x[1],v:x[2],rot:x[2]==null?'':'00,0%'}));
+    const niveis=[
+      {a:'Barras em ordem com a linha do Brasil',b:'Faixa de bolinhas com a linha de SP; a cidade escolhida acesa; 10 mais e 10 menos em barras',c:'Três barras: a cidade, SP e o Brasil'},
+      {a:'Antes e agora (2 pontos por estado)',b:'"Quantas cidades melhoraram" + a faixa antes e agora com a sua cidade acesa',c:'Dois pontos (antes e agora) para a cidade, SP e o Brasil'},
+      {a:'Duas medidas cruzadas',b:'Uma nuvem com 645 pontos, a sua acesa',c:'A cidade acesa na nuvem das 645'},
+      {a:'Ranking que anda ano a ano',b:'As 10 primeiras andando + a posição da sua cidade ("00ª de 645")',c:'Linha da posição da cidade ano a ano'}
+    ];
+    return { tema, temaRot: tema==='escuro'?'Tema claro':'Tema escuro', fichas, barrasEx, refEx:{nome:'Referência',v:4,rot:'00,0%'}, niveis };
+  }
+}
+</script>
+</body>
+</html>

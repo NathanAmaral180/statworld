@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Seletor de forma</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw" style="max-width: 100%">
+<div role="tablist" aria-label="Como mostrar" class="sw-scroll" style="display: inline-flex; max-width: 100%; gap: 4px; padding: 4px; background: var(--surf); border: 1px solid var(--line); border-radius: 12px">
+<sc-for list="{{opcoes}}" as="o" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{o.sel}}" onClick="{{o.pick}}" style="{{o.estilo}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="{{o.sw}}" stroke-linecap="round" stroke-linejoin="round"><path d="{{o.d}}"></path></svg><span class="sw-desk">{{o.rot}}</span><span class="sw-cel">{{o.curto}}</span></button>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"opcoes":{"editor":null},"atual":{"editor":null},"onTroca":{"editor":null},"$preview":{"width":760,"height":90}}'>
+const IC={
+  barras:['M2 3.5h8M2 8h12M2 12.5h5',1.6], antes:['M3 4h8M5 8h7M2 12h6M3 2.5v3M11 2.5v3M5 6.5v3M12 6.5v3M2 10.5v3M8 10.5v3',1.4],
+  pontos:['M3.5 11.5h.01M6 9h.01M8.5 10.5h.01M10 6h.01M12.5 4h.01M7 5.5h.01',2.6], anda:['M2 12.5l3.5-4 3 2.5L14 4M10.5 4H14v3.5',1.6],
+  mapa:['M2 4l4-1.5 4 1.5 4-1.5v9.5l-4 1.5-4-1.5-4 1.5zM6 2.5v9.5M10 4v9.5',1.4], faixa:['M2 8h.01M4 6.8h.01M4.4 9.3h.01M6.5 8h.01M8 6.5h.01M8.4 9.6h.01M10.5 8h.01M13 8h.01',2.4],
+  curva:['M1.5 13c3 0 3.5-9 6.5-9s3.5 9 6.5 9',1.6], cada100:['M2.5 2.5h4v4h-4zM9.5 2.5h4v4h-4zM2.5 9.5h4v4h-4zM9.5 9.5h4v4h-4z',1.4],
+  linhas:['M2 12l4-3 3 2 5-6M2 14h12',1.6]
+};
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { local: null }; }
+  renderVals() {
+    const ops = this.props.opcoes ?? [{id:'barras',rot:'Barras em ordem',curto:'Barras'},{id:'antes',rot:'Antes e agora',curto:'Antes/agora'},{id:'pontos',rot:'Duas medidas',curto:'Pontos'},{id:'mapa',rot:'Mapa',curto:'Mapa'}];
+    const atual = this.props.atual ?? this.state.local ?? ops[0].id;
+    const troca = this.props.onTroca ?? (id => this.setState({ local: id }));
+    return { opcoes: ops.map(o => {
+      const on = o.id === atual; const ic = IC[o.id] || IC.barras;
+      return { rot: o.rot, curto: o.curto || o.rot, d: ic[0], sw: ic[1], sel: on ? 'true' : 'false', pick: () => troca(o.id),
+        estilo: 'display:inline-flex;align-items:center;gap:8px;flex:none;min-height:44px;padding:0 16px;border-radius:9px;cursor:pointer;font-size:16px;white-space:nowrap;' +
+          (on ? 'background:var(--bg);border:1px solid var(--line2);color:var(--ink);font-weight:600' : 'background:transparent;border:1px solid transparent;color:var(--sub)') };
+    }) };
+  }
+}
+</script>
+</body>
+</html>

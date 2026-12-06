@@ -1,0 +1,841 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-06T05:10:00Z"
+ },
+ "title": "StatWorld · Rodada 14 · Menos mapa, mais formas",
+ "launch": {
+  "view": "canvas",
+  "page": "r15-pecas"
+ },
+ "pages": [
+  {
+   "id": "molde",
+   "name": "1 · Molde (Economia · Visão geral)"
+  },
+  {
+   "id": "formas",
+   "name": "2 · As formas"
+  },
+  {
+   "id": "demografia",
+   "name": "3 · Demografia · Visão geral"
+  },
+  {
+   "id": "saude",
+   "name": "3 · Saúde · Doenças acompanhadas"
+  },
+  {
+   "id": "educacao",
+   "name": "3 · Educação · IDEB"
+  },
+  {
+   "id": "foco",
+   "name": "4 · O estado aceso"
+  },
+  {
+   "id": "sp",
+   "name": "5 · São Paulo por cidade"
+  },
+  {
+   "id": "cidade",
+   "name": "5 · A cidade (Campinas e Borá)"
+  },
+  {
+   "id": "cartao",
+   "name": "6 · O cartão"
+  },
+  {
+   "id": "comp",
+   "name": "Componentes soltos"
+  },
+  {
+   "id": "r15-pecas",
+   "name": "15 · As peças do agora"
+  },
+  {
+   "id": "r15-agora",
+   "name": "15 · Brasil agora (e SP, e a cidade)"
+  },
+  {
+   "id": "r15-comercio",
+   "name": "15 · A aba com contador (Comércio exterior)"
+  },
+  {
+   "id": "r15-acerta",
+   "name": "15 · Como o contador acerta"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3800,
+   "page": "molde",
+   "title": "Economia · Visão geral · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MainEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3800,
+   "page": "molde",
+   "title": "Economia · Visão geral · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MainCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 5500,
+   "page": "molde",
+   "title": "Economia · Visão geral · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MainCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 5500,
+   "page": "molde",
+   "title": "Economia · Visão geral · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Formas.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 4900,
+   "page": "formas",
+   "title": "As formas · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FormasEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 4900,
+   "page": "formas",
+   "title": "As formas · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FormasCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 7800,
+   "page": "formas",
+   "title": "As formas · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FormasCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 7800,
+   "page": "formas",
+   "title": "As formas · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Demografia.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2800,
+   "page": "demografia",
+   "title": "Demografia · Visão geral · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "DemografiaEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2800,
+   "page": "demografia",
+   "title": "Demografia · Visão geral · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "DemografiaCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 4600,
+   "page": "demografia",
+   "title": "Demografia · Visão geral · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "DemografiaCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 4600,
+   "page": "demografia",
+   "title": "Demografia · Visão geral · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Saude.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2900,
+   "page": "saude",
+   "title": "Saúde · Doenças acompanhadas · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaudeEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2900,
+   "page": "saude",
+   "title": "Saúde · Doenças acompanhadas · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaudeCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 4600,
+   "page": "saude",
+   "title": "Saúde · Doenças acompanhadas · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaudeCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 4600,
+   "page": "saude",
+   "title": "Saúde · Doenças acompanhadas · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Educacao.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2800,
+   "page": "educacao",
+   "title": "Educação · IDEB e metas · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EducacaoEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2800,
+   "page": "educacao",
+   "title": "Educação · IDEB e metas · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EducacaoCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 4300,
+   "page": "educacao",
+   "title": "Educação · IDEB e metas · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EducacaoCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 4300,
+   "page": "educacao",
+   "title": "Educação · IDEB e metas · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Foco.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2150,
+   "page": "foco",
+   "title": "O estado aceso · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FocoEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2150,
+   "page": "foco",
+   "title": "O estado aceso · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FocoCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 4700,
+   "page": "foco",
+   "title": "O estado aceso · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FocoCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 4700,
+   "page": "foco",
+   "title": "O estado aceso · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaoPaulo.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 4000,
+   "page": "sp",
+   "title": "São Paulo por cidade · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaoPauloEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 4000,
+   "page": "sp",
+   "title": "São Paulo por cidade · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaoPauloCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 5100,
+   "page": "sp",
+   "title": "São Paulo por cidade · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaoPauloCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 5100,
+   "page": "sp",
+   "title": "São Paulo por cidade · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Cidade.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2600,
+   "page": "cidade",
+   "title": "Campinas · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CidadeEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2600,
+   "page": "cidade",
+   "title": "Campinas · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CidadeCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 4000,
+   "page": "cidade",
+   "title": "Campinas · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CidadeCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 4000,
+   "page": "cidade",
+   "title": "Campinas · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Cartoes.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3800,
+   "page": "cartao",
+   "title": "O cartão · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CartoesEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3800,
+   "page": "cartao",
+   "title": "O cartão · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CartoesCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 8100,
+   "page": "cartao",
+   "title": "O cartão · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CartoesCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 8100,
+   "page": "cartao",
+   "title": "O cartão · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CidadeBora.dc.html": {
+   "x": 3950,
+   "y": 0,
+   "w": 1440,
+   "h": 2600,
+   "page": "cidade",
+   "title": "Borá (cidade pequena) · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CidadeBoraCel.dc.html": {
+   "x": 5470,
+   "y": 0,
+   "w": 375,
+   "h": 4000,
+   "page": "cidade",
+   "title": "Borá (cidade pequena) · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Cabecalho.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 120,
+   "page": "comp",
+   "title": "Cabecalho",
+   "is_interactive": true
+  },
+  "Seletor.dc.html": {
+   "x": 0,
+   "y": 240,
+   "w": 760,
+   "h": 90,
+   "page": "comp",
+   "title": "Seletor",
+   "is_interactive": true
+  },
+  "FormaBarras.dc.html": {
+   "x": 0,
+   "y": 450,
+   "w": 760,
+   "h": 840,
+   "page": "comp",
+   "title": "FormaBarras",
+   "is_interactive": true
+  },
+  "FormaAntesAgora.dc.html": {
+   "x": 840,
+   "y": 450,
+   "w": 760,
+   "h": 840,
+   "page": "comp",
+   "title": "FormaAntesAgora",
+   "is_interactive": true
+  },
+  "FormaPontos.dc.html": {
+   "x": 1680,
+   "y": 450,
+   "w": 760,
+   "h": 540,
+   "page": "comp",
+   "title": "FormaPontos",
+   "is_interactive": true
+  },
+  "FormaRankingAnda.dc.html": {
+   "x": 0,
+   "y": 1410,
+   "w": 760,
+   "h": 560,
+   "page": "comp",
+   "title": "FormaRankingAnda",
+   "is_interactive": true
+  },
+  "FormaFaixa.dc.html": {
+   "x": 840,
+   "y": 1410,
+   "w": 760,
+   "h": 300,
+   "page": "comp",
+   "title": "FormaFaixa",
+   "is_interactive": true
+  },
+  "FormaAnoAtual.dc.html": {
+   "x": 1680,
+   "y": 1410,
+   "w": 900,
+   "h": 460,
+   "page": "comp",
+   "title": "FormaAnoAtual",
+   "is_interactive": true
+  },
+  "FormaCada100.dc.html": {
+   "x": 0,
+   "y": 2090,
+   "w": 760,
+   "h": 400,
+   "page": "comp",
+   "title": "FormaCada100",
+   "is_interactive": true
+  },
+  "FormaCartao.dc.html": {
+   "x": 840,
+   "y": 2090,
+   "w": 460,
+   "h": 800,
+   "page": "comp",
+   "title": "FormaCartao",
+   "is_interactive": true
+  },
+  "Pecas.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3000,
+   "page": "r15-pecas",
+   "title": "As peças do agora · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PecasEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3000,
+   "page": "r15-pecas",
+   "title": "As peças do agora · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PecasCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 5400,
+   "page": "r15-pecas",
+   "title": "As peças do agora · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PecasCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 5400,
+   "page": "r15-pecas",
+   "title": "As peças do agora · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Agora.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2900,
+   "page": "r15-agora",
+   "title": "Brasil agora · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AgoraEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2900,
+   "page": "r15-agora",
+   "title": "Brasil agora · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AgoraCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 6000,
+   "page": "r15-agora",
+   "title": "Brasil agora · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AgoraCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 6000,
+   "page": "r15-agora",
+   "title": "Brasil agora · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Comercio.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2300,
+   "page": "r15-comercio",
+   "title": "Comércio exterior com contador · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ComercioEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2300,
+   "page": "r15-comercio",
+   "title": "Comércio exterior com contador · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ComercioCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 4000,
+   "page": "r15-comercio",
+   "title": "Comércio exterior com contador · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ComercioCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 4000,
+   "page": "r15-comercio",
+   "title": "Comércio exterior com contador · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Acerta.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2300,
+   "page": "r15-acerta",
+   "title": "Como o contador acerta · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AcertaEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2300,
+   "page": "r15-acerta",
+   "title": "Como o contador acerta · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AcertaCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3800,
+   "page": "r15-acerta",
+   "title": "Como o contador acerta · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AcertaCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3800,
+   "page": "r15-acerta",
+   "title": "Como o contador acerta · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AgoraSP.dc.html": {
+   "x": 3950,
+   "y": 0,
+   "w": 1440,
+   "h": 2900,
+   "page": "r15-agora",
+   "title": "São Paulo agora · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AgoraCampinas.dc.html": {
+   "x": 5470,
+   "y": 0,
+   "w": 1440,
+   "h": 2600,
+   "page": "r15-agora",
+   "title": "Campinas agora · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AgoraCampinasCel.dc.html": {
+   "x": 6990,
+   "y": 0,
+   "w": 375,
+   "h": 5200,
+   "page": "r15-agora",
+   "title": "Campinas agora · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FormaContador.dc.html": {
+   "x": 0,
+   "y": 3010,
+   "w": 460,
+   "h": 330,
+   "page": "comp",
+   "title": "FormaContador",
+   "is_interactive": true
+  },
+  "FormaConferencia.dc.html": {
+   "x": 540,
+   "y": 3010,
+   "w": 560,
+   "h": 440,
+   "page": "comp",
+   "title": "FormaConferencia",
+   "is_interactive": true
+  },
+  "FormaProximoDado.dc.html": {
+   "x": 1180,
+   "y": 3010,
+   "w": 460,
+   "h": 240,
+   "page": "comp",
+   "title": "FormaProximoDado",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "MainEscuro.dc.html",
+  "MainCel.dc.html",
+  "MainCelEscuro.dc.html",
+  "Formas.dc.html",
+  "FormasEscuro.dc.html",
+  "FormasCel.dc.html",
+  "FormasCelEscuro.dc.html",
+  "Demografia.dc.html",
+  "DemografiaEscuro.dc.html",
+  "DemografiaCel.dc.html",
+  "DemografiaCelEscuro.dc.html",
+  "Saude.dc.html",
+  "SaudeEscuro.dc.html",
+  "SaudeCel.dc.html",
+  "SaudeCelEscuro.dc.html",
+  "Educacao.dc.html",
+  "EducacaoEscuro.dc.html",
+  "EducacaoCel.dc.html",
+  "EducacaoCelEscuro.dc.html",
+  "Foco.dc.html",
+  "FocoEscuro.dc.html",
+  "FocoCel.dc.html",
+  "FocoCelEscuro.dc.html",
+  "SaoPaulo.dc.html",
+  "SaoPauloEscuro.dc.html",
+  "SaoPauloCel.dc.html",
+  "SaoPauloCelEscuro.dc.html",
+  "Cidade.dc.html",
+  "CidadeEscuro.dc.html",
+  "CidadeCel.dc.html",
+  "CidadeCelEscuro.dc.html",
+  "Cartoes.dc.html",
+  "CartoesEscuro.dc.html",
+  "CartoesCel.dc.html",
+  "CartoesCelEscuro.dc.html",
+  "CidadeBora.dc.html",
+  "CidadeBoraCel.dc.html",
+  "Cabecalho.dc.html",
+  "Seletor.dc.html",
+  "FormaBarras.dc.html",
+  "FormaAntesAgora.dc.html",
+  "FormaPontos.dc.html",
+  "FormaRankingAnda.dc.html",
+  "FormaFaixa.dc.html",
+  "FormaAnoAtual.dc.html",
+  "FormaCada100.dc.html",
+  "FormaCartao.dc.html",
+  "Pecas.dc.html",
+  "PecasEscuro.dc.html",
+  "PecasCel.dc.html",
+  "PecasCelEscuro.dc.html",
+  "Agora.dc.html",
+  "AgoraEscuro.dc.html",
+  "AgoraCel.dc.html",
+  "AgoraCelEscuro.dc.html",
+  "Comercio.dc.html",
+  "ComercioEscuro.dc.html",
+  "ComercioCel.dc.html",
+  "ComercioCelEscuro.dc.html",
+  "Acerta.dc.html",
+  "AcertaEscuro.dc.html",
+  "AcertaCel.dc.html",
+  "AcertaCelEscuro.dc.html",
+  "AgoraSP.dc.html",
+  "AgoraCampinas.dc.html",
+  "AgoraCampinasCel.dc.html",
+  "FormaContador.dc.html",
+  "FormaConferencia.dc.html",
+  "FormaProximoDado.dc.html"
+ ],
+ "notes": {},
+ "designSystems": [
+  {
+   "title": "StatWorld",
+   "namespace": "statworld",
+   "artifact": "https://claude.ai/code/artifact/fdf03d0c-66ac-4cfd-ad91-68afd12a17fc",
+   "version": null,
+   "copiedAt": "2026-12-06T05:10:00Z"
+  }
+ ]
+}

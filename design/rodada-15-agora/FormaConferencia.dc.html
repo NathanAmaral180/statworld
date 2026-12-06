@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>O momento da conferência</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<section class="sw" aria-label="Conferência do contador" style="background: var(--bg); border: 1px solid var(--line2); border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="sw-selo" style="border-color: var(--ink); color: var(--ink)">Novo dado oficial</span><span style="font-size: 13px; color: var(--sub)">{{saiu}}</span><sc-if value="{{exemplo}}" hint-placeholder-val="{{ false }}"><span class="sw-selo sw-selo-ex">Exemplo</span></sc-if></div>
+<div style="font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em">Saiu o número oficial de {{mes}}. O contador errou <span style="white-space: nowrap">{{erro}}</span>.</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px"><span style="color: var(--sub)">O contador marcou</span><b class="sw-est">≈ {{marcou}}</b></div>
+<div style="height: 14px; margin-top: 4px; background: var(--track); border-radius: 2px; position: relative"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 82%; border-radius: 2px; border: 1.5px dashed var(--r5); background: repeating-linear-gradient(135deg, var(--r2) 0 3px, transparent 3px 7px)"></span></div>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px"><span style="color: var(--sub)">O oficial veio</span><b>{{oficial}}</b></div>
+<div style="height: 14px; margin-top: 4px; background: var(--track); border-radius: 2px; position: relative"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 79%; border-radius: 2px; background: var(--ink)"></span></div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: center; border-top: 1px solid var(--line); padding-top: 14px">
+<svg aria-hidden="true" width="120" height="56" viewBox="0 0 120 56"><polyline points="4,50 30,40 56,30 70,24" fill="none" style="stroke: var(--r5)" stroke-width="2" stroke-dasharray="4 3"></polyline><line x1="70" y1="24" x2="70" y2="30" style="stroke: var(--ink)" stroke-width="1.5"></line><circle cx="70" cy="30" r="4" style="fill: var(--ink)"></circle><polyline points="70,30 96,22 116,15" fill="none" style="stroke: var(--r5)" stroke-width="2" stroke-dasharray="4 3"></polyline></svg>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: var(--sub)">O contador se acertou: agora parte do número oficial de {{mes}} e segue no ritmo de {{proximo}} dos anos anteriores.</p>
+</div>
+<a href="#" style="font-size: 14px">Ver todos os acertos do contador →</a>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mes":{"editor":"text","default":"outubro"},"proximo":{"editor":"text","default":"novembro"},"marcou":{"editor":"text","default":"US$ 000,0 bi"},"oficial":{"editor":"text","default":"US$ 000,0 bi"},"erro":{"editor":"text","default":"0,0% para mais"},"saiu":{"editor":"text","default":"Secex/MDIC · divulgado em 00 de novembro de 2026"},"exemplo":{"editor":"boolean","default":true},"$preview":{"width":560,"height":440}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    return { mes: p.mes ?? 'outubro', proximo: p.proximo ?? 'novembro', marcou: p.marcou ?? 'US$ 000,0 bi', oficial: p.oficial ?? 'US$ 000,0 bi', erro: p.erro ?? '0,0% para mais', saiu: p.saiu ?? 'Secex/MDIC · divulgado em 00 de novembro de 2026', exemplo: p.exemplo ?? true };
+  }
+}
+</script>
+</body>
+</html>

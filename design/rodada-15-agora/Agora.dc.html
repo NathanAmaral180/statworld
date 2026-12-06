@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>O Brasil agora</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Agora" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">{{L.trilha}}</nav>
+<h1 class="sw-h1" style="margin: 8px 0 16px">{{L.titulo}}</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: var(--sub); max-width: 860px">Cada número anda no ritmo do mesmo mês dos anos anteriores e se acerta quando sai o dado oficial. O que é estimativa vem com borda tracejada e "≈"; o que é contagem oficial, não.</p>
+<div style="display: flex; gap: 10px 22px; flex-wrap: wrap; align-items: center; margin-top: 18px; font-size: 14px; color: var(--sub)">
+<span style="display: inline-flex; gap: 8px; align-items: center"><span class="sw-selo sw-selo-vivo">Ao vivo · estimativa</span>anda por segundo</span>
+<span style="display: inline-flex; gap: 8px; align-items: center"><span class="sw-selo sw-selo-parcial">Ano até agora · oficial</span>soma real até o último mês publicado</span>
+<span style="display: inline-flex; gap: 8px; align-items: center"><span class="sw-selo sw-selo-apura">Em apuração</span>ainda chegando registros</span>
+</div>
+
+<section style="margin-top: 48px">
+<h2 class="sw-h2">Andando agora</h2>
+<p style="margin: 8px 0 20px; font-size: 16px; color: var(--sub)">Toque num número para ir à aba dele.</p>
+<div class="sw-grade-agora">
+<sc-for list="{{contadores}}" as="c" hint-placeholder-count="6">
+<dc-import name="FormaContador" rotulo="{{c.rotulo}}" prefixo="{{c.prefixo}}" sufixo="{{c.sufixo}}" digitos="{{c.digitos}}" ritmo="{{c.ritmo}}" ancora="{{c.ancora}}" por-minuto="{{c.min}}" faixa="{{c.faixa}}" puxar="{{c.puxar}}" ir="{{c.ir}}" tamanho="pequeno" hint-size="100%,300px"></dc-import>
+</sc-for>
+<sc-if value="{{temSoPais}}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px dashed var(--line2); border-radius: 16px; padding: 20px 22px; font-size: 15px; line-height: 1.5; color: var(--sub)"><div class="sw-kick" style="margin-bottom: 8px">Só existe para o país</div>{{L.soPais}}</div>
+</sc-if>
+</div>
+</section>
+
+<section style="margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">O ano até agora</h2>
+<p style="margin: 8px 0 24px; font-size: 16px; color: var(--sub); max-width: 760px">Soma oficial de janeiro até o último dado publicado, por cima dos anos anteriores. O trecho pontilhado ainda recebe registros.</p>
+<div class="sw-2">
+<div><div style="font-size: 17px; font-weight: 700; margin-bottom: 12px">{{L.dengue}}</div><dc-import name="FormaAnoAtual" ate="47" mes-rot="novembro" apuracao="3" unidade="casos" hint-size="100%,420px"></dc-import></div>
+<div><div style="font-size: 17px; font-weight: 700; margin-bottom: 12px">{{L.intern}}</div><dc-import name="FormaAnoAtual" modo="mensal" ate="10" mes-rot="outubro" apuracao="3" unidade="internações" hint-size="100%,420px"></dc-import></div>
+</div>
+<div class="sw-grade-agora" style="margin-top: 32px">
+<sc-for list="{{oficiais}}" as="o" hint-placeholder-count="3">
+<div style="border: 1px solid var(--line2); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="sw-selo sw-selo-parcial">{{o.selo}}</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<div style="font-size: 16px; font-weight: 600">{{o.rotulo}}</div>
+<div style="font-size: 32px; line-height: 1; font-weight: 700; letter-spacing: -0.02em">{{o.valor}}</div>
+<div style="font-size: 13px; color: var(--faint)">{{o.fonte}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<sc-if value="{{temApura}}" hint-placeholder-val="{{ true }}">
+<section style="margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">Ainda em apuração</h2>
+<div class="sw-grade-agora" style="margin-top: 20px">
+<sc-for list="{{apura}}" as="a" hint-placeholder-count="2">
+<div style="border: 1px dotted var(--sub); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; background: repeating-linear-gradient(135deg, var(--surf) 0 2px, transparent 2px 9px)">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="sw-selo sw-selo-apura">Em apuração</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<div style="font-size: 16px; font-weight: 600">{{a.rotulo}}</div>
+<div style="font-size: 32px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; color: var(--sub)">{{a.valor}}</div>
+<div style="font-size: 14px; color: var(--sub)">{{a.nota}}</div>
+<div style="font-size: 13px; color: var(--faint)">{{a.fonte}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<section style="margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">Sem contador: o próximo dado</h2>
+<p style="margin: 8px 0 20px; font-size: 16px; color: var(--sub); max-width: 760px">O que sai uma vez por ano (ou menos) não tem ritmo confiável para estimar. Aqui só dizemos quando chega o próximo.</p>
+<div class="sw-grade-agora">
+<dc-import name="FormaProximoDado" rotulo="IDEB" freq="A cada 2 anos" freq-txt="bienal" quando="mês de 20XX" mes="9" ultimo="IDEB 2025 · Inep" hint-size="100%,240px"></dc-import>
+<dc-import name="FormaProximoDado" rotulo="{{L.pibRot}}" freq="Anual" freq-txt="anual" quando="novembro de 20XX" mes="11" ultimo="Contas Regionais 2024 · IBGE · divulgado em 13 de novembro de 2026" hint-size="100%,240px"></dc-import>
+<dc-import name="FormaProximoDado" rotulo="Censo" freq="A cada 10 anos" freq-txt="decenal" quando="20XX" mes="0" ultimo="Censo 2022 · IBGE" hint-size="100%,240px"></dc-import>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"lugar":{"editor":"enum","options":["brasil","sp","campinas"],"default":"brasil"},"$preview":{"width":1440,"height":2900}}'>
+const C=(rotulo,prefixo,sufixo,digitos,ritmo,ancora,min,ir,extra)=>Object.assign({rotulo,prefixo,sufixo,digitos,ritmo,ancora,min,ir,faixa:'',puxar:false},extra||{});
+const LUG={
+  brasil:{trilha:'Agora / Brasil',titulo:'O Brasil agora',dengue:'Dengue no Brasil, semana a semana',intern:'Internações no SUS, mês a mês',pibRot:'PIB por estado',soPais:'',
+    contadores:[
+      C('População do Brasil','',' pessoas',9,1,'estimativa oficial do IBGE para 1º de julho de 2026, com nascimentos e mortes do Registro Civil','0 pessoas','Ver na Demografia →'),
+      C('Nascimentos em 2026','','',7,2,'nascimentos do Registro Civil até 00 de 0000 · IBGE','0 bebês','Ver em Nascimentos e mortes →'),
+      C('Mortes em 2026','','',7,1,'óbitos do Registro Civil até 00 de 0000 · IBGE','0','Ver em Nascimentos e mortes →'),
+      C('Exportações em 2026','US$ ','',12,9000,'exportações oficiais até 00 de novembro · Secex/MDIC, Comex Stat','US$ 0,0 mi','Ver em Comércio exterior →'),
+      C('Impostos federais em 2026','R$ ','',13,60000,'arrecadação federal até 00 de 0000 · Receita Federal','R$ 0,0 mi','Ver em Impostos →',{faixa:'Entre R$ 0,00 tri e R$ 0,00 tri: o erro passado foi grande em abril',puxar:true}),
+      C('Dívida do governo','R$ ','',13,40000,'dívida bruta oficial de 00 de 0000 · Banco Central','R$ 0,0 mi','Ver em Contas públicas →')],
+    oficiais:[{selo:'Parcial · até outubro',rotulo:'Inflação de 2026 até agora',valor:'0,00%',fonte:'IBGE, IPCA · até outubro de 2026'},{selo:'Parcial · até outubro',rotulo:'Empregos com carteira criados em 2026',valor:'000 mil',fonte:'Ministério do Trabalho, Novo Caged · até outubro de 2026'},{selo:'Diário · até ontem',rotulo:'Dólar em 2026',valor:'R$ 0,00',fonte:'Banco Central, PTAX · fechamento de ontem'}],
+    apura:[{rotulo:'Safra de 2026 estimada',valor:'000 mi t',nota:'Revista todo mês até a colheita.',fonte:'IBGE, Levantamento Sistemático da Produção Agrícola · a puxar'},{rotulo:'Nascimentos e mortes de 2025',valor:'0,00 mi',nota:'Preliminar: os cartórios ainda enviam registros.',fonte:'IBGE, Estatísticas do Registro Civil'}]},
+  sp:{trilha:'Agora / Brasil / São Paulo',titulo:'São Paulo agora',dengue:'Dengue em São Paulo, semana a semana',intern:'Internações em São Paulo, mês a mês',pibRot:'PIB de São Paulo',soPais:'Impostos federais e dívida do governo só existem para o país. Ver no Brasil agora →',
+    contadores:[
+      C('População de São Paulo','',' pessoas',8,1,'estimativa oficial do IBGE para 1º de julho de 2026, com nascimentos e mortes do Registro Civil','0 pessoas','Ver na Demografia →'),
+      C('Nascimentos em São Paulo em 2026','','',6,1,'nascimentos do Registro Civil até 00 de 0000 · IBGE','0 bebês','Ver em Nascimentos e mortes →'),
+      C('Mortes em São Paulo em 2026','','',6,1,'óbitos do Registro Civil até 00 de 0000 · IBGE','0','Ver em Nascimentos e mortes →'),
+      C('Exportações de São Paulo em 2026','US$ ','',11,2500,'exportações oficiais até 00 de novembro · Secex/MDIC, Comex Stat','US$ 0,0 mi','Ver em Comércio exterior →')],
+    oficiais:[{selo:'Parcial · até outubro',rotulo:'Empregos com carteira criados em SP em 2026',valor:'000 mil',fonte:'Ministério do Trabalho, Novo Caged · até outubro de 2026'},{selo:'Parcial · até outubro',rotulo:'Exportações de SP no ano, oficial',valor:'US$ 00,0 bi',fonte:'Secex/MDIC, Comex Stat · até outubro de 2026'}],
+    apura:[{rotulo:'Safra de 2026 estimada em SP',valor:'00 mi t',nota:'Revista todo mês até a colheita.',fonte:'IBGE, Levantamento Sistemático da Produção Agrícola · a puxar'}]},
+  campinas:{trilha:'Agora / Brasil / São Paulo / Campinas',titulo:'Campinas agora',dengue:'Dengue em Campinas, semana a semana',intern:'Internações de moradores de Campinas, mês a mês',pibRot:'PIB de Campinas',soPais:'Impostos, dívida e safra não descem até a cidade. Nascimentos e mortes da cidade só saem por ano. Ver em São Paulo agora →',
+    contadores:[
+      C('População de Campinas','',' pessoas',7,1,'estimativa oficial do IBGE para 1º de julho de 2026 · consultada em 28 nov 2026','0 pessoas','Ver na ficha da cidade →'),
+      C('Exportações de Campinas em 2026','US$ ','',10,300,'exportações oficiais até 00 de novembro · Secex/MDIC, Comex Stat (municípios)','US$ 0,0 mil','Ver na ficha da cidade →')],
+    oficiais:[{selo:'Parcial · até outubro',rotulo:'Empregos com carteira criados em Campinas em 2026',valor:'0.000',fonte:'Ministério do Trabalho, Novo Caged · até outubro de 2026'}],
+    apura:[]}
+};
+class Component extends DCLogic {
+  renderVals(){
+    const tema=this.props.tema ?? 'claro'; const L=LUG[this.props.lugar ?? 'brasil'];
+    return { tema, temaRot: tema==='escuro'?'Tema claro':'Tema escuro', L, contadores:L.contadores, oficiais:L.oficiais, apura:L.apura, temApura:L.apura.length>0, temSoPais:!!L.soPais };
+  }
+}
+</script>
+</body>
+</html>

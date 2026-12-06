@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Forma · De cada 100</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw" style="width: 100%">
+<sc-if value="{{exemplo}}" hint-placeholder-val="{{ false }}"><div style="margin: 0 0 10px"><span class="sw-selo sw-selo-ex">Exemplo · divisão ilustrativa</span></div></sc-if>
+<div style="display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start">
+<div role="img" aria-label="{{aria}}" style="display: grid; grid-template-columns: repeat(10, 22px); gap: 4px; flex: none">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="100"><span style="{{c}}"></span></sc-for>
+</div>
+<div role="list" style="flex: 1; min-width: 220px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 16px">
+<sc-for list="{{leg}}" as="l" hint-placeholder-count="12">
+<button type="button" role="listitem" onClick="{{l.fixar}}" onMouseEnter="{{l.previa}}" onFocus="{{l.previa}}" aria-pressed="{{l.ativo}}" style="{{l.estilo}}"><span style="{{l.cor}}"></span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{l.nome}}</span><b>{{l.rot}}</b></button>
+</sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"grupos":{"editor":null},"foco":{"editor":null},"onFoco":{"editor":null},"exemplo":{"editor":"boolean","default":true},"$preview":{"width":760,"height":400}}'>
+const PAD=[['SP','São Paulo',22],['MG','Minas Gerais',10],['RJ','Rio de Janeiro',8],['BA','Bahia',7],['PR','Paraná',6],['RS','Rio Grande do Sul',5],['PE','Pernambuco',4],['CE','Ceará',4],['PA','Pará',4],['SC','Santa Catarina',4],['GO','Goiás',3],['MA','Maranhão',3],['OUT','Os outros 15 estados',20]];
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { foco: null }; }
+  renderVals() {
+    const p = this.props;
+    const grupos = p.grupos ?? PAD.map(g => ({ id: g[0], nome: g[1], n: g[2] }));
+    const exemplo = p.exemplo ?? true;
+    const foco = p.foco !== undefined ? p.foco : this.state.foco;
+    const onFoco = p.onFoco ?? ((id, modo) => { if (modo === 'fixar') this.setState(s => ({ foco: s.foco === id ? null : id })); else if (modo === 'previa') this.setState({ foco: id }); });
+    const cor = (g, k) => g.id === foco ? 'var(--accent)' : (g.id === 'OUT' ? 'var(--track)' : (k % 2 ? 'var(--r3)' : 'var(--r5)'));
+    const cells = [];
+    grupos.forEach((g, k) => { for (let j = 0; j < g.n; j++) cells.push('width:22px;height:22px;border-radius:2px;background:' + cor(g, k) + (g.id === 'OUT' ? ';box-shadow:inset 0 0 0 1px var(--line2)' : '')); });
+    const leg = grupos.map((g, k) => {
+      const on = g.id === foco;
+      return { nome: g.nome, rot: exemplo ? '00' : String(g.n), ativo: on ? 'true' : 'false',
+        estilo: 'display:flex;align-items:center;gap:8px;min-height:32px;padding:4px 8px;border:0;border-radius:8px;cursor:pointer;text-align:left;font-size:14px;background:' + (on ? 'var(--surf)' : 'transparent') + ';color:' + (on ? 'var(--ink)' : 'var(--sub)'),
+        cor: 'flex:none;width:12px;height:12px;border-radius:2px;background:' + cor(g, k) + (g.id === 'OUT' ? ';box-shadow:inset 0 0 0 1px var(--line2)' : ''),
+        fixar: () => onFoco(g.id, 'fixar'), previa: () => onFoco(g.id, 'previa') };
+    });
+    return { cells, leg, exemplo, aria: 'De cada 100 pessoas, quantas moram em cada lugar' };
+  }
+}
+</script>
+</body>
+</html>

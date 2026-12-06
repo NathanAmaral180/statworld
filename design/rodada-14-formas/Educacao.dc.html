@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Educação · IDEB e metas</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Educação" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Educação / Brasil</nav>
+<h1 class="sw-h1" style="margin: 8px 0 24px">A educação do Brasil</h1>
+<nav class="sw-scroll" aria-label="Abas" style="display: flex; gap: 28px; border-bottom: 1px solid var(--line); font-size: 17px; white-space: nowrap">
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Visão geral</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Quem está na escola</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Pública e privada</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">O caminho</a>
+<a href="#" aria-current="page" style="color: var(--ink); padding: 0 0 12px; border-bottom: 2px solid var(--ink); font-weight: 600">IDEB e metas</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">As escolas</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Professores</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Gasto por aluno</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Gerações</a>
+</nav>
+<div role="group" aria-label="Etapa" class="sw-scroll" style="display: inline-flex; max-width: 100%; gap: 4px; padding: 4px; margin-top: 20px; background: var(--surf); border: 1px solid var(--line); border-radius: 12px">
+<button type="button" aria-pressed="true" style="min-height: 40px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--line2); background: var(--bg); font-weight: 600; font-size: 15px; white-space: nowrap">Anos iniciais</button>
+<button type="button" aria-pressed="false" style="min-height: 40px; padding: 0 14px; border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--sub); font-size: 15px; white-space: nowrap">Anos finais</button>
+<button type="button" aria-pressed="false" style="min-height: 40px; padding: 0 14px; border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--sub); font-size: 15px; white-space: nowrap">Ensino médio</button>
+</div>
+
+<section class="sw-open" style="margin-top: 32px">
+<div>
+<div style="display: flex; gap: 8px; align-items: center"><span class="sw-kick">IDEB 2025 · anos iniciais</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p class="sw-frase" style="margin: 12px 0 28px; max-width: 760px">Em 2025, 00 dos 27 estados já passaram da última meta do IDEB (a de 2021) nos anos iniciais. Em 2021, eram 00.</p>
+<div style="display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap">
+<span class="sw-big">00<span style="font-size: .4em; color: var(--sub); font-weight: 600; letter-spacing: 0"> de 27</span></span>
+<span style="font-size: 16px; line-height: 1.45; color: var(--sub); max-width: 300px; padding-bottom: 6px">estados acima da última meta do IDEB. O INEP só definiu metas até 2021.</span>
+</div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 22px"><span class="sw-selo">A cada 2 anos</span><span class="sw-selo">Oficial</span><span style="font-size: 13px; color: var(--faint)">Fonte: Inep, IDEB 2005 a 2025; metas definidas até 2021.</span></div>
+</div>
+<dc-import name="FormaCartao" dados="{{cartaoBrasil}}" hint-size="100%,540px"></dc-import>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">Quem passou quem, de 2005 a 2025</h2>
+<p style="margin: 10px 0 20px; font-size: 16px; color: var(--sub); max-width: 760px">Aperte ▶ ou arraste a faixa: os estados trocam de lugar a cada edição do IDEB.</p>
+<dc-import name="Seletor" opcoes="{{op1}}" atual="{{forma1}}" on-troca="{{trocar1}}" hint-size="100%,54px"></dc-import>
+<div class="sw-cols" style="margin-top: 24px">
+<div onMouseLeave="{{sair}}">
+<sc-if value="{{f1anda}}" hint-placeholder-val="{{ true }}"><dc-import name="FormaRankingAnda" itens="{{ideb}}" anos="{{anos}}" foco="{{foco}}" on-foco="{{mudaFoco}}" total="27" top="12" hint-size="100%,560px"></dc-import></sc-if>
+<sc-if value="{{f1meta}}" hint-placeholder-val="{{ false }}"><dc-import name="FormaAntesAgora" itens="{{meta}}" foco="{{foco}}" on-foco="{{mudaFoco}}" leg-a="Última meta (2021)" leg-b="IDEB 2025" hint-size="100%,760px"></dc-import></sc-if>
+<sc-if value="{{f1mapa}}" hint-placeholder-val="{{ false }}"><div class="sw-hatch" style="height: 420px; border-radius: 12px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; padding: 24px"><div style="background: var(--bg); padding: 16px 20px; border-radius: 12px; border: 1px solid var(--line2); max-width: 360px"><b>Mapa (opção)</b><br><span style="font-size: 14px; color: var(--sub)">O mapa de hoje, aceso pelo mesmo estado.</span></div></div></sc-if>
+</div>
+<sc-if value="{{temFoco}}" hint-placeholder-val="{{ false }}"><button type="button" class="sw-fundo" aria-label="Fechar o cartão" onClick="{{fecharFoco}}"></button></sc-if>
+<aside class="sw-aside {{abertaCls}}">
+<sc-if value="{{temFoco}}" hint-placeholder-val="{{ true }}"><dc-import name="FormaCartao" dados="{{cartaoFoco}}" hint-size="100%,520px"></dc-import></sc-if>
+<sc-if value="{{semFoco}}" hint-placeholder-val="{{ false }}"><div style="border: 1px dashed var(--line2); border-radius: 16px; padding: 24px; font-size: 15px; color: var(--sub)">Toque ou passe o mouse num estado para ver o cartão dele aqui.</div></sc-if>
+</aside>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: Inep, IDEB 2005 a 2025, rede pública. Valores de exemplo nesta tela.</p>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">IDEB 2025 × última meta (2021), estado a estado</h2>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub)">O círculo vazio é a última meta que o INEP definiu, a de 2021; o cheio, a nota de 2025. Cheio à direita do vazio: já passou dela.</p>
+<div class="sw-cols">
+<dc-import name="FormaAntesAgora" itens="{{meta}}" foco="{{foco}}" on-foco="{{mudaFoco}}" leg-a="Última meta (2021)" leg-b="IDEB 2025" limite="10" hint-size="100%,440px"></dc-import>
+<div></div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":2800}}'>
+const UFS=[['AC','Acre','Norte'],['AL','Alagoas','Nordeste'],['AP','Amapá','Norte'],['AM','Amazonas','Norte'],['BA','Bahia','Nordeste'],['CE','Ceará','Nordeste'],['DF','Distrito Federal','Centro-Oeste'],['ES','Espírito Santo','Sudeste'],['GO','Goiás','Centro-Oeste'],['MA','Maranhão','Nordeste'],['MT','Mato Grosso','Centro-Oeste'],['MS','Mato Grosso do Sul','Centro-Oeste'],['MG','Minas Gerais','Sudeste'],['PA','Pará','Norte'],['PB','Paraíba','Nordeste'],['PR','Paraná','Sul'],['PE','Pernambuco','Nordeste'],['PI','Piauí','Nordeste'],['RJ','Rio de Janeiro','Sudeste'],['RN','Rio Grande do Norte','Nordeste'],['RS','Rio Grande do Sul','Sul'],['RO','Rondônia','Norte'],['RR','Roraima','Norte'],['SC','Santa Catarina','Sul'],['SP','São Paulo','Sudeste'],['SE','Sergipe','Nordeste'],['TO','Tocantins','Norte']];
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+const CEL=()=>{try{return window.matchMedia('(max-width: 900px)').matches;}catch(e){return false;}};
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={fixo:CEL()?null:'CE',previa:null,forma1:'anda'};}
+  renderVals(){
+    const tema=this.props.tema ?? 'claro';
+    const foco=this.state.previa ?? this.state.fixo;
+    const mudaFoco=(id,modo)=>{ if(modo==='previa') this.setState({previa:id}); else if(modo==='fixar') this.setState(s=>({fixo:s.fixo===id?null:id,previa:null})); else this.setState({previa:null}); };
+    const anos=[];for(let y=2005;y<=2025;y+=2)anos.push(y);
+    const r=rng(81); const ideb=UFS.map(u=>{let v=2.8+r()*1.6;const d=0.12+r()*0.22;return {id:u[0],nome:u[1],serie:anos.map(()=>(v=v+d+(r()-.5)*0.18))};});
+    const meta=ideb.map(x=>({id:x.id,nome:x.nome,a:x.serie[0]+1.6+(r()-.5)*.6,b:x.serie[anos.length-1],rotA:'00,0',rotB:'00,0'}));
+    const uf=UFS.find(u=>u[0]===foco);
+    const cartaoFoco=uf?{coracao:'educacao',folha:true,selo:'Oficial',sobre:uf[2]+' · 00º de 27',lugar:uf[1],numero:'00,0',unidade:'de 10',rotulo:'IDEB 2025, anos iniciais, rede pública',regua:{v:5.4,brasil:5.8,meta:6,rotLugar:uf[1]+' 00,0',rotBr:'Brasil 00,0',rotMeta:'Última meta (2021): 00,0'},reguaRot:'A régua do IDEB, de 0 a 10',reguaNota:'Está 0,0 ponto abaixo da última meta (2021).',fatos:[{r:'IDEB em 2005',v:'00,0'},{r:'Subiu desde 2005',v:'+0,0'},{r:'Aprovação',v:'00%'}],fonte:'Inep, IDEB 2025',exemplo:true,fechar:()=>this.setState({fixo:null,previa:null})}:null;
+    const cartaoBrasil={coracao:'educacao',selo:'Oficial',sobre:'País · rede pública',lugar:'Brasil',numero:'00,0',unidade:'de 10',rotulo:'IDEB 2025, anos iniciais',regua:{v:5.8,meta:6,semBr:true,rotLugar:'Brasil 00,0',rotMeta:'Última meta (2021): 00,0'},reguaRot:'A régua do IDEB, de 0 a 10',reguaNota:'O INEP só definiu metas até 2021.',fatos:[{r:'IDEB em 2005',v:'00,0'},{r:'Subiu desde 2005',v:'+0,0'},{r:'Acima da última meta',v:'00 de 27'}],fonte:'Inep, IDEB 2005 a 2025',exemplo:true};
+    const f=this.state.forma1;
+    return { abertaCls: (this.state.previa ?? this.state.fixo) ? 'sw-aberta' : '', fecharFoco: ()=>this.setState({fixo:null,previa:null}), tema, temaRot: tema==='escuro'?'Tema claro':'Tema escuro', foco, mudaFoco, sair:()=>this.setState({previa:null}), ideb, anos, meta,
+      op1:[{id:'anda',rot:'Ranking que anda',curto:'Ranking'},{id:'antes',rot:'IDEB 2025 × última meta (2021)',curto:'× meta 2021'},{id:'mapa',rot:'Mapa',curto:'Mapa'}],
+      forma1:f==='meta'?'antes':f, trocar1:id=>this.setState({forma1:id==='antes'?'meta':id}), f1anda:f==='anda', f1meta:f==='meta', f1mapa:f==='mapa',
+      cartaoFoco, cartaoBrasil, temFoco:!!cartaoFoco, semFoco:!cartaoFoco };
+  }
+}
+</script>
+</body>
+</html>

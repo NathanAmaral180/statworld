@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>O estado aceso em todas as formas</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Economia" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<div style="display: flex; gap: 8px; align-items: center"><span class="sw-kick" style="color: var(--accent)">Rodada 14 · item 4</span></div>
+<h1 class="sw-h1" style="margin: 8px 0 16px">O estado escolhido acende em tudo</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: var(--sub); max-width: 820px">Um só estado em foco por página. Toda forma lê o mesmo foco e o cartão troca junto. Experimente: passe o mouse ou toque em qualquer linha ou ponto abaixo.</p>
+
+<div class="sw-2" style="margin-top: 28px; max-width: 980px">
+<div style="border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px">
+<div class="sw-kick" style="margin-bottom: 8px">No computador</div>
+<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.6; color: var(--sub)"><li><b style="color: var(--ink)">Mouse em cima</b>: prévia. O estado acende em todas as formas e o cartão ao lado mostra ele.</li><li><b style="color: var(--ink)">Clique</b>: fixa. Clicar de novo solta.</li><li><b style="color: var(--ink)">Teclado</b>: Tab chega nas linhas; Enter fixa. Foco sempre visível.</li></ul>
+</div>
+<div style="border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px">
+<div class="sw-kick" style="margin-bottom: 8px">No celular</div>
+<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.6; color: var(--sub)"><li><b style="color: var(--ink)">Ao abrir</b>: nenhum estado vem fixado; a folha fica fechada e o gráfico aparece inteiro.</li><li><b style="color: var(--ink)">Toque num estado</b>: a folha sobe de baixo com o cartão dele.</li><li><b style="color: var(--ink)">✕, arrastar para baixo ou tocar fora</b>: a folha desce e o estado solta.</li><li>Leitor de tela: o cartão avisa a troca ("Cartão de Paraíba").</li></ul>
+</div>
+</div>
+
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 32px 0 20px">
+<span style="font-size: 14px; color: var(--sub); margin-right: 4px">Atalhos:</span>
+<sc-for list="{{atalhos}}" as="a" hint-placeholder-count="5"><button type="button" onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="{{a.estilo}}">{{a.nome}}</button></sc-for>
+</div>
+
+<div class="sw-cols">
+<div class="sw-2" onMouseLeave="{{sair}}" style="gap: 40px 32px">
+<div>
+<div style="font-size: 17px; font-weight: 700; margin-bottom: 4px">Barras em ordem</div>
+<div style="font-size: 13px; color: var(--sub); margin-bottom: 12px">Crescimento do PIB em 2024 · dado real</div>
+<dc-import name="FormaBarras" itens="{{cresc}}" referencia="{{refBr}}" foco="{{foco}}" on-foco="{{mudaFoco}}" limite="12" hint-size="100%,460px"></dc-import>
+</div>
+<div>
+<div style="font-size: 17px; font-weight: 700; margin-bottom: 4px">Antes e agora</div>
+<div style="font-size: 13px; color: var(--sub); margin-bottom: 12px">Mortes por 100 mil, 2015 → 2024</div>
+<dc-import name="FormaAntesAgora" foco="{{foco}}" on-foco="{{mudaFoco}}" limite="12" hint-size="100%,460px"></dc-import>
+</div>
+<div>
+<div style="font-size: 17px; font-weight: 700; margin-bottom: 4px">Duas medidas cruzadas</div>
+<div style="font-size: 13px; color: var(--sub); margin-bottom: 12px">Gasto por aluno × IDEB</div>
+<dc-import name="FormaPontos" foco="{{foco}}" on-foco="{{mudaFoco}}" hint-size="100%,520px"></dc-import>
+</div>
+<div>
+<div style="font-size: 17px; font-weight: 700; margin-bottom: 4px">Ranking que anda</div>
+<div style="font-size: 13px; color: var(--sub); margin-bottom: 12px">IDEB 2005 → 2025</div>
+<dc-import name="FormaRankingAnda" foco="{{foco}}" on-foco="{{mudaFoco}}" top="8" total="27" hint-size="100%,420px"></dc-import>
+</div>
+</div>
+<sc-if value="{{temFoco}}" hint-placeholder-val="{{ false }}"><button type="button" class="sw-fundo" aria-label="Fechar o cartão" onClick="{{fecharFoco}}"></button></sc-if>
+<aside class="sw-aside {{abertaCls}}" aria-live="polite">
+<sc-if value="{{temFoco}}" hint-placeholder-val="{{ true }}"><dc-import name="FormaCartao" dados="{{cartao}}" hint-size="100%,560px"></dc-import></sc-if>
+<sc-if value="{{semFoco}}" hint-placeholder-val="{{ false }}"><div style="border: 1px dashed var(--line2); border-radius: 16px; padding: 24px; font-size: 15px; color: var(--sub)">Nenhum estado em foco. Passe o mouse ou toque numa linha.</div></sc-if>
+</aside>
+</div>
+<p style="margin: 24px 0 0; font-size: 13px; color: var(--faint)">Crescimento: IBGE, Contas Regionais do Brasil 2024, divulgada em 13 de novembro de 2026. As outras três formas usam valores de exemplo.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":2150}}'>
+const UFS=[['AC','Acre','Norte'],['AL','Alagoas','Nordeste'],['AP','Amapá','Norte'],['AM','Amazonas','Norte'],['BA','Bahia','Nordeste'],['CE','Ceará','Nordeste'],['DF','Distrito Federal','Centro-Oeste'],['ES','Espírito Santo','Sudeste'],['GO','Goiás','Centro-Oeste'],['MA','Maranhão','Nordeste'],['MT','Mato Grosso','Centro-Oeste'],['MS','Mato Grosso do Sul','Centro-Oeste'],['MG','Minas Gerais','Sudeste'],['PA','Pará','Norte'],['PB','Paraíba','Nordeste'],['PR','Paraná','Sul'],['PE','Pernambuco','Nordeste'],['PI','Piauí','Nordeste'],['RJ','Rio de Janeiro','Sudeste'],['RN','Rio Grande do Norte','Nordeste'],['RS','Rio Grande do Sul','Sul'],['RO','Rondônia','Norte'],['RR','Roraima','Norte'],['SC','Santa Catarina','Sul'],['SP','São Paulo','Sudeste'],['SE','Sergipe','Nordeste'],['TO','Tocantins','Norte']];
+const CRESC={PB:6.5,AP:6.1,RN:6.0,AM:5.6,CE:5.4,SC:5.3,PE:5.3,AC:4.9,RR:4.8,RS:4.6,SE:4.2,MA:4.2,PA:4.1,TO:3.9,BA:3.9,PR:3.4,PI:3.3,MG:3.3,SP:3.3,GO:3.3,RJ:3.2,RO:3.0,AL:2.9,DF:2.9,ES:2.5,MT:-2.8,MS:-4.4};
+const ORDEM=Object.keys(CRESC);
+function pct(v){return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1).replace('.',',')+'%';}
+const CEL=()=>{try{return window.matchMedia('(max-width: 900px)').matches;}catch(e){return false;}};
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={fixo:CEL()?null:'PB',previa:null};}
+  renderVals(){
+    const tema=this.props.tema ?? 'claro';
+    const foco=this.state.previa ?? this.state.fixo;
+    const mudaFoco=(id,modo)=>{ if(modo==='previa') this.setState({previa:id}); else if(modo==='fixar') this.setState(s=>({fixo:s.fixo===id?null:id,previa:null})); else this.setState({previa:null}); };
+    const cresc=UFS.map(u=>({id:u[0],nome:u[1],v:CRESC[u[0]],rot:pct(CRESC[u[0]])}));
+    const uf=UFS.find(u=>u[0]===foco); const pos=ORDEM.indexOf(foco)+1;
+    const cartao=uf?{coracao:'economia',folha:true,selo:'Oficial',sobre:uf[2]+' · '+pos+'º de 27 em crescimento',lugar:uf[1],numero:pct(CRESC[foco]).replace('%',''),unidade:'%',rotulo:'Crescimento do PIB em 2024',setores:[{r:'Agro',v:'R$ 00',w:14},{r:'Indústria',v:'R$ 00',w:22},{r:'Serviços',v:'R$ 00',w:64}],setas:[{r:uf[1],v:CRESC[foco],t:pct(CRESC[foco])},{r:'Brasil',v:3.4,t:'+3,4%'}],fatos:[{r:'Posição',v:pos+'º de 27'},{r:'Mortes por 100 mil',v:'00,0'},{r:'IDEB',v:'00,0'}],fonte:'Crescimento em 2024 · IBGE, Contas Regionais do Brasil 2024',exemplo:true,fechar:()=>this.setState({fixo:null,previa:null})}:null;
+    const atalhos=['PB','SP','MT','CE','AM'].map(id=>{const on=id===this.state.fixo;return {nome:UFS.find(u=>u[0]===id)[1],on:on?'true':'false',pick:()=>this.setState({fixo:id,previa:null}),estilo:'min-height:40px;padding:0 14px;border-radius:20px;font-size:15px;cursor:pointer;'+(on?'border:1px solid var(--ink);background:var(--ink);color:var(--bg)':'border:1px solid var(--line2);background:var(--bg);color:var(--sub)')};});
+    return { abertaCls: (this.state.previa ?? this.state.fixo) ? 'sw-aberta' : '', fecharFoco: ()=>this.setState({fixo:null,previa:null}), tema, temaRot: tema==='escuro'?'Tema claro':'Tema escuro', foco, mudaFoco, sair:()=>this.setState({previa:null}), cresc, refBr:{nome:'Brasil',v:3.4,rot:'+3,4%'}, cartao, temFoco:!!cartao, semFoco:!cartao, atalhos };
+  }
+}
+</script>
+</body>
+</html>

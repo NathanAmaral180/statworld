@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Demografia · Visão geral</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Demografia" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Demografia / Brasil</nav>
+<h1 class="sw-h1" style="margin: 8px 0 24px">A população do Brasil</h1>
+<nav class="sw-scroll" aria-label="Abas" style="display: flex; gap: 28px; border-bottom: 1px solid var(--line); font-size: 17px; white-space: nowrap">
+<a href="#" aria-current="page" style="color: var(--ink); padding: 0 0 12px; border-bottom: 2px solid var(--ink); font-weight: 600">Visão geral</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Crescimento</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Pirâmide etária</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Nascimentos e mortes</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Esperança de vida</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Cor ou raça</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Indígenas e quilombolas</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Domicílios</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Migração</a>
+</nav>
+
+<section class="sw-open" style="margin-top: 36px">
+<div>
+<div style="display: flex; gap: 8px; align-items: center"><span class="sw-kick">Onde moram os brasileiros · Censo 2022</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p class="sw-frase" style="margin: 12px 0 28px; max-width: 760px">De cada 100 brasileiros, 00 moram em São Paulo. Os 15 estados menores, somados, têm 00.</p>
+<div style="display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap">
+<span class="sw-big">00<span style="font-size: .4em; color: var(--sub); font-weight: 600; letter-spacing: 0"> de 100</span></span>
+<span style="font-size: 16px; line-height: 1.45; color: var(--sub); max-width: 300px; padding-bottom: 6px">moram em São Paulo, o estado com mais gente.</span>
+</div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 22px"><span class="sw-selo">Censo</span><span class="sw-selo">Oficial</span><span style="font-size: 13px; color: var(--faint)">Fonte: IBGE, Censo Demográfico 2022.</span></div>
+</div>
+<dc-import name="FormaCartao" dados="{{cartaoBrasil}}" hint-size="100%,600px"></dc-import>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">De cada 100 brasileiros, quantos moram em cada estado</h2>
+<p style="margin: 10px 0 20px; font-size: 16px; color: var(--sub); max-width: 760px">No lugar do mapa de total (que só repetia "São Paulo é grande"): 100 quadradinhos, um por pessoa de cada 100.</p>
+<dc-import name="Seletor" opcoes="{{op1}}" atual="{{forma1}}" on-troca="{{trocar1}}" hint-size="100%,54px"></dc-import>
+<div class="sw-cols" style="margin-top: 24px">
+<div onMouseLeave="{{sair}}">
+<sc-if value="{{f1cada}}" hint-placeholder-val="{{ true }}"><dc-import name="FormaCada100" foco="{{foco}}" on-foco="{{mudaFoco}}" hint-size="100%,300px"></dc-import></sc-if>
+<sc-if value="{{f1barras}}" hint-placeholder-val="{{ false }}"><dc-import name="FormaBarras" itens="{{pop}}" referencia="{{refPop}}" foco="{{foco}}" on-foco="{{mudaFoco}}" exemplo="{{ true }}" limite="12" hint-size="100%,500px"></dc-import></sc-if>
+<sc-if value="{{f1mapa}}" hint-placeholder-val="{{ false }}"><div class="sw-hatch" style="height: 420px; border-radius: 12px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; padding: 24px"><div style="background: var(--bg); padding: 16px 20px; border-radius: 12px; border: 1px solid var(--line2); max-width: 360px"><b>Mapa (opção)</b><br><span style="font-size: 14px; color: var(--sub)">Habitantes por km², não o total: densidade é onde o mapa diz algo.</span></div></div></sc-if>
+</div>
+<sc-if value="{{temFoco}}" hint-placeholder-val="{{ false }}"><button type="button" class="sw-fundo" aria-label="Fechar o cartão" onClick="{{fecharFoco}}"></button></sc-if>
+<aside class="sw-aside {{abertaCls}}">
+<sc-if value="{{temFoco}}" hint-placeholder-val="{{ true }}"><dc-import name="FormaCartao" dados="{{cartaoFoco}}" hint-size="100%,560px"></dc-import></sc-if>
+<sc-if value="{{semFoco}}" hint-placeholder-val="{{ false }}"><div style="border: 1px dashed var(--line2); border-radius: 16px; padding: 24px; font-size: 15px; color: var(--sub)">Toque num estado da lista para ver o cartão dele aqui.</div></sc-if>
+</aside>
+</div>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="display: flex; gap: 10px; align-items: center"><h2 class="sw-h2">Quem cresceu mais de 2010 a 2022</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 20px; font-size: 16px; color: var(--sub); max-width: 760px">Crescimento da população entre os dois Censos, em %. Assim o Acre e São Paulo ficam na mesma régua. A linha é o Brasil.</p>
+<dc-import name="Seletor" opcoes="{{op2}}" atual="{{forma2}}" on-troca="{{trocar2}}" hint-size="100%,54px"></dc-import>
+<div class="sw-cols" style="margin-top: 24px">
+<div onMouseLeave="{{sair}}">
+<sc-if value="{{f2barras}}" hint-placeholder-val="{{ true }}"><dc-import name="FormaBarras" itens="{{dc}}" referencia="{{refDc}}" foco="{{foco}}" on-foco="{{mudaFoco}}" exemplo="{{ true }}" limite="12" hint-size="100%,500px"></dc-import></sc-if>
+<sc-if value="{{f2antes}}" hint-placeholder-val="{{ false }}"><dc-import name="FormaAntesAgora" itens="{{dcIdx}}" referencia="{{refIdx}}" foco="{{foco}}" on-foco="{{mudaFoco}}" leg-a="2010 = 100" leg-b="2022" limite="12" hint-size="100%,500px"></dc-import></sc-if>
+</div>
+<div class="sw-desk" style="font-size: 15px; line-height: 1.5; color: var(--sub)"><div class="sw-kick" style="margin-bottom: 8px">Por que em %</div>Em milhões de pessoas, os estados pequenos ficavam espremidos no zero. Em %, cada um é comparado com ele mesmo. No "Antes e agora", cada estado começa em 100 em 2010.</div>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: IBGE, Censos Demográficos 2010 e 2022. Valores de exemplo nesta tela.</p>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":2800}}'>
+const UFS=[['AC','Acre','Norte'],['AL','Alagoas','Nordeste'],['AP','Amapá','Norte'],['AM','Amazonas','Norte'],['BA','Bahia','Nordeste'],['CE','Ceará','Nordeste'],['DF','Distrito Federal','Centro-Oeste'],['ES','Espírito Santo','Sudeste'],['GO','Goiás','Centro-Oeste'],['MA','Maranhão','Nordeste'],['MT','Mato Grosso','Centro-Oeste'],['MS','Mato Grosso do Sul','Centro-Oeste'],['MG','Minas Gerais','Sudeste'],['PA','Pará','Norte'],['PB','Paraíba','Nordeste'],['PR','Paraná','Sul'],['PE','Pernambuco','Nordeste'],['PI','Piauí','Nordeste'],['RJ','Rio de Janeiro','Sudeste'],['RN','Rio Grande do Norte','Nordeste'],['RS','Rio Grande do Sul','Sul'],['RO','Rondônia','Norte'],['RR','Roraima','Norte'],['SC','Santa Catarina','Sul'],['SP','São Paulo','Sudeste'],['SE','Sergipe','Nordeste'],['TO','Tocantins','Norte']];
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+const CEL=()=>{try{return window.matchMedia('(max-width: 900px)').matches;}catch(e){return false;}};
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={fixo:CEL()?null:'SP',previa:null,forma1:'cada',forma2:'barras'};}
+  renderVals(){
+    const tema=this.props.tema ?? 'claro';
+    const foco=this.state.previa ?? this.state.fixo;
+    const mudaFoco=(id,modo)=>{ if(modo==='previa') this.setState({previa:id}); else if(modo==='fixar') this.setState(s=>({fixo:s.fixo===id?null:id,previa:null})); else this.setState({previa:null}); };
+    const r=rng(71); const pop=UFS.map(u=>({id:u[0],nome:u[1],v:1+Math.pow(r(),3)*40,rot:'00,0 mi'}));
+    const r2=rng(73); const dc=UFS.map(u=>({id:u[0],nome:u[1],v:(r2()-.15)*24,rot:'+0,0%'}));
+    const dcIdx=dc.map(x=>({id:x.id,nome:x.nome,a:100,b:100+x.v,rotA:'100',rotB:'000'}));
+    const uf=UFS.find(u=>u[0]===foco);
+    const cartaoFoco=uf?{coracao:'demografia',folha:true,selo:'Estimativa',sobre:uf[2]+' · 00º de 27',lugar:uf[1],numero:'00,0',unidade:'milhões',rotulo:'População estimada em 2026',relogio:[{r:'Nasce',cada:'1 a cada 00 min',hoje:'000',dur:4},{r:'Morre',cada:'1 a cada 00 min',hoje:'000',dur:6},{r:'Muda de estado',cada:'1 a cada 00 min',hoje:'000',dur:8},{r:'Total',cada:'+1 a cada 00 min',hoje:'+000',dur:5,total:true}],fatos:[{r:'De cada 100 do Brasil',v:'00'},{r:'Desde 2010',v:'+0,0%'},{r:'Idade do meio',v:'00 anos'}],fonte:'IBGE, Estimativas de população 2026 e Projeções',exemplo:true,fechar:()=>this.setState({fixo:null,previa:null})}:null;
+    const cartaoBrasil={coracao:'demografia',selo:'Ao vivo',sobre:'País · contador estimado',lugar:'Brasil',numero:'000.000.000',unidade:'pessoas',rotulo:'População agora, pela projeção do IBGE',relogio:[{r:'Nasce',cada:'1 a cada 00 s',hoje:'000.000',dur:3},{r:'Morre',cada:'1 a cada 00 s',hoje:'000.000',dur:5},{r:'Muda de país',cada:'1 a cada 00 min',hoje:'000',dur:9},{r:'Total',cada:'+1 a cada 00 s',hoje:'+000.000',dur:4,total:true}],fatos:[{r:'Censo 2022',v:'000,0 mi'},{r:'Pico previsto',v:'20XX'},{r:'Idade do meio',v:'00 anos'}],fonte:'IBGE, Projeções da População · atualizado a cada segundo',exemplo:true};
+    const f=this.state.forma1;
+    return { abertaCls: (this.state.previa ?? this.state.fixo) ? 'sw-aberta' : '', fecharFoco: ()=>this.setState({fixo:null,previa:null}), tema, temaRot: tema==='escuro'?'Tema claro':'Tema escuro', foco, mudaFoco, sair:()=>this.setState({previa:null}),
+      pop, refPop:{nome:'Média dos estados',v:8,rot:'00,0 mi'}, dc, dcIdx, refDc:{nome:'Brasil',v:6.5,rot:'+0,0%'}, refIdx:{nome:'Brasil',a:100,b:106.5,rotA:'100',rotB:'000'},
+      op2:[{id:'barras',rot:'Barras em ordem (%)',curto:'Barras'},{id:'antes',rot:'Antes e agora (2010 = 100)',curto:'Antes/agora'}], forma2:this.state.forma2, trocar2:id=>this.setState({forma2:id}), f2barras:this.state.forma2==='barras', f2antes:this.state.forma2==='antes',
+      op1:[{id:'cada100',rot:'De cada 100',curto:'Cada 100'},{id:'barras',rot:'Barras em ordem',curto:'Barras'},{id:'mapa',rot:'Mapa',curto:'Mapa'}],
+      forma1: f==='cada'?'cada100':f, trocar1:id=>this.setState({forma1:id==='cada100'?'cada':id}), f1cada:f==='cada', f1barras:f==='barras', f1mapa:f==='mapa',
+      cartaoFoco, cartaoBrasil, temFoco:!!cartaoFoco, semFoco:!cartaoFoco };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cabeçalho</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<header class="sw" style="background: var(--bg); border-bottom: 1px solid var(--line)">
+<div class="sw-wrap" style="display: flex; align-items: center; gap: 48px; min-height: 84px">
+<a href="#" aria-label="StatWorld, página inicial" style="display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 20px; font-weight: 600; letter-spacing: -0.01em">
+<span aria-hidden="true" style="display: grid; grid-template-columns: 10px 10px; gap: 2px"><span style="width: 10px; height: 10px; background: var(--r3)"></span><span style="width: 10px; height: 10px; background: var(--r5)"></span><span style="width: 10px; height: 10px; background: var(--r4)"></span><span style="width: 10px; height: 10px; background: var(--r2)"></span></span>StatWorld</a>
+<nav class="sw-desk" aria-label="Temas" style="display: flex; gap: 28px; align-self: stretch">
+<sc-for list="{{temas}}" as="t" hint-placeholder-count="5">
+<a href="#" aria-current="{{t.atual}}" style="{{t.estilo}}">{{t.nome}}</a>
+</sc-for>
+</nav>
+<button type="button" class="sw-desk" style="margin-left: auto; height: 44px; padding: 0 16px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); font-size: 15px; cursor: pointer">{{temaRot}}</button>
+<button type="button" class="sw-cel" aria-label="{{temaRot}}" style="margin-left: auto; width: 44px; height: 44px; border: 1px solid var(--line2); border-radius: 10px; background: var(--bg); display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></button>
+</div>
+<nav class="sw-cel sw-scroll" aria-label="Temas" style="display: flex; gap: 24px; padding: 0 16px; white-space: nowrap">
+<sc-for list="{{temas}}" as="t" hint-placeholder-count="5">
+<a href="#" style="{{t.estiloCel}}">{{t.nome}}</a>
+</sc-for>
+</nav>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"atual":{"editor":"enum","options":["Economia","Demografia","Saúde","Educação"],"default":"Economia"},"temaRot":{"editor":null,"default":"Tema escuro"},"$preview":{"width":1440,"height":120}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const atual = this.props.atual ?? 'Economia';
+    const nomes = ['Economia','Demografia','Saúde','Educação','Política'];
+    const temas = nomes.map(n => {
+      const on = n === atual, breve = n === 'Política';
+      const cor = on ? 'var(--ink)' : (breve ? 'var(--faint)' : 'var(--sub)');
+      const linha = on ? 'var(--accent)' : 'transparent';
+      return { nome: n, atual: on ? 'page' : 'false',
+        estilo: 'display:flex;align-items:center;font-size:17px;color:' + cor + ';border-bottom:2px solid ' + linha + ';margin-bottom:-1px',
+        estiloCel: 'display:inline-block;font-size:17px;padding:10px 0 12px;color:' + cor + ';border-bottom:2px solid ' + linha };
+    });
+    return { temas, temaRot: this.props.temaRot ?? 'Tema escuro' };
+  }
+}
+</script>
+</body>
+</html>

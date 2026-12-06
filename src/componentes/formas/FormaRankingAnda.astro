@@ -1,0 +1,71 @@
+---
+// Forma "Ranking que anda ano a ano" (rodada 14: FormaRankingAnda): ▶/pausa, faixa de arrastar, ano grande,
+// tracinho onde cada lugar estava no 1º ano, ▲▼ posições desde o 1º ano. O lugar escolhido fora do topo aparece embaixo.
+// O desenho inicial (último ano) sai pronto do servidor; o movimento é do formas-cliente.ts.
+import './formas.css';
+
+interface ItemAnda { id: string; nome: string; serie: (number | null)[]; rots: string[] }
+interface Props {
+  itens: ItemAnda[];
+  anos: string[];
+  top?: number;
+  aria: string;
+  textos: { tocar: string; pausar: string; ano: string; ondeEstava: string; posicoes: string; de: string; semDado: string };
+}
+const { itens, anos, top = 10, aria, textos } = Astro.props;
+const H = 34;
+const n = anos.length;
+const ordem = (k: number) => [...itens].sort((a, b) => (b.serie[k] ?? -Infinity) - (a.serie[k] ?? -Infinity)).map((x) => x.id);
+const agora = ordem(n - 1), antes = ordem(0);
+let max = 0;
+for (const x of itens) for (const v of x.serie) if (v != null && v > max) max = v;
+const dados = JSON.stringify({ anos, top, H, max, total: itens.length });
+const rotDe = (t: string, vars: Record<string, string>) => t.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+---
+<div class="fm fm-anda-raiz" data-fm-anda={dados}>
+  <div class="fm-anda-topo">
+    <button type="button" class="fm-play" data-fm-play aria-label={textos.tocar} data-rot-tocar={textos.tocar} data-rot-pausar={textos.pausar}>
+      <svg class="fm-i-play" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"></path></svg>
+      <svg class="fm-i-pausa" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"></path></svg>
+    </button>
+    <label class="fm-faixa">
+      <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{textos.ano}</span>
+      <input type="range" min="0" max={n - 1} step="1" value={n - 1} aria-valuetext={anos[n - 1]} data-fm-ano-faixa />
+      <span class="fm-faixa-pontas"><span>{anos[0]}</span><span>{anos[n - 1]}</span></span>
+    </label>
+    <span class="fm-ano" aria-live="polite" data-fm-ano>{anos[n - 1]}</span>
+  </div>
+  <div role="list" aria-label={aria} class="fm-anda-caixa" style={`height:${top * H}px`}>
+    {itens.map((x) => {
+      const pos = agora.indexOf(x.id), vis = pos < top;
+      const d = antes.indexOf(x.id) - pos;
+      const v = x.serie[n - 1];
+      return (
+        <button type="button" role="listitem" class="fm-anda" data-foco={x.id} aria-pressed="false"
+          data-serie={JSON.stringify(x.serie)} data-rots={JSON.stringify(x.rots)} tabindex={vis ? 0 : -1}
+          aria-label={`${pos + 1}º ${x.nome}, ${x.rots[n - 1]}`}
+          style={`transform:translateY(${(vis ? pos : top) * H}px);opacity:${vis ? 1 : 0};pointer-events:${vis ? 'auto' : 'none'}`}>
+          <span class="fm-pos">{pos + 1}º</span>
+          <span class="fm-nome">{x.nome}</span>
+          <span class="fm-trilho">
+            <span class="fm-barra" style={`width:${v == null ? 0 : (v / max) * 100}%`}></span>
+            {x.serie[0] != null && <span class="fm-marco" style={`left:${((x.serie[0] as number) / max) * 100}%`}></span>}
+          </span>
+          <span class="fm-val">{x.rots[n - 1]}</span>
+          <span class="fm-delta" data-sinal={d > 0 ? 'sobe' : d < 0 ? 'desce' : 'igual'}>{d > 0 ? `▲${d}` : d < 0 ? `▼${-d}` : '='}</span>
+        </button>
+      );
+    })}
+  </div>
+  <div class="fm-anda-fora" data-fm-anda-fora hidden>
+    <span class="fm-pos" data-c="pos"></span>
+    <b data-c="nome" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></b>
+    <span style="color:var(--sub)">{rotDe(textos.de, { total: String(itens.length) })}</span>
+    <b data-c="rot" style="text-align:right"></b>
+    <span></span>
+  </div>
+  <div class="fm-anda-leg">
+    <span><span style="width:2px;height:14px;background:var(--ink)"></span>{rotDe(textos.ondeEstava, { ano: anos[0] })}</span>
+    <span>{rotDe(textos.posicoes, { ano: anos[0] })}</span>
+  </div>
+</div>

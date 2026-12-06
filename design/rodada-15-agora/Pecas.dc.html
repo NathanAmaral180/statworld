@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>As peças do agora</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Agora" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<span class="sw-kick" style="color: var(--accent)">Rodada 15 · Design System</span>
+<h1 class="sw-h1" style="margin: 8px 0 16px">O tempo de agora</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: var(--sub); max-width: 860px">O número andando, o ano se formando e o dado que ainda está chegando. Cada um tem o seu selo, o seu traço e a sua cor, para estimativa nunca parecer contagem.</p>
+
+<section style="margin-top: 48px">
+<h2 class="sw-h2">Três tipos de "agora"</h2>
+<div class="sw-grade-agora" style="margin-top: 20px">
+<div style="border: 1px dashed var(--r5); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<span class="sw-selo sw-selo-vivo" style="align-self: flex-start">Ao vivo · estimativa</span>
+<div class="sw-est" style="font-size: 32px; font-weight: 700; letter-spacing: -0.02em"><span style="opacity: .55; font-weight: 400">≈</span>000.000.000</div>
+<div style="font-size: 15px; line-height: 1.5; color: var(--sub)">Anda por segundo. Só onde há ritmo real e estável: população, nascimentos, mortes, exportações, impostos, dívida. Azul de dado, "≈" e borda tracejada.</div>
+</div>
+<div style="border: 1px solid var(--line2); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<span class="sw-selo sw-selo-parcial" style="align-self: flex-start">Parcial · até outubro</span>
+<div style="font-size: 32px; font-weight: 700; letter-spacing: -0.02em">000.000</div>
+<div style="font-size: 15px; line-height: 1.5; color: var(--sub)">Ano até agora, oficial: a soma real de janeiro até o último mês ou semana publicado. Cor de texto, borda inteira.</div>
+</div>
+<div style="border: 1px dotted var(--sub); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; background: repeating-linear-gradient(135deg, var(--surf) 0 2px, transparent 2px 9px)">
+<span class="sw-selo sw-selo-apura" style="align-self: flex-start">Em apuração</span>
+<div style="font-size: 32px; font-weight: 700; letter-spacing: -0.02em; color: var(--sub)">000.000</div>
+<div style="font-size: 15px; line-height: 1.5; color: var(--sub)">O pedaço mais recente, que ainda recebe registros: últimas semanas da dengue, 3 últimos meses das internações. Pontilhado e hachura.</div>
+</div>
+</div>
+</section>
+
+<section style="margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="font: 600 12px ui-monospace, Menlo, monospace; color: var(--faint)">FormaContador.dc.html</div>
+<h2 class="sw-h2" style="margin-top: 6px">O contador ao vivo</h2>
+<p style="margin: 10px 0 24px; font-size: 16px; line-height: 1.5; color: var(--sub); max-width: 860px">Dígitos de largura fixa (o número não pula nem pisca). Selo "ao vivo · estimativa", "a cada minuto", "parte de" com fonte e data, e o link para os acertos. O leitor de tela ouve o número a cada minuto; com "reduzir movimento", ele só atualiza a cada minuto.</p>
+<div class="sw-grade-agora">
+<dc-import name="FormaContador" tamanho="medio" hint-size="100%,330px"></dc-import>
+<dc-import name="FormaContador" rotulo="Impostos federais em 2026" prefixo="R$ " digitos="13" ritmo="60000" tamanho="medio" puxar="{{ true }}" faixa="Entre R$ 0,00 tri e R$ 0,00 tri: o erro passado foi grande em abril" ancora="arrecadação federal até 00 de 0000 · Receita Federal" por-minuto="R$ 0,0 mi" hint-size="100%,370px"></dc-import>
+<dc-import name="FormaContador" rotulo="População do Brasil" prefixo="" sufixo=" pessoas" digitos="9" ritmo="1" tamanho="medio" ancora="estimativa oficial do IBGE para 1º de julho de 2026, com nascimentos e mortes do Registro Civil" por-minuto="0 pessoas" hint-size="100%,330px"></dc-import>
+</div>
+<div style="margin-top: 28px; border-top: 1px solid var(--line); padding-top: 24px">
+<div class="sw-kick" style="margin-bottom: 10px">Como número grande da frase-resposta (na aba)</div>
+<dc-import name="FormaContador" rotulo="O Brasil já exportou, em 2026:" tamanho="grande" cartao="{{ false }}" hint-size="100%,230px"></dc-import>
+</div>
+</section>
+
+<section style="margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="font: 600 12px ui-monospace, Menlo, monospace; color: var(--faint)">FormaAnoAtual.dc.html · apuracao, modo</div>
+<h2 class="sw-h2" style="margin-top: 6px">O trecho em apuração</h2>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub); max-width: 860px">A mesma forma da rodada 14, com o pedaço final pontilhado sobre hachura, "ainda chegando registros" e a linha "hoje". Também por mês e em soma acumulada.</p>
+<div class="sw-2">
+<div><div style="font-size: 17px; font-weight: 700; margin-bottom: 12px">Dengue, semana a semana</div><dc-import name="FormaAnoAtual" ate="47" mes-rot="novembro" apuracao="3" hint-size="100%,420px"></dc-import></div>
+<div><div style="font-size: 17px; font-weight: 700; margin-bottom: 12px">Internações, mês a mês</div><dc-import name="FormaAnoAtual" modo="mensal" ate="10" mes-rot="outubro" apuracao="3" unidade="internações" hint-size="100%,420px"></dc-import></div>
+</div>
+</section>
+
+<section style="margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">A conferência e o próximo dado</h2>
+<div class="sw-2" style="margin-top: 24px; align-items: start">
+<div><div style="font: 600 12px ui-monospace, Menlo, monospace; color: var(--faint); margin-bottom: 10px">FormaConferencia.dc.html</div><dc-import name="FormaConferencia" hint-size="100%,420px"></dc-import><a href="Acerta.dc.html" style="display: inline-block; margin-top: 12px; font-size: 15px">Abrir a tela "Como o contador acerta" →</a></div>
+<div><div style="font: 600 12px ui-monospace, Menlo, monospace; color: var(--faint); margin-bottom: 10px">FormaProximoDado.dc.html</div><dc-import name="FormaProximoDado" hint-size="100%,240px"></dc-import>
+<div style="margin-top: 24px; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; font-size: 15px; line-height: 1.55; color: var(--sub)">
+<div class="sw-kick" style="margin-bottom: 8px">Onde fica cada peça</div>
+<ul style="margin: 0; padding-left: 18px"><li><b style="color: var(--ink)">Na aba de um fluxo</b> (exportação, imposto, população): o contador é o número grande da frase-resposta; logo abaixo, a curva do ano crescendo.</li><li><b style="color: var(--ink)">Página "Brasil agora"</b>: todos os contadores juntos, cada um levando à sua aba. Também "São Paulo agora" e "Campinas agora".</li><li><b style="color: var(--ink)">Página inicial</b>: um ou dois contadores, no máximo.</li><li>Nenhum anúncio perto de contador, gráfico ou cartão.</li></ul>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  renderVals(){ const tema=this.props.tema ?? 'claro'; return { tema, temaRot: tema==='escuro'?'Tema claro':'Tema escuro' }; }
+}
+</script>
+</body>
+</html>

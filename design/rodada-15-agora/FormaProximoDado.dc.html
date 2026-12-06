@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Próximo dado sai em</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw" style="background: var(--bg); border: 1px solid var(--line2); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="sw-selo">{{freq}}</span><span style="font-size: 14px; color: var(--sub)">{{rotulo}}</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<div style="font-size: 15px; color: var(--sub)">O próximo dado sai em</div>
+<div style="font-size: 36px; line-height: 1; font-weight: 700; letter-spacing: -0.02em">{{quando}}</div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; margin-top: 4px">
+<sc-for list="{{meses}}" as="m" hint-placeholder-count="12"><div style="display: flex; flex-direction: column; gap: 3px; align-items: center"><span style="{{m.barra}}"></span><span style="{{m.rotEstilo}}">{{m.r}}</span></div></sc-for>
+</div>
+<div style="font-size: 13px; line-height: 1.45; color: var(--faint)">Último dado: {{ultimo}}. Sem contador: este dado é {{freqTxt}} e não tem um ritmo para estimar entre uma divulgação e outra.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rotulo":{"editor":"text","default":"IDEB"},"quando":{"editor":"text","default":"mês de 20XX"},"mes":{"editor":"int","default":9},"hoje":{"editor":"int","default":12},"freq":{"editor":"text","default":"A cada 2 anos"},"freqTxt":{"editor":"text","default":"bienal"},"ultimo":{"editor":"text","default":"IDEB 2025 · Inep · divulgado em 00 de 0000"},"$preview":{"width":460,"height":240}}'>
+const M=['j','f','m','a','m','j','j','a','s','o','n','d'];
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props; const alvo = Number(p.mes ?? 9) - 1, hoje = Number(p.hoje ?? 12) - 1;
+    const meses = M.map((r, k) => ({ r, barra: 'width:100%;height:' + (k === alvo ? 18 : 8) + 'px;border-radius:2px;background:' + (k === alvo ? 'var(--ink)' : (k === hoje ? 'var(--r3)' : 'var(--track)')), rotEstilo: 'font-size:11px;color:' + (k === alvo ? 'var(--ink);font-weight:700' : 'var(--faint)') }));
+    return { rotulo: p.rotulo ?? 'IDEB', quando: p.quando ?? 'mês de 20XX', freq: p.freq ?? 'A cada 2 anos', freqTxt: p.freqTxt ?? 'bienal', ultimo: p.ultimo ?? 'IDEB 2025 · Inep · divulgado em 00 de 0000', meses };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Forma · Duas medidas cruzadas</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw" style="width: 100%">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 8px; font-size: 14px; color: var(--sub)">
+<span>↑ {{yRot}}</span>
+<sc-if value="{{exemplo}}" hint-placeholder-val="{{ false }}"><span class="sw-selo sw-selo-ex">Exemplo · posições ilustrativas</span></sc-if>
+</div>
+<div class="sw-plot" role="img" aria-label="{{aria}}" style="position: relative; border-left: 1px solid var(--line2); border-bottom: 1px solid var(--line2); margin: 0 8px 0 0">
+<span style="{{qEstilo.a}}">{{q.a}}</span><span style="{{qEstilo.b}}">{{q.b}}</span><span style="{{qEstilo.c}}">{{q.c}}</span><span style="{{qEstilo.d}}">{{q.d}}</span>
+<span style="{{refXEstilo}}"></span>
+<span style="{{refYEstilo}}"></span>
+<span style="{{refRotEstilo}}">{{refRot}}</span>
+<sc-for list="{{pts}}" as="p" hint-placeholder-count="27">
+<span aria-hidden="true" style="{{p.estilo}}" onClick="{{p.fixar}}" onMouseEnter="{{p.previa}}"></span>
+</sc-for>
+<sc-for list="{{rotulos}}" as="l" hint-placeholder-count="5">
+<span aria-hidden="true" style="{{l.estilo}}">{{l.nome}}</span>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: flex-end; margin-top: 8px; font-size: 14px; color: var(--sub)">{{xRot}} →</div>
+<sc-if value="{{temLista}}" hint-placeholder-val="{{ true }}">
+<label style="display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; color: var(--sub)">Destacar
+<select onChange="{{escolher}}" style="min-height: 40px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); color: var(--ink); padding: 0 8px; font: inherit">
+<option value="">nenhum</option>
+<sc-for list="{{opcoes}}" as="o" hint-placeholder-count="5"><option value="{{o.id}}" selected="{{o.sel}}">{{o.nome}}</option></sc-for>
+</select></label>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"pontos":{"editor":null},"foco":{"editor":null},"onFoco":{"editor":null},"rotular":{"editor":null},"quadrantes":{"editor":null},"xRot":{"editor":"text","default":"Gasto por aluno"},"yRot":{"editor":"text","default":"IDEB"},"refRot":{"editor":"text","default":"Média do Brasil"},"exemplo":{"editor":"boolean","default":true},"$preview":{"width":760,"height":540}}'>
+const UFS=[['AC','Acre'],['AL','Alagoas'],['AP','Amapá'],['AM','Amazonas'],['BA','Bahia'],['CE','Ceará'],['DF','Distrito Federal'],['ES','Espírito Santo'],['GO','Goiás'],['MA','Maranhão'],['MT','Mato Grosso'],['MS','Mato Grosso do Sul'],['MG','Minas Gerais'],['PA','Pará'],['PB','Paraíba'],['PR','Paraná'],['PE','Pernambuco'],['PI','Piauí'],['RJ','Rio de Janeiro'],['RN','Rio Grande do Norte'],['RS','Rio Grande do Sul'],['RO','Rondônia'],['RR','Roraima'],['SC','Santa Catarina'],['SP','São Paulo'],['SE','Sergipe'],['TO','Tocantins']];
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { foco: null }; }
+  renderVals() {
+    const p = this.props; const r = rng(31);
+    const pontos = p.pontos ?? UFS.map(u => { const x = r(); return { id: u[0], nome: u[1], x: x, y: 0.25 + x * 0.45 + (r() - .5) * 0.35 }; });
+    const muitos = pontos.length > 100;
+    const foco = p.foco !== undefined ? p.foco : this.state.foco;
+    const onFoco = p.onFoco ?? ((id, modo) => { if (modo === 'fixar') this.setState(s => ({ foco: s.foco === id ? null : id })); else if (modo === 'previa') this.setState({ foco: id }); });
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; let sx = 0, sy = 0;
+    pontos.forEach(q => { x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); sx += q.x; sy += q.y; });
+    const px = (x1 - x0) * .06 || 1, py = (y1 - y0) * .08 || 1; x0 -= px; x1 += px; y0 -= py; y1 += py;
+    const X = v => (v - x0) / (x1 - x0) * 100, Y = v => (v - y0) / (y1 - y0) * 100;
+    const mx = X(sx / pontos.length), my = Y(sy / pontos.length);
+    const pts = pontos.map(q => {
+      const on = q.id === foco; const s = on ? 16 : (muitos ? 5 : 11);
+      const fundo = on ? 'var(--accent)' : (muitos ? 'var(--r4)' : 'var(--r4)');
+      return { estilo: 'position:absolute;left:' + X(q.x) + '%;bottom:' + Y(q.y) + '%;width:' + s + 'px;height:' + s + 'px;transform:translate(-50%,50%);border-radius:50%;cursor:pointer;background:' + fundo + ';' + (on ? 'box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink);z-index:3' : (muitos ? 'opacity:.55' : 'border:1.5px solid var(--bg)')),
+        fixar: () => onFoco(q.id, 'fixar'), previa: () => onFoco(q.id, 'previa') };
+    });
+    const pts2 = pts.filter((q, i) => pontos[i].id !== foco).concat(pts.filter((q, i) => pontos[i].id === foco));
+    // rótulos que não se atropelam: o aceso primeiro, depois os pedidos; cada um tenta direita, esquerda, abaixo, acima
+    const pedir = []; if (foco) pedir.push(foco); (p.rotular ?? (muitos ? [] : ['DF', 'MA', 'SP', 'AP'])).forEach(id => { if (pedir.indexOf(id) < 0) pedir.push(id); });
+    const caixas = []; const rotulos = [];
+    pedir.forEach(id => {
+      const q = pontos.find(z => z.id === id); if (!q) return;
+      const cx = X(q.x), cy = Y(q.y), w = q.nome.length * 1.05 + 2, h = 5;
+      const tent = [[cx + 2, cy - h / 2], [cx - 2 - w, cy - h / 2], [cx - w / 2, cy - h - 3], [cx - w / 2, cy + 3]];
+      for (const t of tent) {
+        const b = { l: t[0], r: t[0] + w, b: t[1], t: t[1] + h };
+        if (b.l < 0 || b.r > 100 || b.b < 0 || b.t > 100) continue;
+        if (caixas.some(c => !(b.r < c.l || b.l > c.r || b.t < c.b || b.b > c.t))) continue;
+        caixas.push(b); const on = id === foco;
+        rotulos.push({ nome: q.nome, estilo: 'position:absolute;left:' + b.l + '%;bottom:' + b.b + '%;font-size:13px;white-space:nowrap;line-height:1;padding:2px 4px;border-radius:4px;pointer-events:none;z-index:4;background:var(--bg);color:' + (on ? 'var(--ink);font-weight:700' : 'var(--sub)') });
+        break;
+      }
+    });
+    const qs = p.quadrantes ?? ['gasta menos, nota maior', 'gasta mais, nota maior', 'gasta menos, nota menor', 'gasta mais, nota menor'];
+    const qb = 'position:absolute;font-size:12px;color:var(--faint);';
+    return {
+      pts: pts2, rotulos, exemplo: p.exemplo ?? true,
+      xRot: p.xRot ?? 'Gasto por aluno', yRot: p.yRot ?? 'IDEB', refRot: p.refRot ?? 'Média do Brasil',
+      q: { a: qs[0], b: qs[1], c: qs[2], d: qs[3] },
+      qEstilo: { a: qb + 'left:8px;top:6px', b: qb + 'right:8px;top:6px', c: qb + 'left:8px;bottom:6px', d: qb + 'right:8px;bottom:6px' },
+      refXEstilo: 'position:absolute;top:0;bottom:0;left:' + mx + '%;border-left:1.5px dashed var(--line2)',
+      refYEstilo: 'position:absolute;left:0;right:0;bottom:' + my + '%;border-top:1.5px dashed var(--line2)',
+      refRotEstilo: 'position:absolute;font-size:12px;color:var(--sub);white-space:nowrap;left:calc(' + mx + '% + 6px);top:6px',
+      aria: (p.yRot ?? 'IDEB') + ' contra ' + (p.xRot ?? 'gasto por aluno') + ', ' + pontos.length + ' pontos',
+      temLista: !muitos, opcoes: pontos.map(q => ({ id: q.id, nome: q.nome, sel: q.id === foco })).sort((a, b) => a.nome.localeCompare(b.nome)),
+      escolher: e => onFoco(e.target.value || null, 'fixar')
+    };
+  }
+}
+</script>
+</body>
+</html>

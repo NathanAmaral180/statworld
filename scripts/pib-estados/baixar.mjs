@@ -91,6 +91,32 @@ const pib = lerTabela('tab01.xls'); // milhões de R$
 const participacao = lerTabela('tab02.xls'); // %
 const volume = lerTabela('tab03.xls'); // índice
 const vab = lerTabela('tab04.xls'); // valor adicionado bruto, milhões de R$
+
+// Tabela 7: parte de cada grande atividade (agropecuária, indústria, serviços) no valor adicionado
+// de cada lugar, em %. Uma aba por lugar (7.1 Brasil, 7.3 Rondônia...). { [chave]: { agro: {ano: %}, ... } }
+const ATIVIDADES = { agropecuaria: 'agro', industria: 'industria', servicos: 'servicos' };
+function lerAtividades() {
+  const arq = XLSX.CFB.find(pacote, 'tab07.xls');
+  if (!arq) throw new Error('Não achei tab07.xls dentro do zip do IBGE');
+  const wb = XLSX.read(arq.content, { type: 'buffer' });
+  const saida = {};
+  for (const nomeAba of wb.SheetNames.slice(1)) {
+    const linhas = XLSX.utils.sheet_to_json(wb.Sheets[nomeAba], { header: 1, defval: null });
+    const cab = linhas.find((l) => l.includes(ANO));
+    const lugar = linhas.find((l) => typeof l[0] === 'string' && (sem(l[0]) === 'brasil' || siglaPorNome.has(sem(l[0]))) && l.slice(1).every((x) => x === null));
+    if (!cab || !lugar) continue; // regiões
+    const chave = sem(lugar[0]) === 'brasil' ? 'BR' : siglaPorNome.get(sem(lugar[0]));
+    const anos = cab.filter((x) => typeof x === 'number');
+    saida[chave] = {};
+    for (const l of linhas) {
+      const at = typeof l[0] === 'string' && ATIVIDADES[sem(l[0])];
+      if (at) saida[chave][at] = Object.fromEntries(anos.map((a) => [a, num(l[cab.indexOf(a)])]));
+    }
+  }
+  if (Object.keys(saida).length !== 28) throw new Error(`tab07.xls: esperava Brasil + 27 estados, achei ${Object.keys(saida).length}`);
+  return saida;
+}
+const atividades = lerAtividades();
 const ANOS = Object.keys(pib.SP).map(Number).filter((a) => a >= PRIMEIRO_ANO && a <= ANO).sort();
 
 // População: { [ano]: { [sigla]: pessoas } } e de onde veio cada ano.
@@ -134,7 +160,35 @@ const fontePopulacaoDe = (a) => {
 function indicadoresDoAno(a) {
   const pop = populacao[a] ?? {};
   const fontePop = fontePopulacaoDe(a);
+  // População do país = soma dos estados (a mesma estimativa do IBGE); sem algum estado, sem dado.
+  const popBR = siglas.every((s) => pop[s]) ? siglas.reduce((t, s) => t + pop[s], 0) : null;
+  // Parte de uma atividade no valor adicionado e o valor em R$ (parte × valor adicionado da Tabela 4).
+  const parte = (at, nome) => ({
+    nome: `Parte ${nome} no valor adicionado`,
+    unidade: '%',
+    periodo: String(a),
+    frequencia: 'anual',
+    fontes: [fonteContas],
+    calculo: 'Valor publicado pelo IBGE (Tabela 7 das Contas Regionais). O valor em R$ ("valoresReais") é a parte multiplicada pelo valor adicionado bruto do lugar (Tabela 4), em R$ da época.',
+    valorPais: arred(atividades.BR[at][a], 4),
+    valorPaisReais: atividades.BR[at][a] == null || vab.BR[a] == null ? null : arred((atividades.BR[at][a] / 100) * vab.BR[a] * 1e6, 0),
+    valores: valores((s) => arred(atividades[s][at][a], 4)),
+    valoresReais: valores((s) => (atividades[s][at][a] == null || vab[s][a] == null ? null : arred((atividades[s][at][a] / 100) * vab[s][a] * 1e6, 0))),
+  });
   return {
+    pib: {
+      nome: 'PIB',
+      unidade: 'moeda',
+      periodo: String(a),
+      frequencia: 'anual',
+      fontes: [fonteContas],
+      calculo: 'Valor publicado pelo IBGE (Tabela 1 das Contas Regionais), em R$ da época (a tabela vem em milhões de R$).',
+      valorPais: pib.BR[a] == null ? null : arred(pib.BR[a] * 1e6, 0),
+      valores: valores((s) => (pib[s][a] == null ? null : arred(pib[s][a] * 1e6, 0))),
+    },
+    'parte-agro': parte('agro', 'da agropecuária'),
+    'parte-industria': parte('industria', 'da indústria'),
+    'parte-servicos': parte('servicos', 'dos serviços'),
     'peso-pib': {
       nome: 'Participação no PIB do Brasil',
       unidade: '%',
@@ -159,6 +213,11 @@ function indicadoresDoAno(a) {
         fontes: [fonteContas, ...(fontePop ? [fontePop] : []), ...(corrigir ? [fonteIPCA] : [])],
         calculo: corrigir && fontePop ? `${base} Para comparar com ${ANO}, o valor foi corrigido pela inflação: multiplicado pela média do IPCA de ${ANO} dividida pela média do IPCA de ${a} (fator ${fator?.toFixed(3).replace('.', ',')}).` : base,
         ...(corrigir ? { anoDosReais: String(ANO), valoresDaEpoca: daEpoca } : {}),
+        // Brasil: PIB do país ÷ população do país (soma dos estados), corrigido como os estados.
+        ...(() => {
+          const br = pib.BR[a] == null || !popBR ? null : arred((pib.BR[a] * 1e6) / popBR, 0);
+          return corrigir ? { valorPaisDaEpoca: br, valorPais: br == null || !fator ? null : arred(br * fator, 0) } : { valorPais: br };
+        })(),
         valores: corrigir ? valores((s) => (daEpoca[s] == null || !fator ? null : arred(daEpoca[s] * fator, 0))) : daEpoca,
       };
     })(),
@@ -180,6 +239,8 @@ function indicadoresDoAno(a) {
       periodo: String(a),
       fontes: [fonteContas],
       calculo: `Variação do índice de volume do PIB (Tabela 3 das Contas Regionais) de ${a - 1} para ${a}, descontada a inflação.`,
+      // Brasil: a linha "Brasil" da mesma tabela (o número oficial do país, não uma média dos estados).
+      valorPais: volume.BR[a] == null || volume.BR[a - 1] == null ? null : arred((volume.BR[a] / volume.BR[a - 1] - 1) * 100, 4),
       valores: valores((s) =>
         volume[s][a] == null || volume[s][a - 1] == null ? null : arred((volume[s][a] / volume[s][a - 1] - 1) * 100, 4)
       ),

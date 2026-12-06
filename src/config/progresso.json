@@ -14,9 +14,10 @@
       "nome": "Economia · Brasil",
       "detalhe": "10 abas no ar",
       "peso": 20,
-      "pct": 94,
-      "situacao": "Página de São Paulo no ar no molde do design (rodada 5): mapa dos 645 municípios, busca, região, ranking longo; 4 abas com mapa. Faltam outros estados, abas Agro/Indústria/Serviços/Preços/Contas por município, bloco \"Agora\", página de município, ICMS e arrecadação. Dados novos: os ~3 mil produtos da indústria (IBGE, 2014–2024) com estimativa de 2025 e 2026 (base das futuras \"cadeias\")",
+      "pct": 96,
+      "situacao": "Visão geral no molde novo (rodada 14, 6 dez 2026): frase-resposta escrita a partir dos dados, cartão do país e de cada estado (de cada R$ 100: agro, indústria, serviços), barras em ordem, antes e agora, mapa como opção, ranking do peso no PIB que anda de 2002 a 2024 e PIB por pessoa contra a média do Brasil. Página de São Paulo no ar no molde do design (rodada 5): mapa dos 645 municípios, busca, região, ranking longo; 4 abas com mapa. Faltam outros estados, abas Agro/Indústria/Serviços/Preços/Contas por município, bloco \"Agora\", página de município, ICMS e arrecadação. Dados novos: os ~3 mil produtos da indústria (IBGE, 2014–2024) com estimativa de 2025 e 2026 (base das futuras \"cadeias\")",
       "falta": [
+        "Levar o molde novo para as outras 9 abas da Economia",
         "Outros 26 estados (dados + cadastro)",
         "Agro, Indústria, Serviços, Preços e Contas públicas por município",
         "Bloco \"Agora\" (pedir ao Claude Design)",
@@ -37,8 +38,8 @@
       "nome": "Escolher o ano / ver a evolução",
       "detalhe": "Seletor de ano e ▶ nos mapas",
       "peso": 6,
-      "pct": 55,
-      "situacao": "No ar: Visão geral e Impostos (2002–2024), Agro (2017–2025) e Indústria (2007–2024) do Brasil",
+      "pct": 57,
+      "situacao": "No ar: Visão geral (ranking do peso no PIB que anda ano a ano, 2002–2024) e Impostos (2002–2024), Agro (2017–2025) e Indústria (2007–2024) do Brasil",
       "falta": [
         "Serviços, Comércio e Trabalho com anos",
         "Estados Unidos com anos",
@@ -155,6 +156,18 @@
     }
   ],
   "historico": [
+    {
+      "data": "2026-12-06",
+      "titulo": "Economia · Visão geral no molde novo",
+      "de": 69.8,
+      "para": 70.1,
+      "itens": [
+        "Formas do Claude Design (rodada 14) construídas como peças reutilizáveis, com a configuração separada: barras em ordem, antes e agora, ranking que anda ano a ano, mapa (opção), seletor de forma e o cartão do lugar (esqueleto igual, coração de cada tema)",
+        "Economia · Visão geral refeita no molde novo, com os números reais: \"A Paraíba foi o estado que mais cresceu em 2024: quase o dobro do ritmo do Brasil\"; o estado tocado acende em todas as formas e no cartão; no celular o cartão sobe de baixo só com o toque",
+        "Dados novos do IBGE (Contas Regionais 2024, mesmo arquivo de sempre): PIB em reais, crescimento oficial do Brasil, PIB por pessoa do Brasil e a parte do agro, da indústria e dos serviços em cada estado (2002–2024)",
+        "Revisão da rodada 15 (ao vivo, ano até agora, em apuração): aprovada, com ajustes que entram na construção"
+      ]
+    },
     {
       "data": "2026-12-06",
       "titulo": "Revisão do site e amostra \"mapa ou outra forma\"",

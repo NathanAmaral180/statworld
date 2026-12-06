@@ -1,0 +1,46 @@
+---
+// Coração do cartão da Economia: "de cada R$ 100" em 100 quadradinhos (agro, indústria, serviços),
+// os três valores grandes e, embaixo, menores, as setas do crescimento (o lugar e a referência).
+import './formas.css';
+
+interface Setor { r: string; parte: number | null; rot: string; rotParte: string }
+interface Seta { r: string; v: number | null; t: string }
+interface Props { setores: Setor[]; setasRot: string; setas: Seta[]; aria: string }
+const { setores, setasRot, setas, aria } = Astro.props;
+const TONS = ['var(--bar)', 'var(--rampa-3)', 'var(--rampa-5)'];
+
+// 100 quadradinhos: arredonda as partes pelo maior resto, para somarem exatamente 100.
+const partes = setores.map((s) => s.parte ?? 0);
+const soma = partes.reduce((a, b) => a + b, 0) || 1;
+const brutos = partes.map((p) => (p / soma) * 100);
+const inteiros = brutos.map(Math.floor);
+let falta = 100 - inteiros.reduce((a, b) => a + b, 0);
+brutos.map((b, k) => [b - Math.floor(b), k]).sort((a, b) => b[0] - a[0]).forEach(([, k]) => { if (falta-- > 0) inteiros[k]++; });
+const cem: string[] = setores.some((s) => s.parte == null) ? Array(100).fill('') : inteiros.flatMap((q, k) => Array(q).fill(TONS[k % 3]));
+
+const mx = Math.max(...setas.map((s) => Math.abs(s.v ?? 0))) || 1;
+---
+<div class="fm-cem" role="img" aria-label={aria}>
+  {cem.map((c) => <span style={c ? `--cor:${c}` : undefined} class={c ? undefined : 'fm-hachura'}></span>)}
+</div>
+<div class="fm-setores">
+  {setores.map((s, k) => (
+    <div><span><i style={`--cor:${TONS[k % 3]}`}></i>{s.r}</span><b>{s.rotParte}</b><small>{s.rot}</small></div>
+  ))}
+</div>
+<div class="fm-setas">
+  <span>{setasRot}</span>
+  {setas.map((s, k) => {
+    const neg = (s.v ?? 0) < 0;
+    const cor = neg ? 'var(--down)' : k === 0 ? 'var(--rampa-5)' : 'var(--sub)';
+    return (
+      <div class="fm-seta">
+        <span>{s.r}</span>
+        <span class="fm-seta-linha" data-neg={neg ? '' : undefined} style={`--cor:${cor}`}>
+          <span class="fm-haste" style={`width:${(Math.abs(s.v ?? 0) / mx) * 86}%`}></span><span class="fm-ponta"></span>
+        </span>
+        <b>{s.t}</b>
+      </div>
+    );
+  })}
+</div>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Economia · Comércio exterior com o contador</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Economia" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Economia / Brasil / Comércio exterior</nav>
+<h1 class="sw-h1" style="margin: 8px 0 24px">A economia do Brasil</h1>
+<nav class="sw-scroll" aria-label="Grupos de abas" style="display: flex; gap: 28px; border-bottom: 1px solid var(--line); font-size: 17px; white-space: nowrap">
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Visão geral</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Setores</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Pessoas e governo</a>
+<a href="#" aria-current="page" style="color: var(--ink); padding: 0 0 12px; margin-bottom: -1px; border-bottom: 2px solid var(--ink); font-weight: 600">Mundo e mercado</a>
+</nav>
+<nav class="sw-abas2 sw-scroll" aria-label="Abas do grupo">
+<a href="#" aria-current="page">Comércio exterior</a>
+<a href="#">Dinheiro e juros</a>
+<a href="#">Contas públicas</a>
+</nav>
+
+<section class="sw-open" style="margin-top: 36px">
+<div>
+<div class="sw-kick">Exportações do Brasil em 2026</div>
+<p class="sw-frase" style="margin: 12px 0 18px; max-width: 760px">O Brasil já exportou, em 2026:</p>
+<dc-import name="FormaContador" rotulo="" prefixo="US$ " digitos="12" ritmo="9000" tamanho="grande" cartao="{{ false }}" ancora="exportações oficiais até 00 de novembro · Secex/MDIC, Comex Stat · atualizado em 00 dez 2026" por-minuto="US$ 0,0 mi" hint-size="100%,230px"></dc-import>
+<div style="display: flex; gap: 8px 18px; flex-wrap: wrap; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--sub)"><span class="sw-selo sw-selo-parcial">Parcial · até outubro</span><span>Oficial, de janeiro a outubro: <b style="color: var(--ink)">US$ 000,0 bi</b></span><span>Mesmo ponto de 2025: <b style="color: var(--ink)">US$ 000,0 bi</b></span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div class="sw-kick">Quando sai o número oficial</div>
+<dc-import name="FormaConferencia" mes="outubro" proximo="novembro" hint-size="100%,420px"></dc-import>
+</div>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">2026 crescendo, mês a mês, contra os anos anteriores</h2>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub); max-width: 760px">Soma oficial das exportações desde janeiro. A curva de 2026 vai até o último mês publicado; o contador lá em cima segue dali.</p>
+<div class="sw-cols">
+<dc-import name="FormaAnoAtual" modo="acumulado" ate="10" mes-rot="outubro" anos-rot="2021 a 2025" valor="US$ 000,0 bi" eixo="US$ 000 bi" hint-size="100%,420px"></dc-import>
+<aside class="sw-lado" style="border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; font-size: 15px; line-height: 1.5; color: var(--sub)">
+<div class="sw-kick" style="margin-bottom: 10px">Como o contador chega perto</div>
+<ol style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px">
+<li><b style="color: var(--ink)">Âncora.</b> Começa no último número oficial (exportações até 00 de novembro).</li>
+<li><b style="color: var(--ink)">Ritmo.</b> Anda como novembro andou nos anos anteriores, ajustado pelo quanto 2026 está acima ou abaixo deles. A safra da soja acelera o 1º semestre.</li>
+<li><b style="color: var(--ink)">Conferência.</b> Quando sai o oficial, o contador se acerta e mostra quanto errou.</li>
+</ol>
+<a href="#" style="display: inline-block; margin-top: 14px">Como o contador acerta →</a>
+</aside>
+</div>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">O que cada estado mais vende</h2>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub); max-width: 760px">Aqui o mapa abre: o lugar é a história. Cada estado com o ícone e a cor do seu produto principal.</p>
+<div class="sw-hatch" style="height: 360px; border-radius: 12px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; padding: 24px"><div style="background: var(--bg); padding: 16px 20px; border-radius: 12px; border: 1px solid var(--line2); max-width: 380px"><b>Mapa com ícones</b><br><span style="font-size: 14px; color: var(--sub)">O mesmo desenho do mapa do Agro (MarcadorMapa + IconeProduto), com o produto mais exportado de cada estado no ano.</span></div></div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: Secex/MDIC, Comex Stat, exportações por estado e produto. Valores de exemplo nesta tela.</p>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals(){ const tema=this.props.tema ?? 'claro'; return { tema, temaRot: tema==='escuro'?'Tema claro':'Tema escuro' }; }
+}
+</script>
+</body>
+</html>

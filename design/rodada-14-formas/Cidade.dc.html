@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>A cidade · ficha da Saúde</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Saúde" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Saúde / Brasil / São Paulo / {{c.nome}}</nav>
+<h1 class="sw-h1" style="margin: 8px 0 12px">{{c.nome}}</h1>
+<div style="display: flex; gap: 8px 18px; flex-wrap: wrap; align-items: center; font-size: 15px; color: var(--sub)"><span>{{c.regiao}}</span><span>São Paulo</span><b style="color: var(--ink)">{{c.pop}}</b></div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px"><span class="sw-selo">Anual</span><span class="sw-selo">Estimativa</span><span style="font-size: 13px; color: var(--faint)">{{c.popFonte}}</span></div>
+<nav class="sw-scroll" aria-label="Temas desta cidade" style="display: flex; gap: 8px; margin-top: 20px; white-space: nowrap">
+<a href="#" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 20px; border: 1px solid var(--line2); color: var(--sub)">Economia</a>
+<a href="#" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 20px; border: 1px solid var(--line2); color: var(--sub)">Demografia</a>
+<a href="#" aria-current="page" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 20px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg)">Saúde</a>
+<a href="#" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 20px; border: 1px solid var(--line2); color: var(--sub)">Educação</a>
+</nav>
+
+<section class="sw-open" style="margin-top: 36px">
+<div>
+<div class="sw-kick">Mortes por 100 mil habitantes, padronizadas por idade · 2024</div>
+<p class="sw-frase" style="margin: 12px 0 28px; max-width: 760px">{{c.frase}}</p>
+<div style="display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap">
+<span class="sw-big" style="{{c.bigEstilo}}">{{c.big}}</span>
+<span style="font-size: 16px; line-height: 1.45; color: var(--sub); max-width: 300px; padding-bottom: 6px">{{c.bigNota}}</span>
+</div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 22px"><span class="sw-selo">Anual</span><span class="sw-selo">Oficial</span><span style="font-size: 13px; color: var(--faint)">Fonte: Ministério da Saúde, SIM 2024, consultado em 28 de novembro de 2026.</span></div>
+</div>
+<dc-import name="FormaCartao" dados="{{cartao}}" hint-size="100%,540px"></dc-import>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">{{c.nome}} ao lado de São Paulo e do Brasil</h2>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub)">Dentro da cidade não há o que ranquear: a comparação é com o estado e o país.</p>
+<div class="sw-3">
+<sc-for list="{{ind}}" as="i" hint-placeholder-count="3">
+<div style="border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px">
+<div style="font-size: 16px; font-weight: 600; line-height: 1.3">{{i.nome}}</div>
+<div style="font-size: 13px; color: var(--sub); margin: 2px 0 14px">{{i.un}}</div>
+<sc-for list="{{i.linhas}}" as="l" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 92px minmax(0, 1fr) 84px; gap: 10px; align-items: center; min-height: 30px; font-size: 14px">
+<span style="{{l.nomeEstilo}}">{{l.r}}</span>
+<span style="position: relative; display: block; height: 12px; background: var(--track); border-radius: 2px"><span style="{{l.barra}}"></span></span>
+<span style="{{l.valEstilo}}">{{l.rot}}</span>
+</div>
+</sc-for>
+<div style="font-size: 12px; color: var(--faint); margin-top: 10px">{{i.fonte}}</div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 18px; flex-wrap: wrap; margin-top: 14px; font-size: 13px; color: var(--sub)"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 18px; height: 10px; border-radius: 2px; background-image: radial-gradient(var(--sub) 1px, transparent 1.2px); background-size: 4px 4px"></span>poucos casos para comparar</span><span style="display: inline-flex; align-items: center; gap: 6px"><span class="sw-hatch" style="width: 18px; height: 10px; border-radius: 2px"></span>sem dado</span></div>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">Onde {{c.nome}} fica entre as 645 cidades</h2>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub)">Mortes por 100 mil, padronizadas. Cada bolinha é uma cidade de São Paulo.</p>
+<div class="sw-cols"><dc-import name="FormaFaixa" n="645" destaque="{{dest}}" busca="{{ false }}" ref-rot="São Paulo 723,1" eixo="{{eixo}}" hint-size="100%,220px"></dc-import><div></div></div>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="display: flex; gap: 10px; align-items: center"><h2 class="sw-h2">No tempo, 2015 a 2024</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub)">Três linhas: a cidade, o estado e o país.</p>
+<div class="sw-cols">
+<div>
+<div style="position: relative; height: 240px; border-bottom: 1px solid var(--line2); border-left: 1px solid var(--line2)">
+<sc-if value="{{c.semLinha}}" hint-placeholder-val="{{ false }}"><span class="sw-hatch" style="position: absolute; inset: 0; opacity: .6"></span><span style="position: absolute; left: 50%; top: 40%; transform: translateX(-50%); background: var(--bg); padding: 6px 10px; border-radius: 6px; font-size: 13px; color: var(--sub); white-space: nowrap">{{c.nome}}: poucos casos por ano, sem linha</span></sc-if>
+<svg aria-hidden="true" width="100%" height="240" viewBox="0 0 100 100" preserveAspectRatio="none" style="position: absolute; inset: 0">
+<polyline points="0,40 11,42 22,38 33,30 44,22 55,34 66,40 77,44 88,46 100,47" fill="none" vector-effect="non-scaling-stroke" style="stroke: var(--sub)" stroke-width="1.5" stroke-dasharray="4 3"></polyline>
+<polyline points="0,46 11,47 22,44 33,36 44,28 55,38 66,44 77,48 88,50 100,50" fill="none" vector-effect="non-scaling-stroke" style="stroke: var(--ink)" stroke-width="1.5"></polyline>
+<sc-if value="{{c.temLinha}}" hint-placeholder-val="{{ true }}"><polyline points="0,58 11,60 22,55 33,48 44,40 55,52 66,57 77,60 88,62 100,63" fill="none" vector-effect="non-scaling-stroke" style="stroke: var(--accent)" stroke-width="3"></polyline></sc-if>
+</svg>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--faint); margin-top: 6px"><span>2015</span><span>2020</span><span>2024</span></div>
+<div style="display: flex; gap: 18px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: var(--sub)"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 18px; height: 3px; background: var(--accent)"></span>{{c.nome}}</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 18px; height: 1.5px; background: var(--ink)"></span>São Paulo</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 18px; border-top: 1.5px dashed var(--sub)"></span>Brasil</span></div>
+</div>
+<div style="border: 1px dashed var(--line2); border-radius: 12px; padding: 18px 20px; font-size: 15px; line-height: 1.5; color: var(--sub)">
+<div class="sw-kick" style="margin-bottom: 8px">Dado que não desce até a cidade</div>
+<p style="margin: 0 0 12px"><b style="color: var(--ink)">Desemprego</b> · este dado só existe por estado (a pesquisa do IBGE não mede cidades). <a href="#">Ver São Paulo</a></p>
+<p style="margin: 0"><b style="color: var(--ink)">Renda por pessoa</b> · por cidade, só em anos de Censo (último: 2022).</p>
+</div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"cidade":{"editor":"enum","options":["campinas","bora"],"default":"campinas"},"$preview":{"width":1440,"height":2600}}'>
+const DADOS={
+  campinas:{nome:'Campinas',regiao:'Região intermediária de Campinas',pop:'1.189.761 habitantes',popFonte:'IBGE, Estimativas de população 2026 · consultado em 28 nov 2026',
+    frase:'Em Campinas morrem 656,8 pessoas por 100 mil habitantes: menos que no estado (723,1) e no país (716,1).',big:'656,8',bigNota:'por 100 mil habitantes, padronizadas por idade. Abaixo de São Paulo e do Brasil.',
+    v:[656.8,10.0,52.2],q:.3},
+  bora:{nome:'Borá',regiao:'Região intermediária de Marília',pop:'000 habitantes',popFonte:'IBGE, Estimativas de população 2026 · exemplo',
+    frase:'Borá tem poucas mortes por ano para calcular uma taxa que valha comparar com o estado.',big:'Poucos casos',bigNota:'Com tão pouca gente, um caso a mais ou a menos muda a taxa inteira. Mostramos o estado e o país ao lado.',
+    v:['poucos','poucos',null],poucos:true}
+};
+const IND=[{nome:'Mortes por 100 mil habitantes',un:'padronizadas por idade',sp:723.1,br:716.1,fonte:'Ministério da Saúde, SIM 2024'},{nome:'Mortes antes de 1 ano',un:'por mil nascidos vivos',sp:11.3,br:12.6,fonte:'Ministério da Saúde, SIM 2024'},{nome:'Mortes maternas',un:'por 100 mil nascidos vivos',sp:50.5,br:64.5,fonte:'Ministério da Saúde, SIM 2022–2024'}];
+const f1=v=>v.toFixed(1).replace('.',',');
+class Component extends DCLogic {
+  renderVals(){
+    const tema=this.props.tema ?? 'claro'; const c0=DADOS[this.props.cidade ?? 'campinas'];
+    const ind=IND.map((x,k)=>{
+      const cv=c0.v[k]; const vals=[cv,x.sp,x.br]; const max=Math.max(x.sp,x.br,typeof cv==='number'?cv:0)*1.1;
+      const linhas=[[c0.nome,cv],['São Paulo',x.sp],['Brasil',x.br]].map((l,j)=>{
+        const pouco=l[1]==='poucos', sd=l[1]==null;
+        const barra=pouco?'position:absolute;inset:0;border-radius:2px;background-image:radial-gradient(var(--sub) 1px,transparent 1.2px);background-size:4px 4px':(sd?'position:absolute;inset:0;border-radius:2px;background:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 6px)':'position:absolute;left:0;top:0;bottom:0;border-radius:2px;width:'+(l[1]/max*100)+'%;background:'+(j===0?'var(--accent)':'var(--bar)'));
+        return {r:l[0],rot:pouco?'poucos casos':(sd?'sem dado':f1(l[1])),barra,nomeEstilo:'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'+(j===0?'font-weight:600':'color:var(--sub)'),valEstilo:'text-align:right;white-space:nowrap;'+((pouco||sd)?'font-size:12px;color:var(--faint)':(j===0?'font-weight:700':''))};
+      });
+      return {nome:x.nome,un:x.un,fonte:x.fonte,linhas};
+    });
+    const c=Object.assign({},c0,{bigEstilo:c0.poucos?'font-size:56px;letter-spacing:-0.02em':'',temLinha:!c0.poucos,semLinha:!!c0.poucos});
+    const cartao=c0.poucos?{coracao:'cidade',selo:'Oficial',sobre:'São Paulo · fora do ranking',lugar:'Borá',numero:'—',unidade:'',rotulo:'Mortes por 100 mil: poucos casos para comparar',tres:[{r:'Borá',sd:true,v:0,rot:'poucos'},{r:'São Paulo',v:723.1,rot:'723,1'},{r:'Brasil',v:716.1,rot:'716,1'}],faixaRot:'Fora da faixa das 645: poucos casos',poucos:true,fatos:[{r:'Mortes em 2024',v:'poucos casos'},{r:'Nascidos vivos',v:'poucos'},{r:'Médicos',v:'sem dado'}],fonte:'Ministério da Saúde, SIM 2024',exemplo:false}
+      :{coracao:'cidade',selo:'Oficial',sobre:'São Paulo · 00ª de 645',lugar:'Campinas',numero:'656,8',unidade:'por 100 mil',rotulo:'Mortes por 100 mil habitantes, padronizadas, 2024',tres:[{r:'Campinas',v:656.8,rot:'656,8'},{r:'São Paulo',v:723.1,rot:'723,1'},{r:'Brasil',v:716.1,rot:'716,1'}],faixaRot:'Onde Campinas fica entre as 645 (posição de exemplo)',q:.3,fatos:[{r:'Antes de 1 ano',v:'10,0 por mil'},{r:'Maternas',v:'52,2'},{r:'Nascidos vivos',v:'00 mil'}],fonte:'Ministério da Saúde, SIM 2022–2024 · consultado em 28 nov 2026',exemplo:true};
+    return { tema, temaRot: tema==='escuro'?'Tema claro':'Tema escuro', c, ind, cartao,
+      dest: c0.poucos?{nome:'Borá',poucos:true,rot:'',pos:'poucos casos: fica fora da faixa'}:{nome:'Campinas',q:.3,rot:'656,8',pos:'00ª de 645 · posição de exemplo'},
+      eixo:['menos mortes','mais mortes'] };
+  }
+}
+</script>
+</body>
+</html>

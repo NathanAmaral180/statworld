@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Economia · Visão geral · o molde novo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Economia" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Economia / Brasil</nav>
+<h1 class="sw-h1" style="margin: 8px 0 24px">A economia do Brasil</h1>
+<nav class="sw-scroll" aria-label="Grupos de abas" style="display: flex; gap: 28px; border-bottom: 1px solid var(--line); font-size: 17px; white-space: nowrap">
+<sc-for list="{{grupos}}" as="g" hint-placeholder-count="4"><a href="#" aria-current="{{g.atual}}" onClick="{{g.pick}}" style="{{g.estilo}}">{{g.nome}}</a></sc-for>
+</nav>
+<nav class="sw-abas2 sw-scroll" aria-label="Abas do grupo">
+<sc-for list="{{subs}}" as="t" hint-placeholder-count="9">
+<sc-if value="{{t.rotulo}}" hint-placeholder-val="{{ false }}"><span class="sw-grupo">{{t.nome}}</span></sc-if>
+<sc-if value="{{t.link}}" hint-placeholder-val="{{ true }}"><a href="#" aria-current="{{t.atual}}">{{t.nome}}</a></sc-if>
+</sc-for>
+</nav>
+
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p style="display: flex; gap: 10px; align-items: flex-start; margin: 32px 0 0; font-size: 14px; color: var(--sub); max-width: 880px"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--bg); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">1</span><span><b style="color: var(--ink)">A resposta.</b> Toda aba abre com uma frase e um número grande, escritos a partir dos dados (o texto muda sozinho quando o dado muda), com fonte e data. Ao lado, o cartão do lugar da página.</span></p>
+</sc-if>
+<section class="sw-open" style="margin-top: 28px">
+<div>
+<div class="sw-kick">Crescimento do PIB em 2024</div>
+<p class="sw-frase" style="margin: 12px 0 28px; max-width: 760px">A Paraíba foi o estado que mais cresceu em 2024: quase o dobro do ritmo do Brasil.</p>
+<div style="display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap">
+<span class="sw-big">+6,5%</span>
+<span style="font-size: 16px; line-height: 1.45; color: var(--sub); max-width: 300px; padding-bottom: 6px">Paraíba. O Brasil cresceu +3,4%. Dois estados encolheram: Mato Grosso e Mato Grosso do Sul.</span>
+</div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 22px"><span class="sw-selo">Anual</span><span class="sw-selo">Oficial</span><span style="font-size: 13px; color: var(--faint)">Fonte: IBGE, Contas Regionais do Brasil 2024, divulgada em 13 de novembro de 2026.</span></div>
+</div>
+<dc-import name="FormaCartao" dados="{{cartaoBrasil}}" hint-size="100%,560px"></dc-import>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p style="display: flex; gap: 10px; align-items: flex-start; margin: 0 0 20px; font-size: 14px; color: var(--sub); max-width: 880px"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--bg); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">2</span><span><b style="color: var(--ink)">A forma que responde.</b> Uma pergunta por bloco. O seletor troca a forma sem trocar o dado; o mapa vira uma das opções, não a abertura.</span></p>
+</sc-if>
+<h2 class="sw-h2">Quem cresceu mais e quem ficou para trás?</h2>
+<p style="margin: 10px 0 20px; font-size: 16px; color: var(--sub)">Passe o mouse ou toque num estado para ver a ficha dele; clique para fixar.</p>
+<dc-import name="Seletor" opcoes="{{op1}}" atual="{{forma1}}" on-troca="{{trocar1}}" hint-size="100%,54px"></dc-import>
+<div class="sw-cols" style="margin-top: 24px">
+<div onMouseLeave="{{sair}}">
+<sc-if value="{{f1barras}}" hint-placeholder-val="{{ true }}">
+<dc-import name="FormaBarras" itens="{{cresc}}" referencia="{{refBr}}" foco="{{foco}}" on-foco="{{mudaFoco}}" hint-size="100%,760px"></dc-import>
+</sc-if>
+<sc-if value="{{f1antes}}" hint-placeholder-val="{{ false }}">
+<dc-import name="FormaAntesAgora" itens="{{antes1}}" foco="{{foco}}" on-foco="{{mudaFoco}}" exemplo="{{ true }}" ano-a="2023" ano-b="2024" hint-size="100%,760px"></dc-import>
+</sc-if>
+<sc-if value="{{f1mapa}}" hint-placeholder-val="{{ false }}">
+<div class="sw-hatch" style="height: 520px; border-radius: 12px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px"><div style="background: var(--bg); padding: 16px 20px; border-radius: 12px; border: 1px solid var(--line2); max-width: 360px"><b>Mapa (opção)</b><br><span style="font-size: 14px; color: var(--sub)">O mesmo mapa de hoje (MapaRanking), aceso pelo mesmo estado. Fica no seletor, não na abertura.</span></div></div>
+</sc-if>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: IBGE, Contas Regionais do Brasil 2024, divulgada em 13 de novembro de 2026. Brasil: conta nossa, média dos estados com o peso de cada um no PIB de 2023.</p>
+</div>
+<sc-if value="{{temFoco}}" hint-placeholder-val="{{ false }}"><button type="button" class="sw-fundo" aria-label="Fechar o cartão" onClick="{{fecharFoco}}"></button></sc-if>
+<aside class="sw-aside {{abertaCls}}" aria-live="polite">
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-desk" style="display: flex; gap: 10px; align-items: flex-start; margin: 0 0 14px; font-size: 14px; color: var(--sub)"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--bg); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">3</span><span><b style="color: var(--ink)">O cartão do estado.</b> Troca com o estado aceso. No celular, só sobe de baixo quando a pessoa toca num estado.</span></p>
+</sc-if>
+<sc-if value="{{temFoco}}" hint-placeholder-val="{{ true }}">
+<dc-import name="FormaCartao" dados="{{cartaoFoco}}" hint-size="100%,560px"></dc-import>
+</sc-if>
+<sc-if value="{{semFoco}}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px dashed var(--line2); border-radius: 16px; padding: 24px; font-size: 15px; color: var(--sub)">Toque ou passe o mouse num estado para ver a ficha dele aqui.</div>
+</sc-if>
+</aside>
+</div>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p style="display: flex; gap: 10px; align-items: flex-start; margin: 0 0 20px; font-size: 14px; color: var(--sub); max-width: 880px"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--bg); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">4</span><span><b style="color: var(--ink)">O tempo anda.</b> Onde há série, ▶ e faixa de arrastar. Só anda quando a pessoa aperta; com "reduzir movimento", troca de ano sem animação.</span></p>
+</sc-if>
+<div style="display: flex; gap: 10px; align-items: center"><h2 class="sw-h2">Quem pesa mais no PIB, e quem passou quem</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub); max-width: 760px">Os 10 estados com maior peso no PIB do país, de 2002 a 2024. O tracinho mostra onde cada um estava no primeiro ano.</p>
+<div class="sw-cols">
+<dc-import name="FormaRankingAnda" itens="{{peso}}" anos="{{anosPib}}" foco="{{foco}}" on-foco="{{mudaFoco}}" exemplo="{{ true }}" total="27" unidade="%" hint-size="100%,520px"></dc-import>
+<div class="sw-desk" style="font-size: 15px; line-height: 1.5; color: var(--sub)"><div class="sw-kick" style="margin-bottom: 8px">Como ler</div>Cada linha é um estado. A barra é o peso dele no PIB do Brasil naquele ano. ▲ e ▼ dizem quantas posições ele subiu ou caiu desde 2002.</div>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: IBGE, Contas Regionais do Brasil, 2002 a 2024. Valores de exemplo nesta tela.</p>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="display: flex; gap: 10px; align-items: center"><h2 class="sw-h2">PIB por pessoa: quem está acima da média</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub)">A linha é a média do Brasil. Acima dela, em azul forte.</p>
+<div class="sw-cols">
+<dc-import name="FormaBarras" itens="{{porPessoa}}" referencia="{{refPp}}" foco="{{foco}}" on-foco="{{mudaFoco}}" limite="10" exemplo="{{ true }}" hint-size="100%,420px"></dc-import>
+<div></div>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: IBGE, Contas Regionais do Brasil 2024, divulgada em 13 de novembro de 2026. Valores de exemplo nesta tela.</p>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"anot":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":3800}}'>
+const UFS=[['AC','Acre','Norte'],['AL','Alagoas','Nordeste'],['AP','Amapá','Norte'],['AM','Amazonas','Norte'],['BA','Bahia','Nordeste'],['CE','Ceará','Nordeste'],['DF','Distrito Federal','Centro-Oeste'],['ES','Espírito Santo','Sudeste'],['GO','Goiás','Centro-Oeste'],['MA','Maranhão','Nordeste'],['MT','Mato Grosso','Centro-Oeste'],['MS','Mato Grosso do Sul','Centro-Oeste'],['MG','Minas Gerais','Sudeste'],['PA','Pará','Norte'],['PB','Paraíba','Nordeste'],['PR','Paraná','Sul'],['PE','Pernambuco','Nordeste'],['PI','Piauí','Nordeste'],['RJ','Rio de Janeiro','Sudeste'],['RN','Rio Grande do Norte','Nordeste'],['RS','Rio Grande do Sul','Sul'],['RO','Rondônia','Norte'],['RR','Roraima','Norte'],['SC','Santa Catarina','Sul'],['SP','São Paulo','Sudeste'],['SE','Sergipe','Nordeste'],['TO','Tocantins','Norte']];
+const CRESC={PB:6.5,AP:6.1,RN:6.0,AM:5.6,CE:5.4,SC:5.3,PE:5.3,AC:4.9,RR:4.8,RS:4.6,SE:4.2,MA:4.2,PA:4.1,TO:3.9,BA:3.9,PR:3.4,PI:3.3,MG:3.3,SP:3.3,GO:3.3,RJ:3.2,RO:3.0,AL:2.9,DF:2.9,ES:2.5,MT:-2.8,MS:-4.4};
+const ORDEM=Object.keys(CRESC);
+const BASE={SP:31,RJ:11,MG:9,RS:6.5,PR:6.3,SC:4.4,BA:4,DF:3.6,GO:3,PE:2.6,PA:2.4,ES:2,CE:2.2,MT:2,AM:1.5,MS:1.5,MA:1.3,RN:1,PB:1,AL:.8,PI:.7,RO:.7,SE:.6,TO:.5,AP:.2,AC:.2,RR:.2};
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+function pct(v){return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1).replace('.',',')+'%';}
+const CEL=()=>{try{return window.matchMedia('(max-width: 900px)').matches;}catch(e){return false;}};
+class Component extends DCLogic {
+  constructor(props){super(props);this.state={fixo:CEL()?null:'PB',previa:null,forma1:'barras',grupo:'Visão geral'};}
+  renderVals(){
+    const tema=this.props.tema ?? 'claro';
+    const foco=this.state.previa ?? this.state.fixo;
+    const mudaFoco=(id,modo)=>{ if(modo==='previa') this.setState({previa:id}); else if(modo==='fixar') this.setState(s=>({fixo:s.fixo===id?null:id,previa:null})); else this.setState({previa:null}); };
+    const nome=id=>(UFS.find(u=>u[0]===id)||[id,id])[1];
+    const cresc=UFS.map(u=>({id:u[0],nome:u[1],v:CRESC[u[0]],rot:pct(CRESC[u[0]])}));
+    const r=rng(7); const antes1=UFS.map(u=>{const a=CRESC[u[0]]+(r()-.5)*4;return {id:u[0],nome:u[1],a:a,b:CRESC[u[0]],rotA:'+0,0%',rotB:'+0,0%'};});
+    const anosPib=[];for(let y=2002;y<=2024;y++)anosPib.push(y);
+    const r2=rng(11); const peso=UFS.map(u=>{let v=BASE[u[0]]*(0.85+r2()*0.3);const d=(r2()-.5)*0.03;const serie=anosPib.map(()=>{v=Math.max(.1,v*(1+d+(r2()-.5)*0.02));return v;});return {id:u[0],nome:u[1],serie:serie};});
+    const r3=rng(5); const porPessoa=UFS.map(u=>{const v=20+r3()*60+(BASE[u[0]]>5?15:0);return {id:u[0],nome:u[1],v:v,rot:'R$ 00 mil'};});
+    const pos=ORDEM.indexOf(foco)+1; const uf=UFS.find(u=>u[0]===foco);
+    const cartaoFoco=uf?{coracao:'economia',folha:true,selo:'Oficial',sobre:uf[2]+' · '+pos+'º de 27 em crescimento',lugar:uf[1],numero:pct(CRESC[foco]).replace('%',''),unidade:'%',rotulo:'Crescimento do PIB em 2024',setores:[{r:'Agro',v:'R$ 00',w:14},{r:'Indústria',v:'R$ 00',w:22},{r:'Serviços',v:'R$ 00',w:64}],setas:[{r:uf[1],v:CRESC[foco],t:pct(CRESC[foco])},{r:'Brasil',v:3.4,t:'+3,4%'}],fatos:[{r:'Posição',v:pos+'º de 27'},{r:'Peso no PIB',v:'00,0%'},{r:'PIB por pessoa',v:'R$ 00 mil'}],fonte:'Crescimento em 2024 · IBGE, Contas Regionais do Brasil 2024',exemplo:true,fechar:()=>this.setState({fixo:null,previa:null})}:null;
+    const cartaoBrasil={coracao:'economia',selo:'Oficial',sobre:'País · 27 estados',lugar:'Brasil',numero:'R$ 00,0',unidade:'tri',rotulo:'Tamanho da economia em 2024',setores:[{r:'Agro',v:'R$ 00',w:7},{r:'Indústria',v:'R$ 00',w:24},{r:'Serviços',v:'R$ 00',w:69}],setasRot:'Crescimento em 2024',setas:[{r:'Brasil',v:3.4,t:'+3,4%'},{r:'Quem mais cresceu (Paraíba)',v:6.5,t:'+6,5%'}],fatos:[{r:'Crescimento em 2024',v:'+3,4%'},{r:'Estados que encolheram',v:'2 de 27'},{r:'PIB por pessoa',v:'R$ 00 mil'}],fonte:'IBGE, Contas Regionais do Brasil 2024 · divulgada em 13 nov 2026',exemplo:true};
+    const GR={'Setores':['Agro','Indústria','Serviços'],'Pessoas e governo':['Trabalho e renda','Preços e poder de compra','Impostos'],'Mundo e mercado':['Comércio exterior','Dinheiro e juros','Contas públicas']};
+    const g0=this.state.grupo;
+    const grupos=['Visão geral','Setores','Pessoas e governo','Mundo e mercado'].map(n=>({nome:n,atual:n===g0?'page':'false',pick:e=>{if(e&&e.preventDefault)e.preventDefault();this.setState({grupo:n});},estilo:'padding:0 0 12px;margin-bottom:-1px;border-bottom:2px solid '+(n===g0?'var(--ink)':'transparent')+';color:'+(n===g0?'var(--ink);font-weight:600':'var(--sub)')}));
+    const subs=[];
+    if(g0==='Visão geral'){Object.keys(GR).forEach(k=>{subs.push({nome:k,rotulo:true,link:false,atual:'false'});GR[k].forEach(x=>subs.push({nome:x,rotulo:false,link:true,atual:'false'}));});}
+    else GR[g0].forEach((x,i)=>subs.push({nome:x,rotulo:false,link:true,atual:i===0?'page':'false'}));
+    const f=this.state.forma1;
+    return {
+      grupos, subs,
+      abertaCls: (this.state.previa ?? this.state.fixo) ? 'sw-aberta' : '', fecharFoco: ()=>this.setState({fixo:null,previa:null}), tema, temaRot: tema==='escuro'?'Tema claro':'Tema escuro', anot: this.props.anot ?? true,
+      foco, mudaFoco, sair:()=>this.setState({previa:null}),
+      cresc, refBr:{nome:'Brasil',v:3.4,rot:'+3,4%'}, antes1, peso, anosPib, porPessoa, refPp:{nome:'Média do Brasil',v:50,rot:'R$ 00 mil'},
+      op1:[{id:'barras',rot:'Barras em ordem',curto:'Barras'},{id:'antes',rot:'Antes e agora',curto:'Antes/agora'},{id:'mapa',rot:'Mapa',curto:'Mapa'}],
+      forma1:f, trocar1:id=>this.setState({forma1:id}), f1barras:f==='barras', f1antes:f==='antes', f1mapa:f==='mapa',
+      cartaoFoco, cartaoBrasil, temFoco:!!cartaoFoco, semFoco:!cartaoFoco
+    };
+  }
+}
+</script>
+</body>
+</html>

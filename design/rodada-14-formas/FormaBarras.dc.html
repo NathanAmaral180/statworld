@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Forma · Barras em ordem com a linha de referência</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw" style="width: 100%">
+<sc-if value="{{exemplo}}" hint-placeholder-val="{{ false }}"><div style="margin: 0 0 8px"><span class="sw-selo sw-selo-ex">Exemplo · valores e ordem ilustrativos</span></div></sc-if>
+<div class="sw-cab" aria-hidden="true" style="height: 24px">
+<span></span>
+<span style="position: relative; display: block; height: 24px"><span style="{{refRotEstilo}}">{{refRot}}</span></span>
+<span></span>
+</div>
+<div role="list" aria-label="{{aria}}">
+<sc-for list="{{linhas}}" as="l" hint-placeholder-count="12">
+<button type="button" role="listitem" class="sw-linha" style="{{l.estilo}}" onClick="{{l.fixar}}" onMouseEnter="{{l.previa}}" onFocus="{{l.previa}}" aria-pressed="{{l.ativo}}" aria-label="{{l.aria}}">
+<span style="{{l.nomeEstilo}}">{{l.nome}}</span>
+<span style="position: relative; display: block; height: 16px">
+<span style="{{l.trilho}}"></span>
+<span style="{{l.zero}}"></span>
+<span style="{{l.barra}}"></span>
+<span style="{{l.refLinha}}"></span>
+</span>
+<span style="{{l.valEstilo}}">{{l.rot}}</span>
+</button>
+</sc-for>
+</div>
+<div class="sw-cab" aria-hidden="true" style="height: 22px; margin-top: 4px">
+<span></span>
+<span style="position: relative; display: block; height: 22px; border-top: 1px solid var(--line)">
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="5"><span style="{{t.estilo}}">{{t.rot}}</span></sc-for>
+</span>
+<span></span>
+</div>
+<sc-if value="{{temMais}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{alternar}}" style="margin-top: 12px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); color: var(--accent); font-size: 15px; cursor: pointer">{{rotMais}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"itens":{"editor":null},"referencia":{"editor":null},"foco":{"editor":null},"onFoco":{"editor":null},"limite":{"editor":"int","default":0},"exemplo":{"editor":"boolean","default":false},"eixo":{"editor":null},"$preview":{"width":760,"height":840}}'>
+const PADRAO=[['PB','Paraíba',6.5],['AP','Amapá',6.1],['RN','Rio Grande do Norte',6.0],['AM','Amazonas',5.6],['CE','Ceará',5.4],['SC','Santa Catarina',5.3],['PE','Pernambuco',5.3],['AC','Acre',4.9],['RR','Roraima',4.8],['RS','Rio Grande do Sul',4.6],['SE','Sergipe',4.2],['MA','Maranhão',4.2],['PA','Pará',4.1],['TO','Tocantins',3.9],['BA','Bahia',3.9],['PR','Paraná',3.4],['PI','Piauí',3.3],['MG','Minas Gerais',3.3],['SP','São Paulo',3.3],['GO','Goiás',3.3],['RJ','Rio de Janeiro',3.2],['RO','Rondônia',3.0],['AL','Alagoas',2.9],['DF','Distrito Federal',2.9],['ES','Espírito Santo',2.5],['MT','Mato Grosso',-2.8],['MS','Mato Grosso do Sul',-4.4]];
+function pct(v){return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1).replace('.',',')+'%';}
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { foco: null, todos: false }; }
+  renderVals() {
+    const p = this.props;
+    const real = !p.itens;
+    const itens = p.itens ?? PADRAO.map(x => ({ id: x[0], nome: x[1], v: x[2], rot: pct(x[2]) }));
+    const ref = p.referencia ?? { nome: 'Brasil', v: 3.4, rot: '+3,4%' };
+    const eixo = p.eixo ?? (real ? 'pct' : null);
+    const exemplo = !!p.exemplo;
+    const foco = p.foco !== undefined ? p.foco : this.state.foco;
+    const onFoco = p.onFoco ?? ((id, modo) => { if (modo === 'fixar') this.setState(s => ({ foco: s.foco === id ? null : id })); else if (modo === 'previa') this.setState({ foco: id }); });
+    const com = itens.filter(i => i.v != null).sort((a, b) => b.v - a.v);
+    const sem = itens.filter(i => i.v == null);
+    const vals = com.map(i => i.v).concat([ref.v, 0]);
+    let min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    const pad = (max - min) * 0.04; if (min < 0) min -= pad; max += pad;
+    const span = (max - min) || 1, X = v => (v - min) / span * 100;
+    const z = X(0), r = X(ref.v);
+    let lista = com.concat(sem);
+    const lim = Number(p.limite ?? 0);
+    const temMais = lim > 0 && lista.length > lim;
+    if (temMais && !this.state.todos) {
+      const corte = lista.slice(0, lim);
+      const f = lista.find(i => i.id === foco);
+      if (f && corte.indexOf(f) < 0) corte.push(f);
+      lista = corte;
+    }
+    const linhas = lista.map(i => {
+      const ativo = i.id === foco, sd = i.v == null;
+      const pv = sd ? z : X(i.v);
+      const cor = ativo ? 'var(--accent)' : (i.v < 0 ? 'var(--down)' : (i.v >= ref.v ? 'var(--r5)' : 'var(--bar)'));
+      return {
+        nome: i.nome, rot: sd ? 'sem dado' : i.rot, ativo: ativo ? 'true' : 'false',
+        aria: i.nome + ': ' + (sd ? 'sem dado' : i.rot) + (exemplo ? ' (exemplo)' : ''),
+        estilo: ativo ? 'background:var(--surf);box-shadow:inset 3px 0 0 var(--accent)' : '',
+        nomeEstilo: 'font-size:15px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:' + (ativo ? 'var(--ink);font-weight:600' : (sd ? 'var(--faint)' : 'var(--sub)')),
+        trilho: sd ? 'position:absolute;inset:0;border-radius:2px' + ';background:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 6px)' : 'display:none',
+        zero: 'position:absolute;top:-4px;bottom:-4px;left:' + z + '%;border-left:1px solid var(--line2)',
+        barra: sd ? 'display:none' : 'position:absolute;top:2px;bottom:2px;border-radius:2px;left:' + Math.min(z, pv) + '%;width:' + Math.abs(pv - z) + '%;background:' + cor,
+        refLinha: 'position:absolute;top:-6px;bottom:-6px;left:' + r + '%;border-left:1.5px dashed var(--ink)',
+        valEstilo: 'font-size:14px;white-space:nowrap;color:' + (sd ? 'var(--faint)' : 'var(--ink)') + (ativo ? ';font-weight:700' : ''),
+        fixar: () => onFoco(i.id, 'fixar'), previa: () => onFoco(i.id, 'previa')
+      };
+    });
+    let ticks = [];
+    if (eixo === 'pct') {
+      const steps = [1, 2, 2.5, 5, 10, 20, 25, 50]; let st = steps[steps.length - 1];
+      for (const s of steps) { if (span / s <= 6) { st = s; break; } }
+      for (let t = Math.ceil(min / st) * st; t <= max; t += st) ticks.push({ rot: t === 0 ? '0%' : pct(t).replace(',0', ''), estilo: 'position:absolute;top:4px;font-size:12px;color:var(--faint);transform:translateX(-50%);left:' + X(t) + '%' });
+    } else {
+      ticks.push({ rot: '0', estilo: 'position:absolute;top:4px;font-size:12px;color:var(--faint);transform:translateX(-50%);left:' + z + '%' });
+    }
+    return {
+      linhas, ticks, exemplo, refRot: ref.nome + ' ' + ref.rot,
+      refRotEstilo: 'position:absolute;bottom:2px;left:' + r + '%;transform:translateX(-50%);font-size:13px;font-weight:600;white-space:nowrap;color:var(--ink)',
+      aria: 'Barras em ordem, com a linha de ' + ref.nome,
+      temMais, rotMais: this.state.todos ? 'Mostrar menos' : 'Ver todos os ' + itens.length,
+      alternar: () => this.setState(s => ({ todos: !s.todos }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Forma · Antes e agora</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw" style="width: 100%">
+<div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; font-size: 14px; color: var(--sub)">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--sub); background: var(--bg)"></span>{{legA}}</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 11px; height: 11px; border-radius: 50%; background: var(--r5)"></span>{{legB}}</span>
+<sc-if value="{{exemplo}}" hint-placeholder-val="{{ false }}"><span class="sw-selo sw-selo-ex">Exemplo · valores e ordem ilustrativos</span></sc-if>
+</div>
+<sc-if value="{{temRef}}" hint-placeholder-val="{{ true }}">
+<div class="sw-linha sw-linha2" style="cursor: default; border-bottom: 1px solid var(--line); border-radius: 0; margin-bottom: 6px; padding-bottom: 8px">
+<span style="font-size: 15px; text-align: right; font-weight: 700">{{refLinha.nome}}</span>
+<span style="position: relative; display: block; height: 16px">
+<span style="{{refLinha.trilho}}"></span><span style="{{refLinha.da}}"></span><span style="{{refLinha.db}}"></span>
+</span>
+<span style="font-size: 14px; white-space: nowrap; font-weight: 700">{{refLinha.rot}}</span>
+</div>
+</sc-if>
+<div role="list" aria-label="Antes e agora">
+<sc-for list="{{linhas}}" as="l" hint-placeholder-count="12">
+<button type="button" role="listitem" class="sw-linha sw-linha2" style="{{l.estilo}}" onClick="{{l.fixar}}" onMouseEnter="{{l.previa}}" onFocus="{{l.previa}}" aria-pressed="{{l.ativo}}" aria-label="{{l.aria}}">
+<span style="{{l.nomeEstilo}}">{{l.nome}}</span>
+<span style="position: relative; display: block; height: 16px">
+<span style="{{l.trilho}}"></span><span style="{{l.da}}"></span><span style="{{l.db}}"></span>
+</span>
+<span style="{{l.valEstilo}}">{{l.rot}}</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{temMais}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{alternar}}" style="margin-top: 12px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); color: var(--accent); font-size: 15px; cursor: pointer">{{rotMais}}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"itens":{"editor":null},"referencia":{"editor":null},"foco":{"editor":null},"onFoco":{"editor":null},"anoA":{"editor":"text","default":"2015"},"anoB":{"editor":"text","default":"2024"},"legA":{"editor":null},"legB":{"editor":null},"limite":{"editor":"int","default":0},"exemplo":{"editor":"boolean","default":true},"$preview":{"width":760,"height":840}}'>
+const UFS=[['AC','Acre'],['AL','Alagoas'],['AP','Amapá'],['AM','Amazonas'],['BA','Bahia'],['CE','Ceará'],['DF','Distrito Federal'],['ES','Espírito Santo'],['GO','Goiás'],['MA','Maranhão'],['MT','Mato Grosso'],['MS','Mato Grosso do Sul'],['MG','Minas Gerais'],['PA','Pará'],['PB','Paraíba'],['PR','Paraná'],['PE','Pernambuco'],['PI','Piauí'],['RJ','Rio de Janeiro'],['RN','Rio Grande do Norte'],['RS','Rio Grande do Sul'],['RO','Rondônia'],['RR','Roraima'],['SC','Santa Catarina'],['SP','São Paulo'],['SE','Sergipe'],['TO','Tocantins']];
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { foco: null, todos: false }; }
+  renderVals() {
+    const p = this.props; const r = rng(23);
+    const itens = p.itens ?? UFS.map(u => { const a = 60 + r() * 30; return { id: u[0], nome: u[1], a: a, b: a - 4 - r() * 16, rotA: '00,0', rotB: '00,0' }; });
+    const ref = p.referencia ?? (p.itens ? null : { nome: 'Brasil', a: 75, b: 66, rotA: '00,0', rotB: '00,0' });
+    const exemplo = p.exemplo ?? true;
+    const foco = p.foco !== undefined ? p.foco : this.state.foco;
+    const onFoco = p.onFoco ?? ((id, modo) => { if (modo === 'fixar') this.setState(s => ({ foco: s.foco === id ? null : id })); else if (modo === 'previa') this.setState({ foco: id }); });
+    const vals = []; itens.forEach(i => { if (i.a != null) vals.push(i.a); if (i.b != null) vals.push(i.b); }); if (ref) vals.push(ref.a, ref.b);
+    let min = Math.min.apply(null, vals), max = Math.max.apply(null, vals); const pad = (max - min) * 0.06 || 1; min -= pad; max += pad;
+    const X = v => (v - min) / (max - min) * 100;
+    const geo = (i, ativo, forte) => {
+      if (i.a == null || i.b == null) return { trilho: 'position:absolute;inset:0;border-radius:2px;background:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 6px)', da: 'display:none', db: 'display:none' };
+      const xa = X(i.a), xb = X(i.b), s = (ativo || forte) ? 14 : 11;
+      return {
+        trilho: 'position:absolute;top:7px;height:2px;left:' + Math.min(xa, xb) + '%;width:' + Math.abs(xb - xa) + '%;background:' + (ativo ? 'var(--ink)' : 'var(--line2)'),
+        da: 'position:absolute;top:50%;left:' + xa + '%;width:' + s + 'px;height:' + s + 'px;transform:translate(-50%,-50%);border-radius:50%;background:var(--bg);border:2px solid ' + (ativo || forte ? 'var(--ink)' : 'var(--sub)'),
+        db: 'position:absolute;top:50%;left:' + xb + '%;width:' + s + 'px;height:' + s + 'px;transform:translate(-50%,-50%);border-radius:50%;background:' + (ativo ? 'var(--accent)' : (forte ? 'var(--ink)' : 'var(--r5)'))
+      };
+    };
+    let lista = itens.slice().sort((a, b) => (b.b ?? -1e9) - (a.b ?? -1e9));
+    const lim = Number(p.limite ?? 0), temMais = lim > 0 && lista.length > lim;
+    if (temMais && !this.state.todos) { const c = lista.slice(0, lim); const f = lista.find(i => i.id === foco); if (f && c.indexOf(f) < 0) c.push(f); lista = c; }
+    const linhas = lista.map(i => {
+      const ativo = i.id === foco, sd = i.a == null || i.b == null; const g = geo(i, ativo, false);
+      return Object.assign(g, {
+        nome: i.nome, rot: sd ? 'sem dado' : i.rotA + ' → ' + i.rotB, ativo: ativo ? 'true' : 'false',
+        aria: i.nome + ': ' + (sd ? 'sem dado' : 'de ' + i.rotA + ' para ' + i.rotB),
+        estilo: ativo ? 'background:var(--surf);box-shadow:inset 3px 0 0 var(--accent)' : '',
+        nomeEstilo: 'font-size:15px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:' + (ativo ? 'var(--ink);font-weight:600' : 'var(--sub)'),
+        valEstilo: 'font-size:13px;white-space:nowrap;color:' + (sd ? 'var(--faint)' : 'var(--ink)') + (ativo ? ';font-weight:700' : ''),
+        fixar: () => onFoco(i.id, 'fixar'), previa: () => onFoco(i.id, 'previa')
+      });
+    });
+    const refLinha = ref ? Object.assign(geo(ref, false, true), { nome: ref.nome, rot: ref.rotA + ' → ' + ref.rotB }) : null;
+    return {
+      linhas, refLinha, temRef: !!ref, exemplo,
+      legA: p.legA ?? (p.anoA ?? '2015'), legB: p.legB ?? (p.anoB ?? '2024'),
+      temMais, rotMais: this.state.todos ? 'Mostrar menos' : 'Ver todos os ' + itens.length,
+      alternar: () => this.setState(s => ({ todos: !s.todos }))
+    };
+  }
+}
+</script>
+</body>
+</html>

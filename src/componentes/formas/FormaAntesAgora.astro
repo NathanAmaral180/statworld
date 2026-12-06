@@ -1,0 +1,66 @@
+---
+// Forma "Antes e agora" (rodada 14: FormaAntesAgora): dois pontos por lugar, antes vazio e agora cheio,
+// em ordem pelo "agora". Linha de referência (o país) em cima. "Sem dado" com hachura.
+import './formas.css';
+import { escala } from './escala';
+
+interface ItemAA { id: string; nome: string; a: number | null; b: number | null; rotA: string; rotB: string }
+interface Props {
+  itens: ItemAA[];
+  referencia?: { nome: string; a: number; b: number; rotA: string; rotB: string };
+  legA: string;
+  legB: string;
+  limite?: number;
+  aria: string;
+  textos: { semDado: string; verTodos: string; mostrarMenos: string; de: string; para: string };
+}
+const { itens, referencia, legA, legB, limite = 0, aria, textos } = Astro.props;
+
+const vals: number[] = [];
+for (const i of itens) { if (i.a != null) vals.push(i.a); if (i.b != null) vals.push(i.b); }
+if (referencia) vals.push(referencia.a, referencia.b);
+const { X } = escala(vals, 0.06);
+const lista = [...itens].sort((a, b) => (b.b ?? -Infinity) - (a.b ?? -Infinity));
+const temMais = limite > 0 && lista.length > limite;
+const geo = (a: number, b: number) => {
+  const xa = X(a), xb = X(b);
+  return { liga: `left:${Math.min(xa, xb)}%;width:${Math.abs(xb - xa)}%`, pa: `left:${xa}%`, pb: `left:${xb}%` };
+};
+---
+<div class="fm fm-lista fm-antes">
+  <div class="fm-leg">
+    <span><span class="fm-pa" style="position:static;transform:none"></span>{legA}</span>
+    <span><span class="fm-pb" style="position:static;transform:none"></span>{legB}</span>
+  </div>
+  {referencia && (() => {
+    const g = geo(referencia.a, referencia.b);
+    return (
+      <div class="fm-linha fm-linha2 fm-linha-ref">
+        <span class="fm-nome">{referencia.nome}</span>
+        <span class="fm-trilho"><span class="fm-liga" style={g.liga}></span><span class="fm-pa" style={g.pa}></span><span class="fm-pb" style={g.pb}></span></span>
+        <span class="fm-val">{referencia.rotA} → {referencia.rotB}</span>
+      </div>
+    );
+  })()}
+  <div role="list" aria-label={aria}>
+    {lista.map((i, k) => {
+      const sd = i.a == null || i.b == null;
+      const g = sd ? null : geo(i.a as number, i.b as number);
+      return (
+        <button type="button" role="listitem" class:list={['fm-linha', 'fm-linha2', { 'fm-sem': sd }]} data-foco={i.id}
+          data-extra={temMais && k >= limite ? '' : undefined} aria-pressed="false"
+          aria-label={`${i.nome}: ${sd ? textos.semDado : `${textos.de} ${i.rotA} ${textos.para} ${i.rotB}`}`}>
+          <span class="fm-nome">{i.nome}</span>
+          <span class="fm-trilho">
+            {sd ? <span class="fm-hachura" style="position:absolute;inset:0;border-radius:2px"></span>
+              : <><span class="fm-liga" style={g!.liga}></span><span class="fm-pa" style={g!.pa}></span><span class="fm-pb" style={g!.pb}></span></>}
+          </span>
+          <span class="fm-val">{sd ? textos.semDado : `${i.rotA} → ${i.rotB}`}</span>
+        </button>
+      );
+    })}
+  </div>
+  {temMais && (
+    <button type="button" class="fm-mais" data-fm-todos data-rot-mais={textos.verTodos} data-rot-menos={textos.mostrarMenos}>{textos.verTodos}</button>
+  )}
+</div>

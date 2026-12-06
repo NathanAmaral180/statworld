@@ -1,0 +1,32 @@
+---
+// Seletor de forma (rodada 14: Seletor): troca a forma sem trocar o dado. Cada opção mostra o painel
+// [data-forma-painel=<id>] dentro do mesmo grupo [data-forma-grupo]. No celular, rótulo curto.
+import './formas.css';
+
+interface Opcao { id: string; rot: string; curto?: string; icone?: string }
+interface Props { opcoes: Opcao[]; atual: string; rotulo: string }
+const { opcoes, atual, rotulo } = Astro.props;
+// Ícones do design (traço de 16 px).
+const IC: Record<string, [string, number]> = {
+  barras: ['M2 3.5h8M2 8h12M2 12.5h5', 1.6],
+  antes: ['M3 4h8M5 8h7M2 12h6M3 2.5v3M11 2.5v3M5 6.5v3M12 6.5v3M2 10.5v3M8 10.5v3', 1.4],
+  pontos: ['M3.5 11.5h.01M6 9h.01M8.5 10.5h.01M10 6h.01M12.5 4h.01M7 5.5h.01', 2.6],
+  anda: ['M2 12.5l3.5-4 3 2.5L14 4M10.5 4H14v3.5', 1.6],
+  mapa: ['M2 4l4-1.5 4 1.5 4-1.5v9.5l-4 1.5-4-1.5-4 1.5zM6 2.5v9.5M10 4v9.5', 1.4],
+  faixa: ['M2 8h.01M4 6.8h.01M4.4 9.3h.01M6.5 8h.01M8 6.5h.01M8.4 9.6h.01M10.5 8h.01M13 8h.01', 2.4],
+  curva: ['M1.5 13c3 0 3.5-9 6.5-9s3.5 9 6.5 9', 1.6],
+  cada100: ['M2.5 2.5h4v4h-4zM9.5 2.5h4v4h-4zM2.5 9.5h4v4h-4zM9.5 9.5h4v4h-4z', 1.4],
+  linhas: ['M2 12l4-3 3 2 5-6M2 14h12', 1.6],
+};
+---
+<div class="fm fm-seletor" role="tablist" aria-label={rotulo} data-fm-seletor>
+  {opcoes.map((o) => {
+    const ic = IC[o.icone ?? o.id] ?? IC.barras;
+    return (
+      <button type="button" role="tab" aria-selected={o.id === atual ? 'true' : 'false'} data-forma={o.id}>
+        <svg aria-hidden="true" viewBox="0 0 16 16" stroke-width={ic[1]}><path d={ic[0]}></path></svg>
+        <span class="fm-so-pc">{o.rot}</span><span class="fm-so-cel">{o.curto ?? o.rot}</span>
+      </button>
+    );
+  })}
+</div>

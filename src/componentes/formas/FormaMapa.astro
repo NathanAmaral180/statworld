@@ -1,0 +1,59 @@
+---
+// Forma "Mapa" (opção do seletor, não a abertura): o mapa do país pintado com os mesmos cortes de cor do site,
+// ligado ao foco da página (o estado aceso aqui é o mesmo das outras formas e do cartão).
+// Serve para qualquer país: desenho e chamadas vêm do arquivo do país.
+import './formas.css';
+
+interface Props {
+  geo: { largura: number; altura: number; unidades: { sigla: string; nome: string; caminho: string; centro: [number, number] }[] };
+  mapa: { margem: { cima: number; direita: number; baixo: number; esquerda: number }; chamadas: Record<string, [number, number]> };
+  valores: Record<string, number | null>;
+  rotulos: Record<string, string>;
+  cortes: number[];
+  legenda: { classe: string; rot: string }[];
+  aria: string;
+}
+const { geo, mapa, valores, rotulos, cortes, legenda, aria } = Astro.props;
+const { margem, chamadas } = mapa;
+const viewBox = `${-margem.esquerda} ${-margem.cima} ${geo.largura + margem.esquerda + margem.direita} ${geo.altura + margem.cima + margem.baixo}`;
+// Negativo tem cor própria (encolheu); o resto segue os cortes (6 tons).
+const classe = (v: number | null) => {
+  if (v == null) return 'sem';
+  if (v < 0) return 'neg';
+  const i = cortes.findIndex((c) => v <= c);
+  return 'c' + (i === -1 ? cortes.length : i);
+};
+const corDe: Record<string, string> = { c0: 'var(--rampa-1)', c1: 'var(--rampa-2)', c2: 'var(--rampa-3)', c3: 'var(--rampa-4)', c4: 'var(--rampa-5)', c5: 'var(--rampa-6)', neg: 'var(--down)' };
+---
+<figure class="fm fm-mapa" style="margin:0">
+  <svg viewBox={viewBox} role="img" aria-label={aria}>
+    <defs>
+      <pattern id="fm-hachura" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">
+        <rect width="7" height="7" class="fm-hach-fundo" /><line x1="0" y1="0" x2="0" y2="7" class="fm-hach-linha" />
+      </pattern>
+    </defs>
+    {geo.unidades.map((u) => (
+      <path class="fm-uf" d={u.caminho} data-foco={u.sigla} data-classe={classe(valores[u.sigla])} tabindex="0" role="button"
+        aria-label={`${u.nome}: ${rotulos[u.sigla]}`}><title>{u.nome}: {rotulos[u.sigla]}</title></path>
+    ))}
+    {geo.unidades.map((u) => {
+      const ch = chamadas[u.sigla];
+      const c = classe(valores[u.sigla]);
+      return ch ? (
+        <g class="fm-chamada" data-foco={u.sigla} aria-hidden="true">
+          <line x1={u.centro[0]} y1={u.centro[1]} x2={ch[0] - 6} y2={ch[1]} />
+          <circle cx={u.centro[0]} cy={u.centro[1]} r="2.6" />
+          <text x={ch[0]} y={ch[1]} dominant-baseline="central">{u.sigla}</text>
+        </g>
+      ) : (
+        <text class="fm-rot" x={u.centro[0]} y={u.centro[1]} text-anchor="middle" dominant-baseline="central" aria-hidden="true"
+          data-escuro={['c4', 'c5', 'neg'].includes(c) ? '' : undefined}>{u.sigla}</text>
+      );
+    })}
+  </svg>
+  <ul class="fm-legenda">
+    {legenda.map((l) => (
+      <li><i class={l.classe === 'sem' ? 'fm-hachura' : ''} style={`--cor:${corDe[l.classe] ?? 'transparent'}`}></i>{l.rot}</li>
+    ))}
+  </ul>
+</figure>

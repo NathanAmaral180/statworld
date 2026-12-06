@@ -8,7 +8,11 @@ Baixa do IBGE os números da economia de cada estado e prepara as medidas do map
 | **Peso no PIB** | Participação de cada estado no PIB do Brasil, publicada pelo IBGE (Tabela 2). |
 | **PIB por pessoa** | **Cálculo nosso**: PIB do estado (Tabela 1) dividido pela população estimada pelo IBGE no mesmo ano. |
 | **Crescimento** | Quanto a economia do estado cresceu de um ano para o outro, já descontada a inflação (Tabela 3, "série encadeada do volume"). |
+| **PIB em reais** (`pib`) | Valor publicado pelo IBGE (Tabela 1, em milhões de R$; o arquivo guarda em R$). |
+| **Parte do agro, da indústria e dos serviços** (`parte-agro`, `parte-industria`, `parte-servicos`) | Parte de cada grande atividade no valor adicionado do lugar, publicada pelo IBGE (Tabela 7, uma aba por estado). O valor em R$ (`valoresReais`) é **cálculo nosso**: a parte × o valor adicionado do lugar (Tabela 4). Alimenta o "de cada R$ 100" do cartão. |
 | **Impostos sobre produtos (% do PIB)** | **Cálculo nosso**: (PIB − valor adicionado) ÷ PIB (Tabelas 1 e 4). Pela definição do IBGE, PIB = valor adicionado + impostos (menos subsídios) sobre produtos. Guarda também o valor do Brasil, para comparar. **Não é arrecadação.** Conferido: em 2021 o cálculo dá exatamente o número publicado pelo IBGE na tabela 5938 do Sidra, nos 27 estados. |
+
+**O Brasil (`valorPais`)**: crescimento, PIB, partes e impostos vêm da linha "Brasil" das próprias tabelas do IBGE (número oficial do país, não média dos estados). O PIB por pessoa do Brasil é **cálculo nosso**: PIB do país ÷ soma da população dos 27 estados.
 
 ## Todos os anos (2002 até o mais recente)
 O script também gera `dados/economia/brasil-estados-anos.json`, com as mesmas quatro medidas **ano a ano**, para o seletor de ano e o botão "ver a evolução" do site (Visão geral e Impostos).

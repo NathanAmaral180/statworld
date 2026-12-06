@@ -1,6 +1,7 @@
 ---
-// Economia · Visão geral do Brasil. O conteúdo vem do molde PaginaEconomia.
-import PaginaEconomia from '../componentes/PaginaEconomia.astro';
+// Economia · Visão geral do Brasil, no molde novo (rodada 14: frase-resposta, formas e cartão).
+// O mapa virou uma opção do seletor. Outros países continuam no molde PaginaEconomia até ganharem os mesmos dados.
+import PaginaEconomiaVisaoGeral from '../componentes/economia/PaginaEconomiaVisaoGeral.astro';
 import pais from '../config/paises/brasil.json';
 ---
-<PaginaEconomia pais={pais} />
+<PaginaEconomiaVisaoGeral pais={pais} />

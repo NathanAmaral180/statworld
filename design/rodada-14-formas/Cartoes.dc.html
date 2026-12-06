@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>O cartão do lugar</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Economia" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<span class="sw-kick" style="color: var(--accent)">Rodada 14 · item 6</span>
+<h1 class="sw-h1" style="margin: 8px 0 16px">O cartão do lugar</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: var(--sub); max-width: 820px">Esqueleto igual em todo o site, para quem aprende a ler um tema já saber ler os outros. Coração diferente em cada tema: o desenho é escolhido para aquele dado.</p>
+
+<section style="margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">O esqueleto</h2>
+<div class="sw-cols" style="grid-template-columns: 460px minmax(0, 1fr); margin-top: 24px">
+<dc-import name="FormaCartao" hint-size="100%,600px"></dc-import>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px">
+<sc-for list="{{partes}}" as="p" hint-placeholder-count="6">
+<li style="display: flex; gap: 14px; align-items: flex-start"><span style="flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--bg); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">{{p.n}}</span><span style="font-size: 16px; line-height: 1.5"><b>{{p.t}}</b><br><span style="color: var(--sub)">{{p.d}}</span></span></li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">O coração de cada tema</h2>
+<p style="margin: 10px 0 28px; font-size: 16px; color: var(--sub); max-width: 760px">Mesmo selo, nome, número, fatos e fonte. Só o desenho do meio muda.</p>
+<div class="sw-3" style="gap: 28px; align-items: start">
+<sc-for list="{{coracoes}}" as="c" hint-placeholder-count="5">
+<div><div class="sw-kick" style="margin-bottom: 10px">{{c.tema}}</div><dc-import name="FormaCartao" dados="{{c.dados}}" hint-size="100%,560px"></dc-import></div>
+</sc-for>
+<div style="border: 1px dashed var(--line2); border-radius: 16px; padding: 22px 24px">
+<div class="sw-kick" style="margin-bottom: 12px">Os próximos corações</div>
+<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.6; color: var(--sub)">
+<li><b style="color: var(--ink)">Agro</b>: ícone do produto e "de cada 100 kg de soja do Brasil, 00 saem daqui".</li>
+<li><b style="color: var(--ink)">Comércio exterior</b>: o que mais vende, com ícone; o ano atual crescendo contra o anterior.</li>
+<li><b style="color: var(--ink)">Trabalho</b>: 100 pessoas que querem trabalhar, quantas estão sem emprego.</li>
+<li><b style="color: var(--ink)">Preços</b>: relógio de horas de trabalho, quanto do mês vai na cesta.</li>
+<li><b style="color: var(--ink)">Mortalidade infantil</b>: 1.000 bebês, quantos não chegam a 1 ano.</li>
+</ul>
+<p style="margin: 14px 0 0; font-size: 13px; color: var(--faint)">Antes de construir, o Claude confere se cada dado já está no site.</p>
+</div>
+</div>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">Onde o cartão fica no molde novo</h2>
+<div class="sw-3" style="margin-top: 28px; gap: 32px">
+<div>
+<div style="aspect-ratio: 16 / 11; border: 1px solid var(--line2); border-radius: 12px; padding: 16px; display: grid; grid-template-columns: 1fr 38%; gap: 14px; align-content: start">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="height: 8px; width: 40%; background: var(--line2); border-radius: 2px"></span><span style="height: 14px; width: 92%; background: var(--ink); border-radius: 2px"></span><span style="height: 14px; width: 70%; background: var(--ink); border-radius: 2px"></span><span style="height: 40px; width: 50%; background: var(--ink); border-radius: 3px; margin-top: 10px"></span><span style="height: 6px; width: 60%; background: var(--line2); border-radius: 2px; margin-top: 6px"></span></div>
+<div style="background: var(--bg); border: 2px solid var(--accent); border-radius: 10px; height: 140px"></div>
+<div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 5px; margin-top: 6px"><span style="height: 8px; width: 80%; background: var(--bar); border-radius: 2px"></span><span style="height: 8px; width: 66%; background: var(--bar); border-radius: 2px"></span><span style="height: 8px; width: 52%; background: var(--bar); border-radius: 2px"></span></div>
+</div>
+<p style="margin: 14px 0 0; font-size: 15px; line-height: 1.5"><b>1 · No alto da aba.</b> <span style="color: var(--sub)">O cartão do lugar da página (Brasil, São Paulo ou a cidade) abre a aba ao lado da frase-resposta.</span></p>
+</div>
+<div>
+<div style="aspect-ratio: 16 / 11; border: 1px solid var(--line2); border-radius: 12px; padding: 16px; display: grid; grid-template-columns: 1fr 38%; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 7px; padding-top: 4px"><span style="height: 8px; width: 88%; background: var(--bar); border-radius: 2px"></span><span style="height: 8px; width: 80%; background: var(--bar); border-radius: 2px"></span><span style="height: 12px; width: 72%; background: var(--accent); border-radius: 2px; box-shadow: 0 0 0 3px var(--surf)"></span><span style="height: 8px; width: 64%; background: var(--bar); border-radius: 2px"></span><span style="height: 8px; width: 55%; background: var(--bar); border-radius: 2px"></span><span style="height: 8px; width: 47%; background: var(--bar); border-radius: 2px"></span><span style="height: 8px; width: 40%; background: var(--bar); border-radius: 2px"></span></div>
+<div style="background: var(--bg); border: 2px solid var(--accent); border-radius: 10px"></div>
+</div>
+<p style="margin: 14px 0 0; font-size: 15px; line-height: 1.5"><b>2 · Estado escolhido, no computador.</b> <span style="color: var(--sub)">Tocou um estado em qualquer forma (barras, pontos, ranking ou mapa): o mesmo cartão troca para ele, ao lado, e fica preso ao rolar.</span></p>
+</div>
+<div>
+<div style="display: flex; justify-content: center">
+<div style="width: 236px; height: 430px; border: 2px solid var(--line2); border-radius: 30px; padding: 12px; position: relative; overflow: hidden; background: var(--bg)">
+<div style="display: flex; flex-direction: column; gap: 7px; padding: 14px 6px"><span style="height: 8px; width: 88%; background: var(--bar); border-radius: 2px"></span><span style="height: 12px; width: 72%; background: var(--accent); border-radius: 2px"></span><span style="height: 8px; width: 64%; background: var(--bar); border-radius: 2px"></span><span style="height: 8px; width: 55%; background: var(--bar); border-radius: 2px"></span><span style="height: 8px; width: 47%; background: var(--bar); border-radius: 2px"></span></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 64%; background: var(--bg); border-top: 1px solid var(--line2); box-shadow: 0 -1px 0 var(--line2); border-radius: 18px 18px 0 0; padding: 10px 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="width: 34px; height: 4px; border-radius: 2px; background: var(--line2); margin: 0 auto 4px"></span>
+<span style="font-size: 12px; color: var(--sub)">Nordeste · 1º de 27</span>
+<b style="font-size: 18px">Paraíba</b>
+<span style="font-size: 32px; font-weight: 700; letter-spacing: -0.02em">+6,5<span style="font-size: 14px; color: var(--sub); font-weight: 400"> %</span></span>
+<span style="height: 26px; display: flex; gap: 2px"><span style="width: 14%; background: var(--bar); border-radius: 2px"></span><span style="width: 22%; background: var(--r3); border-radius: 2px"></span><span style="width: 64%; background: var(--r5); border-radius: 2px"></span></span>
+<span style="font-size: 11px; color: var(--faint)">IBGE, Contas Regionais 2024</span>
+</div>
+</div>
+</div>
+<p style="margin: 14px 0 0; font-size: 15px; line-height: 1.5"><b>3 · Estado escolhido, no celular.</b> <span style="color: var(--sub)">Ao abrir a página, nenhum estado vem fixado e a folha fica fechada. Ela sobe quando a pessoa toca num estado e desce no ✕, ao arrastar para baixo ou ao tocar fora. Na página da cidade, o cartão é a página inteira, aberto.</span></p>
+</div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":3800}}'>
+class Component extends DCLogic {
+  renderVals(){
+    const tema=this.props.tema ?? 'claro';
+    const partes=[
+      {n:'1',t:'Selo',d:'Oficial, estimativa ou ao vivo. Diz de onde vem o número antes de tudo. O cartão é branco (no escuro, o fundo da página) com borda; o cinza fica só nos três fatos.'},
+      {n:'2',t:'Nome do lugar',d:'Com a região e a posição em cima, em letra pequena.'},
+      {n:'3',t:'Um número forte',d:'Só um. Os outros vão para os fatos pequenos.'},
+      {n:'4',t:'Um desenho, grande',d:'O coração do tema ocupa pelo menos um terço da altura do cartão. É ele que explica o número.'},
+      {n:'5',t:'Três fatos pequenos',d:'Sempre três, do mesmo tamanho, em caixinhas cinza. Rótulos inteiros: se não couber, quebra a linha.'},
+      {n:'6',t:'Fonte e data',d:'Órgão, publicação e quando saiu. Mesmo lugar, mesmo toque, em toda página.'}
+    ];
+    const coracoes=[
+      {tema:'Demografia',dados:{coracao:'demografia',selo:'Ao vivo',sobre:'País · contador estimado',lugar:'Brasil',numero:'000.000.000',unidade:'pessoas',rotulo:'População agora, pela projeção do IBGE',relogio:[{r:'Nasce',cada:'1 a cada 00 s',hoje:'000.000',dur:3},{r:'Morre',cada:'1 a cada 00 s',hoje:'000.000',dur:5},{r:'Muda de país',cada:'1 a cada 00 min',hoje:'000',dur:9},{r:'Total',cada:'+1 a cada 00 s',hoje:'+000.000',dur:4,total:true}],fatos:[{r:'Censo 2022',v:'000,0 mi'},{r:'Pico previsto',v:'20XX'},{r:'Idade do meio',v:'00 anos'}],fonte:'IBGE, Projeções da População',exemplo:true}},
+      {tema:'Economia · Visão geral',dados:{}},
+      {tema:'Saúde',dados:{coracao:'saude',selo:'Anual',sobre:'País · 27 estados',lugar:'Brasil',numero:'000,0',unidade:'por 100 mil',rotulo:'Mortes por 100 mil habitantes, padronizadas',compRot:'Antes e agora, ao lado do país',anoA:'2015',anoB:'2024',comp:[{r:'Brasil',a:80,b:62,t:'000,0 → 000,0'},{r:'Estado com a maior taxa',a:92,b:74,t:'000,0 → 000,0'}],sparkRot:'Dengue: 2026 sobre os 5 anos anteriores',fatos:[{r:'Estados que melhoraram',v:'00 de 27'},{r:'Infantil',v:'00,0 por mil'},{r:'Maior taxa',v:'000,0'}],fonte:'Ministério da Saúde, SIM',exemplo:true}},
+      {tema:'Educação',dados:{coracao:'educacao',selo:'Oficial',sobre:'País · rede pública',lugar:'Brasil',numero:'00,0',unidade:'de 10',rotulo:'IDEB 2025, anos iniciais',regua:{v:5.8,meta:6,semBr:true,rotLugar:'Brasil 00,0',rotMeta:'Última meta (2021): 00,0'},reguaRot:'A régua do IDEB, de 0 a 10',reguaNota:'O INEP só definiu metas até 2021.',fatos:[{r:'IDEB em 2005',v:'00,0'},{r:'Subiu desde 2005',v:'+0,0'},{r:'Acima da última meta',v:'00 de 27'}],fonte:'Inep, IDEB 2025',exemplo:true}},
+      {tema:'Cidade',dados:{coracao:'cidade',selo:'Oficial',sobre:'São Paulo · 00ª de 645',lugar:'Campinas',numero:'656,8',unidade:'por 100 mil',rotulo:'Mortes por 100 mil habitantes, padronizadas, 2024',tres:[{r:'Campinas',v:656.8,rot:'656,8'},{r:'São Paulo',v:723.1,rot:'723,1'},{r:'Brasil',v:716.1,rot:'716,1'}],faixaRot:'Onde fica entre as 645 (posição de exemplo)',q:.3,fatos:[{r:'Antes de 1 ano',v:'10,0 por mil'},{r:'Maternas',v:'52,2'},{r:'Nascidos vivos',v:'00 mil'}],fonte:'Ministério da Saúde, SIM 2022–2024',exemplo:true}}
+    ];
+    return { tema, temaRot: tema==='escuro'?'Tema claro':'Tema escuro', partes, coracoes };
+  }
+}
+</script>
+</body>
+</html>

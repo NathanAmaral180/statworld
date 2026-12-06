@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>São Paulo por cidade · Educação</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Educação" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Educação / Brasil / São Paulo</nav>
+<h1 class="sw-h1" style="margin: 8px 0 24px">A educação em São Paulo, cidade a cidade</h1>
+<nav class="sw-scroll" aria-label="Abas" style="display: flex; gap: 28px; border-bottom: 1px solid var(--line); font-size: 17px; white-space: nowrap">
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Visão geral</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Quem está na escola</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Pública e privada</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">O caminho</a>
+<a href="#" aria-current="page" style="color: var(--ink); padding: 0 0 12px; border-bottom: 2px solid var(--ink); font-weight: 600">IDEB e metas</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">As escolas</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Professores</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Gasto por aluno</a>
+<a href="#" style="color: var(--sub); padding: 0 0 12px">Gerações</a>
+</nav>
+
+<section class="sw-open" style="margin-top: 36px">
+<div>
+<div style="display: flex; gap: 8px; align-items: center"><span class="sw-kick">IDEB 2025 · anos iniciais · 645 cidades</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p class="sw-frase" style="margin: 12px 0 28px; max-width: 760px">Em 2025, 000 das 645 cidades de São Paulo já passaram da última meta do IDEB (a de 2021) nos anos iniciais.</p>
+<div style="display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap">
+<span class="sw-big">000<span style="font-size: .4em; color: var(--sub); font-weight: 600; letter-spacing: 0"> de 645</span></span>
+<span style="font-size: 16px; line-height: 1.45; color: var(--sub); max-width: 300px; padding-bottom: 6px">cidades acima da última meta. Metade tem IDEB entre 00,0 e 00,0. O INEP só definiu metas até 2021.</span>
+</div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 22px"><span class="sw-selo">A cada 2 anos</span><span class="sw-selo">Oficial</span><span style="font-size: 13px; color: var(--faint)">Fonte: Inep, IDEB 2025, rede pública municipal; metas definidas até 2021.</span></div>
+</div>
+<dc-import name="FormaCartao" dados="{{cartaoSP}}" hint-size="100%,520px"></dc-import>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">Onde cada cidade fica</h2>
+<p style="margin: 10px 0 20px; font-size: 16px; color: var(--sub); max-width: 760px">645 cidades não cabem em barras: cada bolinha é uma cidade, da menor nota à maior. Busque a sua; ela acende.</p>
+<dc-import name="Seletor" opcoes="{{op1}}" atual="{{forma1}}" on-troca="{{trocar1}}" hint-size="100%,54px"></dc-import>
+<div class="sw-cols" style="margin-top: 24px">
+<div>
+<sc-if value="{{f1faixa}}" hint-placeholder-val="{{ true }}"><dc-import name="FormaFaixa" n="645" destaque="{{dest}}" ref-rot="São Paulo 00,0" eixo="{{eixo}}" hint-size="100%,260px"></dc-import></sc-if>
+<sc-if value="{{f1pontos}}" hint-placeholder-val="{{ false }}"><dc-import name="FormaPontos" pontos="{{nuvem}}" foco="CAMP" x-rot="Gasto por aluno" y-rot="IDEB" ref-rot="Média de SP" hint-size="100%,480px"></dc-import></sc-if>
+<sc-if value="{{f1mapa}}" hint-placeholder-val="{{ false }}"><div class="sw-hatch" style="height: 420px; border-radius: 12px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; padding: 24px"><div style="background: var(--bg); padding: 16px 20px; border-radius: 12px; border: 1px solid var(--line2); max-width: 360px"><b>Mapa cinza (opção)</b><br><span style="font-size: 14px; color: var(--sub)">O mapa dos municípios de hoje, todo cinza, só com a cidade escolhida acesa.</span></div></div></sc-if>
+</div>
+<aside class="sw-lado"><dc-import name="FormaCartao" dados="{{cartaoCamp}}" hint-size="100%,520px"></dc-import></aside>
+</div>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="display: flex; gap: 10px; align-items: center"><h2 class="sw-h2">As 10 que mais e as 10 que menos</h2></div>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub)">Barras curtas, só nas pontas. A linha é São Paulo.</p>
+<div class="sw-2">
+<div><div class="sw-kick" style="margin-bottom: 10px">As 10 maiores</div><dc-import name="FormaBarras" itens="{{mais}}" referencia="{{refSP}}" exemplo="{{ true }}" hint-size="100%,340px"></dc-import></div>
+<div><div class="sw-kick" style="margin-bottom: 10px">As 10 menores</div><dc-import name="FormaBarras" itens="{{menos}}" referencia="{{refSP}}" exemplo="{{ true }}" hint-size="100%,340px"></dc-import></div>
+</div>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">Gasta mais, aprende mais?</h2>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub); max-width: 760px">Uma nuvem com 645 pontos funciona ainda melhor que com 27: dá para ver o formato. Campinas acesa.</p>
+<div class="sw-cols">
+<dc-import name="FormaPontos" pontos="{{nuvem}}" foco="CAMP" x-rot="Gasto por aluno" y-rot="IDEB" ref-rot="Média de SP" hint-size="100%,480px"></dc-import>
+<div class="sw-desk" style="font-size: 15px; line-height: 1.5; color: var(--sub)"><div class="sw-kick" style="margin-bottom: 8px">Como ler</div>Cada ponto é uma cidade. Mais à direita, gasta mais por aluno; mais para cima, nota maior. As tracejadas são a média do estado.</div>
+</div>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">As 10 primeiras andando, e onde está Campinas</h2>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub)">A cidade escolhida aparece embaixo, com a posição dela entre as 645.</p>
+<div class="sw-cols">
+<dc-import name="FormaRankingAnda" itens="{{anda}}" anos="{{anos}}" foco="CAMP" total="645" hint-size="100%,520px"></dc-import>
+<div></div>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: Inep, IDEB 2005 a 2025; Siconfi, gasto com educação. Valores, nomes e ordem de exemplo nesta tela.</p>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":4000}}'>
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={forma1:'faixa'};}
+  renderVals(){
+    const tema=this.props.tema ?? 'claro';
+    const r=rng(91);
+    const nuvem=[];for(let k=0;k<645;k++){const x=Math.pow(r(),1.6);nuvem.push({id:'m'+k,nome:'Cidade',x:x,y:.3+x*.35+(r()-.5)*.38});}
+    nuvem.push({id:'CAMP',nome:'Campinas',x:.55,y:.62});
+    const mais=[],menos=[];for(let k=0;k<10;k++){mais.push({id:'a'+k,nome:'Cidade '+L[k],v:9-k*.25,rot:'00,0'});menos.push({id:'z'+k,nome:'Cidade '+L[k+10],v:3+k*.2,rot:'00,0'});}
+    const anos=[];for(let y=2005;y<=2025;y+=2)anos.push(y);
+    const r2=rng(93);const anda=[];for(let k=0;k<24;k++){let v=4+r2()*1.5;const d=.1+r2()*.2;anda.push({id:'c'+k,nome:'Cidade '+L[k],serie:anos.map(()=>(v=v+d+(r2()-.5)*.25))});}
+    let cv=3.9;anda.push({id:'CAMP',nome:'Campinas',serie:anos.map(()=>(cv+=.15))});
+    const cartaoCamp={coracao:'cidade',folha:true,selo:'Oficial',sobre:'São Paulo · 00ª de 645',lugar:'Campinas',numero:'00,0',unidade:'de 10',rotulo:'IDEB 2025, anos iniciais',tresRot:'Ao lado do estado e do país',tres:[{r:'Campinas',v:6.1,rot:'00,0'},{r:'São Paulo',v:6.4,rot:'00,0'},{r:'Brasil',v:5.8,rot:'00,0'}],faixaRot:'Onde Campinas fica entre as 645 cidades',q:.62,fatos:[{r:'Última meta (2021)',v:'00,0'},{r:'Alunos',v:'00 mil'},{r:'Gasto por aluno',v:'R$ 00 mil'}],fonte:'Inep, IDEB 2025',exemplo:true};
+    const cartaoSP={coracao:'educacao',selo:'Oficial',sobre:'Estado · 645 cidades',lugar:'São Paulo',numero:'00,0',unidade:'de 10',rotulo:'IDEB 2025, anos iniciais, rede pública',regua:{v:6.3,brasil:5.8,meta:6.5,rotLugar:'São Paulo 00,0',rotBr:'Brasil 00,0',rotMeta:'Última meta (2021): 00,0'},reguaRot:'A régua do IDEB, de 0 a 10',reguaNota:'Cidades acima da última meta (2021): 000 de 645.',fatos:[{r:'Posição no Brasil',v:'00º de 27'},{r:'Maior',v:'00,0'},{r:'Menor',v:'00,0'}],fonte:'Inep, IDEB 2025',exemplo:true};
+    const f=this.state.forma1;
+    return { tema, temaRot: tema==='escuro'?'Tema claro':'Tema escuro', nuvem, mais, menos, refSP:{nome:'São Paulo',v:6,rot:'00,0'}, anos, anda,
+      dest:{nome:'Campinas',q:.62,rot:'00,0',pos:'00ª de 645'}, eixo:['IDEB menor','IDEB maior'],
+      op1:[{id:'faixa',rot:'Faixa de cidades',curto:'Faixa'},{id:'pontos',rot:'Duas medidas',curto:'Pontos'},{id:'mapa',rot:'Mapa',curto:'Mapa'}],
+      forma1:f, trocar1:id=>this.setState({forma1:id}), f1faixa:f==='faixa', f1pontos:f==='pontos', f1mapa:f==='mapa', cartaoCamp, cartaoSP };
+  }
+}
+</script>
+</body>
+</html>
