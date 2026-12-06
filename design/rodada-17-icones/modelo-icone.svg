@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- StatWorld · modelo de ícone "Caderno de campo" · grade 64×64, luz do alto à esquerda -->
+  <!-- No site, o bloco DEFS COMUNS fica num arquivo único e não se repete em cada ícone. -->
+  <defs>
+    <!-- DEFS COMUNS -->
+    <filter id="lapis" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="lapis2" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="19"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="grao" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.5 0 0 0 -0.2" result="ga"/>
+      <feComposite in="ga" in2="SourceGraphic" operator="in" result="gi"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge>
+    </filter>
+    <pattern id="hachW" patternUnits="userSpaceOnUse" width="1.8" height="1.8" patternTransform="rotate(45)">
+      <path d="M0.5 0V1.8" stroke="#fff" stroke-width="0.55"/>
+    </pattern>
+    <mask id="hm" maskUnits="userSpaceOnUse" x="-8" y="-8" width="80" height="80">
+      <rect x="-8" y="-8" width="80" height="80" fill="url(#hachW)"/>
+    </mask>
+
+    <!-- FORMAS DO ÍCONE: uma por peça, com id começando pelo nome do ícone -->
+    <path id="NOME-corpo" d="M32 17C43 17 52 25.5 52 37.5C52 49 43 57.5 32 57.5C21 57.5 12 49 12 37.5C12 25.5 21 17 32 17Z"/>
+    <path id="NOME-folha" d="M33.5 16.5C37.5 9.5 45.5 7 52 9C48.5 15.5 41 18.5 33.5 16.5Z"/>
+
+    <!-- LUAS DE SOMBRA, HACHURA E LUZ de cada peça (deslocamentos -4.5, -8 e +5; metade nas peças pequenas) -->
+    <mask id="NOME-corpo-sombra" maskUnits="userSpaceOnUse" x="-8" y="-8" width="80" height="80">
+      <use href="#NOME-corpo" fill="#fff"/><use href="#NOME-corpo" fill="#000" transform="translate(-4.5 -4.5)"/>
+    </mask>
+    <mask id="NOME-corpo-hach" maskUnits="userSpaceOnUse" x="-8" y="-8" width="80" height="80">
+      <use href="#NOME-corpo" fill="#fff"/><use href="#NOME-corpo" fill="#000" transform="translate(-8 -8)"/>
+    </mask>
+    <mask id="NOME-corpo-luz" maskUnits="userSpaceOnUse" x="-8" y="-8" width="80" height="80">
+      <use href="#NOME-corpo" fill="#fff"/><use href="#NOME-corpo" fill="#000" transform="translate(5 5)"/>
+    </mask>
+  </defs>
+
+  <!-- GRANDE (symbol id="NOME") -->
+  <g filter="url(#grao)">
+    <!-- peça: corpo (cor principal = cor do site) -->
+    <use href="#NOME-corpo" style="fill:var(--p-COR)"/>
+    <use href="#NOME-corpo" style="fill:color-mix(in oklch, var(--p-COR) 66%, #241812);opacity:.5" mask="url(#NOME-corpo-sombra)"/>
+    <g mask="url(#NOME-corpo-hach)">
+      <use href="#NOME-corpo" style="fill:color-mix(in oklch, var(--p-COR) 66%, #241812);opacity:.75" mask="url(#hm)"/>
+    </g>
+    <use href="#NOME-corpo" style="fill:#fff;opacity:.3" mask="url(#NOME-corpo-luz)"/>
+    <use href="#NOME-corpo" style="fill:none;stroke:var(--tinta);stroke-width:1.3;stroke-linejoin:round" filter="url(#lapis)"/>
+    <use href="#NOME-corpo" style="fill:none;stroke:var(--tinta);stroke-width:.55;opacity:.45" filter="url(#lapis2)"/>
+
+    <!-- detalhe (só no grande): na cor escura do item, 0.6 a 1.3 -->
+    <path d="M22 30h.01M27 25h.01M38 26h.01" style="fill:none;stroke:color-mix(in oklch, var(--p-COR) 66%, #241812);stroke-width:1.1;stroke-linecap:round" filter="url(#lapis)"/>
+
+    <!-- peça de apoio (folha): mesma receita, metade da força -->
+    <use href="#NOME-folha" style="fill:#4F8A33"/>
+    <use href="#NOME-folha" style="fill:none;stroke:var(--tinta);stroke-width:1.3;stroke-linejoin:round" filter="url(#lapis)"/>
+
+    <!-- brilho: só em coisa lisa -->
+    <path d="M17 33C18 28.5 21 25 25 23" style="fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;opacity:.7"/>
+  </g>
+
+  <!-- PEQUENO (symbol id="NOME-p"): só as formas de cor + contorno 3, sem filtro
+  <use href="#NOME-corpo" style="fill:var(--p-COR)"/>
+  <use href="#NOME-corpo" style="fill:none;stroke:var(--tinta);stroke-width:3;stroke-linejoin:round"/>
+  <use href="#NOME-folha" style="fill:#4F8A33"/>
+  <use href="#NOME-folha" style="fill:none;stroke:var(--tinta);stroke-width:3;stroke-linejoin:round"/>
+  -->
+</svg>
