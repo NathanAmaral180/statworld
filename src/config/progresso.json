@@ -65,7 +65,7 @@
       "nome": "Site bom no celular",
       "detalhe": "Navegação e textos curtos",
       "peso": 15,
-      "pct": 90,
+      "pct": 92,
       "situacao": "Quase pronto",
       "falta": [
         "Revisar no dedo a lista \"Outros produtos\" do Agro",
@@ -85,7 +85,7 @@
       "id": "demografia",
       "nome": "Demografia (2º tema)",
       "peso": 15,
-      "pct": 92,
+      "pct": 93,
       "situacao": "No ar e fiel ao design: 9 abas do Brasil, SP (visão geral, crescimento em pontos, ficha do município) e as demais abas de SP no molde de estado"
     },
     {
@@ -93,7 +93,7 @@
       "nome": "Saúde (3º tema)",
       "detalhe": "12 abas do design (rodada 7), Brasil por estado e SP por município",
       "peso": 15,
-      "pct": 75,
+      "pct": 77,
       "situacao": "Fases 1 e 2 no ar e fiéis ao design: Visão geral (com gasto público), Causas de morte, Mortalidade infantil e materna, Nascimentos, Doenças acompanhadas (dengue e chikungunya semana a semana, tuberculose), Como as pessoas estão, Rede de saúde, Internações (SIH/SUS mês a mês), Gasto público (Tesouro) e Planos, no Brasil e em SP, com a ficha de cada município",
       "falta": [
         "Vacinação (o Ministério não publica arquivo com 2023 em diante)",
@@ -110,7 +110,7 @@
       "nome": "Educação",
       "detalhe": "Brasil por estado e São Paulo por município, fiel ao design (rodada 13)",
       "peso": 15,
-      "pct": 65,
+      "pct": 67,
       "situacao": "No ar: Visão geral (o caminho de 100 crianças, mapas de categoria), Quem está na escola, Pública e privada, O caminho, IDEB e metas, As escolas, Professores, Gasto por aluno e Gerações, com mapas reais e dados do INEP, do IBGE e do Tesouro; ficha de cada município de SP",
       "falta": [
         "Alfabetização (Criança Alfabetizada), ENEM e Ensino superior",
@@ -156,6 +156,19 @@
     }
   ],
   "historico": [
+    {
+      "data": "2026-12-06",
+      "titulo": "Menos mapa, Agora no topo",
+      "de": 70.4,
+      "para": 71.1,
+      "itens": [
+        "As abas agora abrem nas barras em ordem (do maior para o menor) e o mapa virou um botão \"Barras em ordem | Mapa\": Economia (Trabalho, Preços, Impostos, Indústria, Serviços), Saúde, Educação, Demografia e as páginas de São Paulo",
+        "O mapa só abre primeiro onde o lugar é a história: Agro, Comércio exterior, Indígenas e quilombolas e Migração",
+        "Cabeçalho com o link \"• Agora\" para O Brasil agora, em todas as páginas",
+        "Economia · Visão geral mais curta: a resposta e as barras na mesma tela, com um cartão só (o do Brasil, que vira o do estado tocado)",
+        "Celular: o botão de trocar a forma não fica cortado e o cartão vem antes da lista"
+      ]
+    },
     {
       "data": "2026-12-06",
       "titulo": "O Brasil agora: contadores ao vivo",
