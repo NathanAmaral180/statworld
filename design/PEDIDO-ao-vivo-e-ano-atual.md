@@ -1,8 +1,10 @@
 # Pedido ao Claude Design: o tempo de agora (ao vivo, ano até agora, em apuração)
 
-Antes de colar, escolha no Claude Design o Design System **StatWorld** (https://claude.ai/artifact/YMjJ44DR6MjzvcKEkBqvwD). Mande **depois** da rodada 14 (formas e anos): este pedido usa as formas dela. Não precisa mandar print: os prints de cada página estão no Design System (seção "Telas do site hoje").
+**Onde colar:** na **mesma conversa do canvas da rodada 14** ("StatWorld · Rodada 14 · Menos mapa, mais formas", https://claude.ai/artifact/6b97bvwVVi6iWbEivXxFyU), **depois** que o Claude Design terminar os ajustes ([PEDIDO-ajustes-rodada-14.md](PEDIDO-ajustes-rodada-14.md)). Assim ele reaproveita as formas e o cartão que já desenhou, em vez de começar do zero. Não precisa mandar print: os prints de cada página estão no Design System (seção "Telas do site hoje").
 
 ---
+
+Rodada 15. **Reaproveite o que já está neste canvas**: o molde (frase → número → forma → cartão), a `FormaAnoAtual` (o ano atual sobre os 5 anteriores) e o `FormaCartao` com o relógio da Demografia. Crie telas novas para o que segue; não mude as telas da rodada 14.
 
 O StatWorld quer mostrar **o tempo de agora** em cada tema: o número andando, o ano em curso se formando e o dado que ainda está chegando. Isso prende a atenção, mas precisa ser **o mais perto possível do número verdadeiro** e dizer com clareza o que é contagem oficial e o que é estimativa. Nada de contador de enfeite.
 
@@ -26,8 +28,8 @@ O StatWorld quer mostrar **o tempo de agora** em cada tema: o número andando, o
 
 | Tema · aba | Ao vivo (estimativa) | Ano até agora (oficial) | Em apuração | Dados |
 |---|---|---|---|---|
-| Demografia · Visão geral | **População do Brasil, de cada estado e de cada cidade** (já existe; vai ser recalibrado pelo ritmo da estimativa do IBGE) | — | — | temos |
-| Demografia · Nascimentos e mortes | Nascimentos e mortes de 2026, por segundo; "a cada minuto nascem cerca de 4,6 bebês" (vale para 2024) | Mês a mês sobre os anos anteriores | 2025 (preliminar) | anual temos; mês a mês a puxar |
+| Demografia · Visão geral | **População do Brasil, de cada estado e de cada cidade** (o relógio do cartão; ritmo já recalibrado: projeção do IBGE com nascimentos e mortes corrigidos pelo Registro Civil) | — | — | temos |
+| Demografia · Nascimentos e mortes | Nascimentos e mortes de 2026, por segundo; "a cada minuto nascem cerca de 0 bebês" | Mês a mês sobre os anos anteriores | 2025 (preliminar) | anual temos; mês a mês a puxar |
 | Economia · Comércio exterior | **Exportações e importações de 2026**, por segundo | Acumulado mês a mês contra 2025 | — | mensal temos; semanal da Secex a puxar |
 | Economia · Impostos | **Impostos arrecadados em 2026**, por segundo | Arrecadação mês a mês contra anos anteriores | — | a puxar (Receita Federal, mensal) |
 | Economia · Contas públicas | **Dívida do governo**, por segundo | Linha mês a mês | — | mensal temos |
@@ -51,7 +53,7 @@ Tudo isso também em **São Paulo** e na **cidade** quando o dado desce até lá
 ## O que preciso (claro e escuro, desktop 1440 e celular 375)
 
 1. **O contador ao vivo** como componente: número grande que anda (sem pular nem piscar; dígitos de largura fixa), selo "ao vivo · estimativa", linha "parte de: <dado oficial> · <fonte> · <data>", "a cada minuto: 0" e o link "Como o contador acerta".
-2. **A curva do ano atual** sobre os anos anteriores (faixa dos anos anteriores + linha do ano atual + ponto "hoje"), com o trecho **em apuração** desenhado diferente.
+2. **O trecho em apuração** na `FormaAnoAtual` que já existe: as últimas semanas ou meses desenhados diferente (tracejado ou hachurado) com "ainda chegando registros", e o ponto "hoje".
 3. **O momento da conferência**: como a tela mostra que o número oficial chegou e quanto o contador errou; e a tela "Como o contador acerta" (histórico dos erros, mês a mês).
 4. **A página "Brasil agora"** (e a de São Paulo e a da cidade).
 5. **"Próximo dado sai em <mês>"** para os temas anuais.
@@ -66,4 +68,4 @@ Tudo isso também em **São Paulo** e na **cidade** quando o dado desce até lá
 
 ---
 
-Quando receber, coloque os arquivos numa pasta nova `design/rodada-15-agora/` e avise o Claude.
+Quando receber, baixe os arquivos do canvas para uma pasta nova `design/rodada-15-agora/` e avise o Claude.
