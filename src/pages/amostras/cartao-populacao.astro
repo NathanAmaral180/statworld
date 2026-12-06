@@ -1,0 +1,400 @@
+---
+// AMOSTRA do cartão de população (pedido do dono em 6 dez 2026: "tá feio... não tem impacto... o mesmo peso para tudo").
+// Três jeitos do mesmo cartão, com dados reais, para o dono escolher o que entra no pedido ao Claude Design.
+// O contador usa o ritmo da projeção do IBGE corrigido pelo que os cartórios registraram (Registro Civil),
+// não mais "nascimentos menos mortes de 2024" (que esquece quem sai do país e anda rápido demais).
+// Fora do Google (noindex e fora do mapa do site); não é página do site.
+import fs from 'node:fs';
+import Base from '../../layouts/Base.astro';
+import { carregarDados } from '../../lib/dados';
+import cfgDemo from '../../config/temas/demografia-design.json';
+
+const UNITS = (cfgDemo as any).UNITS as Record<string, [string, string]>;
+const geoTxt = fs.readFileSync(new URL('../../../public/demografia/js/geo-br.js', import.meta.url), 'utf8');
+const geo = JSON.parse(geoTxt.slice(geoTxt.indexOf('=') + 1).trim().replace(/;\s*$/, ''));
+const UFS = Object.keys(geo.states).sort((a, b) => UNITS[a][0].localeCompare(UNITS[b][0], 'pt-BR'));
+const nome = (k: string) => (k === 'BR' ? 'Brasil' : UNITS[k][0]);
+
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const dataBr = (iso: string) => { const [a, m, d] = iso.split('-').map(Number); return `${d} ${MESES[m - 1]} ${a}`; };
+
+const ind = carregarDados<any>('demografia', 'brasil-estados').indicadores;
+const ser = carregarDados<any>('demografia', 'brasil-series');
+const proj = ser.projecao, rc = ser.registroCivil, pir = ser.piramides;
+const anoEst = Number(ind.estimativa.periodo);
+const anoRc = String(rc.ultimoAno);
+const anosCenso = Object.keys(pir.tipo).filter((a) => pir.tipo[a] === 'censo');
+const REGIOES = ['ND', 'NO', 'CO', 'SD', 'SU'].filter((r) => proj.valores[r]);
+const NOME_REG: Record<string, string> = { NO: 'Norte', ND: 'Nordeste', CO: 'Centro-Oeste', SD: 'Sudeste', SU: 'Sul' };
+
+const soma = (a: number[]) => a.reduce((s, x) => s + x, 0);
+function lugar(k: string) {
+  const P = proj.valores[k];
+  const p = (a: number) => P[String(a)];
+  // Correção: quanto os cartórios registraram de verdade no último ano, contra o que a projeção esperava.
+  const fN = rc.nascimentos[k][anoRc] / p(Number(anoRc)).nascimentos;
+  const fO = rc.obitos[k][anoRc] / p(Number(anoRc)).obitos;
+  const nasc = p(anoEst).nascimentos * fN;
+  const obit = p(anoEst).obitos * fO;
+  const mud = p(anoEst + 1).pop - p(anoEst).pop - (p(anoEst).nascimentos - p(anoEst).obitos); // quem chega menos quem sai, na projeção
+  const serie = proj.anos.map((a: number) => [a, p(a).pop]);
+  let pico = serie[0];
+  for (const s of serie) if (s[1] > pico[1]) pico = s;
+  return {
+    k, nome: nome(k),
+    est: ind.estimativa.valores[k], censo: ind.populacao.valores[k],
+    nasc, obit, mud, cresc: nasc - obit + mud,
+    serie, pico,
+    censos: anosCenso.map((a) => [Number(a), soma(pir.valores[k][a].h) + soma(pir.valores[k][a].m)]),
+    idade: ind['idade-mediana'].valores[k], dens: ind.densidade.valores[k],
+  };
+}
+const L = Object.fromEntries(['BR', ...UFS].map((k) => [k, lugar(k)]));
+const regioes = REGIOES.map((r) => [NOME_REG[r], proj.valores[r][String(anoEst)].pop]);
+
+const fEst = ind.estimativa.fontes[0], fProj = ser.fontes.projecao, fCenso = ind.populacao.fontes[0];
+const fontes = {
+  est: `${fEst.nome}, ${fEst.publicacao}, população em 1º de julho de ${anoEst} (atualizado em ${dataBr(fEst.dataAtualizacao)})`,
+  ritmo: `${fProj.nome}, ${fProj.publicacao} (${dataBr(fProj.dataDivulgacao)}): nascimentos, mortes e mudanças de ${anoEst}; nascimentos e mortes corrigidos pelo ${ser.fontes.nascimentos.nome}, Estatísticas do Registro Civil ${anoRc}`,
+  censo: `${fCenso.nome}, ${fCenso.publicacao}`,
+  idade: `${ind['idade-mediana'].fontes[0].nome}, ${ind['idade-mediana'].fontes[0].publicacao}`,
+};
+const dados = { L, anoEst, anoRc, regioes, ufs: UFS, fontes, ultimoAno: proj.anos[proj.anos.length - 1] };
+---
+<Base titulo="Amostra · O cartão da população" descricao="Amostra do cartão de população do StatWorld." naoIndexar semAnuncios>
+  <div class="cp">
+    <header class="cp-topo">
+      <p class="cp-k"><span>Amostra</span> dados reais · não é página do site</p>
+      <h1>O cartão da população, de três jeitos</h1>
+      <p class="cp-lede">Hoje o cartão é uma caixa cinza com dois números grandes do mesmo tamanho (o Censo e a estimativa), um parágrafo e uma lista. Aqui cada jeito tem <b>um</b> número principal e um desenho que mostra o que o número quer dizer.</p>
+      <label class="cp-lugar">Ver para
+        <select id="cp-sel">
+          <option value="BR">Brasil</option>
+          {UFS.map((k) => <option value={k}>{nome(k)}</option>)}
+        </select>
+      </label>
+      <p class="cp-dica">Experimente <b>Rio Grande do Sul</b> (já está encolhendo) e <b>Roraima</b> (o que mais cresce).</p>
+    </header>
+
+    <section class="cp-caso">
+      <p class="cp-tema"><b>1</b> O relógio</p>
+      <h2>O que está acontecendo agora, segundo a segundo</h2>
+      <div class="cp-card cp-a" data-card="a"></div>
+      <p class="cp-porque">O número anda, mas o que prende é ver <b>por que</b> ele anda: cada barra enche até nascer um bebê, morrer alguém ou alguém se mudar. Nada é inventado: é o ritmo do ano, dividido por segundo.</p>
+    </section>
+
+    <section class="cp-caso">
+      <p class="cp-tema"><b>2</b> A linha da vida</p>
+      <h2>Onde estamos na história</h2>
+      <div class="cp-card cp-b" data-card="b"></div>
+      <p class="cp-porque">O número de hoje ganha sentido quando aparece no caminho: quanto já cresceu, quando para de crescer e quanto vai encolher. Os pontos são os Censos (gente contada); a linha é a projeção do IBGE.</p>
+    </section>
+
+    <section class="cp-caso">
+      <p class="cp-tema"><b>3</b> O cartão completo</p>
+      <h2>Um número forte, um desenho, e o resto pequeno</h2>
+      <div class="cp-card cp-c" data-card="c"></div>
+      <p class="cp-porque">O jeito que pode virar o cartão do site: o relógio no alto, a linha da vida no meio e, embaixo, três fatos pequenos, cada um com um desenho que explica a si mesmo. Nada compete com o número principal.</p>
+    </section>
+
+    <footer class="cp-fim">
+      <h2>Como o contador chega perto do número real</h2>
+      <ol>
+        <li><b>Ponto de partida:</b> a estimativa oficial do IBGE para 1º de julho de {anoEst}.</li>
+        <li><b>Ritmo:</b> nascimentos, mortes e mudanças de {anoEst} pela projeção do IBGE, corrigidos pelo que os cartórios registraram de verdade em {anoRc}. Assim entra também quem sai do país, que o contador de hoje esquece (por isso ele anda rápido demais).</li>
+        <li><b>Hoje, desde a meia-noite:</b> o ritmo do ano dividido pelos segundos do dia. É estimativa, não contagem, e o cartão diz isso.</li>
+      </ol>
+    </footer>
+  </div>
+  <script type="application/json" id="cp-dados" set:html={JSON.stringify(dados)}></script>
+</Base>
+
+<style is:global>
+  .cp { max-width: 1040px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px) 80px; }
+  .cp-topo { padding: clamp(28px, 6vw, 64px) 0 8px; max-width: 780px; }
+  .cp-k { margin: 0; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+  .cp-k span { color: var(--accent); font-weight: 700; margin-right: 6px; }
+  .cp-topo h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.02; letter-spacing: -.03em; font-weight: 750; margin: 12px 0 14px; text-wrap: balance; }
+  .cp-lede { font-size: clamp(16px, 1.6vw, 19px); line-height: 1.5; color: var(--sub); margin: 0 0 18px; }
+  .cp-lede b { color: var(--ink); }
+  .cp-lugar { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+  .cp-lugar select { font: inherit; font-size: 16px; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--line2); background: var(--bg); color: var(--ink); }
+  .cp-dica { font-size: 14px; color: var(--sub); margin: 10px 0 0; }
+
+  .cp-caso { border-top: 1px solid var(--line2); margin-top: clamp(40px, 6vw, 64px); padding-top: clamp(22px, 3vw, 32px); }
+  .cp-tema { margin: 0; font-size: 13px; font-weight: 600; color: var(--sub); }
+  .cp-tema b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 12px; margin-right: 8px; }
+  .cp-caso h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.1; letter-spacing: -.02em; font-weight: 750; margin: 10px 0 18px; }
+  .cp-porque { color: var(--sub); font-size: 15.5px; line-height: 1.55; max-width: 760px; margin: 16px 0 0; }
+  .cp-porque b { color: var(--ink); }
+
+  /* O cartão */
+  .cp-card { border: 1px solid var(--line2); border-radius: 18px; padding: clamp(18px, 3vw, 32px); background: var(--bg); max-width: 760px; }
+  .cp-selo { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .cp-selo i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: cp-pulso 2s ease-in-out infinite; }
+  .cp-selo em { font-style: normal; color: var(--faint); font-weight: 600; letter-spacing: .04em; }
+  @keyframes cp-pulso { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+  .cp-lugarnome { font-size: clamp(18px, 2vw, 22px); font-weight: 650; margin: 14px 0 0; }
+  .cp-num { font-size: clamp(40px, 8.4vw, 84px); line-height: 1; font-weight: 780; letter-spacing: -.035em; margin: 2px 0 4px; font-variant-numeric: tabular-nums; display: flex; flex-wrap: nowrap; white-space: nowrap; }
+  .cp-num.m { font-size: clamp(32px, 6vw, 56px); }
+  .cp-dig { display: inline-block; height: 1em; overflow: hidden; position: relative; }
+  .cp-dig span { display: flex; flex-direction: column; transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+  .cp-dig span b { height: 1em; line-height: 1; font-weight: inherit; }
+  .cp-sep { display: inline-block; width: .28em; text-align: center; }
+  .cp-un { font-size: 15px; color: var(--sub); margin: 0; }
+
+  .cp-vias { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 14px; }
+  .cp-via { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: end; }
+  .cp-via .t { font-size: 15px; line-height: 1.3; }
+  .cp-via .t b { font-weight: 650; }
+  .cp-via .h { text-align: right; font-size: 13px; color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .cp-via .h strong { display: block; font-size: 20px; color: var(--ink); font-weight: 700; }
+  .cp-via .f { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; position: relative; }
+  .cp-via .f i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 4px; }
+  .cp-via.nasc .f i { background: var(--up); } .cp-via.obit .f i { background: var(--down); } .cp-via.mud .f i { background: var(--faint); }
+  .cp-via.total { border-top: 1px solid var(--line2); padding-top: 14px; }
+  .cp-via.total .f { height: 12px; border-radius: 6px; }
+  .cp-via.total .f i { background: var(--accent); border-radius: 6px; }
+  .cp-via.pop .t { animation: cp-pop .6s ease-out; }
+  @keyframes cp-pop { 0% { color: var(--accent); } 100% { color: inherit; } }
+  .cp-ritmo { font-size: 13px; color: var(--sub); display: block; margin-top: 2px; }
+
+  .cp-frase { font-size: clamp(19px, 2.2vw, 24px); line-height: 1.3; font-weight: 650; letter-spacing: -.01em; margin: 12px 0 6px; text-wrap: balance; max-width: 640px; }
+  .cp-frase .up { color: var(--up); } .cp-frase .down { color: var(--down); }
+  .cp-curva { margin-top: 14px; position: relative; }
+  .cp-curva svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .cp-curva text { font-family: inherit; fill: var(--sub); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .cp-curva .grade { stroke: var(--line); }
+  .cp-curva .area { fill: var(--accent); opacity: .08; }
+  .cp-curva .passado { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+  .cp-curva .futuro { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 2 6; stroke-linecap: round; }
+  .cp-curva .censo { fill: var(--bg); stroke: var(--ink); stroke-width: 2; }
+  .cp-curva .hoje { fill: var(--accent); stroke: var(--bg); stroke-width: 3; }
+  .cp-curva .hoje-halo { fill: var(--accent); opacity: .25; animation: cp-halo 2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes cp-halo { 0% { transform: scale(.6); opacity: .45; } 100% { transform: scale(2.4); opacity: 0; } }
+  .cp-curva .pico { stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .cp-curva .rot { font-weight: 700; fill: var(--ink); font-size: 13px; }
+  .cp-curva .rot-s { fill: var(--sub); font-size: 12px; }
+  .cp-curva .guia { stroke: var(--ink); stroke-width: 1; opacity: 0; }
+  .cp-curva .guia-t { font-weight: 700; fill: var(--ink); opacity: 0; }
+  .cp-curva.ativo .guia, .cp-curva.ativo .guia-t { opacity: 1; }
+  .cp-leg { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--sub); margin-top: 10px; }
+  .cp-leg span { display: inline-flex; align-items: center; gap: 6px; }
+  .cp-leg i { display: inline-block; }
+  .cp-leg .l1 { width: 18px; height: 3px; background: var(--accent); border-radius: 2px; }
+  .cp-leg .l2 { width: 18px; height: 0; border-top: 3px dotted var(--accent); }
+  .cp-leg .l3 { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ink); }
+
+  .cp-fatos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+  .cp-fato { background: var(--surf); border-radius: 12px; padding: 14px; min-width: 0; }
+  .cp-fato h4 { margin: 0 0 8px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); font-weight: 700; }
+  .cp-fato p { margin: 8px 0 0; font-size: 14px; line-height: 1.35; }
+  .cp-fato p b { font-size: 18px; }
+  .cp-waf { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; max-width: 150px; }
+  .cp-waf i { aspect-ratio: 1; border-radius: 2px; background: var(--track); }
+  .cp-waf i.on { background: var(--accent); }
+  .cp-reg { display: flex; height: 22px; border-radius: 5px; overflow: hidden; gap: 2px; }
+  .cp-reg i { background: var(--rampa-3); }
+  .cp-reg i:nth-child(2) { background: var(--rampa-4); } .cp-reg i:nth-child(3) { background: var(--rampa-2); }
+  .cp-reg i:nth-child(4) { background: var(--rampa-6); } .cp-reg i:nth-child(5) { background: var(--rampa-5); }
+  .cp-regl { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 12px; color: var(--sub); margin-top: 6px; }
+  .cp-regl span { display: inline-flex; align-items: center; gap: 4px; }
+  .cp-regl i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+  .cp-regl b { color: var(--ink); }
+  .cp-censol { display: flex; gap: 6px; font-size: 11px; color: var(--faint); margin-top: 4px; }
+  .cp-censol span { flex: 1; }
+  .cp-nota { font-size: 12.5px; color: var(--sub); margin: 6px 0 0; }
+  .cp-regua { position: relative; height: 34px; margin-top: 4px; }
+  .cp-regua .r { position: absolute; left: 0; right: 0; top: 14px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--rampa-1), var(--rampa-6)); }
+  .cp-regua .m { position: absolute; top: 6px; width: 4px; height: 22px; margin-left: -2px; background: var(--ink); border-radius: 2px; }
+  .cp-regua .mb { position: absolute; top: 10px; width: 2px; height: 14px; margin-left: -1px; background: var(--sub); opacity: .7; }
+  .cp-regua .e { position: absolute; top: 26px; font-size: 10.5px; color: var(--faint); transform: translateX(-50%); }
+  .cp-censo { display: flex; align-items: flex-end; gap: 6px; height: 52px; }
+  .cp-censo i { flex: 1; border-radius: 3px 3px 0 0; background: var(--bar); }
+  .cp-censo i.est { background: var(--accent); }
+
+  .cp-fonte { font-size: 12px; color: var(--faint); line-height: 1.5; margin: 18px 0 0; }
+  .cp-fim { margin-top: clamp(48px, 7vw, 80px); background: var(--surf); border-radius: 16px; padding: clamp(20px, 3vw, 34px); max-width: 860px; }
+  .cp-fim h2 { margin: 0 0 12px; font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -.02em; }
+  .cp-fim ol { margin: 0; padding-left: 22px; line-height: 1.6; font-size: 16px; }
+
+  @media (max-width: 640px) {
+    .cp-fatos { grid-template-columns: 1fr; }
+    .cp-via .t { font-size: 14px; }
+    .cp-via .h strong { font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cp-selo i, .cp-curva .hoje-halo { animation: none; }
+    .cp-dig span { transition: none; }
+  }
+</style>
+
+<script>
+  const D = JSON.parse(document.getElementById('cp-dados')!.textContent!);
+  const NS = 'http://www.w3.org/2000/svg';
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const int = (v: number) => Math.round(v).toLocaleString('pt-BR');
+  const mi = (v: number, c = 1) => (v / 1e6).toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
+  const ANO_MS = 365.25 * 864e5;
+  const ancora = new Date(D.anoEst, 6, 1).getTime();
+  let k = 'BR';
+
+  // "a cada 14 s", "a cada 6 min", "a cada 3 h", "a cada 2 dias"
+  const cada = (porAno: number) => {
+    const s = ANO_MS / 1000 / Math.abs(porAno);
+    if (s < 90) return `a cada ${Math.round(s)} s`;
+    if (s < 5400) return `a cada ${Math.round(s / 60)} min`;
+    if (s < 172800) return `a cada ${Math.round(s / 3600)} h`;
+    return `a cada ${Math.round(s / 86400)} dias`;
+  };
+  const meiaNoite = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
+  const hoje = (porAno: number) => (porAno * (Date.now() - meiaNoite())) / ANO_MS;
+  const agora = (l: any) => l.est + (l.cresc * (Date.now() - ancora)) / ANO_MS;
+  const fr = (x: number) => x - Math.floor(x);
+
+  // Número com dígitos que rolam (sem piscar).
+  function odometro(el: HTMLElement, v: number) {
+    const txt = int(v);
+    if (el.dataset.n === txt) return;
+    if (!el.dataset.n || el.dataset.n.length !== txt.length) {
+      el.innerHTML = [...txt].map((c) => (/\d/.test(c) ? `<span class="cp-dig"><span>${'0123456789'.split('').map((d) => `<b>${d}</b>`).join('')}</span></span>` : `<span class="cp-sep">${c}</span>`)).join('');
+    }
+    const digs = el.querySelectorAll<HTMLElement>('.cp-dig > span');
+    let i = 0;
+    for (const c of txt) if (/\d/.test(c)) digs[i++].style.transform = `translateY(-${Number(c)}em)`;
+    el.dataset.n = txt;
+    el.setAttribute('aria-label', `Cerca de ${txt} pessoas, estimativa`);
+  }
+
+  const selo = (txt = 'Ao vivo · estimativa') => `<span class="cp-selo"><i></i>${txt}</span>`;
+
+  function vias(l: any) {
+    const linha = (cls: string, txt: string, porAno: number) => {
+      const h = hoje(porAno);
+      return `<li class="cp-via ${cls}" data-ano="${porAno}"><span class="t">${txt}<span class="cp-ritmo">${cada(porAno)}</span></span>
+        <span class="h">hoje<strong data-hoje>${h >= 0 ? (cls === 'total' || cls === 'mud' ? '+' : '') : '−'}${int(Math.abs(h))}</strong></span><span class="f"><i></i></span></li>`;
+    };
+    const mudTxt = l.mud >= 0 ? '<b>Chega</b> mais gente do que sai' : '<b>Sai</b> mais gente do que chega';
+    const totTxt = l.cresc >= 0 ? `<b>${l.k === 'BR' ? 'O Brasil' : l.nome} ganha</b> uma pessoa` : `<b>${l.k === 'BR' ? 'O Brasil' : l.nome} perde</b> uma pessoa`;
+    return `<ul class="cp-vias">
+      ${linha('nasc', '<b>Nasce</b> um bebê', l.nasc)}
+      ${linha('obit', '<b>Morre</b> uma pessoa', l.obit)}
+      ${linha('mud', mudTxt, l.mud)}
+      ${linha('total', totTxt, l.cresc)}
+    </ul>`;
+  }
+  function tickVias(card: HTMLElement) {
+    card.querySelectorAll<HTMLElement>('.cp-via').forEach((li) => {
+      const porAno = Number(li.dataset.ano), h = hoje(porAno);
+      const p = fr(Math.abs(h));
+      (li.querySelector('.f i') as HTMLElement).style.width = `${(p * 100).toFixed(2)}%`;
+      const s = li.querySelector('[data-hoje]') as HTMLElement;
+      const novo = `${h < 0 ? '−' : li.classList.contains('total') || li.classList.contains('mud') ? '+' : ''}${int(Math.floor(Math.abs(h)))}`;
+      if (s.textContent !== novo) { s.textContent = novo; li.classList.remove('pop'); void li.offsetWidth; li.classList.add('pop'); }
+    });
+  }
+
+  function frase(l: any) {
+    const pk = l.pico, ano = D.anoEst, fim = D.ultimoAno, ult = l.serie[l.serie.length - 1][1];
+    const quem = l.k === 'BR' ? 'O Brasil' : l.nome;
+    if (pk[0] <= ano) return `${quem} <span class="down">já parou de crescer</span>: pela projeção do IBGE, chegou ao maior tamanho em ${pk[0]} (${mi(pk[1])} milhões) e terá ${mi(ult)} milhões em ${fim}.`;
+    if (pk[0] >= fim) return `${quem} <span class="up">ainda cresce</span> por muito tempo: pela projeção do IBGE, chega a ${mi(ult)} milhões em ${fim}.`;
+    return `${quem} <span class="up">ainda cresce</span>, mas para em <b>${pk[0]}</b>, com ${mi(pk[1])} milhões. Depois começa a encolher: ${mi(ult)} milhões em ${fim}.`;
+  }
+
+  function curva(el: HTMLElement, l: any, alto: number) {
+    const W = Math.max(300, el.clientWidth), H = alto, m = { l: 8, r: 54, t: 28, b: 24 };
+    const pts: [number, number][] = [...l.censos.filter((c: number[]) => c[0] < l.serie[0][0]), ...l.serie];
+    const x0 = pts[0][0], x1 = pts[pts.length - 1][0];
+    const vals = [...pts.map((p) => p[1]), ...l.censos.map((c: number[]) => c[1])];
+    const lo = Math.min(...vals) * 0.92, hi = Math.max(...vals) * 1.04;
+    const X = (a: number) => m.l + ((a - x0) / (x1 - x0)) * (W - m.l - m.r);
+    const Y = (v: number) => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+    const anoHoje = D.anoEst + (Date.now() - ancora) / ANO_MS;
+    const vHoje = agora(l);
+    const proj = l.serie as [number, number][];
+    const passado = proj.filter((p) => p[0] <= anoHoje).map((p) => [X(p[0]), Y(p[1])]);
+    passado.push([X(anoHoje), Y(vHoje)]);
+    const futuro = [[X(anoHoje), Y(vHoje)], ...proj.filter((p) => p[0] > anoHoje).map((p) => [X(p[0]), Y(p[1])])];
+    const path = (ps: number[][]) => ps.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('');
+    const area = `${path(proj.map((p) => [X(p[0]), Y(p[1])]))}L${X(x1)},${H - m.b}L${X(proj[0][0])},${H - m.b}Z`;
+    const marcas = [x0, ...[1990, 2000, 2010, 2020, 2030, 2040, 2050, 2060].filter((a) => a > x0 + 4 && a < x1 - 4), x1];
+    const pk = l.pico, picoDentro = pk[0] > Math.ceil(anoHoje) && pk[0] < x1;
+    const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="População de ${l.nome}, ${x0} a ${x1}: Censos, hoje e projeção">
+      ${marcas.map((a) => `<line class="grade" x1="${X(a)}" x2="${X(a)}" y1="${m.t}" y2="${H - m.b}"/><text x="${X(a)}" y="${H - 6}" text-anchor="middle">${a}</text>`).join('')}
+      <path class="area" d="${area}"/>
+      <path class="passado" d="${path(passado)}"/><path class="futuro" d="${path(futuro)}"/>
+      ${picoDentro ? `<line class="pico" x1="${X(pk[0])}" x2="${X(pk[0])}" y1="${Y(pk[1])}" y2="${H - m.b}"/><text class="rot" x="${X(pk[0])}" y="${Y(pk[1]) - 12}" text-anchor="middle">pico em ${pk[0]}</text><text class="rot-s" x="${X(pk[0]) + 6}" y="${Y(pk[1]) + 18}">${mi(pk[1])} mi</text>` : ''}
+      ${l.censos.map((c: number[]) => `<circle class="censo" cx="${X(c[0])}" cy="${Y(c[1])}" r="4.5"><title>Censo ${c[0]}: ${int(c[1])} pessoas contadas</title></circle>`).join('')}
+      <circle class="hoje-halo" cx="${X(anoHoje)}" cy="${Y(vHoje)}" r="9"/><circle class="hoje" cx="${X(anoHoje)}" cy="${Y(vHoje)}" r="7"/>
+      <text class="rot" x="${X(anoHoje)}" y="${Y(vHoje) - 16}" text-anchor="middle">hoje</text>
+      <text class="rot-s" x="${W - m.r + 6}" y="${Y(proj[proj.length - 1][1]) + 4}">${mi(proj[proj.length - 1][1])} mi</text>
+      <line class="guia" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}"/><text class="guia-t" x="0" y="${m.t - 10}" text-anchor="middle"></text>
+    </svg>`;
+    el.innerHTML = svg;
+    const s = el.querySelector('svg')!, g = s.querySelector('.guia')!, gt = s.querySelector('.guia-t')!;
+    const mover = (cx: number) => {
+      const r = s.getBoundingClientRect(), px = ((cx - r.left) / r.width) * W;
+      const a = Math.round(x0 + ((px - m.l) / (W - m.l - m.r)) * (x1 - x0));
+      const ponto = proj.find((p) => p[0] === a) || l.censos.find((c: number[]) => c[0] === a);
+      if (!ponto) return el.classList.remove('ativo');
+      el.classList.add('ativo');
+      g.setAttribute('x1', String(X(a))); g.setAttribute('x2', String(X(a)));
+      gt.setAttribute('x', String(Math.min(W - 70, Math.max(70, X(a)))));
+      gt.textContent = `${a}: ${mi(ponto[1], 2)} milhões${a > anoHoje ? ' (projeção)' : ''}`;
+    };
+    s.addEventListener('pointermove', (e) => mover(e.clientX));
+    s.addEventListener('pointerleave', () => el.classList.remove('ativo'));
+  }
+  const legenda = `<div class="cp-leg"><span><i class="l3"></i>Censo (gente contada)</span><span><i class="l1"></i>até hoje</span><span><i class="l2"></i>projeção do IBGE</span></div><p class="cp-nota">Os Censos ficam abaixo da linha porque nunca encontram todo mundo; o IBGE corrige isso nas estimativas e na projeção.</p>`;
+
+  function fatos(l: any) {
+    const br = D.L.BR;
+    let parte: string;
+    if (l.k === 'BR') {
+      const tot = D.regioes.reduce((s: number, r: any[]) => s + r[1], 0);
+      const regs = [...D.regioes].sort((a: any[], b: any[]) => b[1] - a[1]);
+      parte = `<div class="cp-fato"><h4>Onde vivem</h4><div class="cp-reg">${regs.map((r: any[], i: number) => `<i style="flex:${r[1]};background:var(--rampa-${6 - i})" title="${r[0]}"></i>`).join('')}</div>
+        <div class="cp-regl">${regs.map((r: any[], i: number) => `<span><i style="background:var(--rampa-${6 - i})"></i>${r[0]} <b>${Math.round((r[1] / tot) * 100)}</b></span>`).join('')}</div><p>de cada <b>100</b> brasileiros, por região</p></div>`;
+    } else {
+      const n = Math.round((l.est / br.est) * 100);
+      parte = `<div class="cp-fato"><h4>Peso no Brasil</h4><div class="cp-waf" role="img" aria-label="${n} de cada 100">${Array.from({ length: 100 }, (_, i) => `<i class="${i < Math.max(n, 0) ? 'on' : ''}"></i>`).join('')}</div>
+        <p>${n >= 1 ? `<b>${n}</b> de cada 100 brasileiros moram aqui` : `<b>menos de 1</b> em cada 100 brasileiros mora aqui`}</p></div>`;
+    }
+    const pos = (v: number) => Math.min(100, Math.max(0, (v / 60) * 100));
+    const idade = `<div class="cp-fato"><h4>Idade do meio</h4><div class="cp-regua"><span class="r"></span>${l.k !== 'BR' ? `<span class="mb" style="left:${pos(br.idade)}%" title="Brasil"></span>` : ''}<span class="m" style="left:${pos(l.idade)}%"></span>
+      <span class="e" style="left:0%">0</span><span class="e" style="left:50%">30</span><span class="e" style="left:100%">60</span></div>
+      <p>metade tem menos de <b>${l.idade.toLocaleString('pt-BR')}</b> anos${l.k !== 'BR' ? ` (Brasil: ${br.idade.toLocaleString('pt-BR')})` : ''}</p></div>`;
+    const dif = l.est - l.censo;
+    const censo = `<div class="cp-fato"><h4>Contados × estimados</h4><div class="cp-censo"><i style="height:${(l.censo / l.est) * 100}%" title="Censo 2022"></i><i class="est" style="height:100%" title="Estimativa ${D.anoEst}"></i></div><div class="cp-censol"><span>contados em 2022</span><span>estimados em ${D.anoEst}</span></div>
+      <p>O Censo de 2022 contou <b>${mi(l.censo)} mi</b>. A estimativa de ${D.anoEst} soma ${dif >= 0 ? '' : 'menos '}${mi(Math.abs(dif))} mi: o crescimento desde então e quem o Censo não encontrou.</p></div>`;
+    return `<div class="cp-fatos">${parte}${idade}${censo}</div>`;
+  }
+
+  const fonte = (...q: string[]) => `<p class="cp-fonte">Fonte: ${q.join('; ')}.</p>`;
+
+  function montar() {
+    const l = D.L[k];
+    const a = document.querySelector<HTMLElement>('[data-card="a"]')!;
+    a.innerHTML = `${selo()}<p class="cp-lugarnome">${l.nome} agora</p><div class="cp-num" data-num></div><p class="cp-un">pessoas, segundo a estimativa</p>${vias(l)}${fonte(D.fontes.est, D.fontes.ritmo)}`;
+    const b = document.querySelector<HTMLElement>('[data-card="b"]')!;
+    b.innerHTML = `${selo('Censos, hoje e projeção')}<p class="cp-frase">${frase(l)}</p><div class="cp-num m" data-num></div><p class="cp-un">pessoas hoje (estimativa)</p><div class="cp-curva" data-curva></div>${legenda}${fonte(D.fontes.censo, D.fontes.est, D.fontes.ritmo)}`;
+    const c = document.querySelector<HTMLElement>('[data-card="c"]')!;
+    const tot = vias(l).match(/<li class="cp-via total"[\s\S]*?<\/li>/)![0];
+    c.innerHTML = `${selo()}<p class="cp-lugarnome">${l.nome} agora</p><div class="cp-num" data-num></div><ul class="cp-vias">${tot}</ul>
+      <p class="cp-frase" style="font-size:clamp(16px,1.8vw,19px);margin-top:22px">${frase(l)}</p><div class="cp-curva" data-curva data-alto="170"></div>${fatos(l)}${fonte(D.fontes.est, D.fontes.ritmo, D.fontes.censo, D.fontes.idade)}`;
+    document.querySelectorAll<HTMLElement>('[data-curva]').forEach((el) => curva(el, l, Number(el.dataset.alto || 260)));
+    tick();
+  }
+  function tick() {
+    const l = D.L[k];
+    document.querySelectorAll<HTMLElement>('[data-num]').forEach((el) => odometro(el, agora(l)));
+    document.querySelectorAll<HTMLElement>('[data-card]').forEach(tickVias);
+  }
+
+  document.getElementById('cp-sel')!.addEventListener('change', (e) => { k = (e.target as HTMLSelectElement).value; montar(); });
+  let w = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; montar(); } });
+  montar();
+  setInterval(tick, quieto ? 60000 : 100);
+</script>
