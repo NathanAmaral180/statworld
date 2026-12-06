@@ -156,6 +156,17 @@
   ],
   "historico": [
     {
+      "data": "2026-12-06",
+      "titulo": "Revisão do site e amostra \"mapa ou outra forma\"",
+      "de": 69.8,
+      "para": 69.8,
+      "itens": [
+        "Opinião sobre o que falta: ser encontrado (Google, imagem de compartilhamento, endereço), página inicial que mostra tudo o que existe, busca por cidade, motivo para compartilhar",
+        "Amostra /amostras/mapa-ou-outra-forma (fora do Google): 3 abas de hoje lado a lado com outra forma, com dados reais: barras em ordem (crescimento do PIB), antes e agora (mortes por 100 mil, 2015 → 2024) e gasto por aluno × IDEB",
+        "Serve para o dono escolher o que entra no pedido ao Claude Design; nenhuma página do site mudou"
+      ]
+    },
+    {
       "data": "2026-12-05",
       "titulo": "Educação no ar",
       "de": 63.2,

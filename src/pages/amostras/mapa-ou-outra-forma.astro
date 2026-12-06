@@ -1,0 +1,451 @@
+---
+// AMOSTRA de forma de mostrar os dados (pedido do dono em 6 dez 2026: "não acha que tem muitos mapas?").
+// Três abas que hoje abrem com o mapa pintado, cada uma lado a lado com uma forma que responde melhor à pergunta.
+// Dados reais (os mesmos do site). Fora do Google (noindex e fora do mapa do site). Serve para o dono escolher
+// o que entra no pedido ao Claude Design; não é página do site.
+import fs from 'node:fs';
+import Base from '../../layouts/Base.astro';
+import { carregarDados } from '../../lib/dados';
+import { dadosEducacao } from '../../lib/educacao-design';
+import pais from '../../config/paises/brasil.json';
+import cfgDemo from '../../config/temas/demografia-design.json';
+import cfgEco from '../../config/temas/economia-estados.json';
+
+const UNITS = (cfgDemo as any).UNITS as Record<string, [string, string]>;
+const geoTxt = fs.readFileSync(new URL('../../../public/demografia/js/geo-br.js', import.meta.url), 'utf8');
+const geo = JSON.parse(geoTxt.slice(geoTxt.indexOf('=') + 1).trim().replace(/;\s*$/, ''));
+const UFS = Object.keys(geo.states);
+const nome = (k: string) => (k === 'BR' ? 'Brasil' : UNITS[k][0]);
+
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const dataBr = (iso: string) => { const [a, m, d] = iso.split('-').map(Number); return `${d} ${MESES[m - 1]} ${a}`; };
+const n1 = (v: number) => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n0 = (v: number) => Math.round(v).toLocaleString('pt-BR');
+// Cortes por quantis (6 faixas com o mesmo número de estados), como os mapas de Saúde e Educação.
+const quantis = (vals: number[], n = 6) => {
+  const s = [...vals].sort((a, b) => a - b);
+  return Array.from({ length: n - 1 }, (_, i) => s[Math.round(((i + 1) * s.length) / n) - 1]);
+};
+
+// ---------- 1. Crescimento do PIB em 2024 ----------
+const eco = carregarDados<any>('economia', 'brasil-estados');
+const ecoAnos = carregarDados<any>('economia', 'brasil-estados-anos');
+const cresc = eco.indicadores.crescimento;
+const anoCresc = Number(cresc.periodo);
+const peso = ecoAnos.porAno[String(anoCresc - 1)]['peso-pib'].valores;
+// Brasil: média dos estados, com o peso de cada um no PIB do ano anterior.
+let somaP = 0, somaW = 0;
+for (const k of UFS) { somaP += peso[k] * cresc.valores[k]; somaW += peso[k]; }
+const crescBR = somaP / somaW;
+const crescOrd = UFS.map((k) => ({ k, v: cresc.valores[k] as number })).sort((a, b) => b.v - a.v);
+const topC = crescOrd[0];
+const negC = crescOrd.filter((x) => x.v < 0);
+const cortesCresc = (cfgEco as any).medidas.find((m: any) => m.id === 'crescimento').cortes as number[];
+const fc = cresc.fontes[0];
+const listaNomes = (xs: { k: string }[]) => xs.map((x) => nome(x.k)).join(xs.length === 2 ? ' e ' : ', ');
+const resp1 = `Quem mais cresceu em ${anoCresc}: ${nome(topC.k)}, com ${n1(topC.v)}%, ${n1(topC.v / crescBR)} vez o ritmo do Brasil (${n1(crescBR)}%). ${negC.length === 1 ? 'Um estado encolheu' : `${negC.length} estados encolheram`}: ${listaNomes(negC)}.`;
+
+// ---------- 2. Mortes por 100 mil, padronizadas por idade ----------
+const vital = carregarDados<any>('saude', 'brasil-vital');
+const anoM = String(vital.anoFinal);
+const anoM0 = String(vital.anos[0]);
+const mort = (a: string, k: string) => vital.valores[a]?.[k]?.mortesPadronizadas ?? null;
+const mortOrd = UFS.map((k) => ({ k, v: mort(anoM, k) as number, v0: mort(anoM0, k) as number })).sort((a, b) => b.v - a.v);
+const maxM = mortOrd[0], minM = mortOrd[mortOrd.length - 1];
+const caiuM = mortOrd.filter((x) => x.v0 != null && x.v < x.v0).length;
+const resp2 = `Em ${anoM}, o estado com a maior taxa (${nome(maxM.k)}, ${n1(maxM.v)}) ficou só ${n0((maxM.v / minM.v - 1) * 100)}% acima do que tem a menor (${nome(minM.k)}, ${n1(minM.v)}). E ${caiuM} dos ${UFS.length} estados têm hoje uma taxa menor que em ${anoM0}.`;
+
+// ---------- 3. Gasto por aluno × IDEB ----------
+const edu: any = dadosEducacao(pais, undefined, 'gasto');
+const pts = UFS.map((k) => ({ k, g: edu.v[k]?.gasto as number | null, i: edu.v[k]?.idebAI as number | null })).filter((p) => p.g != null && p.i != null) as { k: string; g: number; i: number }[];
+const gastoBR = edu.v.__BR.gasto as number, idebBR = edu.v.__BR.idebAI as number;
+const media = (a: number[]) => a.reduce((s, x) => s + x, 0) / a.length;
+const mg = media(pts.map((p) => p.g)), mi = media(pts.map((p) => p.i));
+const r = pts.reduce((s, p) => s + (p.g - mg) * (p.i - mi), 0) / Math.sqrt(pts.reduce((s, p) => s + (p.g - mg) ** 2, 0) * pts.reduce((s, p) => s + (p.i - mi) ** 2, 0));
+const porGasto = [...pts].sort((a, b) => b.g - a.g);
+const topI = [...pts].sort((a, b) => b.i - a.i)[0];
+const topG = porGasto[0];
+const rankG = porGasto.findIndex((p) => p.k === topI.k) + 1;
+const conclusao = r >= 0.6 ? 'Em geral, quem gasta mais tem IDEB maior, mas há exceções fortes.'
+  : r >= 0.3 ? 'Gastar mais ajuda um pouco, mas está longe de decidir o resultado.'
+  : 'Gastar mais, sozinho, quase não explica o IDEB.';
+const resp3 = topI.k === topG.k
+  ? `Maior IDEB dos anos iniciais e maior gasto por aluno: ${nome(topI.k)} (${n1(topI.i)}; R$ ${n0(topI.g)}). ${conclusao}`
+  : `Maior IDEB dos anos iniciais: ${nome(topI.k)} (${n1(topI.i)}), só o ${rankG}º em gasto por aluno (R$ ${n0(topI.g)}). Quem mais gasta, ${nome(topG.k)} (R$ ${n0(topG.g)}), tem IDEB ${n1(topG.i)}. ${conclusao}`;
+
+const dados = {
+  geo: { w: geo.w, h: geo.h, states: Object.fromEntries(UFS.map((k) => [k, { d: geo.states[k].d, c: geo.states[k].c, a: geo.states[k].a }])) },
+  nomes: Object.fromEntries(UFS.map((k) => [k, UNITS[k][0]])), total: UFS.length,
+  cresc: { ano: anoCresc, br: crescBR, cortes: cortesCresc, v: Object.fromEntries(UFS.map((k) => [k, cresc.valores[k]])) },
+  mort: { ano: anoM, ano0: anoM0, br: mort(anoM, 'BR'), br0: mort(anoM0, 'BR'), cortes: quantis(mortOrd.map((x) => x.v)), v: Object.fromEntries(mortOrd.map((x) => [x.k, [x.v0, x.v]])) },
+  edu: { br: [gastoBR, idebBR], cortes: quantis(pts.map((p) => p.g)), v: Object.fromEntries(pts.map((p) => [p.k, [p.g, p.i]])) },
+};
+
+const casos = [
+  {
+    id: 'c1', tema: `Economia · Crescimento do PIB em ${anoCresc}`,
+    pergunta: 'Quem cresceu mais e quem ficou para trás?', resposta: resp1,
+    hoje: 'Mapa pintado em 6 faixas', proposta: 'Barras em ordem, com o Brasil no meio',
+    porque: ['O mapa dá o mesmo peso visual a Amazonas e a Sergipe; as barras dão o mesmo espaço a todos.', 'Os dois estados que encolheram somem no mapa (são só a faixa mais clara). Nas barras, eles vão para o outro lado do zero.', 'A linha do Brasil mostra na hora quem está acima e quem está abaixo da média.'],
+    fonte: `${fc.nome}, ${fc.publicacao} (divulgado em ${dataBr(fc.dataDivulgacao)}). Brasil: conta nossa, média dos estados com o peso de cada um no PIB de ${anoCresc - 1}.`,
+  },
+  {
+    id: 'c2', tema: `Saúde · Mortes por 100 mil habitantes, ${anoM}`,
+    pergunta: 'Onde se morre mais, e isso está mudando?', resposta: resp2,
+    hoje: 'Mapa pintado em 6 faixas', proposta: `Antes e agora: ${anoM0} → ${anoM}`,
+    porque: ['Com 6 tons, uma diferença pequena entre os estados parece um país dividido. Na régua, dá para ver que estão próximos.', `O mapa só mostra um ano. Aqui cada estado tem dois pontos (${anoM0} e ${anoM}), e a linha entre eles mostra se melhorou.`, 'Taxas padronizadas por idade: comparam estados jovens e velhos de forma justa.'],
+    fonte: `${vital.fontes.sim.nome}, ${vital.fontes.sim.publicacao}; ${vital.fontes.pop.nome}, ${vital.fontes.pop.publicacao}. ${vital.calculos.mortesPadronizadas} ${vital.nota ?? ''}`,
+  },
+  {
+    id: 'c3', tema: `Educação · Gasto por aluno e IDEB, ${edu.anos.gasto}`,
+    pergunta: 'Quem gasta mais por aluno aprende mais?', resposta: resp3,
+    hoje: 'Mapa do gasto por aluno', proposta: 'Duas medidas cruzadas: gasto × IDEB',
+    porque: ['O mapa só mostra uma medida. A pergunta que todo mundo faz junta duas.', 'Cada ponto é um estado. Os de cima à esquerda fazem mais com menos; os de baixo à direita gastam mais e aprendem menos.', 'É o tipo de gráfico que gera descoberta e dá vontade de compartilhar.'],
+    fonte: `Tesouro Nacional, Siconfi ${edu.anos.gasto} (gasto de estados e prefeituras na função Educação ÷ matrículas da rede pública no Censo Escolar ${edu.anos.censo}); INEP, IDEB ${edu.anos.ideb}, anos iniciais do fundamental, rede pública.`,
+  },
+];
+---
+<Base titulo="Amostra · O mesmo dado, de duas formas" descricao="Amostra de formas de mostrar os dados no StatWorld." naoIndexar semAnuncios>
+  <div class="mf">
+    <header class="mf-topo">
+      <p class="mf-k"><span>Amostra</span> dados reais · não é página do site</p>
+      <h1>O mesmo dado, de duas formas</h1>
+      <p class="mf-lede">À esquerda, o mapa como o site mostra hoje. À direita, uma forma que responde melhor à pergunta. Toque ou passe o mouse num estado: ele acende dos dois lados.</p>
+    </header>
+
+    {casos.map((c, i) => (
+      <section class="mf-caso" id={c.id} data-caso={c.id}>
+        <p class="mf-tema"><b>{i + 1}</b> {c.tema}</p>
+        <h2>{c.pergunta}</h2>
+        <p class="mf-resp">{c.resposta}</p>
+        <div class="mf-troca" role="tablist" aria-label="Forma">
+          <button type="button" role="tab" data-ver="hoje" aria-selected="false">Hoje: mapa</button>
+          <button type="button" role="tab" data-ver="proposta" aria-selected="true">Proposta</button>
+        </div>
+        <div class="mf-par" data-ver="proposta">
+          <figure class="mf-fig mf-hoje">
+            <figcaption><span class="mf-tag">Hoje</span> {c.hoje}</figcaption>
+            <div class="mf-desenho" data-desenho="mapa"></div>
+          </figure>
+          <figure class="mf-fig mf-prop">
+            <figcaption><span class="mf-tag mf-tag-nova">Proposta</span> {c.proposta}</figcaption>
+            <div class="mf-desenho" data-desenho="proposta"></div>
+          </figure>
+        </div>
+        <p class="mf-info" aria-live="polite">&nbsp;</p>
+        <div class="mf-porque">
+          <h3>Por que muda</h3>
+          <ul>{c.porque.map((t) => <li>{t}</li>)}</ul>
+        </div>
+        <p class="mf-fonte">Fonte: {c.fonte}</p>
+      </section>
+    ))}
+
+    <footer class="mf-fim">
+      <h2>A regra que esta amostra propõe</h2>
+      <ol>
+        <li>Toda aba abre com a resposta em uma frase e um número grande.</li>
+        <li>Depois vem a forma que melhor responde à pergunta: barras em ordem, antes e agora, duas medidas cruzadas, "cada 100".</li>
+        <li>O mapa fica como opção. Ele só abre primeiro quando o lugar for a história (o que cada estado produz, a dengue se espalhando, a migração).</li>
+      </ol>
+    </footer>
+  </div>
+  <script type="application/json" id="mf-dados" set:html={JSON.stringify(dados)}></script>
+</Base>
+
+<style is:global>
+  .mf { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px) 80px; }
+  .mf-topo { padding: clamp(28px, 6vw, 64px) 0 8px; max-width: 760px; }
+  .mf-k { margin: 0; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+  .mf-k span { color: var(--accent); font-weight: 700; margin-right: 6px; }
+  .mf-topo h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.02; letter-spacing: -.03em; font-weight: 750; margin: 12px 0 14px; text-wrap: balance; }
+  .mf-lede { font-size: clamp(16px, 1.6vw, 19px); line-height: 1.5; color: var(--sub); margin: 0; }
+
+  .mf-caso { border-top: 1px solid var(--line2); margin-top: clamp(40px, 6vw, 72px); padding-top: clamp(24px, 3vw, 36px); }
+  .mf-tema { margin: 0; font-size: 13px; font-weight: 600; color: var(--sub); letter-spacing: .02em; }
+  .mf-tema b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 12px; margin-right: 8px; }
+  .mf-caso h2 { font-size: clamp(24px, 3vw, 36px); line-height: 1.1; letter-spacing: -.02em; font-weight: 750; margin: 12px 0 10px; text-wrap: balance; }
+  .mf-resp { font-size: clamp(17px, 1.7vw, 21px); line-height: 1.45; max-width: 860px; margin: 0 0 22px; color: var(--ink); text-wrap: pretty; }
+
+  .mf-troca { display: none; gap: 4px; padding: 4px; background: var(--surf); border-radius: 10px; width: max-content; margin-bottom: 14px; }
+  .mf-troca button { font: inherit; font-size: 14px; font-weight: 600; border: 0; background: transparent; color: var(--sub); padding: 8px 14px; border-radius: 7px; cursor: pointer; }
+  .mf-troca button[aria-selected="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+
+  .mf-par { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.4vw, 32px); align-items: start; }
+  .mf-fig { margin: 0; background: var(--surf); border-radius: 14px; padding: 16px 16px 12px; min-width: 0; }
+  .mf-prop { background: var(--bg); outline: 2px solid var(--accent); outline-offset: -2px; }
+  .mf-fig figcaption { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .mf-tag { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--faint); border: 1px solid var(--line2); border-radius: 5px; padding: 2px 6px; }
+  .mf-tag-nova { color: var(--accent); border-color: var(--accent); }
+  .mf-desenho svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .mf-desenho text { font-family: inherit; fill: var(--sub); }
+
+  .mf-info { min-height: 1.5em; margin: 12px 0 0; font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .mf-porque { margin-top: 18px; max-width: 860px; }
+  .mf-porque h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin: 0 0 8px; }
+  .mf-porque ul { margin: 0; padding-left: 20px; color: var(--sub); line-height: 1.55; font-size: 15px; }
+  .mf-porque li + li { margin-top: 4px; }
+  .mf-fonte { font-size: 12.5px; color: var(--faint); line-height: 1.5; margin: 16px 0 0; max-width: 860px; }
+
+  .mf-fim { margin-top: clamp(48px, 7vw, 88px); background: var(--surf); border-radius: 16px; padding: clamp(20px, 3vw, 36px); }
+  .mf-fim h2 { margin: 0 0 12px; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -.02em; }
+  .mf-fim ol { margin: 0; padding-left: 22px; line-height: 1.6; font-size: 16px; }
+
+  /* Mapa */
+  .mf-uf { stroke: var(--bg); stroke-width: 1.2; cursor: pointer; transition: opacity .15s; }
+  .mf-c0 { fill: var(--rampa-1); } .mf-c1 { fill: var(--rampa-2); } .mf-c2 { fill: var(--rampa-3); }
+  .mf-c3 { fill: var(--rampa-4); } .mf-c4 { fill: var(--rampa-5); } .mf-c5 { fill: var(--rampa-6); }
+  .mf-sig { font-weight: 600; pointer-events: none; }
+  .mf-leg { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 10px; font-size: 11.5px; color: var(--sub); }
+  .mf-leg span { display: inline-flex; align-items: center; gap: 5px; }
+  .mf-leg i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+
+  /* Gráficos */
+  .mf-row { cursor: pointer; }
+  .mf-row text { font-size: 12px; }
+  .mf-row .mf-hit { fill: transparent; }
+  .mf-bar-acima { fill: var(--accent); } .mf-bar-abaixo { fill: var(--bar); } .mf-bar-neg { fill: var(--down); }
+  .mf-ref { stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .mf-ref-t { font-size: 11.5px; font-weight: 700; fill: var(--ink) !important; }
+  .mf-eixo { stroke: var(--line2); }
+  .mf-grade { stroke: var(--line); }
+  .mf-val { font-weight: 600; fill: var(--ink) !important; font-variant-numeric: tabular-nums; }
+  .mf-d0 { fill: var(--bg); stroke: var(--faint); stroke-width: 1.5; }
+  .mf-d1 { fill: var(--accent); }
+  .mf-dl { stroke: var(--bar); stroke-width: 3; stroke-linecap: round; }
+  .mf-dl.mf-sobe { stroke: var(--down); }
+  .mf-pt { fill: var(--accent); fill-opacity: .85; stroke: var(--bg); stroke-width: 1.5; cursor: pointer; }
+  .mf-ptl { font-size: 11px; font-weight: 600; pointer-events: none; }
+  .mf-quad { font-size: 11.5px; font-style: italic; fill: var(--faint) !important; }
+
+  /* Destaque sincronizado */
+  .mf-caso.tem-foco .mf-uf:not(.foco) { opacity: .28; }
+  .mf-caso.tem-foco .mf-row:not(.foco) { opacity: .3; }
+  .mf-caso.tem-foco .mf-pt:not(.foco) { opacity: .25; }
+  .mf-caso.tem-foco .mf-ptl:not(.foco) { opacity: .25; }
+  .mf-uf.foco { stroke: var(--ink); stroke-width: 2.4; }
+  .mf-pt.foco { fill-opacity: 1; stroke: var(--ink); stroke-width: 2; }
+
+  @media (max-width: 760px) {
+    .mf-troca { display: flex; }
+    .mf-par { grid-template-columns: 1fr; }
+    .mf-par[data-ver="proposta"] .mf-hoje, .mf-par[data-ver="hoje"] .mf-prop { display: none; }
+    .mf-fig { padding: 12px 10px 10px; }
+  }
+</style>
+
+<script>
+  const D = JSON.parse(document.getElementById('mf-dados')!.textContent!);
+  const NS = 'http://www.w3.org/2000/svg';
+  const nf = (v: number, c = 1) => v.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
+  const reais = (v: number) => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+  const sinal = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v)) + '%';
+
+  function el(tag: string, attrs: Record<string, any> = {}, txt?: string) {
+    const e = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) if (v != null) e.setAttribute(k, String(v));
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+  const svg = (w: number, h: number) => el('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img' }) as SVGSVGElement;
+  const faixa = (v: number, cortes: number[]) => { const i = cortes.findIndex((c) => v <= c); return i === -1 ? cortes.length : i; };
+
+  // Mapa como o site mostra hoje: 6 faixas, siglas nos estados grandes.
+  // Largura real do desenho (o texto dos gráficos fica no tamanho certo em qualquer tela).
+  const largura = (alvo: Element) => Math.max(280, Math.round((alvo as HTMLElement).clientWidth || ((alvo.closest('.mf-par') as HTMLElement).clientWidth - 24)));
+
+  function mapa(alvo: Element, valores: Record<string, number>, cortes: number[], rotulos: string[]) {
+    const s = svg(D.geo.w, D.geo.h);
+    const fonte = (12 * D.geo.w) / largura(alvo);
+    for (const [k, st] of Object.entries<any>(D.geo.states)) {
+      const v = valores[k];
+      s.append(el('path', { d: st.d, class: `mf-uf mf-c${faixa(v, cortes)}`, 'data-uf': k }));
+    }
+    const pequenos = Object.values<any>(D.geo.states).map((x) => x.a).sort((a, b) => a - b)[8];
+    for (const [k, st] of Object.entries<any>(D.geo.states)) {
+      if (st.a <= pequenos) continue;
+      s.append(el('text', { x: st.c[0], y: st.c[1] + fonte / 3, 'text-anchor': 'middle', class: 'mf-sig', 'font-size': fonte }, k));
+    }
+    alvo.append(s);
+    const leg = document.createElement('div'); leg.className = 'mf-leg';
+    rotulos.forEach((r, i) => { const sp = document.createElement('span'); sp.innerHTML = `<i class="mf-c${i}" style="background:var(--rampa-${i + 1})"></i>${r}`; leg.append(sp); });
+    alvo.append(leg);
+  }
+  const rotulosCortes = (cortes: number[], f: (v: number) => string) =>
+    cortes.map((c, i) => (i === 0 ? `até ${f(c)}` : `${f(cortes[i - 1])}–${f(c)}`)).concat(`${f(cortes[cortes.length - 1])} ou mais`);
+
+  // Escala linear simples.
+  const escala = (d0: number, d1: number, r0: number, r1: number) => (v: number) => r0 + ((v - d0) / (d1 - d0)) * (r1 - r0);
+  const ticks = (a: number, b: number, n: number) => {
+    const passo0 = (b - a) / n; const p10 = 10 ** Math.floor(Math.log10(passo0));
+    const passo = [1, 2, 2.5, 5, 10].map((m) => m * p10).find((p) => p >= passo0)!;
+    const out: number[] = []; for (let t = Math.ceil(a / passo) * passo; t <= b + 1e-9; t += passo) out.push(+t.toFixed(6)); return out;
+  };
+
+  // 1. Barras divergentes em ordem, com a linha do Brasil.
+  function barras(alvo: Element) {
+    const C = D.cresc; const lin = Object.entries<number>(C.v).sort((a, b) => b[1] - a[1]);
+    const W = largura(alvo), rot = W < 420 ? 118 : 132, dir = 44, rowH = 20, top = 26, H = top + lin.length * rowH + 22;
+    const min = Math.min(0, ...lin.map((x) => x[1])), max = Math.max(...lin.map((x) => x[1]));
+    const x = escala(Math.floor(min), Math.ceil(max), rot, W - dir);
+    const s = svg(W, H);
+    for (const t of ticks(Math.floor(min), Math.ceil(max), 5)) {
+      s.append(el('line', { x1: x(t), x2: x(t), y1: top - 4, y2: H - 18, class: t === 0 ? 'mf-eixo' : 'mf-grade' }));
+      s.append(el('text', { x: x(t), y: H - 4, 'text-anchor': 'middle', 'font-size': 11 }, (t > 0 ? '+' : t < 0 ? '−' : '') + nf(Math.abs(t), 0) + '%'));
+    }
+    lin.forEach(([k, v], i) => {
+      const y = top + i * rowH;
+      const g = el('g', { class: 'mf-row', 'data-uf': k });
+      g.append(el('rect', { x: 0, y, width: W, height: rowH, class: 'mf-hit' }));
+      g.append(el('text', { x: rot - 8, y: y + 14, 'text-anchor': 'end' }, D.nomes[k]));
+      const x0 = x(0), x1 = x(v);
+      g.append(el('rect', { x: Math.min(x0, x1), y: y + 4, width: Math.max(1, Math.abs(x1 - x0)), height: rowH - 8, rx: 2, class: v < 0 ? 'mf-bar-neg' : v >= C.br ? 'mf-bar-acima' : 'mf-bar-abaixo' }));
+      g.append(el('text', { x: v < 0 ? x0 + 5 : x1 + 5, y: y + 14, class: 'mf-val' }, sinal(v)));
+      s.append(g);
+    });
+    s.append(el('line', { x1: x(C.br), x2: x(C.br), y1: top - 10, y2: H - 18, class: 'mf-ref' }));
+    s.append(el('text', { x: x(C.br), y: top - 14, 'text-anchor': 'middle', class: 'mf-ref-t' }, `Brasil ${sinal(C.br)}`));
+    alvo.append(s);
+  }
+
+  // 2. Antes e agora (dois pontos por estado), em ordem do ano mais recente.
+  function antesAgora(alvo: Element) {
+    const M = D.mort; const lin = Object.entries<[number, number]>(M.v);
+    const W = largura(alvo), rot = W < 420 ? 118 : 132, dir = 16, rowH = 20, top = 34, H = top + lin.length * rowH + 22;
+    const todos = lin.flatMap((x) => x[1]);
+    const a = Math.floor(Math.min(...todos) / 50) * 50, b = Math.ceil(Math.max(...todos) / 50) * 50;
+    const x = escala(a, b, rot, W - dir);
+    const s = svg(W, H);
+    for (const t of ticks(a, b, 5)) {
+      s.append(el('line', { x1: x(t), x2: x(t), y1: top - 6, y2: H - 18, class: 'mf-grade' }));
+      s.append(el('text', { x: x(t), y: H - 4, 'text-anchor': 'middle', 'font-size': 11 }, nf(t, 0)));
+    }
+    // legenda
+    s.append(el('circle', { cx: rot, cy: 10, r: 5, class: 'mf-d0' }));
+    s.append(el('text', { x: rot + 10, y: 14, 'font-size': 11.5 }, String(M.ano0)));
+    s.append(el('circle', { cx: rot + 56, cy: 10, r: 5, class: 'mf-d1' }));
+    s.append(el('text', { x: rot + 66, y: 14, 'font-size': 11.5 }, String(M.ano)));
+    s.append(el('line', { x1: x(M.br), x2: x(M.br), y1: top - 8, y2: H - 18, class: 'mf-ref' }));
+    s.append(el('text', { x: x(M.br), y: top - 12, 'text-anchor': 'middle', class: 'mf-ref-t' }, `Brasil ${nf(M.br)}`));
+    lin.forEach(([k, [v0, v1]], i) => {
+      const y = top + i * rowH + rowH / 2;
+      const g = el('g', { class: 'mf-row', 'data-uf': k });
+      g.append(el('rect', { x: 0, y: y - rowH / 2, width: W, height: rowH, class: 'mf-hit' }));
+      g.append(el('text', { x: rot - 8, y: y + 4, 'text-anchor': 'end' }, D.nomes[k]));
+      if (v0 != null) {
+        g.append(el('line', { x1: x(v0), x2: x(v1), y1: y, y2: y, class: 'mf-dl' + (v1 > v0 ? ' mf-sobe' : '') }));
+        g.append(el('circle', { cx: x(v0), cy: y, r: 4.5, class: 'mf-d0' }));
+      }
+      g.append(el('circle', { cx: x(v1), cy: y, r: 5, class: 'mf-d1' }));
+      s.append(g);
+    });
+    alvo.append(s);
+  }
+
+  // 3. Duas medidas cruzadas: gasto por aluno (x) × IDEB (y).
+  function cruzado(alvo: Element) {
+    const E = D.edu; const pts = Object.entries<[number, number]>(E.v);
+    const W = largura(alvo), H = Math.round(Math.min(520, Math.max(340, W * 0.95))), L = 44, R = 14, T = 26, B = 40;
+    const gs = pts.map((p) => p[1][0]), is = pts.map((p) => p[1][1]);
+    const gx0 = Math.floor(Math.min(...gs) / 2000) * 2000, gx1 = Math.ceil(Math.max(...gs) / 2000) * 2000;
+    const iy0 = Math.floor(Math.min(...is) * 2) / 2, iy1 = Math.ceil(Math.max(...is) * 2) / 2;
+    const x = escala(gx0, gx1, L, W - R), y = escala(iy0, iy1, H - B, T);
+    const s = svg(W, H);
+    for (const t of ticks(gx0, gx1, 5)) {
+      s.append(el('line', { x1: x(t), x2: x(t), y1: T, y2: H - B, class: 'mf-grade' }));
+      s.append(el('text', { x: x(t), y: H - B + 16, 'text-anchor': 'middle', 'font-size': 11 }, 'R$ ' + nf(t / 1000, 0) + ' mil'));
+    }
+    for (const t of ticks(iy0, iy1, 5)) {
+      s.append(el('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), class: 'mf-grade' }));
+      s.append(el('text', { x: L - 6, y: y(t) + 4, 'text-anchor': 'end', 'font-size': 11 }, nf(t)));
+    }
+    s.append(el('text', { x: (L + W - R) / 2, y: H - 4, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600 }, 'Gasto público por aluno no ano →'));
+    s.append(el('text', { x: L - 36, y: T - 12, 'font-size': 11.5, 'font-weight': 600 }, '↑ IDEB, anos iniciais'));
+    // Brasil: linhas de referência
+    s.append(el('line', { x1: x(E.br[0]), x2: x(E.br[0]), y1: T, y2: H - B, class: 'mf-ref' }));
+    s.append(el('line', { x1: L, x2: W - R, y1: y(E.br[1]), y2: y(E.br[1]), class: 'mf-ref' }));
+    s.append(el('text', { x: x(E.br[0]) + 5, y: H - B - 6, class: 'mf-ref-t' }, 'Brasil'));
+    s.append(el('text', { x: L + 6, y: T + 14, class: 'mf-quad' }, 'gasta menos, IDEB maior'));
+    s.append(el('text', { x: W - R - 6, y: H - B - 8, 'text-anchor': 'end', class: 'mf-quad' }, 'gasta mais, IDEB menor'));
+    // Rótulos: tenta à direita, à esquerda, em cima e embaixo do ponto; fica na 1ª posição livre.
+    const caixas: number[][] = pts.map(([, [g, i]]) => [x(g) - 7, y(i) - 7, x(g) + 7, y(i) + 7]);
+    const livre = (b: number[]) => caixas.every((c) => b[2] <= c[0] || b[0] >= c[2] || b[3] <= c[1] || b[1] >= c[3]);
+    for (const [k, [g, i]] of pts) s.append(el('circle', { cx: x(g), cy: y(i), r: 7, class: 'mf-pt', 'data-uf': k }));
+    for (const [k, [g, i]] of [...pts].sort((a, b) => a[1][0] - b[1][0])) {
+      const px = x(g), py = y(i), w = 15, h = 11;
+      const opcoes = [[px + 9, py + 4, 'start'], [px - 9, py + 4, 'end'], [px, py - 10, 'middle'], [px, py + 18, 'middle'], [px + 9, py - 8, 'start'], [px + 9, py + 15, 'start']] as [number, number, string][];
+      const caixa = ([tx, ty, a]: [number, number, string]) => { const x0 = a === 'start' ? tx : a === 'end' ? tx - w : tx - w / 2; return [x0, ty - h + 2, x0 + w, ty + 2]; };
+      const esc = opcoes.find((o) => livre(caixa(o))) ?? opcoes[0];
+      caixas.push(caixa(esc));
+      s.append(el('text', { x: esc[0], y: esc[1], 'text-anchor': esc[2], class: 'mf-ptl', 'data-uf': k }, k));
+    }
+    alvo.append(s);
+  }
+
+  // Texto do estado em foco, por caso.
+  const info: Record<string, (k: string) => string> = {
+    c1: (k) => {
+      const ord = Object.entries<number>(D.cresc.v).sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+      return `<b>${D.nomes[k]}</b>: ${sinal(D.cresc.v[k])} em ${D.cresc.ano} · ${ord.indexOf(k) + 1}º de ${D.total}`;
+    },
+    c2: (k) => {
+      const [a, b] = D.mort.v[k];
+      return `<b>${D.nomes[k]}</b>: ${nf(b)} mortes por 100 mil em ${D.mort.ano}` + (a != null ? ` (${nf(a)} em ${D.mort.ano0}, ${b < a ? 'caiu' : 'subiu'} ${nf(Math.abs((b / a - 1) * 100))}%)` : '');
+    },
+    c3: (k) => {
+      const v = D.edu.v[k]; if (!v) return `<b>${D.nomes[k]}</b>: sem dado`;
+      return `<b>${D.nomes[k]}</b>: ${reais(v[0])} por aluno · IDEB ${nf(v[1])}`;
+    },
+  };
+
+  const montar: Record<string, (s: Element) => void> = {
+    c1: (sec) => {
+      mapa(sec.querySelector('[data-desenho="mapa"]')!, D.cresc.v, D.cresc.cortes, rotulosCortes(D.cresc.cortes, (v) => nf(v) + '%'));
+      barras(sec.querySelector('[data-desenho="proposta"]')!);
+    },
+    c2: (sec) => {
+      const v = Object.fromEntries(Object.entries<[number, number]>(D.mort.v).map(([k, x]) => [k, x[1]]));
+      mapa(sec.querySelector('[data-desenho="mapa"]')!, v, D.mort.cortes, rotulosCortes(D.mort.cortes, (x) => nf(x)));
+      antesAgora(sec.querySelector('[data-desenho="proposta"]')!);
+    },
+    c3: (sec) => {
+      const v = Object.fromEntries(Object.entries<[number, number]>(D.edu.v).map(([k, x]) => [k, x[0]]));
+      mapa(sec.querySelector('[data-desenho="mapa"]')!, v, D.edu.cortes, rotulosCortes(D.edu.cortes, (x) => 'R$ ' + nf(x / 1000, 1) + ' mil'));
+      cruzado(sec.querySelector('[data-desenho="proposta"]')!);
+    },
+  };
+
+  for (const sec of document.querySelectorAll<HTMLElement>('[data-caso]')) {
+    const id = sec.dataset.caso!;
+    const saida = sec.querySelector('.mf-info')!;
+    let fixo: string | null = null;
+    let larguraFeita = 0;
+    const desenhar = () => {
+      const w = (sec.querySelector('.mf-par') as HTMLElement).clientWidth;
+      if (w === larguraFeita) return;
+      larguraFeita = w;
+      sec.querySelectorAll('.mf-desenho').forEach((d) => d.replaceChildren());
+      montar[id](sec);
+      if (fixo) focar(fixo);
+    };
+    const focar = (k: string | null) => {
+      sec.classList.toggle('tem-foco', !!k);
+      sec.querySelectorAll('.foco').forEach((e) => e.classList.remove('foco'));
+      if (k) sec.querySelectorAll(`[data-uf="${k}"]`).forEach((e) => e.classList.add('foco'));
+      saida.innerHTML = k ? info[id](k) : '&nbsp;';
+    };
+    const ufDe = (e: Event) => (e.target as Element).closest?.('[data-uf]')?.getAttribute('data-uf') ?? null;
+    sec.addEventListener('pointerover', (e) => { if ((e as PointerEvent).pointerType === 'mouse' && !fixo) { const k = ufDe(e); if (k) focar(k); } });
+    sec.addEventListener('pointerout', (e) => { if ((e as PointerEvent).pointerType === 'mouse' && !fixo && !ufDe({ target: (e as PointerEvent).relatedTarget } as any)) focar(null); });
+    sec.addEventListener('click', (e) => { const k = ufDe(e); if (!k) return; fixo = fixo === k ? null : k; focar(fixo ?? k); if (!fixo) focar(null); });
+    // Troca Hoje/Proposta no celular
+    const par = sec.querySelector<HTMLElement>('.mf-par')!;
+    sec.querySelectorAll<HTMLButtonElement>('.mf-troca button').forEach((b) => b.addEventListener('click', () => {
+      par.dataset.ver = b.dataset.ver!;
+      sec.querySelectorAll('.mf-troca button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    }));
+    desenhar();
+    let espera = 0;
+    window.addEventListener('resize', () => { clearTimeout(espera); espera = window.setTimeout(desenhar, 150); });
+  }
+</script>
