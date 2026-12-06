@@ -263,7 +263,7 @@ function mapTab(o){
   const draw=()=>{ const m=C.measures[st.m], show=st.hov||st.sel, u=L.units[show], r=rows.find(x=>x.id===show)||{};
     map.mark(st.sel,st.hov);
     const facts=(o.facts||[]).filter(k=>k!==st.m).map(k=>{const f=C.measures[k]; return `<div class="fact"><span>${f.long}</span><b>${fmt(f,V(show,k))}</b></div>`;}).join('');
-    const bigv=r.nd?`<div class="nodata"><i class="sw-h"></i>Sem dado para este ${L.unit}</div>`:`<div class="big">${fmt(m,r.v).replace(/^R\$ /,'R$&nbsp;')}<small>${m.unit}</small></div>`;
+    const bigv=r.nd?`<div class="nodata"><i class="sw-h"></i>Sem dado para este ${L.unit}</div>`:`<div class="big">${fmt(m,r.v).replace(/^R\$ /,()=>'R$&nbsp;')}<small${m.ph.startsWith('R$')?' style="display:block"':''}>${m.unit}</small></div>`;
     const sub=C.sub[show];
     const link=L.key==='BR'?(sub?`<a class="lnk" href="${href(S.p,{lv:sub.key})||href('geral',{lv:sub.key})}">Ver os ${sub.units} de ${sub.name} ${ARW}</a>`:`<span class="line" style="color:var(--sub)">Municípios de ${esc(u.n)} <em class="soon">em breve</em></span>`)
       :`<a class="lnk" href="${href('ficha',{u:show})}">Abrir a ficha de educação de ${esc(u.n)} ${ARW}</a>`;
