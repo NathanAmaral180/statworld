@@ -9,6 +9,8 @@ import { dadosSaude } from './saude-design';
 import { dadosEducacao } from './educacao-design';
 import { dadosDesign as dadosDemografia } from './demografia-design';
 import { arquivosDemografia } from './demografia';
+import { configSaude } from './saude-design';
+import { nomesDoEstado } from './estado';
 
 type V = number | null;
 const num = (v: unknown): V => (typeof v === 'number' && Number.isFinite(v) ? v : null);
@@ -24,7 +26,7 @@ export function textosBlocos(pais: any) {
 
 // tema: "economia", "industria", "servicos", "saude", "educacao", "demografia"; aba: o id da aba (ou da tela).
 export function blocosDaAba(pais: any, tema: string, aba: string, uf?: string): any[] {
-  if (uf) return []; // por enquanto só o país por estado (o nível do município usa outras formas: faixa de bolinhas)
+  if (uf) return blocosDoEstado(pais, tema, aba, uf);
   const ids = (cfg.abas as Record<string, string[]>)[`${tema}/${aba}`];
   if (!ids?.length) return [];
   const { ctx, unidades } = contextoDoPais(pais, 'estado');
@@ -232,5 +234,123 @@ export function blocosDaAba(pais: any, tema: string, aba: string, uf?: string): 
     },
   };
 
+  return ids.map((id) => (construir[id] ? tentar(id, construir[id]) : null)).filter(Boolean) as any[];
+}
+
+// ---------- Estado por município (rodada 14: faixa de bolinhas, 10 mais e 10 menos, nuvem de pontos) ----------
+// Cidades pequenas ("poucos casos", "poucos alunos") ficam fora da comparação: na faixa aparecem só se escolhidas.
+function blocosDoEstado(pais: any, tema: string, aba: string, uf: string): any[] {
+  const ids = (cfg.abas as Record<string, string[]>)[`${tema}/${aba}@estado`];
+  if (!ids?.length || !pais.estados?.comPagina?.[uf]) return [];
+  const arq = pais.estados.comPagina[uf].arquivos;
+  const { ctx } = contextoDoPais(pais, 'estado');
+  const geo = carregarDados<any>('geo', arq.geo);
+  const cidades: { id: string; nome: string }[] = geo.unidades.map((u: any) => ({ id: String(u.codigo), nome: u.nome }));
+  const N = nomesDoEstado(pais, uf);
+  const base = { deEstado: N.de, emEstado: N.em, estado: N.nome, n: cidades.length };
+  const B = cfg.blocos as Record<string, any>;
+  const menos = (s: string) => s.replace(/-/g, '−');
+  const pct = (v: V, casas = 1, sinal = false) => menos(formatar(v, { formato: 'percentual', casas, sinal }, ctx));
+  const n1 = (v: V, casas = 1) => formatar(v, { formato: 'numero', casas }, ctx);
+  const moeda = (v: V, casas = 0, compacto = false) => formatar(v, { formato: 'moeda', casas, compacto }, ctx);
+  const marcaPct = (v: number) => formatar(v, { formato: 'percentual', casas: 1, minCasas: 0 }, ctx);
+  const marcaNum = (v: number) => formatar(v, { formato: 'numero', casas: 1, minCasas: 0 }, ctx);
+  const marcaMoeda = (v: number) => formatar(v, { formato: 'moeda', casas: 0, compacto: true }, ctx);
+
+  const faixa = (id: string, val: (c: string) => V, rot: (v: V) => string, ref: V, poucos: (c: string) => boolean, vars: Record<string, string | number>) => {
+    const c = B[id]; const v2 = { ...base, ...vars };
+    const itens = cidades.map((x) => ({ id: x.id, nome: x.nome, v: val(x.id), rot: rot(val(x.id)), poucos: poucos(x.id) }));
+    if (itens.filter((i) => i.v != null && !i.poucos).length < 10) throw new Error('poucas cidades com dado');
+    return { titulo: P(c.titulo, v2), desc: P(c.desc, v2), nota: P(c.nota, v2), forma: 'faixa',
+      p: { itens, referencia: ref != null ? { nome: N.nome, v: ref, rot: rot(ref) } : undefined, eixo: c.eixo, log: !!c.log, aria: P(c.aria, v2) } };
+  };
+  const maisMenos = (id: string, val: (c: string) => V, rot: (v: V) => string, ref: V, poucos: (c: string) => boolean, vars: Record<string, string | number>) => {
+    const c = B[id]; const v2 = { ...base, ...vars };
+    const com = cidades.filter((x) => !poucos(x.id) && val(x.id) != null).map((x) => ({ id: x.id, nome: x.nome, v: val(x.id), rot: rot(val(x.id)) }))
+      .sort((a, b) => (b.v as number) - (a.v as number));
+    if (com.length < 20) throw new Error('poucas cidades com dado');
+    const referencia = ref != null ? { nome: N.nome, v: ref, rot: rot(ref) } : undefined;
+    return { titulo: P(c.titulo, v2), desc: P(c.desc, v2), nota: P(c.nota, v2), forma: 'maisMenos',
+      p: { mais: { titulo: c.mais, itens: com.slice(0, 10), referencia, aria: `${P(c.aria, v2)}: ${c.mais}` },
+        menos: { titulo: c.menos, itens: com.slice(-10), referencia, aria: `${P(c.aria, v2)}: ${c.menos}` } } };
+  };
+  const nuvem = (id: string, xy: (c: string) => [V, V], ref: [V, V], rotX: (v: V) => string, rotY: (v: V) => string,
+    marcaX: (v: number) => string, marcaY: (v: number) => string, poucos: (c: string) => boolean, vars: Record<string, string | number>) => {
+    const c = B[id]; const v2 = { ...base, ...vars };
+    const itens = cidades.filter((x) => !poucos(x.id)).map((x) => { const [a, b] = xy(x.id); return { id: x.id, nome: x.nome, x: a, y: b, rotX: rotX(a), rotY: rotY(b) }; });
+    if (itens.filter((p) => p.x != null && p.y != null).length < 20) throw new Error('poucos pontos');
+    return { titulo: P(c.titulo, v2), desc: P(c.desc, v2), nota: P(c.nota, v2), forma: 'pontos',
+      p: { itens, referencia: ref[0] != null && ref[1] != null ? { nome: N.nome, x: ref[0], y: ref[1] } : undefined,
+        eixoX: c.eixoX, eixoY: c.eixoY, marcaX, marcaY, aria: P(c.aria, v2) } };
+  };
+
+// PIB por pessoa do estado inteiro: soma do PIB ÷ soma da população (população de cada cidade = PIB ÷ PIB por pessoa).
+  const ppEstado = (ind: any): V => { const pp = num(ind['pib-por-pessoa'].valorEstado); if (pp != null) return pp; let pib = 0, pop = 0;
+    for (const c of cidades) { const a = num(ind.pib.valores[c.id]), b = num(ind['pib-por-pessoa'].valores[c.id]); if (a != null && b) { pib += a; pop += a / b; } } return pop ? pib / pop : null; };
+  let saude: any, edu: any, demo: any;
+  const S = () => (saude ??= dadosSaude(pais, uf));
+  const E = () => (edu ??= dadosEducacao(pais, uf, 'ideb'));
+  const D = () => (demo ??= dadosDemografia(pais, uf));
+  const nada = () => false;
+  const smS = () => configSaude(pais, uf).small;
+  const poucosSaude = (c: string) => (S().v[c]?.pop ?? 0) < smS().few;
+  const poucosEdu = (c: string) => !!E().v[c]?.pequeno;
+
+  const construir: Record<string, () => any> = {
+    'estado-pib-faixa': () => {
+      const ind = carregarDados<any>('economia', arq.economia).indicadores; const m = ind['pib-por-pessoa']; const f = m.fontes[0];
+      return faixa('estado-pib-faixa', (c) => num(m.valores[c]), (v) => moeda(v), ppEstado(ind), nada, { ano: m.periodo, fonte: f.nome, publicacao: f.publicacao });
+    },
+    'estado-pib-maismenos': () => {
+      const ind = carregarDados<any>('economia', arq.economia).indicadores; const m = ind['pib-por-pessoa']; const f = m.fontes[0];
+      return maisMenos('estado-pib-maismenos', (c) => num(m.valores[c]), (v) => moeda(v, 0, true), ppEstado(ind), nada, { ano: m.periodo, fonte: f.nome, publicacao: f.publicacao });
+    },
+    'estado-mortes-faixa': () => {
+      const s = S(); const f = s.fontes[0];
+      return faixa('estado-mortes-faixa', (c) => num(s.v[c]?.mort), (v) => n1(v, 0), num(s.v.__p?.mort), poucosSaude,
+        { ano: s.final, media: n1(smS().avg3, 0), poucos: n1(smS().few, 0), fonte: f.nome, publicacao: f.publicacao, consulta: s.datas.sim });
+    },
+    'estado-mortes-maismenos': () => {
+      const s = S(); const f = s.fontes[0];
+      return maisMenos('estado-mortes-maismenos', (c) => num(s.v[c]?.mort), (v) => n1(v, 0), num(s.v.__p?.mort), poucosSaude,
+        { ano: s.final, poucos: n1(smS().few, 0), fonte: f.nome, publicacao: f.publicacao, consulta: s.datas.sim });
+    },
+    'estado-cesareas-nuvem': () => {
+      const s = S(); const f2 = s.fontes[3];
+      return nuvem('estado-cesareas-nuvem', (c) => [num(s.v[c]?.planos), num(s.v[c]?.ces)], [num(s.v.__p?.planos), num(s.v.__p?.ces)], (v) => pct(v), (v) => pct(v), marcaPct, marcaPct, poucosSaude,
+        { poucos: n1(smS().few, 0), fonte: s.fontes[1].nome, ano: s.final, consulta: s.datas.sinasc, fonte2: f2.nome, ref2: s.refs.ans });
+    },
+    'estado-gasto-saude-nuvem': () => {
+      const s = S(); const f2 = s.fontes[7];
+      return nuvem('estado-gasto-saude-nuvem', (c) => [num(s.v[c]?.gasto), num(s.v[c]?.mort)], [num(s.v.__p?.gastoMun), num(s.v.__p?.mort)], (v) => moeda(v), (v) => n1(v, 0), marcaMoeda, marcaNum, poucosSaude,
+        { poucos: n1(smS().few, 0), fonte: s.fontes[0].nome, ano: s.final, fonte2: f2.nome, publicacao2: f2.publicacao });
+    },
+    'estado-ideb-faixa': () => {
+      const e = E(); const f = e.fontes[2];
+      return faixa('estado-ideb-faixa', (c) => num(e.v[c]?.idebAI), (v) => n1(v), num(e.v.__p?.idebAI), poucosEdu, { ano: e.anos.ideb, fonte: f.nome, publicacao: f.publicacao });
+    },
+    'estado-ideb-maismenos': () => {
+      const e = E(); const f = e.fontes[2];
+      return maisMenos('estado-ideb-maismenos', (c) => num(e.v[c]?.idebAI), (v) => n1(v), num(e.v.__p?.idebAI), poucosEdu, { ano: e.anos.ideb, fonte: f.nome, publicacao: f.publicacao });
+    },
+    'estado-gasto-ideb-nuvem': () => {
+      const e = E(); const f = e.fontes.find((x: any) => /Siconfi/i.test(x.publicacao)), f2 = e.fontes[2];
+      if (!f) throw new Error('sem gasto');
+      return nuvem('estado-gasto-ideb-nuvem', (c) => [num(e.v[c]?.gasto), num(e.v[c]?.idebAI)], [null, num(e.v.__p?.idebAI)], (v) => moeda(v), (v) => n1(v), marcaMoeda, marcaNum, poucosEdu,
+        { fonte: f.nome, publicacao: f.publicacao, fonte2: f2.nome, publicacao2: f2.publicacao });
+    },
+    'estado-crescimento-faixa': () => {
+      const d = D(); const ind = carregarDados<any>('demografia', arq.demografia).indicadores; const f = ind.populacao.fontes[0];
+      const [ano0, ano1] = String(ind['variacao-2010'].periodo).split(/[–-]/);
+      const cr = (c: string): V => { const a = num(d.pop[c]), b = num(d.pop10[c]); return a != null && b ? (a / b - 1) * 100 : null; };
+      return faixa('estado-crescimento-faixa', cr, (v) => pct(v, 1, true), cr(uf), nada, { ano0, ano1, fonte: f.nome, publicacao: f.publicacao });
+    },
+    'estado-crescimento-maismenos': () => {
+      const d = D(); const ind = carregarDados<any>('demografia', arq.demografia).indicadores; const f = ind.populacao.fontes[0];
+      const [ano0, ano1] = String(ind['variacao-2010'].periodo).split(/[–-]/);
+      const cr = (c: string): V => { const a = num(d.pop[c]), b = num(d.pop10[c]); return a != null && b ? (a / b - 1) * 100 : null; };
+      return maisMenos('estado-crescimento-maismenos', cr, (v) => pct(v, 1, true), cr(uf), nada, { ano0, ano1, fonte: f.nome, publicacao: f.publicacao });
+    },
+  };
   return ids.map((id) => (construir[id] ? tentar(id, construir[id]) : null)).filter(Boolean) as any[];
 }

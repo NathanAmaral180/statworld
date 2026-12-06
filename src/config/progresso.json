@@ -85,7 +85,7 @@
       "id": "demografia",
       "nome": "Demografia (2º tema)",
       "peso": 15,
-      "pct": 95,
+      "pct": 96,
       "situacao": "No ar e fiel ao design: 9 abas do Brasil, SP (visão geral, crescimento em pontos, ficha do município) e as demais abas de SP no molde de estado"
     },
     {
@@ -93,7 +93,7 @@
       "nome": "Saúde (3º tema)",
       "detalhe": "12 abas do design (rodada 7), Brasil por estado e SP por município",
       "peso": 15,
-      "pct": 80,
+      "pct": 81,
       "situacao": "Fases 1 e 2 no ar e fiéis ao design: Visão geral (com gasto público), Causas de morte, Mortalidade infantil e materna, Nascimentos, Doenças acompanhadas (dengue e chikungunya semana a semana, tuberculose), Como as pessoas estão, Rede de saúde, Internações (SIH/SUS mês a mês), Gasto público (Tesouro) e Planos, no Brasil e em SP, com a ficha de cada município",
       "falta": [
         "Vacinação (o Ministério não publica arquivo com 2023 em diante)",
@@ -110,7 +110,7 @@
       "nome": "Educação",
       "detalhe": "Brasil por estado e São Paulo por município, fiel ao design (rodada 13)",
       "peso": 15,
-      "pct": 70,
+      "pct": 71,
       "situacao": "No ar: Visão geral (o caminho de 100 crianças, mapas de categoria), Quem está na escola, Pública e privada, O caminho, IDEB e metas, As escolas, Professores, Gasto por aluno e Gerações, com mapas reais e dados do INEP, do IBGE e do Tesouro; ficha de cada município de SP",
       "falta": [
         "Alfabetização (Criança Alfabetizada), ENEM e Ensino superior",
@@ -156,6 +156,19 @@
     }
   ],
   "historico": [
+    {
+      "data": "2026-12-06",
+      "titulo": "São Paulo cidade por cidade",
+      "de": 72.1,
+      "para": 72.4,
+      "itens": [
+        "Faixa com uma bolinha por cidade (as 645 de São Paulo), com busca: a cidade escolhida acende com o valor e a posição, e a linha tracejada é o estado",
+        "As 10 cidades com mais e as 10 com menos, lado a lado",
+        "Nuvem de pontos das cidades: plano de saúde × cesárea, gasto com saúde × mortes, gasto por aluno × IDEB",
+        "Onde entrou: Economia (PIB por pessoa), Saúde (mortes, nascimentos, gasto), Educação (IDEB, gasto por aluno) e Demografia (crescimento 2010–2022)",
+        "Cidades pequenas ficam fora da comparação (poucos casos), mas aparecem com contorno tracejado se forem escolhidas"
+      ]
+    },
     {
       "data": "2026-12-06",
       "titulo": "Formas novas em todos os temas",

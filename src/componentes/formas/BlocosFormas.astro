@@ -8,6 +8,7 @@ import FormaAntesAgora from './FormaAntesAgora.astro';
 import FormaRankingAnda from './FormaRankingAnda.astro';
 import FormaPontos from './FormaPontos.astro';
 import FormaPartes from './FormaPartes.astro';
+import FormaFaixa from './FormaFaixa.astro';
 import './formas.css';
 
 interface Props { blocos: any[]; textos: any; foco?: boolean }
@@ -25,6 +26,14 @@ const { blocos, textos, foco = true } = Astro.props;
           {b.forma === 'anda' && <div data-fm-area><FormaRankingAnda {...b.p} textos={{ ...textos.anda, ...b.p.textos }} /></div>}
           {b.forma === 'pontos' && <FormaPontos {...b.p} textos={textos} />}
           {b.forma === 'partes' && <FormaPartes {...b.p} textos={textos} />}
+          {b.forma === 'faixa' && <FormaFaixa {...b.p} textos={textos.faixa} />}
+          {b.forma === 'maisMenos' && (
+            <div class="bf-duas">
+              {[b.p.mais, b.p.menos].map((l: any) => (
+                <div><h3>{l.titulo}</h3><FormaBarras {...l} textos={textos} /></div>
+              ))}
+            </div>
+          )}
         </div>
         {b.nota && <p class="fm-nota">{b.nota}</p>}
       </section>
@@ -40,5 +49,9 @@ const { blocos, textos, foco = true } = Astro.props;
   .blocos-formas { margin-top: 24px; }
   .blocos-formas .fm-bloco h2 { font-size: 28px; }
   .bf-forma { max-width: 900px; }
+  .bf-duas { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .bf-duas h3 { margin: 0 0 10px; font-size: 16px; font-weight: 700; }
+  .bf-duas :global(.fm-linha), .bf-duas :global(.fm-cab) { grid-template-columns: 120px minmax(0, 1fr) 72px; }
+  @media (max-width: 900px) { .bf-duas { grid-template-columns: 1fr; } }
   @media (max-width: 900px) { .blocos-formas .fm-bloco h2 { font-size: 23px; } }
 </style>

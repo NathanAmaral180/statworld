@@ -5,6 +5,8 @@
 import Base from '../../layouts/Base.astro';
 import Abas from '../Abas.astro';
 import EspacoAnuncio from '../EspacoAnuncio.astro';
+import BlocosFormas from '../formas/BlocosFormas.astro';
+import { blocosDaAba, textosBlocos } from '../../lib/blocos-formas';
 import './estado.css';
 import site from '../../config/site.json';
 import { temas } from '../../lib/catalogo';
@@ -19,6 +21,8 @@ const N = nomesDoEstado(pais, uf);
 const nivel = pais.estados.nivel;
 const t = CFG.textos;
 const tema = abaDoEstado(pais, uf, aba, temaId);
+// Formas da rodada 14 por cidade (faixa de bolinhas, 10 mais e 10 menos): src/config/formas/blocos.json, chave <tema>/<aba>@estado.
+const blocos = blocosDaAba(pais, temaId, aba, uf);
 const abas = abasDoEstado(pais, uf, temaId);
 const abaAtual = abas.find((a: any) => a.id === aba);
 const vars = { deEstado: N.de, emEstado: N.em };
@@ -131,6 +135,7 @@ const estiloCores = destaque ? `--est-destaque-claro:${destaque.claro};--est-des
     )}
     <p class="sr est-live" aria-live="polite"></p>
     {Object.keys(bandeiras).length > 0 && <p class="est-credito">Bandeiras: Wikimedia Commons, só arquivos com licença livre{bandeiraEstado && <> (a {N.de}: <a href={bandeiraEstado.pagina} rel="noopener">{bandeiraEstado.credito}</a>)</>}; o crédito de cada cidade aparece na ficha.</p>}
+    <BlocosFormas blocos={blocos} textos={textosBlocos(pais)} />
     <EspacoAnuncio posicao="abaixo-ranking" />
   </section>
 </Base>

@@ -22,6 +22,8 @@ interface Props {
 }
 const { itens, referencia, eixoX, eixoY, marcaX, marcaY, cantos, aria, textos } = Astro.props;
 const com = itens.filter((p) => p.x != null && p.y != null) as (Ponto & { x: number; y: number })[];
+// Muitos pontos (as cidades de um estado): vira nuvem leve, sem rótulos; o nome aparece ao tocar.
+const nuvem = com.length > 100;
 const sem = itens.filter((p) => p.x == null || p.y == null);
 
 function desenho(W: number, H: number, fs: number) {
@@ -34,14 +36,14 @@ function desenho(W: number, H: number, fs: number) {
   const Y = (v: number) => H - B - ((v - y0) / (y1 - y0 || 1)) * (H - B - T);
   const tx = marcas(x0, x1).filter((t) => t >= x0 && t <= x1).map((t) => ({ p: X(t), rot: marcaX(t) }));
   const ty = marcas(y0, y1).filter((t) => t >= y0 && t <= y1).map((t) => ({ p: Y(t), rot: marcaY(t) }));
-  const r = Math.max(5, Math.round(fs * 0.5));
+  const r = nuvem ? 3 : Math.max(5, Math.round(fs * 0.5));
   // Rótulos: a primeira posição livre entre seis; os pontos ocupam o lugar deles antes.
   const caixas: number[][] = com.map((p) => [X(p.x) - r, Y(p.y) - r, X(p.x) + r, Y(p.y) + r]);
   // O nome do país fica embaixo, junto do eixo, e ocupa o lugar dele antes dos rótulos.
   const refRot = referencia ? { x: X(referencia.x) + 5, y: H - B - 6 } : null;
   if (refRot && referencia) caixas.push([refRot.x, refRot.y - fs, refRot.x + referencia.nome.length * fs * 0.62, refRot.y + 2]);
   const livre = (b: number[]) => b[0] >= L - 4 && b[2] <= W && b[1] >= 0 && b[3] <= H - B && caixas.every((c) => b[2] <= c[0] || b[0] >= c[2] || b[3] <= c[1] || b[1] >= c[3]);
-  const rotulos = [...com].sort((a, b) => a.x - b.x).map((p) => {
+  const rotulos = nuvem ? [] : [...com].sort((a, b) => a.x - b.x).map((p) => {
     const px = X(p.x), py = Y(p.y), w = p.id.length * fs * 0.62, h = fs;
     const opc: [number, number, 'start' | 'end' | 'middle'][] = [[px + r + 3, py + fs * 0.35, 'start'], [px - r - 3, py + fs * 0.35, 'end'], [px, py - r - 4, 'middle'], [px, py + r + fs, 'middle'], [px + r + 2, py - r, 'start'], [px + r + 2, py + r + fs * 0.7, 'start']];
     const caixa = ([x, y, a]: [number, number, string]) => { const xa = a === 'start' ? x : a === 'end' ? x - w : x - w / 2; return [xa, y - h, xa + w, y + 2]; };
@@ -72,7 +74,7 @@ const cel = com.length ? desenho(380, 400, 12) : null;
       {k === 0 && cantos?.cimaEsq && <text x={d.L + 6} y={d.T + d.fs * 2.4} class="fp-canto">{cantos.cimaEsq}</text>}
       {k === 0 && cantos?.baixoDir && <text x={d.W - d.R - 6} y={d.H - d.B - 8} text-anchor="end" class="fp-canto">{cantos.baixoDir}</text>}
       {com.map((p) => (
-        <circle cx={d.X(p.x)} cy={d.Y(p.y)} r={d.r} class="fp-pt" data-foco={p.id} tabindex="0" role="button" aria-pressed="false"
+        <circle cx={d.X(p.x)} cy={d.Y(p.y)} r={d.r} class={nuvem ? "fp-pt fp-nuvem" : "fp-pt"} data-foco={p.id} tabindex={nuvem ? undefined : "0"} role={nuvem ? undefined : "button"} aria-pressed={nuvem ? undefined : "false"}
           aria-label={`${p.nome}: ${eixoX} ${p.rotX}; ${eixoY} ${p.rotY}`}><title>{`${p.nome}: ${p.rotX} · ${p.rotY}`}</title></circle>
       ))}
       {d.rotulos.map((l) => <text x={l.x} y={l.y} text-anchor={l.a} class="fp-rot" data-foco={l.id}>{l.id}</text>)}
@@ -93,6 +95,8 @@ const cel = com.length ? desenho(380, 400, 12) : null;
   .fp-ref-t { fill: var(--ink); font-weight: 700; }
   .fp-canto { fill: var(--faint); font-style: italic; font-size: .9em; }
   .fp-pt { fill: var(--rampa-5); stroke: var(--bg); stroke-width: 1.5; cursor: pointer; }
+  .fp-nuvem { opacity: .55; stroke-width: .5; }
+  .fp-nuvem.fm-ativo { opacity: 1; r: 7px; }
   .fp-pt:focus-visible { outline: none; stroke: var(--accent); stroke-width: 3; }
   .fp-pt.fm-ativo { fill: var(--accent); stroke: var(--ink); stroke-width: 2; background: none; box-shadow: none; }
   .fp-rot { fill: var(--sub); font-weight: 600; pointer-events: none; }

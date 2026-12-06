@@ -19,6 +19,6 @@ export function marcas(min: number, max: number) {
   const span = max - min;
   const p = passos.find((s) => span / s <= 6) ?? passos[passos.length - 1];
   const out: number[] = [];
-  for (let t = Math.ceil(min / p) * p; t <= max + 1e-9; t += p) out.push(Math.round(t * 1000) / 1000);
+  for (let t = Math.ceil(min / p) * p; t <= max + 1e-9; t += p) out.push(Math.round(t * 1000) / 1000 || 0);
   return out;
 }

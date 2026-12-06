@@ -14,26 +14,94 @@
       "posicoes": "▲ ▼ posições ganhas ou perdidas desde {ano}",
       "de": "de {total}",
       "semDado": "sem dado"
+    },
+    "faixa": {
+      "buscar": "Buscar cidade",
+      "cidades": "cidades, uma bolinha cada",
+      "posicao": "{pos}ª de {n}",
+      "poucos": "poucos casos para comparar",
+      "semDado": "sem dado",
+      "nenhuma": "Nenhuma cidade com esse nome.",
+      "log": " (escala que encolhe os valores muito altos)"
     }
   },
   "abas": {
-    "economia/impostos": ["impostos-anda"],
-    "economia/trabalho-renda": ["trabalho-pontos"],
-    "economia/precos": ["precos-horas"],
-    "industria/lider": ["industria-partes"],
-    "servicos/lider": ["servicos-partes"],
-    "saude/geral": ["saude-mortes-antes"],
-    "saude/infantil": ["saude-infantil-anda"],
-    "saude/nasc": ["saude-cesareas-pontos"],
-    "saude/rede": ["saude-medicos-pontos"],
-    "saude/gasto": ["saude-gasto-pontos"],
-    "educacao/ideb": ["educacao-ideb-anda"],
-    "educacao/professores": ["educacao-formacao-pontos"],
-    "educacao/gasto": ["educacao-gasto-pontos"],
-    "demografia/01-br-visao-geral": ["demografia-cada100"],
-    "demografia/05-br-esperanca-de-vida": ["demografia-esperanca-anda"],
-    "demografia/06-br-cor-ou-raca": ["demografia-cor-partes"],
-    "demografia/08-br-domicilios": ["demografia-moradores-barras"]
+    "economia/impostos": [
+      "impostos-anda"
+    ],
+    "economia/trabalho-renda": [
+      "trabalho-pontos"
+    ],
+    "economia/precos": [
+      "precos-horas"
+    ],
+    "industria/lider": [
+      "industria-partes"
+    ],
+    "servicos/lider": [
+      "servicos-partes"
+    ],
+    "saude/geral": [
+      "saude-mortes-antes"
+    ],
+    "saude/infantil": [
+      "saude-infantil-anda"
+    ],
+    "saude/nasc": [
+      "saude-cesareas-pontos"
+    ],
+    "saude/rede": [
+      "saude-medicos-pontos"
+    ],
+    "saude/gasto": [
+      "saude-gasto-pontos"
+    ],
+    "educacao/ideb": [
+      "educacao-ideb-anda"
+    ],
+    "educacao/professores": [
+      "educacao-formacao-pontos"
+    ],
+    "educacao/gasto": [
+      "educacao-gasto-pontos"
+    ],
+    "demografia/01-br-visao-geral": [
+      "demografia-cada100"
+    ],
+    "demografia/05-br-esperanca-de-vida": [
+      "demografia-esperanca-anda"
+    ],
+    "demografia/06-br-cor-ou-raca": [
+      "demografia-cor-partes"
+    ],
+    "demografia/08-br-domicilios": [
+      "demografia-moradores-barras"
+    ],
+    "economia/visao-geral@estado": [
+      "estado-pib-faixa",
+      "estado-pib-maismenos"
+    ],
+    "saude/geral@estado": [
+      "estado-mortes-faixa",
+      "estado-mortes-maismenos"
+    ],
+    "saude/nasc@estado": [
+      "estado-cesareas-nuvem"
+    ],
+    "saude/gasto@estado": [
+      "estado-gasto-saude-nuvem"
+    ],
+    "educacao/ideb@estado": [
+      "estado-ideb-faixa",
+      "estado-ideb-maismenos"
+    ],
+    "educacao/gasto@estado": [
+      "estado-gasto-ideb-nuvem"
+    ],
+    "demografia/10-sp-visao-geral@estado": [
+      "estado-crescimento-faixa",
+      "estado-crescimento-maismenos"
+    ]
   },
   "blocos": {
     "impostos-anda": {
@@ -167,7 +235,13 @@
     "demografia-cor-partes": {
       "titulo": "Como se divide a população de cada estado por cor ou raça",
       "desc": "Cada barra é a população de um estado no Censo {ano}, pelas categorias do IBGE. Em ordem da parte que se declarou {ordemNome}.",
-      "grupos": ["Branca", "Preta", "Amarela", "Parda", "Indígena"],
+      "grupos": [
+        "Branca",
+        "Preta",
+        "Amarela",
+        "Parda",
+        "Indígena"
+      ],
       "ordem": 3,
       "aria": "Cor ou raça da população de cada estado",
       "dica": "{nome}: {lista}",
@@ -180,6 +254,103 @@
       "aria": "Moradores por domicílio em cada estado",
       "nota": "Fonte: {fonte}, {publicacao}.",
       "limite": 10
+    },
+    "estado-pib-faixa": {
+      "titulo": "Onde fica cada cidade {deEstado} no PIB por pessoa",
+      "desc": "As {n} cidades {deEstado} numa faixa, do menor ao maior PIB por pessoa em {ano}. A linha tracejada é o estado inteiro. Busque a sua cidade ou toque numa bolinha.",
+      "eixo": [
+        "menor",
+        "maior"
+      ],
+      "aria": "PIB por pessoa das cidades {deEstado}, uma bolinha por cidade",
+      "nota": "Fonte: {fonte}, {publicacao}.",
+      "log": true
+    },
+    "estado-pib-maismenos": {
+      "titulo": "As 10 cidades com o maior e o menor PIB por pessoa",
+      "desc": "Em {ano}. A linha tracejada é o estado inteiro.",
+      "mais": "As 10 maiores",
+      "menos": "As 10 menores",
+      "aria": "Cidades com maior e menor PIB por pessoa {deEstado}",
+      "nota": "Fonte: {fonte}, {publicacao}."
+    },
+    "estado-mortes-faixa": {
+      "titulo": "Onde fica cada cidade nas mortes por 100 mil",
+      "desc": "Mortes por 100 mil habitantes, padronizadas pela idade, em {ano} (cidades com menos de {media} habitantes: média de 3 anos). A linha tracejada é o estado. Cidades com menos de {poucos} habitantes ficam fora: poucos casos para comparar.",
+      "eixo": [
+        "menos mortes",
+        "mais mortes"
+      ],
+      "aria": "Mortes por 100 mil nas cidades {deEstado}, uma bolinha por cidade",
+      "nota": "Fonte: {fonte}, {publicacao}; {consulta}. {ano}: dado preliminar."
+    },
+    "estado-mortes-maismenos": {
+      "titulo": "As 10 cidades com mais e com menos mortes por 100 mil",
+      "desc": "Padronizadas pela idade, em {ano}; só cidades com {poucos} habitantes ou mais. A linha tracejada é o estado.",
+      "mais": "As 10 com mais mortes",
+      "menos": "As 10 com menos mortes",
+      "aria": "Cidades com mais e menos mortes por 100 mil {deEstado}",
+      "nota": "Fonte: {fonte}, {publicacao}; {consulta}."
+    },
+    "estado-cesareas-nuvem": {
+      "titulo": "Mais plano de saúde, mais cesárea? Cidade por cidade",
+      "desc": "Cada ponto é uma cidade {deEstado}: à direita, mais gente com plano de saúde; no alto, mais partos por cesárea. As linhas tracejadas são o estado. Cidades com menos de {poucos} habitantes ficam fora.",
+      "eixoX": "Pessoas com plano de saúde",
+      "eixoY": "Partos por cesárea",
+      "aria": "Plano de saúde × cesáreas nas cidades {deEstado}",
+      "nota": "Fontes: {fonte2}, {ref2}; {fonte}, SINASC {ano} (preliminar); {consulta}."
+    },
+    "estado-gasto-saude-nuvem": {
+      "titulo": "Quem gasta mais com saúde tem menos mortes? Cidade por cidade",
+      "desc": "Cada ponto é uma cidade {deEstado}: à direita, mais gasto da prefeitura com saúde por habitante; no alto, mais mortes por 100 mil, padronizadas pela idade. As linhas tracejadas são o estado. Cidades com menos de {poucos} habitantes ficam fora.",
+      "eixoX": "Gasto da prefeitura com saúde por habitante",
+      "eixoY": "Mortes por 100 mil",
+      "aria": "Gasto com saúde × mortes nas cidades {deEstado}",
+      "nota": "Fontes: {fonte2}, {publicacao2}; {fonte}, SIM {ano} (preliminar)."
+    },
+    "estado-ideb-faixa": {
+      "titulo": "Onde fica cada cidade no IDEB",
+      "desc": "IDEB dos anos iniciais do fundamental (1º ao 5º ano), rede pública, em {ano}: as cidades {deEstado} do menor ao maior. A linha tracejada é o estado. Cidades com poucos alunos ficam fora.",
+      "eixo": [
+        "IDEB menor",
+        "IDEB maior"
+      ],
+      "aria": "IDEB das cidades {deEstado}, uma bolinha por cidade",
+      "nota": "Fonte: {fonte}, {publicacao}."
+    },
+    "estado-ideb-maismenos": {
+      "titulo": "As 10 cidades com o maior e o menor IDEB",
+      "desc": "Anos iniciais, rede pública, {ano}. A linha tracejada é o estado.",
+      "mais": "As 10 maiores",
+      "menos": "As 10 menores",
+      "aria": "Cidades com maior e menor IDEB {deEstado}",
+      "nota": "Fonte: {fonte}, {publicacao}."
+    },
+    "estado-gasto-ideb-nuvem": {
+      "titulo": "Quem gasta mais por aluno tem IDEB maior? Cidade por cidade",
+      "desc": "Cada ponto é uma cidade {deEstado}: à direita, mais gasto da prefeitura por aluno da rede municipal; no alto, IDEB maior nos anos iniciais.",
+      "eixoX": "Gasto da prefeitura por aluno",
+      "eixoY": "IDEB, anos iniciais",
+      "aria": "Gasto por aluno × IDEB nas cidades {deEstado}",
+      "nota": "Fontes: {fonte}, {publicacao}; {fonte2}, {publicacao2}."
+    },
+    "estado-crescimento-faixa": {
+      "titulo": "Quem cresceu e quem encolheu entre os Censos",
+      "desc": "Variação da população de {ano0} a {ano1} em cada cidade {deEstado}. A linha tracejada é o estado inteiro. Busque a sua cidade ou toque numa bolinha.",
+      "eixo": [
+        "encolheu mais",
+        "cresceu mais"
+      ],
+      "aria": "Crescimento da população das cidades {deEstado} entre {ano0} e {ano1}",
+      "nota": "Fonte: {fonte}, {publicacao}."
+    },
+    "estado-crescimento-maismenos": {
+      "titulo": "As 10 cidades que mais cresceram e as 10 que mais encolheram",
+      "desc": "Variação da população de {ano0} a {ano1}. A linha tracejada é o estado.",
+      "mais": "As 10 que mais cresceram",
+      "menos": "As 10 que menos cresceram",
+      "aria": "Cidades que mais cresceram e mais encolheram {deEstado}",
+      "nota": "Fonte: {fonte}, {publicacao}."
     }
   }
 }

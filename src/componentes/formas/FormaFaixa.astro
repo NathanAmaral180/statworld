@@ -1,0 +1,115 @@
+---
+// Forma "Faixa com uma bolinha por cidade" (rodada 14: design/rodada-14-formas/FormaFaixa.dc.html).
+// Todas as cidades do estado numa faixa, do menor ao maior valor (bolinhas empilhadas quando caem no mesmo lugar);
+// linha tracejada do estado; a cidade escolhida (busca, toque ou o foco da página) acende com o nome, o valor e a posição.
+// Cidade pequena (poucos casos) fica fora da faixa: se for escolhida, aparece com contorno tracejado na ponta.
+import './formas.css';
+
+interface ItemF { id: string; nome: string; v: number | null; rot: string; poucos?: boolean }
+interface Props {
+  itens: ItemF[];
+  referencia?: { nome: string; v: number; rot: string };
+  eixo: [string, string];
+  // Escala logarítmica, para medidas muito desiguais (ex.: PIB por pessoa, em que poucas cidades valem 10 vezes a média).
+  log?: boolean;
+  aria: string;
+  textos: { buscar: string; cidades: string; posicao: string; poucos: string; semDado: string; nenhuma: string };
+}
+const { itens, referencia, eixo, log = false, aria, textos } = Astro.props;
+const T = (v: number) => (log ? Math.log(Math.max(v, 1e-9)) : v);
+const com = itens.filter((i) => i.v != null && !i.poucos && (!log || (i.v as number) > 0)).sort((a, b) => (a.v as number) - (b.v as number));
+const n = com.length;
+const lo = T(com[0]?.v as number), hi = T(com[n - 1]?.v as number);
+const X = (v: number) => 2 + ((T(v) - lo) / (hi - lo || 1)) * 96;
+// Empilha as bolinhas que caem na mesma coluna, alternando em cima e embaixo do meio.
+const COLS = 130, PASSO = 5.5;
+const cont = new Array(COLS + 1).fill(0);
+let maxc = 0;
+const pts = com.map((i) => {
+  const x = X(i.v as number), col = Math.round(((x - 2) / 96) * COLS), c = cont[col]++;
+  if (c > maxc) maxc = c;
+  return { id: i.id, x, off: (c % 2 ? 1 : -1) * Math.ceil(c / 2) * PASSO };
+});
+const alt = Math.max(120, Math.ceil(maxc / 2) * PASSO * 2 + 80);
+const rx = referencia ? X(referencia.v) : null;
+// Dados de cada cidade para o rótulo do destaque: [x ou null, nome, valor, posição ou texto].
+const pos = new Map(com.map((i, k) => [i.id, n - k]));
+const info = Object.fromEntries(itens.map((i) => [i.id, i.poucos || i.v == null
+  ? [null, i.nome, i.poucos ? textos.poucos : textos.semDado, '']
+  : [Math.round(X(i.v as number) * 100) / 100, i.nome, i.rot, textos.posicao.replace('{pos}', String(pos.get(i.id))).replace('{n}', String(n))]]));
+const nomes = [...itens].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+const lista = `ff-lista-${Math.random().toString(36).slice(2, 8)}`;
+---
+<div class="fm fm-faixa" data-fm-area data-faixa>
+  <label class="ff-busca">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 12.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM11 11l3.5 3.5"></path></svg>
+    <span class="ff-oculto">{textos.buscar}</span>
+    <input type="search" list={lista} placeholder={textos.buscar} autocomplete="off" data-ff-busca />
+    <datalist id={lista}>{nomes.map((i) => <option value={i.nome} data-id={i.id} />)}</datalist>
+  </label>
+  <p class="ff-aviso" data-ff-aviso hidden>{textos.nenhuma}</p>
+  <div class="ff-caixa" role="img" aria-label={aria} style={`height:${alt}px`}>
+    {rx != null && referencia && <><span class="ff-ref" style={`left:${rx}%`}></span><span class="ff-ref-rot" style={`left:${rx}%`}>{referencia.nome} {referencia.rot}</span></>}
+    {pts.map((p) => <span class="ff-pt" data-foco={p.id} style={`left:${p.x}%;top:calc(50% + ${p.off}px)`}></span>)}
+    <span class="ff-marca" data-ff-marca hidden></span>
+    <span class="ff-rot" data-ff-rot hidden></span>
+  </div>
+  <div class="ff-eixo"><span>← {eixo[0]}</span><span>{n} {textos.cidades}{log ? textos.log : ''}</span><span>{eixo[1]} →</span></div>
+  <script type="application/json" data-ff-info set:html={JSON.stringify(info)} />
+</div>
+
+<script>
+  // Acende a cidade em foco (evento "fm:foco" do formas-cliente.ts) e liga a busca ao foco.
+  document.querySelectorAll<HTMLElement>('[data-faixa]').forEach((f) => {
+    const info = JSON.parse(f.querySelector('[data-ff-info]')!.textContent || '{}') as Record<string, [number | null, string, string, string]>;
+    const marca = f.querySelector<HTMLElement>('[data-ff-marca]')!, rot = f.querySelector<HTMLElement>('[data-ff-rot]')!;
+    const aviso = f.querySelector<HTMLElement>('[data-ff-aviso]')!;
+    document.addEventListener('fm:foco', (e) => {
+      const d = info[(e as CustomEvent).detail as string];
+      marca.hidden = rot.hidden = !d;
+      if (!d) return;
+      const [x, nome, valor, posicao] = d;
+      const px = x ?? 99;
+      marca.classList.toggle('ff-poucos', x == null);
+      marca.style.left = `${px}%`;
+      rot.innerHTML = '';
+      const b = document.createElement('b'); b.textContent = nome; rot.append(b, ` ${valor}`);
+      if (posicao) { const s = document.createElement('span'); s.textContent = posicao; rot.append(document.createElement('br'), s); }
+      const direita = px < 70;
+      rot.style.left = direita ? `calc(${px}% + 12px)` : '';
+      rot.style.right = direita ? '' : `calc(${100 - px}% + 12px)`;
+      rot.style.textAlign = direita ? 'left' : 'right';
+    });
+    const busca = f.querySelector<HTMLInputElement>('[data-ff-busca]')!;
+    const semAcento = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+    busca.addEventListener('change', () => {
+      const alvo = semAcento(busca.value);
+      if (!alvo) return;
+      const id = Object.keys(info).find((k) => semAcento(info[k][1]) === alvo) ?? Object.keys(info).find((k) => semAcento(info[k][1]).startsWith(alvo));
+      aviso.hidden = !!id;
+      if (!id) return;
+      // Pede o foco ao molde (um clique num elemento com data-foco fixa a cidade em todas as formas).
+      const el = f.querySelector<HTMLElement>(`[data-foco="${id}"]`) ?? Object.assign(document.createElement('span'), { hidden: true });
+      if (!el.isConnected) { el.dataset.foco = id; f.append(el); }
+      el.click();
+      busca.value = info[id][1];
+    });
+  });
+</script>
+
+<style>
+  .ff-busca { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); max-width: 320px; color: var(--sub); }
+  .ff-busca input { border: 0; outline: 0; background: transparent; min-width: 0; flex: 1; font-size: 16px; color: var(--ink); }
+  .ff-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ff-aviso { margin: 6px 0 0; font-size: 14px; color: var(--sub); }
+  .ff-caixa { position: relative; margin-top: 12px; }
+  .ff-pt { position: absolute; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: var(--rampa-4); opacity: .65; cursor: pointer; }
+  .ff-pt.fm-ativo { opacity: 1; background: var(--accent); box-shadow: none; }
+  .ff-ref { position: absolute; top: 18px; bottom: 0; border-left: 1.5px dashed var(--ink); }
+  .ff-ref-rot { position: absolute; top: 0; transform: translateX(-50%); font-size: 12px; font-weight: 600; white-space: nowrap; color: var(--ink); }
+  .ff-marca { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); z-index: 2; pointer-events: none; }
+  .ff-marca.ff-poucos { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--bg); border: 2px dashed var(--sub); box-shadow: none; }
+  .ff-rot { position: absolute; bottom: 4px; font-size: 13px; line-height: 1.3; white-space: nowrap; background: var(--bg); padding: 2px 6px; border-radius: 4px; z-index: 3; color: var(--ink); pointer-events: none; }
+  .ff-rot span { color: var(--sub); }
+  .ff-eixo { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding-top: 6px; font-size: 13px; color: var(--faint); }
+</style>
