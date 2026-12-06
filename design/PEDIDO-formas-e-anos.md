@@ -2,7 +2,7 @@
 
 Antes de colar, escolha no Claude Design o Design System **StatWorld** (https://claude.ai/artifact/YMjJ44DR6MjzvcKEkBqvwD). Depois copie o texto abaixo e cole.
 
-Referência para mostrar junto (abra e tire prints, ou cole o endereço): https://statworld.nathanjulho180.workers.dev/amostras/mapa-ou-outra-forma/
+Não precisa mandar print: o Design System já tem prints de cada página do site, inclusive da amostra aprovada (seção "Telas do site hoje"). Endereço da amostra, se quiser colar junto: https://statworld.nathanjulho180.workers.dev/amostras/mapa-ou-outra-forma/
 
 ---
 

@@ -17,3 +17,6 @@ public/_temp/
 # Cache dos downloads do Universo dos Fios (grande; refeito por scripts/fios-universo/baixar.mjs)
 scripts/fios-universo/cache/
 public/_rev/
+
+# Prints do site para o Design System (refeitos por scripts/prints-design-system/)
+design/telas-atuais/
