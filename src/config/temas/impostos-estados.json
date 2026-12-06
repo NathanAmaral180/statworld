@@ -1,6 +1,6 @@
 {
   "_explicacao": "Aba Impostos (molde PaginaEconomia). A medida 'impostos sobre produtos' mora aqui (saiu da Visão geral por decisão do dono, para não repetir). Os números vêm do mesmo arquivo da Visão geral (dados/economia/brasil-estados.json). Sem faixa \"… hoje\" (o dono tirou). O molde ainda aceita 'faixaHoje' e medidas escritas pelo id da Visão geral.",
-  "_abertura": "Abertura no molde novo (rodada 14): frase-resposta, número grande e cartão do país. As contas ficam em src/lib/abertura-abas.ts (tipo); aqui só os textos. {chaves} são preenchidas com os dados.",
+  "_abertura": "Frase-resposta, número grande e cartão do país (rodada 14). Fora da aba desde 6 dez 2026 (o dono achou os números grandes demais no começo): guardada para a parte escrita da Economia (História). \"naAba\": true volta a mostrar no alto da aba. As contas ficam em src/lib/abertura-abas.ts (tipo); aqui só os textos. {chaves} são preenchidas com os dados.",
   "abertura": {
     "tipo": "impostos",
     "medida": "impostos-produtos",

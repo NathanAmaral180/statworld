@@ -1,6 +1,6 @@
 {
   "_explicacao": "Mapa de Serviços por estado (mesmo molde do Agro e da Indústria). Ícones e cores das atividades vêm do Claude Design (src/config/icones/servicos.json e src/estilos/cores-servicos.css). 'textosMolde' troca as palavras do molde (produto -> atividade). 'cortesParticipacao' = faixas de participação no total do país (%), 5 limites = 6 cores. Notas sobre a fonte ficam no arquivo do país (servicos.notas).",
-  "_abertura": "Abertura no molde novo (rodada 14): frase-resposta, número grande e cartão do país. As contas ficam em src/lib/abertura-abas.ts (tipo); aqui só os textos. {chaves} são preenchidas com os dados.",
+  "_abertura": "Frase-resposta, número grande e cartão do país (rodada 14). Fora da aba desde 6 dez 2026 (o dono achou os números grandes demais no começo): guardada para a parte escrita da Economia (História). \"naAba\": true volta a mostrar no alto da aba. As contas ficam em src/lib/abertura-abas.ts (tipo); aqui só os textos. {chaves} são preenchidas com os dados.",
   "abertura": {
     "tipo": "setores",
     "dados": "servicos",

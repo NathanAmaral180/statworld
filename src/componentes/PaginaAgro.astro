@@ -67,8 +67,9 @@ const titulo = preencher(tema.titulo, vars);
 const trilha = tema.trilha.map((t) => preencher(t, vars));
 // Abas de Economia (com grupos) vêm do cadastro; as que o país ainda não tem aparecem "em breve".
 const abas = abasDe('economia', pais);
-// Abertura no molde novo (frase-resposta + número grande + cartão do país), quando o tema tem "abertura".
-const abertura = aberturaDaAba(pais, tema);
+// Abertura no molde novo (frase-resposta + número grande + cartão do país): só aparece com "abertura.naAba": true.
+// Decisão do dono (6 dez 2026): os números grandes no começo não combinaram; as frases ficam guardadas para a parte escrita (História).
+const abertura = tema.abertura?.naAba ? aberturaDaAba(pais, tema) : null;
 ---
 <Base titulo={`${trilha.at(-1)} · ${titulo}`} descricao={tema.descricao ? preencher(tema.descricao, { dePais: pais.dePais, pais: pais.nome }) : undefined} temaAtual="economia" naoIndexar={teste}>
   <section class="conteudo pagina">

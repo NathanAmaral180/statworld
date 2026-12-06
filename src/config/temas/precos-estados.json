@@ -1,6 +1,6 @@
 {
   "_explicacao": "Aba Preços e poder de compra (molde PaginaEconomia). Dados: dados/precos/ (scripts/precos/). Três vistas: inflação em 12 meses com a meta (painel largo, sem dado por estado), cesta básica por capital (mapa e ranking) e salário mínimo em cestas (painel largo, colunas por ano). Cortes da cesta: faixas de R$ 50 que repartem bem as 27 capitais.",
-  "_abertura": "Abertura no molde novo (rodada 14): frase-resposta, número grande e cartão do país. As contas ficam em src/lib/abertura-abas.ts (tipo); aqui só os textos. {chaves} são preenchidas com os dados.",
+  "_abertura": "Frase-resposta, número grande e cartão do país (rodada 14). Fora da aba desde 6 dez 2026 (o dono achou os números grandes demais no começo): guardada para a parte escrita da Economia (História). \"naAba\": true volta a mostrar no alto da aba. As contas ficam em src/lib/abertura-abas.ts (tipo); aqui só os textos. {chaves} são preenchidas com os dados.",
   "abertura": {
     "tipo": "inflacao",
     "textos": {

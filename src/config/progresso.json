@@ -14,7 +14,7 @@
       "nome": "Economia · Brasil",
       "detalhe": "10 abas no ar",
       "peso": 20,
-      "pct": 99,
+      "pct": 98,
       "situacao": "\"O Brasil agora\" no ar (rodada 15, 6 dez 2026): 6 contadores ao vivo (população, nascimentos, mortes, exportações, impostos federais, dívida), cada um partindo do último dado oficial com fonte e data, o ano até agora (dengue e internações por cima dos anos anteriores, com o trecho em apuração), inflação, empregos e dólar do ano, e \"Como o contador acerta\" com o erro de cada contador. Visão geral no molde novo (rodada 14, 6 dez 2026): frase-resposta escrita a partir dos dados, cartão do país e de cada estado (de cada R$ 100: agro, indústria, serviços), barras em ordem, antes e agora, mapa como opção, ranking do peso no PIB que anda de 2002 a 2024 e PIB por pessoa contra a média do Brasil. Página de São Paulo no ar no molde do design (rodada 5): mapa dos 645 municípios, busca, região, ranking longo; 4 abas com mapa. Faltam outros estados, abas Agro/Indústria/Serviços/Preços/Contas por município, bloco \"Agora\", página de município, ICMS e arrecadação. Dados novos: os ~3 mil produtos da indústria (IBGE, 2014–2024) com estimativa de 2025 e 2026 (base das futuras \"cadeias\")",
       "falta": [
         "Levar o molde novo para as outras 9 abas da Economia",
@@ -30,7 +30,7 @@
       "nome": "Economia · Estados Unidos",
       "detalhe": "10 abas no ar",
       "peso": 15,
-      "pct": 91,
+      "pct": 90,
       "situacao": "No ar"
     },
     {
@@ -156,6 +156,16 @@
     }
   ],
   "historico": [
+    {
+      "data": "2026-12-06",
+      "titulo": "Abertura grande saiu das abas",
+      "de": 71.3,
+      "para": 71.1,
+      "itens": [
+        "O dono achou os números grandes no começo das abas demais e sem combinar: Trabalho, Preços, Impostos, Indústria e Serviços voltaram à estrutura de antes (abas, barras em ordem e ficha)",
+        "As frases escritas a partir dos dados ficaram guardadas para a parte só escrita da Economia do Brasil (História)"
+      ]
+    },
     {
       "data": "2026-12-06",
       "titulo": "Molde novo em 5 abas da Economia",

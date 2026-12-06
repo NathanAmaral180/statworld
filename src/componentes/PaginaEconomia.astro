@@ -150,8 +150,9 @@ const hoje = arqHoje ? carregarDados<any>(tema.faixaHoje.grupo, arqHoje) : null;
 const vars = { pais: pais.nome, dePais: pais.dePais };
 const titulo = preencher(tema.titulo, vars);
 const trilha = tema.trilha.map((t: string) => preencher(t, vars));
-// Abertura no molde novo (frase-resposta + número grande + cartão do país), quando a aba tem "abertura".
-const abertura = aberturaDaAba(pais, tema);
+// Abertura no molde novo (frase-resposta + número grande + cartão do país): só aparece na aba com "abertura.naAba": true.
+// Decisão do dono (6 dez 2026): os números grandes no começo não combinaram; as frases ficam guardadas para a parte escrita (História).
+const abertura = tema.abertura?.naAba ? aberturaDaAba(pais, tema) : null;
 const cabMapa = abertura ? null : tema.cabecalhoMapa;
 const indPrincipal = cabMapa ? economia.indicadores[medidas[0]?.id] : null;
 const fontePrincipal = indPrincipal?.fontes?.[0];
