@@ -18,6 +18,7 @@ Proponha **3 direções de estilo diferentes**. Ideias para começar (pode propo
 Para cada direção, desenhe **o mesmo conjunto de teste** (são justamente os casos difíceis):
 - Agro: `milho`, `soja`, `cafe`, `romã` (só para o teste: hoje não temos romã), `maca`, `pessego`, `caqui`, `cenoura`, `banana`, `laranja`, `limao`, `tangerina`, `gado`, `frango`;
 - Indústria: `veiculos`, `farmaceuticos`, e mais três para testar se o estilo aguenta coisas mais específicas: `carro-eletrico` (carro com tomada ou raio), `caminhao` e `caixa-de-remedio` (caixa genérica, sem marca);
+- Produtos da indústria em embalagem (o StatWorld tem cerca de 3 mil produtos da indústria, da pesquisa do IBGE, com produção e venda; eles vão ganhar páginas): `ketchup` (frasco de apertar), `milho-em-conserva` (lata), `batata-frita` (pacote de salgadinho), `refrigerante` (garrafa de 2 litros) e `papel-higienico` (rolo ou pacote). Embalagem **genérica**, sem marca, mas que se reconheça na hora. Repare na diferença entre o **produto do campo** (`milho`, a espiga) e o **produto da fábrica** (`milho-em-conserva`, a lata): os dois precisam parecer da mesma família e ao mesmo tempo ser claramente diferentes;
 - Serviços: `financeiras`;
 - Saúde, causas de morte: `circ` (coração e circulação), `cancer` e `ext` (causas externas: acidentes de trânsito, quedas, afogamentos, violência; sugestão: sinal de trânsito ou faixa de pedestre).
 
@@ -43,7 +44,7 @@ Uma página HTML de prévia com:
 3. Em cada direção, um **pedaço de mapa do Brasil** (alguns estados, números de exemplo) com os ícones pequenos dentro dos estados, como no mapa do Agro, e uma **linha de lista** (ícone + nome + valor), para ver no lugar de verdade.
 4. Lado a lado, os **pares que hoje se confundem**: romã × maçã, cenoura × banana, laranja × tangerina × limão.
 
-Depois que o dono escolher uma direção, vem uma segunda rodada para redesenhar os cerca de 120 ícones e os das causas de morte no estilo escolhido.
+Depois que o dono escolher uma direção, vem uma segunda rodada para redesenhar os cerca de 120 ícones e os das causas de morte no estilo escolhido. Depois virão os produtos da indústria. São 3 mil produtos em 274 grupos, então o plano é um ícone por grupo e um ícone próprio só para os produtos mais importantes. Por isso o estilo precisa ser fácil de repetir em grande quantidade sem perder a qualidade: diga, em cada direção, se ela aguentaria centenas de ícones iguais em acabamento.
 
 ---
 
