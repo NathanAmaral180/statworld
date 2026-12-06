@@ -85,6 +85,14 @@ O molde é o mesmo nos três (frase-resposta → forma → seletor → ficha →
 - **Dado diferente em cada nível:** nem todo dado desce até a cidade (ex.: o desemprego da pesquisa do IBGE só existe por estado) e alguns só existem por cidade em anos de Censo. Quando o dado não existe naquele nível, a forma some ou mostra "este dado só existe por estado", nunca zero. Cidade pequena: "poucos casos" e "sem dado" (veja os prints de Borá).
 - Um código só: o nível troca só a configuração (quem é o "pai" para comparar, quantos lugares, quais medidas existem).
 
+**As 4 formas aprovadas do Brasil, em cada nível:**
+| Forma (Brasil por estado) | São Paulo por cidade (645) | A cidade (ficha) |
+|---|---|---|
+| Barras em ordem com a linha do Brasil | Faixa de bolinhas com a linha de SP; a cidade escolhida acesa; 10 mais e 10 menos em barras | Três barras: a cidade, SP e o Brasil |
+| Antes e agora (2 pontos por estado) | "Quantas cidades melhoraram" + a faixa antes e agora com a sua cidade acesa | Dois pontos (antes e agora) para a cidade, SP e o Brasil |
+| Duas medidas cruzadas | Uma nuvem com 645 pontos, a sua acesa (funciona ainda melhor que com 27) | A cidade acesa na nuvem das 645 |
+| Ranking que anda ano a ano | As 10 primeiras andando + a posição da sua cidade ("00ª de 645") | Linha da posição da cidade ano a ano |
+
 ## O que preciso (claro e escuro, desktop 1440 e celular 375)
 1. **O molde de uma aba** na regra nova: frase-resposta com número grande → forma principal → seletor "Barras · Antes e agora · Mapa…" → ficha → ranking. Mostre como o seletor fica no celular.
 2. As formas como **componentes do Design System**: barras em ordem com referência, antes e agora, pontos cruzados (com rótulos que não se atropelam), ranking que anda (▶, faixa de arrastar, ano grande), faixa de bolinhas de municípios, curva do ano atual sobre os anos anteriores (selo "parcial · até <mês>").
