@@ -11,6 +11,7 @@ const TEMAS = [
   { tema: 'economia', indicador: 'NY.GDP.MKTP.CD', rotulo: 'PIB mundial', unidade: 'moeda-usd', origem: 'Banco Mundial e OCDE' },
   { tema: 'saude', indicador: 'SP.DYN.LE00.IN', rotulo: 'Expectativa de vida ao nascer no mundo', unidade: 'anos', origem: 'ONU, World Population Prospects' },
   { tema: 'politica', indicador: 'SG.GEN.PARL.ZS', rotulo: 'Cadeiras de parlamentos ocupadas por mulheres', unidade: '%', origem: 'União Interparlamentar' },
+  { tema: 'educacao', indicador: 'SE.ADT.LITR.ZS', rotulo: 'Adultos que sabem ler e escrever no mundo', unidade: '%', origem: 'UNESCO, Instituto de Estatística' },
   { tema: 'demografia', indicador: 'SP.POP.TOTL', rotulo: 'População mundial', unidade: 'pessoas', origem: 'ONU, World Population Prospects' },
 ];
 

@@ -1,0 +1,13 @@
+---
+// Educação do Brasil por estado: telas no desenho da rodada 13. As abas e os endereços vêm de
+// src/config/temas/educacao-design.json (rotas.BR); abas sem página ainda aparecem "em breve" na navegação.
+import PaginaEducacaoDesign from '../../componentes/educacao/PaginaEducacaoDesign.astro';
+import pais from '../../config/paises/brasil.json';
+import cfg from '../../config/temas/educacao-design.json';
+
+export function getStaticPaths() {
+  return Object.entries(cfg.rotas.BR).map(([aba, rota]) => ({ params: { aba: rota.replace(/^\/educacao\/?/, '') || undefined }, props: { aba } }));
+}
+const { aba } = Astro.props;
+---
+<PaginaEducacaoDesign pais={pais} aba={aba} />

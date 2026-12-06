@@ -105,6 +105,19 @@
       ]
     },
     {
+      "id": "educacao",
+      "nome": "Educação",
+      "detalhe": "Brasil por estado e São Paulo por município, fiel ao design (rodada 13)",
+      "peso": 15,
+      "pct": 65,
+      "situacao": "No ar: Visão geral (o caminho de 100 crianças, mapas de categoria), Quem está na escola, Pública e privada, O caminho, IDEB e metas, As escolas, Professores, Gasto por aluno e Gerações, com mapas reais e dados do INEP, do IBGE e do Tesouro; ficha de cada município de SP",
+      "falta": [
+        "Alfabetização (Criança Alfabetizada), ENEM e Ensino superior",
+        "Outros estados por município",
+        "Distorção idade-série e evolução das matrículas ao longo dos anos"
+      ]
+    },
+    {
       "id": "seletor-pais",
       "nome": "Seletor de país",
       "peso": 5,
@@ -142,6 +155,18 @@
     }
   ],
   "historico": [
+    {
+      "data": "2026-12-05",
+      "titulo": "Educação no ar",
+      "de": 63.2,
+      "para": 69.8,
+      "itens": [
+        "Tema Educação no ar no desenho do Claude Design (rodada 13), com mapas reais no lugar dos quadradinhos: 9 abas do Brasil e de São Paulo e a ficha de cada município",
+        "Dados novos: Censo Escolar 2025 (46 milhões de matrículas, 178 mil escolas), taxas de rendimento, IDEB 2005–2025, formação dos professores, alunos por turma, gasto por aluno (Tesouro) e quem não sabe ler por idade (Censo 2022)",
+        "A Educação entrou no painel como etapa nova (antes ela não era contada; com ela valendo 0%, o geral seria 63,2%)",
+        "Página cinematográfica (vídeo que anda com a rolagem) adiada pelo dono"
+      ]
+    },
     {
       "data": "2026-11-30",
       "titulo": "Saúde fase 2 no ar e amostra de página cinematográfica",

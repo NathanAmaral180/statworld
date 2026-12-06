@@ -1,6 +1,6 @@
 {
   "_explicacao": "Um número do mundo por tema, para a página inicial. Gerado por scripts/mundo-temas/baixar.mjs. Não edite à mão. null = sem dado.",
-  "baixadoEm": "2026-11-22",
+  "baixadoEm": "2026-12-06",
   "temas": [
     {
       "tema": "economia",
@@ -49,6 +49,23 @@
           "nome": "Banco Mundial",
           "publicacao": "Indicadores de Desenvolvimento Mundial (SG.GEN.PARL.ZS); dado original: União Interparlamentar",
           "url": "https://data.worldbank.org/indicator/SG.GEN.PARL.ZS",
+          "dataAtualizacao": "2026-11-11"
+        }
+      ]
+    },
+    {
+      "tema": "educacao",
+      "indicador": "SE.ADT.LITR.ZS",
+      "rotulo": "Adultos que sabem ler e escrever no mundo",
+      "unidade": "%",
+      "origem": "UNESCO, Instituto de Estatística",
+      "valor": 87.7399978637695,
+      "periodo": "2024",
+      "fontes": [
+        {
+          "nome": "Banco Mundial",
+          "publicacao": "Indicadores de Desenvolvimento Mundial (SE.ADT.LITR.ZS); dado original: UNESCO, Instituto de Estatística",
+          "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS",
           "dataAtualizacao": "2026-11-11"
         }
       ]

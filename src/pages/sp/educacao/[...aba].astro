@@ -1,0 +1,13 @@
+---
+// Educação de São Paulo por município (e a ficha de cada município): telas no desenho da rodada 13.
+// Abas e endereços: src/config/temas/educacao-design.json (rotas.SP).
+import PaginaEducacaoDesign from '../../../componentes/educacao/PaginaEducacaoDesign.astro';
+import pais from '../../../config/paises/brasil.json';
+import cfg from '../../../config/temas/educacao-design.json';
+
+export function getStaticPaths() {
+  return Object.entries(cfg.rotas.SP).map(([aba, rota]) => ({ params: { aba: rota.replace(/^\/sp\/educacao\/?/, '') || undefined }, props: { aba } }));
+}
+const { aba } = Astro.props;
+---
+<PaginaEducacaoDesign pais={pais} aba={aba} uf="SP" />

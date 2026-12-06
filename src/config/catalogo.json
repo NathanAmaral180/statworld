@@ -572,7 +572,8 @@
             "id": "doencas",
             "nome": "Doenças acompanhadas",
             "grupo": "prevencao-habitos",
-            "situacao": "em-breve"
+            "situacao": "no-ar",
+            "href": "/saude/doencas-acompanhadas"
           },
           {
             "id": "pns",
@@ -592,13 +593,15 @@
             "id": "sus",
             "nome": "Internações e procedimentos",
             "grupo": "atendimento",
-            "situacao": "em-breve"
+            "situacao": "no-ar",
+            "href": "/saude/internacoes"
           },
           {
             "id": "gasto",
             "nome": "Gasto público",
             "grupo": "gasto-planos",
-            "situacao": "em-breve"
+            "situacao": "no-ar",
+            "href": "/saude/gasto-publico"
           },
           {
             "id": "planos",
@@ -615,7 +618,7 @@
       "numero": 7,
       "nome": "Educação",
       "grupo": "pessoas",
-      "situacao": "em-breve",
+      "situacao": "no-ar",
       "subdivisoes": [
         "Alfabetização",
         "Matrículas",
@@ -628,7 +631,121 @@
         "INEP",
         "IBGE"
       ],
-      "nivelMaisFino": "Município"
+      "nivelMaisFino": "Município",
+      "numeroDoMundo": "educacao",
+      "cabecalho": true,
+      "href": "/educacao",
+      "resumo": "Quem está na escola, o caminho até o fim do ensino médio, o IDEB e as escolas.",
+      "abas": {
+        "grupos": [
+          {
+            "id": "visao-geral",
+            "nome": "Visão geral"
+          },
+          {
+            "id": "escola",
+            "nome": "Na escola",
+            "nomeCurto": "Escola"
+          },
+          {
+            "id": "aprend",
+            "nome": "Aprendizagem",
+            "nomeCurto": "Aprender"
+          },
+          {
+            "id": "estrut",
+            "nome": "Estrutura"
+          },
+          {
+            "id": "depois",
+            "nome": "Depois da escola",
+            "nomeCurto": "Depois"
+          }
+        ],
+        "itens": [
+          {
+            "id": "geral",
+            "nome": "Visão geral",
+            "grupo": "visao-geral",
+            "situacao": "no-ar",
+            "href": "/educacao"
+          },
+          {
+            "id": "matriculas",
+            "nome": "Quem está na escola",
+            "grupo": "escola",
+            "situacao": "no-ar",
+            "href": "/educacao/quem-esta-na-escola"
+          },
+          {
+            "id": "rede",
+            "nome": "Pública e privada",
+            "grupo": "escola",
+            "situacao": "no-ar",
+            "href": "/educacao/publica-e-privada"
+          },
+          {
+            "id": "caminho",
+            "nome": "O caminho",
+            "grupo": "escola",
+            "situacao": "no-ar",
+            "href": "/educacao/o-caminho"
+          },
+          {
+            "id": "ideb",
+            "nome": "IDEB e metas",
+            "grupo": "aprend",
+            "situacao": "no-ar",
+            "href": "/educacao/ideb"
+          },
+          {
+            "id": "alfa",
+            "nome": "Alfabetização",
+            "grupo": "aprend",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "enem",
+            "nome": "ENEM",
+            "grupo": "aprend",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "escolas",
+            "nome": "As escolas",
+            "grupo": "estrut",
+            "situacao": "no-ar",
+            "href": "/educacao/as-escolas"
+          },
+          {
+            "id": "professores",
+            "nome": "Professores",
+            "grupo": "estrut",
+            "situacao": "no-ar",
+            "href": "/educacao/professores"
+          },
+          {
+            "id": "gasto",
+            "nome": "Gasto por aluno",
+            "grupo": "estrut",
+            "situacao": "no-ar",
+            "href": "/educacao/gasto-por-aluno"
+          },
+          {
+            "id": "superior",
+            "nome": "Ensino superior",
+            "grupo": "depois",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "geracoes",
+            "nome": "Gerações",
+            "grupo": "depois",
+            "situacao": "no-ar",
+            "href": "/educacao/geracoes"
+          }
+        ]
+      }
     },
     {
       "id": "moradia-urbanismo",

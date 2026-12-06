@@ -1,0 +1,172 @@
+{
+  "_explicacao": "Tema Educação, fiel ao design da rodada 13 (design/rodada-13-educacao/), no mesmo molde da Saúde. Abas, medidas, textos e endereços. Os números vêm de dados/educacao/ (src/lib/educacao-design.ts). O código das telas é public/educacao/js/molde-educacao.js.",
+  "theme": "Educação",
+  "links": { "contas": "/economia/contas-publicas", "demografia": "/demografia" },
+  "country": { "key": "BR", "name": "Brasil", "title": "A educação do Brasil", "Unit": "Estado", "unit": "estado", "units": "estados", "regionLabel": "Região", "regions": ["Norte", "Nordeste", "Sudeste", "Sul", "Centro-Oeste"], "def": "SP" },
+  "sub": {
+    "SP": { "key": "SP", "name": "São Paulo", "title": "A educação de São Paulo", "of": "de São Paulo", "Unit": "Município", "unit": "município", "units": "municípios", "regionLabel": "Região intermediária", "def": "3509502", "ficha": "3543402" }
+  },
+  "small": { "few": 5000 },
+  "TABS": [
+    { "k": "geral", "g": "Visão geral", "s": "Visão geral", "items": [["geral", "Visão geral"]] },
+    { "k": "escola", "g": "Na escola", "s": "Escola", "items": [["matriculas", "Quem está na escola"], ["rede", "Pública e privada"], ["caminho", "O caminho"]] },
+    { "k": "aprend", "g": "Aprendizagem", "s": "Aprender", "items": [["ideb", "IDEB e metas"], ["alfa", "Alfabetização"], ["enem", "ENEM"]] },
+    { "k": "estrut", "g": "Estrutura", "s": "Estrutura", "items": [["escolas", "As escolas"], ["professores", "Professores"], ["gasto", "Gasto por aluno"]] },
+    { "k": "depois", "g": "Depois da escola", "s": "Depois", "items": [["superior", "Ensino superior"], ["geracoes", "Gerações"]] }
+  ],
+  "src": {
+    "censo": "INEP, Censo Escolar",
+    "rend": "INEP, Taxas de rendimento",
+    "ideb": "INEP, IDEB e SAEB",
+    "formacao": "INEP, Adequação da formação docente",
+    "turma": "INEP, Média de alunos por turma",
+    "siconfi": "Tesouro Nacional, Siconfi, e INEP, Censo Escolar",
+    "ibge": "IBGE, Censo Demográfico",
+    "pop": "IBGE, Estimativas de população"
+  },
+  "etapas": [
+    { "k": "creche", "n": "Creche", "s": "Creche", "idade": "0 a 3 anos", "isced": "ISCED 01", "c": "var(--c4)" },
+    { "k": "pre", "n": "Pré-escola", "s": "Pré", "idade": "4 e 5 anos", "isced": "ISCED 02", "c": "var(--c3)" },
+    { "k": "ef1", "n": "Anos iniciais", "s": "Iniciais", "idade": "6 a 10 anos", "isced": "ISCED 1", "c": "var(--c2)" },
+    { "k": "ef2", "n": "Anos finais", "s": "Finais", "idade": "11 a 14 anos", "isced": "ISCED 2", "c": "var(--c1)" },
+    { "k": "em", "n": "Ensino médio", "s": "Médio", "idade": "15 a 17 anos", "isced": "ISCED 3", "c": "var(--c5)" },
+    { "k": "eja", "n": "Jovens e adultos (EJA)", "s": "EJA", "idade": "sem idade de referência", "isced": "ISCED 1 a 3, adultos", "c": "var(--c6)" },
+    { "k": "profFora", "n": "Educação profissional fora do médio", "s": "Profissional", "idade": "sem idade de referência", "isced": "ISCED 35 e 45", "c": "var(--c7)" }
+  ],
+  "redes": [
+    { "k": "federal", "n": "Federal", "c": "var(--c4)" },
+    { "k": "estadual", "n": "Estadual", "c": "var(--c1)" },
+    { "k": "municipal", "n": "Municipal", "c": "var(--c2)" },
+    { "k": "privada", "n": "Privada", "c": "var(--c3)" }
+  ],
+  "series": ["1º", "2º", "3º", "4º", "5º", "6º", "7º", "8º", "9º", "1ª", "2ª", "3ª"],
+  "marcos": [
+    { "ano": 0, "n": "Entram no 1º ano", "s": "1º ano" },
+    { "ano": 4, "n": "Chegam ao 5º ano na idade certa", "s": "5º ano" },
+    { "ano": 8, "n": "Chegam ao 9º ano na idade certa", "s": "9º ano" },
+    { "ano": 12, "n": "Terminam o ensino médio na idade certa", "s": "Fim do médio" }
+  ],
+  "trilha": [
+    { "k": "certa", "n": "Na idade certa", "c": "var(--accent)" },
+    { "k": "atras", "n": "Atrasados, ainda na escola", "c": "var(--c3)" },
+    { "k": "fora", "n": "Saíram da escola", "c": "var(--track)" }
+  ],
+  "rendPartes": [
+    { "k": "a", "n": "Aprovados", "c": "var(--accent)" },
+    { "k": "r", "n": "Reprovados", "c": "var(--c3)" },
+    { "k": "b", "n": "Abandonaram", "c": "var(--c4)" }
+  ],
+  "perde": [
+    { "k": "ef1", "n": "Anos iniciais", "c": "var(--c2)" },
+    { "k": "ef2", "n": "Anos finais", "c": "var(--c1)" },
+    { "k": "em", "n": "Ensino médio", "c": "var(--c4)" }
+  ],
+  "quemCuida": [
+    { "k": "mun", "n": "A prefeitura atende a maioria", "s": "Prefeitura", "c": "var(--c2)" },
+    { "k": "est", "n": "O estado atende a maioria", "s": "Estado", "c": "var(--c1)" },
+    { "k": "div", "n": "Dividido (nenhuma rede passa de 60%)", "s": "Dividido", "c": "var(--c3)" }
+  ],
+  "infra": [
+    { "k": "net", "n": "Internet para os alunos", "s": "Internet", "area": "net" },
+    { "k": "sala", "n": "Salas de aula", "s": "Salas", "area": "sala", "estrutura": true },
+    { "k": "bib", "n": "Biblioteca ou sala de leitura", "s": "Biblioteca", "area": "bib" },
+    { "k": "lab", "n": "Laboratório de ciências", "s": "Laboratório", "area": "lab" },
+    { "k": "acess", "n": "Algum recurso de acessibilidade", "s": "Acessível", "area": "acess" },
+    { "k": "quadra", "n": "Quadra de esportes", "s": "Quadra", "area": "quadra" },
+    { "k": "agua", "n": "Água potável", "s": "Água", "area": "agua" },
+    { "k": "esgoto", "n": "Esgoto na rede pública", "s": "Esgoto", "area": "esgoto" }
+  ],
+  "formacao": [
+    { "k": "area", "n": "Curso superior na área em que dá aula", "s": "Na área", "c": "var(--accent)" },
+    { "k": "outra", "n": "Curso superior em outra área", "s": "Outra área", "c": "var(--c3)" },
+    { "k": "sem", "n": "Sem curso superior", "s": "Sem superior", "c": "var(--track)" }
+  ],
+  "idebRedes": [["publica", "Pública"], ["estadual", "Estadual"], ["municipal", "Municipal"], ["privada", "Privada"]],
+  "idebEtapas": [["ef1", "Anos iniciais", "1º ao 5º ano"], ["ef2", "Anos finais", "6º ao 9º ano"], ["em", "Ensino médio", "1ª à 3ª série"]],
+  "geracoes": [
+    { "k": "15-19", "n": "15 a 19", "de": 15, "ate": 19 },
+    { "k": "20-24", "n": "20 a 24", "de": 20, "ate": 24 },
+    { "k": "25-34", "n": "25 a 34", "de": 25, "ate": 34 },
+    { "k": "35-44", "n": "35 a 44", "de": 35, "ate": 44 },
+    { "k": "45-54", "n": "45 a 54", "de": 45, "ate": 54 },
+    { "k": "55-64", "n": "55 a 64", "de": 55, "ate": 64 },
+    { "k": "65-74", "n": "65 a 74", "de": 65, "ate": 74 },
+    { "k": "75-79", "n": "75 a 79", "de": 75, "ate": 79 },
+    { "k": "80+", "n": "80 ou mais", "de": 80, "ate": null }
+  ],
+  "measures": {
+    "caminho": { "l": "O caminho", "long": "De cada 100 crianças que entram no 1º ano, quantas terminam o ensino médio na idade certa", "h": "Terminam o ensino médio na idade certa", "unit": "de cada 100", "col": "De cada 100", "ph": "0", "src": "rend", "f": "anual", "few": true, "est": true,
+      "what": "Caminho simulado: aplicamos a uma turma de 100 crianças as taxas de aprovação, reprovação e abandono de cada série no mesmo ano, do 1º ano do fundamental à 3ª série do médio. Não acompanha alunos reais; mostra o que aconteceria se as taxas de hoje valessem para toda a trajetória." },
+    "idebAI": { "l": "IDEB anos iniciais", "s": "Iniciais", "long": "IDEB dos anos iniciais (1º ao 5º ano), rede pública", "h": "IDEB dos anos iniciais", "unit": "de 0 a 10", "col": "IDEB", "ph": "0,0", "src": "ideb", "f": "bienal", "etapa": "ef1",
+      "what": "O IDEB junta o que os alunos aprendem (notas do SAEB em português e matemática) com quantos são aprovados. Vai de 0 a 10. Rede pública: escolas estaduais e municipais juntas. Quando há poucos alunos avaliados, o INEP não divulga: aparece sem dado." },
+    "idebAF": { "l": "IDEB anos finais", "s": "Finais", "long": "IDEB dos anos finais (6º ao 9º ano), rede pública", "h": "IDEB dos anos finais", "unit": "de 0 a 10", "col": "IDEB", "ph": "0,0", "src": "ideb", "f": "bienal", "etapa": "ef2",
+      "what": "O IDEB junta o que os alunos aprendem (notas do SAEB em português e matemática) com quantos são aprovados. Vai de 0 a 10. Rede pública: escolas estaduais e municipais juntas. Quando há poucos alunos avaliados, o INEP não divulga: aparece sem dado." },
+    "idebEM": { "l": "IDEB ensino médio", "s": "Médio", "long": "IDEB do ensino médio, rede pública", "h": "IDEB do ensino médio", "unit": "de 0 a 10", "col": "IDEB", "ph": "0,0", "src": "ideb", "f": "bienal", "etapa": "em",
+      "what": "O IDEB junta o que os alunos aprendem (notas do SAEB em português e matemática) com quantos são aprovados. Vai de 0 a 10. Rede pública: no estado e no país, a rede estadual (que atende quase todo o ensino médio público); no município, as escolas estaduais e municipais juntas. Quando há poucos alunos avaliados, o INEP não divulga: aparece sem dado." },
+    "publica": { "l": "Rede pública", "long": "Alunos da educação básica na rede pública", "h": "Alunos na rede pública", "unit": "das matrículas", "col": "% pública", "ph": "0,0%", "src": "censo", "f": "anual",
+      "what": "Parte das matrículas da educação básica (da creche ao ensino médio, EJA e educação profissional) em escolas federais, estaduais e municipais. O resto está em escolas privadas." },
+    "munEF1": { "l": "Iniciais na prefeitura", "long": "Alunos dos anos iniciais na rede municipal", "h": "Anos iniciais na rede municipal", "unit": "das matrículas da etapa", "col": "% municipal", "ph": "0,0%", "src": "censo", "f": "anual",
+      "what": "Parte das matrículas do 1º ao 5º ano em escolas da prefeitura. O resto está em escolas do estado, federais ou privadas." },
+    "munEF2": { "l": "Finais na prefeitura", "long": "Alunos dos anos finais na rede municipal", "h": "Anos finais na rede municipal", "unit": "das matrículas da etapa", "col": "% municipal", "ph": "0,0%", "src": "censo", "f": "anual",
+      "what": "Parte das matrículas do 6º ao 9º ano em escolas da prefeitura. Nos anos finais, a escola pode ser da prefeitura ou do estado, e isso muda de lugar para lugar." },
+    "analf": { "l": "Não sabem ler", "long": "Pessoas de 15 anos ou mais que não sabem ler e escrever", "h": "Não sabem ler e escrever (15 anos ou mais)", "unit": "das pessoas de 15 anos ou mais", "col": "%", "ph": "0,0%", "src": "ibge", "f": "censo", "ref": "2022",
+      "what": "Pessoas de 15 anos ou mais que não sabem ler e escrever um bilhete simples, no Censo 2022. Em boa parte são pessoas mais velhas, que não tiveram escola quando eram crianças: veja a aba Gerações." },
+    "net": { "l": "Internet", "long": "Escolas públicas com internet para os alunos", "h": "Escolas públicas com internet para os alunos", "unit": "das escolas públicas", "col": "% escolas", "ph": "0,0%", "src": "censo", "f": "anual", "item": "net",
+      "what": "Parte das escolas públicas em funcionamento que dizem ao Censo Escolar ter internet para uso dos alunos (não só da secretaria)." },
+    "bib": { "l": "Biblioteca", "long": "Escolas públicas com biblioteca ou sala de leitura", "h": "Escolas públicas com biblioteca ou sala de leitura", "unit": "das escolas públicas", "col": "% escolas", "ph": "0,0%", "src": "censo", "f": "anual", "item": "bib",
+      "what": "Parte das escolas públicas em funcionamento com biblioteca ou sala de leitura." },
+    "lab": { "l": "Laboratório", "long": "Escolas públicas com laboratório de ciências", "h": "Escolas públicas com laboratório de ciências", "unit": "das escolas públicas", "col": "% escolas", "ph": "0,0%", "src": "censo", "f": "anual", "item": "lab",
+      "what": "Parte das escolas públicas em funcionamento com laboratório de ciências. Escolas só de educação infantil ou anos iniciais costumam não ter." },
+    "quadra": { "l": "Quadra", "long": "Escolas públicas com quadra de esportes", "h": "Escolas públicas com quadra de esportes", "unit": "das escolas públicas", "col": "% escolas", "ph": "0,0%", "src": "censo", "f": "anual", "item": "quadra",
+      "what": "Parte das escolas públicas em funcionamento com quadra de esportes, coberta ou descoberta." },
+    "esgoto": { "l": "Esgoto", "long": "Escolas públicas ligadas à rede de esgoto", "h": "Escolas públicas com esgoto na rede pública", "unit": "das escolas públicas", "col": "% escolas", "ph": "0,0%", "src": "censo", "f": "anual", "item": "esgoto",
+      "what": "Parte das escolas públicas em funcionamento ligadas à rede pública de esgoto. As outras usam fossa ou não têm esgoto; na zona rural, a rede muitas vezes não chega." },
+    "acess": { "l": "Acessível", "long": "Escolas públicas com algum recurso de acessibilidade", "h": "Escolas públicas com algum recurso de acessibilidade", "unit": "das escolas públicas", "col": "% escolas", "ph": "0,0%", "src": "censo", "f": "anual", "item": "acess",
+      "what": "Parte das escolas públicas em funcionamento com pelo menos um recurso para pessoas com deficiência ou mobilidade reduzida (rampa, corrimão, elevador, piso tátil, sinalização, vão livre)." },
+    "formEF2": { "l": "Formação na área", "long": "Professores dos anos finais com curso superior na área em que dão aula", "h": "Professores dos anos finais formados na área em que dão aula", "unit": "dos professores", "col": "% na área", "ph": "0,0%", "src": "formacao", "f": "anual",
+      "what": "Parte dos professores do 6º ao 9º ano (todas as redes) com licenciatura, ou bacharelado, na mesma área da disciplina que ensinam (grupos 1 e 2 do indicador do INEP)." },
+    "formEM": { "l": "Formação no médio", "long": "Professores do ensino médio com curso superior na área em que dão aula", "h": "Professores do ensino médio formados na área em que dão aula", "unit": "dos professores", "col": "% na área", "ph": "0,0%", "src": "formacao", "f": "anual",
+      "what": "Parte dos professores do ensino médio (todas as redes) com licenciatura, ou bacharelado, na mesma área da disciplina que ensinam (grupos 1 e 2 do indicador do INEP)." },
+    "turmaEF1": { "l": "Alunos por turma", "long": "Média de alunos por turma nos anos iniciais", "h": "Alunos por turma nos anos iniciais", "unit": "alunos por turma", "col": "Por turma", "ph": "0,0", "src": "turma", "f": "anual",
+      "what": "Média de alunos por turma do 1º ao 5º ano, em todas as redes." },
+    "gasto": { "l": "Gasto por aluno", "long": "Gasto público em educação por aluno da rede pública", "h": "Gasto público em educação por aluno", "unit": "por aluno, no ano", "col": "R$ por aluno", "ph": "R$ 0.000", "src": "siconfi", "f": "anual",
+      "what": "Quanto o governo do estado e as prefeituras gastaram na função Educação (despesas liquidadas declaradas ao Tesouro), dividido pelos alunos das redes estadual e municipal. Inclui FUNDEB, repasses da União, pessoal, merenda e transporte; também o ensino superior estadual, onde há.",
+      "whatMun": "Quanto a prefeitura gastou na função Educação (despesas liquidadas declaradas ao Tesouro), dividido pelos alunos da rede municipal. Inclui FUNDEB, repasses da União e do estado, pessoal, merenda e transporte.",
+      "longMun": "Gasto da prefeitura com educação por aluno da rede municipal" }
+  },
+  "overview": ["caminho", "idebAI", "publica", "analf"],
+  "emBreve": {
+    "alfa": "INEP, Indicador Criança Alfabetizada (resultado por município e por estado, a partir de 2023).",
+    "enem": "INEP, microdados do ENEM (notas por município de residência do participante).",
+    "superior": "INEP, Censo da Educação Superior (matrículas por estado, pública e privada, presencial e a distância)."
+  },
+  "rotas": {
+    "BR": { "geral": "/educacao", "matriculas": "/educacao/quem-esta-na-escola", "rede": "/educacao/publica-e-privada", "caminho": "/educacao/o-caminho", "ideb": "/educacao/ideb", "escolas": "/educacao/as-escolas", "professores": "/educacao/professores", "gasto": "/educacao/gasto-por-aluno", "geracoes": "/educacao/geracoes" },
+    "SP": { "geral": "/sp/educacao", "matriculas": "/sp/educacao/quem-esta-na-escola", "rede": "/sp/educacao/publica-e-privada", "caminho": "/sp/educacao/o-caminho", "ideb": "/sp/educacao/ideb", "escolas": "/sp/educacao/as-escolas", "professores": "/sp/educacao/professores", "gasto": "/sp/educacao/gasto-por-aluno", "geracoes": "/sp/educacao/geracoes", "ficha": "/sp/educacao/municipio" }
+  },
+  "paginas": {
+    "BR": {
+      "geral": ["A educação do Brasil", "De cada 100 crianças que entram no 1º ano, quantas terminam o ensino médio na idade certa, onde o caminho perde mais gente e os números de partida da educação em cada estado, com dados do INEP e do IBGE."],
+      "matriculas": ["Quem está na escola · A educação do Brasil", "As matrículas da creche ao ensino médio, EJA e educação profissional no Brasil e em cada estado, pelo Censo Escolar do INEP."],
+      "rede": ["Pública e privada · A educação do Brasil", "Quem cuida de cada etapa da educação: escolas federais, estaduais, municipais e privadas no Brasil e em cada estado."],
+      "caminho": ["O caminho · A educação do Brasil", "100 crianças entram no 1º ano: quantas chegam ao 5º, ao 9º e ao fim do ensino médio na idade certa, com as taxas de aprovação, reprovação e abandono do INEP."],
+      "ideb": ["IDEB e metas · A educação do Brasil", "O IDEB dos anos iniciais, dos anos finais e do ensino médio em cada estado, desde 2005, comparado com as metas."],
+      "escolas": ["As escolas · A educação do Brasil", "A escola típica de cada estado: internet, biblioteca, laboratório, quadra, água e esgoto nas escolas públicas e privadas, pelo Censo Escolar."],
+      "professores": ["Professores · A educação do Brasil", "Quem dá aula e para quantos: formação dos professores na área em que ensinam e alunos por turma em cada estado."],
+      "gasto": ["Gasto por aluno · A educação do Brasil", "Quanto estados e prefeituras gastam com educação por aluno da rede pública, com dados do Tesouro e do Censo Escolar."],
+      "geracoes": ["Gerações · A educação do Brasil", "Quem não sabe ler e escrever, por idade e ano de nascimento, no Brasil e em cada estado, pelo Censo 2022."]
+    },
+    "SP": {
+      "geral": ["A educação de São Paulo", "O caminho escolar, quem cuida dos anos finais e os números de partida da educação em cada município de São Paulo, com dados do INEP e do IBGE."],
+      "matriculas": ["Quem está na escola · A educação de São Paulo", "As matrículas da creche ao ensino médio em cada município de São Paulo, pelo Censo Escolar do INEP."],
+      "rede": ["Pública e privada · A educação de São Paulo", "Quem cuida de cada etapa em cada município de São Paulo: prefeitura, estado ou escola privada."],
+      "caminho": ["O caminho · A educação de São Paulo", "De cada 100 crianças que entram no 1º ano, quantas terminam o ensino médio na idade certa em cada município de São Paulo."],
+      "ideb": ["IDEB e metas · A educação de São Paulo", "O IDEB da rede pública em cada município de São Paulo, desde 2005, comparado com as metas."],
+      "escolas": ["As escolas · A educação de São Paulo", "A escola típica de cada município de São Paulo: internet, biblioteca, laboratório, quadra e esgoto."],
+      "professores": ["Professores · A educação de São Paulo", "Formação dos professores e alunos por turma em cada município de São Paulo."],
+      "gasto": ["Gasto por aluno · A educação de São Paulo", "Quanto cada prefeitura de São Paulo gasta com educação por aluno da rede municipal."],
+      "geracoes": ["Gerações · A educação de São Paulo", "Quem não sabe ler e escrever, por idade, em cada município de São Paulo, pelo Censo 2022."],
+      "ficha": ["Ficha do município · A educação de São Paulo", "Os números de educação de um município de São Paulo comparados com o estado e o Brasil."]
+    }
+  }
+}

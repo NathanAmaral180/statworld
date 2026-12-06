@@ -96,6 +96,12 @@
       "sus": "brasil-sus",
       "gasto": "brasil-gasto",
       "doencas": "brasil-doencas"
+    },
+    "educacao": {
+      "escolas": "brasil-escolas",
+      "indicadores": "brasil-indicadores",
+      "gasto": "brasil-gasto",
+      "geracoes": "brasil-geracoes"
     }
   },
   "mapa": {
@@ -261,7 +267,11 @@
           "saudePlanos": "brasil-sp-planos",
           "saudeSus": "brasil-sp-sus",
           "saudeGasto": "brasil-sp-gasto",
-          "saudeDoencas": "brasil-sp-doencas"
+          "saudeDoencas": "brasil-sp-doencas",
+          "educacaoEscolas": "brasil-sp-escolas",
+          "educacaoIndicadores": "brasil-sp-indicadores",
+          "educacaoGasto": "brasil-sp-gasto",
+          "educacaoGeracoes": "brasil-sp-geracoes"
         },
         "demografiaDesign": true
       }
