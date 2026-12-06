@@ -101,6 +101,10 @@
     "demografia/10-sp-visao-geral@estado": [
       "estado-crescimento-faixa",
       "estado-crescimento-maismenos"
+    ],
+    "saude/obitos": [
+      "saude-causas-destaque",
+      "saude-causas-partes"
     ]
   },
   "blocos": {
@@ -153,7 +157,7 @@
       "titulo": "As mortes caíram ou subiram em cada estado?",
       "desc": "Mortes por 100 mil habitantes, padronizadas pela idade, em {ano0} (ponto vazio) e em {ano1} (ponto cheio). A linha entre os dois mostra o caminho.",
       "aria": "Mortes por 100 mil habitantes em {ano0} e {ano1}, por estado",
-      "nota": "Fonte: {fonte}, {publicacao}; {consulta}. {ano1}: dado preliminar.",
+      "nota": "Fonte: {fonte}, {publicacao}; {consulta}.",
       "preliminar": " (preliminar)",
       "limite": 12
     },
@@ -170,7 +174,7 @@
       "eixoX": "Pessoas com plano de saúde",
       "eixoY": "Partos por cesárea",
       "aria": "Plano de saúde × cesáreas, por estado",
-      "nota": "Fontes: {fonte2}, {ref2}; {fonte}, SINASC {ano1} (preliminar); {consulta}."
+      "nota": "Fontes: {fonte2}, {ref2}; {fonte}, SINASC {ano1}; {consulta}."
     },
     "saude-medicos-pontos": {
       "titulo": "Mais médicos, menos mortes de bebês?",
@@ -180,7 +184,7 @@
       "cimaEsq": "menos médicos, mais mortes",
       "baixoDir": "mais médicos, menos mortes",
       "aria": "Médicos por mil habitantes × mortalidade infantil, por estado",
-      "nota": "Fontes: {fonte2}, {ref2}; {fonte}, SIM e SINASC {ano1} (preliminar)."
+      "nota": "Fontes: {fonte2}, {ref2}; {fonte}, SIM e SINASC {ano1}."
     },
     "saude-gasto-pontos": {
       "titulo": "Quem gasta mais com saúde tem menos mortes?",
@@ -190,7 +194,7 @@
       "cimaEsq": "gasta menos, mais mortes",
       "baixoDir": "gasta mais, menos mortes",
       "aria": "Gasto público com saúde por habitante × mortes por 100 mil, por estado",
-      "nota": "Fontes: {fonte2}, {publicacao2}; {fonte}, SIM {ano1} (preliminar)."
+      "nota": "Fontes: {fonte2}, {publicacao2}; {fonte}, SIM {ano1}."
     },
     "educacao-ideb-anda": {
       "titulo": "Quem tem o melhor IDEB, ano a ano",
@@ -282,7 +286,7 @@
         "mais mortes"
       ],
       "aria": "Mortes por 100 mil nas cidades {deEstado}, uma bolinha por cidade",
-      "nota": "Fonte: {fonte}, {publicacao}; {consulta}. {ano}: dado preliminar."
+      "nota": "Fonte: {fonte}, {publicacao}; {consulta}."
     },
     "estado-mortes-maismenos": {
       "titulo": "As 10 cidades com mais e com menos mortes por 100 mil",
@@ -298,7 +302,7 @@
       "eixoX": "Pessoas com plano de saúde",
       "eixoY": "Partos por cesárea",
       "aria": "Plano de saúde × cesáreas nas cidades {deEstado}",
-      "nota": "Fontes: {fonte2}, {ref2}; {fonte}, SINASC {ano} (preliminar); {consulta}."
+      "nota": "Fontes: {fonte2}, {ref2}; {fonte}, SINASC {ano}; {consulta}."
     },
     "estado-gasto-saude-nuvem": {
       "titulo": "Quem gasta mais com saúde tem menos mortes? Cidade por cidade",
@@ -306,7 +310,7 @@
       "eixoX": "Gasto da prefeitura com saúde por habitante",
       "eixoY": "Mortes por 100 mil",
       "aria": "Gasto com saúde × mortes nas cidades {deEstado}",
-      "nota": "Fontes: {fonte2}, {publicacao2}; {fonte}, SIM {ano} (preliminar)."
+      "nota": "Fontes: {fonte2}, {publicacao2}; {fonte}, SIM {ano}."
     },
     "estado-ideb-faixa": {
       "titulo": "Onde fica cada cidade no IDEB",
@@ -351,6 +355,28 @@
       "menos": "As 10 que menos cresceram",
       "aria": "Cidades que mais cresceram e mais encolheram {deEstado}",
       "nota": "Fonte: {fonte}, {publicacao}."
+    },
+    "saude-causas-destaque": {
+      "titulo": "Em que causa de morte cada estado mais passa {oPais}",
+      "desc": "Para cada estado, a causa em que a taxa de mortes por 100 mil habitantes mais passa a taxa {dePais}, em {ano}. Taxa bruta: estados com mais idosos têm mais mortes pelas doenças da idade (coração, câncer).",
+      "rot": "{x}× {oPais}",
+      "dica": "{nome}: {causa}, {taxa} mortes por 100 mil, {x} vezes a taxa {dePais} ({taxaPais})",
+      "semDestaque": [
+        "out",
+        "mal"
+      ],
+      "aria": "Causa de morte em que cada estado mais passa {oPais}",
+      "nota": "Fonte: {fonte}, {publicacao}; {consulta}. Causas pelos capítulos da CID-10.",
+      "limite": 12
+    },
+    "saude-causas-partes": {
+      "titulo": "De que se morre em cada estado",
+      "desc": "Cada barra são as mortes de um estado em {ano}, repartidas pela causa (capítulos da CID-10). Em ordem da parte das causas externas (acidentes e violência).",
+      "ordem": "ext",
+      "dica": "{nome}: {lista}",
+      "aria": "Mortes de cada estado por causa",
+      "nota": "Fonte: {fonte}, {publicacao}; {consulta}. \"Mal definida\": a declaração de óbito não diz a causa.",
+      "limite": 12
     }
   }
 }

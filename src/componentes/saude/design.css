@@ -339,7 +339,7 @@ color-scheme:dark}
 .dss .nv.m .nv2 .nv-row::-webkit-scrollbar{display:none}
 .dss .nv.m .nv2 .nv-i{scroll-snap-align:start;min-height:44px;box-sizing:border-box;padding:12px 0 10px;font-size:15px}
 .dss .nv.m .nv1 .nv-i{min-height:44px;box-sizing:border-box;align-items:flex-end}
-.dss{--c1:var(--p-gado);--c2:var(--p-mandioca);--c3:var(--p-milho);--c4:var(--p-leite);--c5:var(--p-cana);--c6:var(--p-soja);--c7:var(--p-frango);--c8:var(--p-cafe);--c9:var(--p-arroz);
+.dss,.dss-cores{--c1:var(--p-gado);--c2:var(--p-mandioca);--c3:var(--p-milho);--c4:var(--p-leite);--c5:var(--p-cana);--c6:var(--p-soja);--c7:var(--p-frango);--c8:var(--p-cafe);--c9:var(--p-arroz);
 --g0:oklch(0.95 0.003 260);--g1:oklch(0.89 0.004 260);--g2:oklch(0.81 0.005 260);--g3:oklch(0.70 0.006 260);--g4:oklch(0.57 0.007 260);--g5:oklch(0.44 0.008 260);--flag:oklch(0.56 0.19 27)}
 [data-theme=dark] .dss{--g0:oklch(0.27 0.004 260);--g1:oklch(0.34 0.005 260);--g2:oklch(0.43 0.006 260);--g3:oklch(0.54 0.007 260);--g4:oklch(0.67 0.007 260);--g5:oklch(0.80 0.006 260);--flag:oklch(0.68 0.17 27)}
 .dss .map.mun .g-m path{stroke:var(--bg);stroke-width:.35;stroke-linejoin:round;cursor:pointer;transition:fill .25s}

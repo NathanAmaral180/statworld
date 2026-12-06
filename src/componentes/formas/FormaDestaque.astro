@@ -1,0 +1,44 @@
+---
+// Forma "O que se destaca em cada lugar" (rodada 14: o que cada lugar é, como o mapa do Agro, em lista):
+// uma linha por lugar com a categoria em que ele mais passa o país (cor da categoria) e quantas vezes passa.
+// Quando os ícones da categoria existirem (pedido ao Claude Design), entram antes do nome da categoria.
+import './formas.css';
+
+interface Linha { id: string; nome: string; cat: string; cor: string; v: number | null; rot: string; dica: string }
+interface Props {
+  itens: Linha[];
+  legenda: { nome: string; cor: string; n: number }[];
+  limite?: number;
+  aria: string;
+  textos: { semDado: string; verTodos: string; mostrarMenos: string };
+}
+const { itens, legenda, limite = 0, aria, textos } = Astro.props;
+const lista = [...itens].sort((a, b) => (b.v ?? -Infinity) - (a.v ?? -Infinity));
+const temMais = limite > 0 && lista.length > limite;
+---
+<div class={`fm fm-lista fm-destaque${temMais ? '' : ' fm-todos'}`} data-fm-area>
+  <ul class="fd-leg" aria-hidden="true">
+    {legenda.map((g) => <li><i style={`--cor:${g.cor}`}></i>{g.nome} <span>{g.n}</span></li>)}
+  </ul>
+  <div role="list" aria-label={aria}>
+    {lista.map((l, k) => (
+      <button type="button" role="listitem" class={`fm-linha fd-linha${l.v == null ? ' fm-sem' : ''}`} data-foco={l.id} aria-pressed="false"
+        data-extra={temMais && k >= limite ? '' : undefined} aria-label={`${l.nome}: ${l.v == null ? textos.semDado : l.dica}`} title={l.dica}>
+        <span class="fm-nome">{l.nome}</span>
+        <span class="fd-cat">{l.v != null && <i style={`--cor:${l.cor}`}></i>}{l.v == null ? textos.semDado : l.cat}</span>
+        <span class="fm-val">{l.v == null ? '' : l.rot}</span>
+      </button>
+    ))}
+  </div>
+  {temMais && <button type="button" class="fm-mais" data-fm-todos data-rot-mais={textos.verTodos} data-rot-menos={textos.mostrarMenos}>{textos.verTodos}</button>}
+</div>
+
+<style>
+  .fd-leg { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 14px; padding: 0; font-size: 14px; color: var(--sub); }
+  .fd-leg li { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-leg i, .fd-cat i { flex: none; width: 12px; height: 12px; border-radius: 3px; background: var(--cor); }
+  .fd-leg span { color: var(--faint); }
+  .fd-linha { grid-template-columns: 150px minmax(0, 1fr) 110px; }
+  .fd-cat { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--ink); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 640px) { .fd-linha { grid-template-columns: 92px minmax(0, 1fr) 84px; gap: 8px; } .fd-cat { font-size: 14px; white-space: normal; line-height: 1.25; } }
+</style>

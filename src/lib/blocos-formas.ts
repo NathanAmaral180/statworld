@@ -159,7 +159,7 @@ export function blocosDaAba(pais: any, tema: string, aba: string, uf?: string): 
       const v2 = { ...base, ano0: a0, ano1: a1, fonte: f.nome, publicacao: f.publicacao, consulta: s.datas.sim };
       return { titulo: P(c.titulo, v2), desc: P(c.desc, v2), nota: P(c.nota, v2), forma: 'antes',
         p: { itens, referencia: br?.ser?.mort?.[0] != null && br?.mort != null ? { nome: pais.nome, a: br.ser.mort[0], b: br.mort, rotA: n1(br.ser.mort[0], 0), rotB: n1(br.mort, 0) } : undefined,
-          legA: a0, legB: a1 + (s.prel ? c.preliminar : ''), limite: c.limite, aria: P(c.aria, v2) } };
+          legA: a0, legB: a1 + (Number(a1) === Number(s.prel) ? c.preliminar : ''), limite: c.limite, aria: P(c.aria, v2) } };
     },
     'saude-infantil-anda': () => {
       const s = S(); const anos = (s.anos as number[]).map(String);
@@ -179,6 +179,34 @@ export function blocosDaAba(pais: any, tema: string, aba: string, uf?: string): 
       const s = S(), f2 = s.fontes[7];
       return pontos('saude-gasto-pontos', (u) => [num(s.v[u]?.gasto), num(s.v[u]?.mort)], [num(s.v.__BR.gasto), num(s.v.__BR.mort)], (v) => moeda(v), (v) => n1(v, 0), marcaMoeda, marcaNum,
         { fonte: s.fontes[0].nome, ano1: s.final, fonte2: f2.nome, publicacao2: f2.publicacao });
+    },
+    'saude-causas-destaque': () => {
+      const s = S(), c = B['saude-causas-destaque'], f = s.fontes[0];
+      const causas = (configSaude(pais).causes as any[]).filter((x) => !c.semDestaque.includes(x.k));
+      const br = s.v.__BR?.bruta ?? {};
+      const contagem: Record<string, number> = {};
+      const itens = ufs.map((u) => {
+        const b = s.v[u]?.bruta;
+        let melhor: any = null, razao: V = null;
+        if (b) for (const x of causas) { const t = num(b[x.k]), tb = num(br[x.k]); if (t != null && tb) { const r = t / tb; if (razao == null || r > razao) { razao = r; melhor = x; } } }
+        if (melhor) contagem[melhor.k] = (contagem[melhor.k] ?? 0) + 1;
+        const vx = razao == null ? '' : n1(razao, 1);
+        return { id: u, nome: nome(u), cat: melhor?.s ?? '', cor: melhor?.c ?? 'var(--bar)', v: razao, rot: P(c.rot, { ...base, x: vx }),
+          dica: melhor ? P(c.dica, { ...base, nome: nome(u), causa: melhor.n, taxa: n1(b[melhor.k], 1), x: vx, taxaPais: n1(br[melhor.k], 1) }) : '' };
+      });
+      if (!itens.some((i) => i.v != null)) throw new Error('sem taxas por causa');
+      const legenda = causas.filter((x) => contagem[x.k]).map((x) => ({ nome: x.s, cor: x.c, n: contagem[x.k] })).sort((a, b) => b.n - a.n);
+      const v2 = { ...base, ano: s.final, fonte: f.nome, publicacao: f.publicacao, consulta: s.datas.sim };
+      return { titulo: P(c.titulo, v2), desc: P(c.desc, v2), nota: P(c.nota, v2), forma: 'destaque', p: { itens, legenda, limite: c.limite, aria: P(c.aria, v2) } };
+    },
+    'saude-causas-partes': () => {
+      const s = S(), c = B['saude-causas-partes'], f = s.fontes[0];
+      const causas = configSaude(pais).causes as any[];
+      const grupos = causas.map((x) => ({ id: x.k, nome: x.s, cor: x.c === 'hatch' ? 'var(--line2)' : x.c }));
+      const iOrd = causas.findIndex((x) => x.k === c.ordem);
+      const de = (l: any): V[] | null => (l?.bruta ? causas.map((x) => num(l.bruta[x.k])) : null);
+      return partes('saude-causas-partes', grupos, (u) => de(s.v[u]), (p) => parte(p, iOrd), (p) => pct(parte(p, iOrd), 0), de(s.v.__BR),
+        { ano: s.final, fonte: f.nome, publicacao: f.publicacao, consulta: s.datas.sim });
     },
     // ---------- Educação ----------
     'educacao-ideb-anda': () => {

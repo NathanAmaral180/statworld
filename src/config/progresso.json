@@ -93,9 +93,10 @@
       "nome": "Saúde (3º tema)",
       "detalhe": "12 abas do design (rodada 7), Brasil por estado e SP por município",
       "peso": 15,
-      "pct": 81,
+      "pct": 82,
       "situacao": "Fases 1 e 2 no ar e fiéis ao design: Visão geral (com gasto público), Causas de morte, Mortalidade infantil e materna, Nascimentos, Doenças acompanhadas (dengue e chikungunya semana a semana, tuberculose), Como as pessoas estão, Rede de saúde, Internações (SIH/SUS mês a mês), Gasto público (Tesouro) e Planos, no Brasil e em SP, com a ficha de cada município",
       "falta": [
+        "Ícones das causas de morte (pedido pronto em design/PEDIDO-icones-causas.md) e depois o mapa com o ícone da causa em cada estado",
         "Vacinação (o Ministério não publica arquivo com 2023 em diante)",
         "Onde os moradores são internados (cruzar casa × hospital)",
         "Tempo até o hospital",
@@ -156,6 +157,18 @@
     }
   ],
   "historico": [
+    {
+      "data": "2026-12-06",
+      "titulo": "Causas de morte",
+      "de": 72.4,
+      "para": 72.5,
+      "itens": [
+        "Novo quadro: em que causa de morte cada estado mais passa o Brasil (ex.: Rio Grande do Sul, 2 vezes o Brasil no sistema nervoso)",
+        "Novo quadro: de que se morre em cada estado, barras repartidas pelas 10 causas, em ordem das causas externas (acidentes e violência)",
+        "Correção: 2024 é o último ano fechado; só 2025 é preliminar (o aviso estava no ano errado em alguns quadros da Saúde)",
+        "Pedido dos ícones das causas pronto para o Claude Design"
+      ]
+    },
     {
       "data": "2026-12-06",
       "titulo": "São Paulo cidade por cidade",
