@@ -77,14 +77,20 @@ Fizemos uma amostra com dados reais (endereço acima) e o dono aprovou as 4 form
 | Gasto por aluno | Gasto × IDEB (aprovado na amostra) | 2025 |
 | Gerações | Linha por idade (já existe) | Censo 2022 |
 
-### Estado por município (São Paulo hoje, os outros depois)
-- 645 cidades não cabem em barras: **faixa com uma bolinha por cidade** (a escolhida acesa, com a busca de sempre), pontos cruzados (ex.: gasto × IDEB das cidades), e o mapa cinza como opção.
+### Os três níveis: país, estado e cidade (um molde só)
+O molde é o mesmo nos três (frase-resposta → forma → seletor → ficha → ranking). O que muda é **quantos lugares há para comparar**, e a forma segue isso:
+- **País por estado (27 no Brasil):** cabem em barras: barras em ordem, antes e agora, ranking que anda, pontos cruzados.
+- **Estado por município (645 em São Paulo, a base de todos os estados):** não cabem em barras: **faixa com uma bolinha por cidade** (a escolhida acesa, com a busca de sempre), pontos cruzados das cidades (ex.: gasto × IDEB), "as 10 que mais e as 10 que menos" em barras curtas, e o mapa cinza como opção.
+- **A cidade (a ficha; molde = Campinas):** dentro dela não há o que ranquear. Abre com a frase ("Campinas: 00,0, acima da média de SP"), põe **a cidade ao lado do estado e do país** (três barras, ou três linhas no tempo), mostra **onde ela fica na faixa das 645 cidades** e a série no tempo onde existir.
+- **Dado diferente em cada nível:** nem todo dado desce até a cidade (ex.: o desemprego da pesquisa do IBGE só existe por estado) e alguns só existem por cidade em anos de Censo. Quando o dado não existe naquele nível, a forma some ou mostra "este dado só existe por estado", nunca zero. Cidade pequena: "poucos casos" e "sem dado" (veja os prints de Borá).
+- Um código só: o nível troca só a configuração (quem é o "pai" para comparar, quantos lugares, quais medidas existem).
 
 ## O que preciso (claro e escuro, desktop 1440 e celular 375)
 1. **O molde de uma aba** na regra nova: frase-resposta com número grande → forma principal → seletor "Barras · Antes e agora · Mapa…" → ficha → ranking. Mostre como o seletor fica no celular.
 2. As formas como **componentes do Design System**: barras em ordem com referência, antes e agora, pontos cruzados (com rótulos que não se atropelam), ranking que anda (▶, faixa de arrastar, ano grande), faixa de bolinhas de municípios, curva do ano atual sobre os anos anteriores (selo "parcial · até <mês>").
 3. Uma tela de exemplo por tema: **Economia · Visão geral**, **Demografia · Visão geral**, **Saúde · Doenças acompanhadas** (ano atual crescendo) e **Educação · IDEB** (ranking que anda).
 4. Como o estado escolhido acende em todas as formas ao mesmo tempo (toque no celular, mouse no computador).
+5. Os níveis de baixo no mesmo molde: **São Paulo por município** (a faixa de bolinhas) e **a ficha da cidade** (Campinas, e como fica numa cidade pequena como Borá).
 
 ## Restrições (as de sempre)
 - Nada de números inventados: textos de exemplo marcados ("00,0") com o selo "exemplo".
