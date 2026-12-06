@@ -93,12 +93,33 @@ O molde é o mesmo nos três (frase-resposta → forma → seletor → ficha →
 | Duas medidas cruzadas | Uma nuvem com 645 pontos, a sua acesa (funciona ainda melhor que com 27) | A cidade acesa na nuvem das 645 |
 | Ranking que anda ano a ano | As 10 primeiras andando + a posição da sua cidade ("00ª de 645") | Linha da posição da cidade ano a ano |
 
+### O cartão (a ficha do lugar): esqueleto igual, coração diferente em cada tema
+Hoje o cartão é a mesma caixa cinza em todo tema, ao lado do mapa: dois números do mesmo tamanho, um parágrafo e uma lista. Tudo pesa igual e nada mostra o que o dado quer dizer. A proposta (amostra com dados reais: https://statworld.nathanjulho180.workers.dev/amostras/cartao-populacao/):
+- **Esqueleto igual em todo o site**, para quem aprende a ler um tema já saber ler os outros: selo (oficial, estimativa, ao vivo), nome do lugar, **um** número forte, **um** desenho, três fatos pequenos e fonte com data. Mesmo lugar na página, mesmo toque.
+- **Coração diferente em cada tema**: o desenho é escolhido para aquele dado, não é um enfeite genérico. Pontos de partida (o Claude confere se cada dado já está no site antes de construir):
+
+| Tema | Número forte | O desenho do cartão |
+|---|---|---|
+| Demografia | População agora (ao vivo) | O relógio (nasce, morre, muda) e a linha da vida até 2070, com o pico (amostra acima) |
+| Economia · Visão geral | Tamanho da economia | "De cada R$ 100" do estado: agro, indústria, serviços; a seta do crescimento contra a do Brasil |
+| Economia · Agro | O produto principal | Ícone do produto e "de cada 100 kg de soja do Brasil, 00 saem daqui" |
+| Economia · Comércio exterior | Exportações do ano (ao vivo) | O que mais vende, com ícone; ano atual crescendo contra o anterior |
+| Economia · Trabalho | Desemprego | 100 pessoas que querem trabalhar: quantas estão sem emprego |
+| Economia · Preços | Cesta básica | Um relógio de horas de trabalho: quanto do mês vai na cesta |
+| Saúde | Mortes por 100 mil | Antes e agora do lugar, com o Brasil ao lado; a dengue da semana como curva pequena |
+| Saúde · Mortalidade infantil | Por mil nascidos | 1.000 bebês: quantos não chegam a 1 ano |
+| Educação | IDEB | Régua com a meta e onde o lugar está; as 100 crianças (já existe) |
+| Cidade | O mesmo do tema | A cidade ao lado do estado e do país, e onde ela fica entre as 645 |
+
+- **Onde o cartão fica no molde novo** (sem o mapa ao lado): (1) no alto da aba, o cartão do lugar da página (Brasil, SP ou a cidade) é a abertura, com a frase-resposta; (2) quando a pessoa toca um estado em qualquer forma (barras, pontos, ranking, mapa), o mesmo cartão troca para aquele estado: ao lado no computador, subindo de baixo no celular; (3) a página da cidade é o cartão inteiro, aberto.
+
 ## O que preciso (claro e escuro, desktop 1440 e celular 375)
 1. **O molde de uma aba** na regra nova: frase-resposta com número grande → forma principal → seletor "Barras · Antes e agora · Mapa…" → ficha → ranking. Mostre como o seletor fica no celular.
 2. As formas como **componentes do Design System**: barras em ordem com referência, antes e agora, pontos cruzados (com rótulos que não se atropelam), ranking que anda (▶, faixa de arrastar, ano grande), faixa de bolinhas de municípios, curva do ano atual sobre os anos anteriores (selo "parcial · até <mês>").
 3. Uma tela de exemplo por tema: **Economia · Visão geral**, **Demografia · Visão geral**, **Saúde · Doenças acompanhadas** (ano atual crescendo) e **Educação · IDEB** (ranking que anda).
 4. Como o estado escolhido acende em todas as formas ao mesmo tempo (toque no celular, mouse no computador).
 5. Os níveis de baixo no mesmo molde: **São Paulo por município** (a faixa de bolinhas) e **a ficha da cidade** (Campinas, e como fica numa cidade pequena como Borá).
+6. **O cartão**: o esqueleto comum e o coração de cada tema (pelo menos Demografia, Economia · Visão geral, Saúde e Educação), no alto da aba e quando um estado é escolhido (computador e celular).
 
 ## Restrições (as de sempre)
 - Nada de números inventados: textos de exemplo marcados ("00,0") com o selo "exemplo".
