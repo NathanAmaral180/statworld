@@ -176,4 +176,20 @@ SWD.LongRank = class {
 SWD.searchBox = (el,ph,on) => { el.innerHTML=`<label class="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr">Buscar</span><input type="search" placeholder="${ph}" autocomplete="off"></label>`;
   el.querySelector('input').oninput=e=>on(e.target.value); };
 SWD.norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+/* ---------- "Barras em ordem | Mapa" ----------
+   Mapa só quando o lugar é a história (decisão do dono, 6 dez 2026): a aba abre nas barras em ordem
+   (a lista vai para o lugar do mapa) e o mapa fica num botão. barras = elemento que ocupa o lugar do mapa. */
+SWD.formaMapa = (barras, inicial='barras') => {
+  const largo=matchMedia('(min-width:1101px)'), map=document.getElementById('map'), leg=document.getElementById('legend'), grid=map.closest('.grid'), casa=barras.parentNode, prox=barras.nextSibling;
+  let ctrl=grid.previousElementSibling; if(!ctrl||!ctrl.classList.contains('ctrl')){ ctrl=document.createElement('div'); ctrl.className='ctrl'; grid.before(ctrl); }
+  const box=document.createElement('div'); box.className='seg forma'; box.setAttribute('role','group'); box.setAttribute('aria-label','Ver como'); ctrl.append(box);
+  const ver=v=>{ const b=v==='barras';
+    box.innerHTML=[['barras','Barras em ordem'],['mapa','Mapa']].map(([k,n])=>`<button type="button" data-f="${k}" class="${k===v?'on':''}" aria-pressed="${k===v}">${n}</button>`).join('');
+    map.hidden=b; if(leg) leg.hidden=b; grid.classList.toggle('so-barras',b); barras.classList.toggle('no-lugar-do-mapa',b&&largo.matches);
+    // Só no computador a lista vai para o lugar do mapa; no celular fica onde estava.
+    if(b&&largo.matches) (leg||map).after(barras); else casa.insertBefore(barras,prox&&prox.parentNode===casa?prox:null); };
+  largo.onchange=()=>ver(box.querySelector('.on').dataset.f);
+  box.onclick=e=>{ const b=e.target.closest('button'); if(b) ver(b.dataset.f); };
+  ver(inicial);
+};
 })();

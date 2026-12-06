@@ -241,3 +241,17 @@
   .est .est-empty h2 { font-size: 23px; }
   .est .est-empty p { font-size: 16px; }
 }
+
+/* "Barras em ordem | Mapa": sem mapa, o ranking ocupa o lugar dele, com barras largas. */
+.est .seg.forma { margin-left: auto; }
+.est #est-mapa[hidden], .est #est-legenda[hidden], .est #est-dica[hidden] { display: none; }
+.est .grid.so-barras .est-esq { position: static; }
+.est .grid.so-barras #est-rank { margin-top: 12px; }
+.est .grid.so-barras .rk li { grid-template-columns: 28px minmax(120px, 240px) minmax(0, 1fr) 110px; font-size: 17px; }
+.est .grid.so-barras .rk .bar { height: 14px; }
+@media (max-width: 640px) {
+  .est .seg.forma { margin-left: 0; }
+  .est .grid.so-barras .rk li { grid-template-columns: 24px minmax(0, 1fr) 64px 84px; font-size: 15px; }
+  .est .grid.so-barras .rk .bar { height: 10px; }
+}
+@media (max-width: 640px) { .est .ctrl:has(.seg.forma) { flex-wrap: wrap; overflow: visible; margin: 20px 0 0; padding: 0; } .est .ctrl:has(.seg.forma) .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; } }

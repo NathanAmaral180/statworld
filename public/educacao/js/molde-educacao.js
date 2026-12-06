@@ -233,6 +233,25 @@ H.mount=()=>{ C=window.SW_CFG; L=mkLevel();
   shell(); (TAB[S.p]||TAB.geral)();
   let w=document.documentElement.clientWidth; new ResizeObserver(()=>{ const n=document.documentElement.clientWidth; if(n!==w){ w=n; clearTimeout(H._t); H._t=setTimeout(H.reflow,120); } }).observe(document.body); };
 
+/* ---------- "Barras em ordem | Mapa" ----------
+   Mapa só quando o lugar é a história (decisão do dono, 6 dez 2026): a aba abre nas barras em ordem
+   (o ranking vai para o lugar do mapa) e o mapa fica num botão. o.mapa=true abre no mapa. */
+let FORMA=null; const LARGO=matchMedia('(min-width:1101px)');
+function formaMapa(o){
+  const body=$('body'), grid=body.querySelector('.grid'), side=grid.querySelector('.side'), rk=$('rank');
+  let ctrl=body.querySelector('.ctrl');
+  if(!ctrl){ ctrl=document.createElement('div'); ctrl.className='ctrl'; grid.before(ctrl); }
+  const box=document.createElement('div'); box.className='seg forma'; box.setAttribute('role','group'); box.setAttribute('aria-label','Ver como'); ctrl.append(box);
+  const ver=v=>{ FORMA=v; const barras=v==='barras';
+    box.innerHTML=[['barras','Barras em ordem'],['mapa','Mapa']].map(([k,n])=>`<button type="button" data-f="${k}" class="${k===v?'on':''}" aria-pressed="${k===v}">${n}</button>`).join('');
+    $('map').hidden=barras; $('legend').hidden=barras; grid.classList.toggle('so-barras',barras);
+    // Só no computador o ranking vai para o lugar do mapa; no celular fica embaixo do cartão.
+    if(barras&&LARGO.matches) $('legend').after(rk); else side.append(rk); };
+  LARGO.onchange=()=>ver(FORMA);
+  box.onclick=e=>{ const b=e.target.closest('button'); if(b) ver(b.dataset.f); };
+  ver(FORMA||(o.mapa?'mapa':'barras'));
+}
+
 /* ---------- molde mapa + ficha + ranking ---------- */
 // o: {measures, cur, facts, chips, pre, below, side(id), onSel(st), cat:{cats, of(id)} (mapa de categorias)}
 function mapTab(o){
@@ -243,6 +262,7 @@ function mapTab(o){
       <aside class="side"><div id="sideTop"></div><div id="card"></div><div id="rank"></div></aside></div>${o.below?`<div class="blk" id="below"></div>`:''}`;
   const hov=u=>{st.hov=u;draw()}, clk=u=>{st.sel=u;draw();o.onSel&&o.onSel(st)};
   const map=mkMap($('map'),{aria:'',onHover:hov,onClick:clk}), rank=new Rank($('rank'),{onHover:hov,onClick:clk});
+  formaMapa(o);
   let rows=[];
   const measure=()=>{ const m=C.measures[st.m];
     $('mh').textContent=t2(m.h,m.l); $('ms').textContent=m.long+(L.key==='BR'?', por estado.':', por município.');

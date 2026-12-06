@@ -180,7 +180,7 @@ const tituloPagina = aba === 'visao-geral' ? titulo : `${abas.find((a: any) => a
         {paineis.filter((p: any) => !p.lista && !p.cem).map((p: any) => <GraficoSerie {...p.props} ctx={ctx} painelDe={p.cfg.id} oculto={p.cfg.id !== opcaoInicial} />)}
       </Vistas>
     )}
-    {!painelSeries && !semMapa && <MapaRanking geo={geo} mapa={mapa} ctx={ctx} opcoes={opcoesFinais} opcaoInicial={opcaoInicial} visoes={visoes} ranking={tema.ranking} anos={anos}>
+    {!painelSeries && !semMapa && <MapaRanking geo={geo} mapa={mapa} ctx={ctx} opcoes={opcoesFinais} opcaoInicial={opcaoInicial} visoes={visoes} ranking={tema.ranking} anos={anos} mapaOpcional={tema.mapa !== 'principal'}>
       {balanca && <CartaoBalanca slot="lateral" dados={balanca} ctx={ctx} textos={tema.balanca.textos} />}
       {paineis.filter((p: any) => p.lista).map((p: any) => (
         <ListaBarras slot="painel" {...p.props} ctx={ctx} painelDe={p.cfg.id} oculto={p.cfg.id !== opcaoInicial} balanca={balanca} textosBalanca={tema.balanca?.textos} />

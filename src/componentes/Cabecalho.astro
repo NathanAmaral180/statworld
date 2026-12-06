@@ -21,6 +21,7 @@ const { temaAtual = 'economia' } = Astro.props;
 
     <nav aria-label="Temas">
       <ul>
+        <li><a class="agora" href={site.agora.href} title={site.agora.rotulo} aria-current={temaAtual === 'agora' ? 'page' : undefined}><span class="ponto" aria-hidden="true"></span>{site.agora.nome}</a></li>
         {temasDoCabecalho().map((t) =>
           t.ativo ? (
             <li><a href={t.href} aria-current={t.id === temaAtual ? 'page' : undefined}>{t.nome}</a></li>
@@ -72,6 +73,9 @@ const { temaAtual = 'economia' } = Astro.props;
   nav a:hover { color: var(--ink); }
   nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
   nav .em-breve { color: var(--faint); cursor: default; }
+  /* "Agora": ponto azul parado (nada pisca), a mesma marca do selo "Ao vivo" */
+  nav a.agora { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-weight: 600; }
+  nav a.agora .ponto { width: 7px; height: 7px; border-radius: 50%; background: var(--rampa-5); }
   .botao-tema { font: inherit; font-size: 15px; color: var(--ink); background: var(--bg); border: 1px solid var(--line2); border-radius: 8px; padding: 10px 16px; cursor: pointer; white-space: nowrap; }
   .botao-tema:hover { background: var(--surf); }
   .botao-tema:focus-visible, nav a:focus-visible, .logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

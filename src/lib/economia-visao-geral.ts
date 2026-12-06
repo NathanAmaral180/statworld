@@ -183,7 +183,7 @@ export function dadosVisaoGeral(pais: any) {
   const textosListas = { semDado: T.semDado, verTodos: P(T.verTodos, { n }), mostrarMenos: T.mostrarMenos, de: T.de, para: T.para };
   return {
     titulo: P(cfg.titulo, vars), trilha: cfg.trilha.map((t) => P(t, vars)), descricao: P(cfg.descricao, vars),
-    abertura, cartaoPais, cartoesEstados, bloco1, bloco2, bloco3, textosListas,
+    abertura, cartaoPais, cartoesEstados, bloco1: { ...bloco1, limite: (cfg as any).limiteCrescimento ?? 0 }, bloco2, bloco3, textosListas,
     fixoInicial: cfg.fixoInicial === 'lider' ? lider : null,
     textos: { fechar: T.fechar, vazio: T.vazio, rotuloSeletor: T.rotuloSeletor, cemNota: T.cemNota },
     rotuloEixoPct: (v: number) => menos(formatar(v, { formato: 'percentual', casas: 1, minCasas: 0, sinal: true }, ctx)).replace(/^\+?0%$/, '0%'),

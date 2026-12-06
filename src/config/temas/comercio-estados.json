@@ -1,5 +1,7 @@
 {
   "_explicacao": "Aba Comércio exterior (molde PaginaEconomia). Dados: dados/comercio/ (scripts/comercio/, API do Comex Stat). Mapa e ranking das exportações por estado no último ano completo (US$); listas dos 10 principais produtos (classificação CUCI/SITC) e países compradores; cartão da balança comercial do ano em curso na lateral. Cortes do guia de design (rodada 4), em US$.",
+  "mapa": "principal",
+  "_mapa": "\"principal\": a aba abre no mapa (o lugar é a história). \"opcao\": abre nas barras em ordem e o mapa fica num botão.",
   "aba": "comercio-exterior",
   "titulo": "A economia {dePais}",
   "trilha": [

@@ -22,5 +22,11 @@
       "disponivel": true
     }
   ],
-  "_explicacaoPaises": "\"paises\" = lugares que aparecem na página inicial (mapa-múndi e lista). \"codigo\" = código numérico ISO do país (o mesmo de dados/geo/mundo-paises.json)."
+  "_explicacaoPaises": "\"paises\" = lugares que aparecem na página inicial (mapa-múndi e lista). \"codigo\" = código numérico ISO do país (o mesmo de dados/geo/mundo-paises.json).",
+  "agora": {
+    "nome": "Agora",
+    "href": "/agora",
+    "rotulo": "Agora: números do Brasil andando ao vivo",
+    "_explicacao": "Link fixo no cabeçalho (antes dos temas) para a página O Brasil agora."
+  }
 }

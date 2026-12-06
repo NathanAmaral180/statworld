@@ -468,3 +468,14 @@ color-scheme:dark}
 .dsg .rk.long{max-height:420px}
 .dsg .sub-t{font-size:15px}
 }
+
+/* "Barras em ordem | Mapa": sem mapa, a lista ocupa o lugar dele, com barras largas. */
+.dsg .seg.forma{margin-left:auto}
+.dsg #map[hidden],.dsg #legend[hidden]{display:none}
+.dsg .grid.so-barras .rk li{grid-template-columns:28px minmax(120px,240px) minmax(0,1fr) 96px;height:40px;font-size:17px}
+.dsg .grid.so-barras .rk .bar{height:14px}
+.dsg section.no-lugar-do-mapa{margin-top:0!important}
+.dsg section.no-lugar-do-mapa>.vh{display:none}
+.dsg section.no-lugar-do-mapa .dv{max-width:none!important}
+@media (max-width:640px){.dsg .seg.forma{margin-left:0}.dsg .grid.so-barras .rk li{grid-template-columns:24px minmax(0,1fr) 64px 76px;height:36px;font-size:15px}.dsg .grid.so-barras .rk .bar{height:10px}}
+@media (max-width:640px){.dsg .ctrl:has(.seg.forma){flex-wrap:wrap;overflow:visible;margin:20px 0 0;padding:0}}

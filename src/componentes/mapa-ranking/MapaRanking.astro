@@ -27,9 +27,12 @@ interface Props {
   // Seletor de ano / "ver a evolução": anos da série, anos de cada medida e o endereço do arquivo de cada ano ("{ano}" é trocado).
   // O ano mais recente é o que já vem nas "visões"; os outros são baixados quando a pessoa pede.
   anos?: { lista: string[]; porMedida: Record<string, string[]>; url: string; urlProduto?: string };
+  // Mapa só quando o lugar é a história (decisão do dono, 6 dez 2026). Com mapaOpcional, a aba abre nas
+  // "Barras em ordem" (ranking largo à esquerda, ficha à direita) e o mapa fica num botão ao lado.
+  mapaOpcional?: boolean;
 }
 // Ranking: por padrão mostra só os 8 primeiros, com botão para ver todos (decisão do dono).
-const { geo, mapa, ctx, opcoes, opcaoInicial, visoes, ranking = { mostrar: 8, aberto: false }, anos } = Astro.props;
+const { geo, mapa, ctx, opcoes, opcaoInicial, visoes, ranking = { mostrar: 8, aberto: false }, anos, mapaOpcional = false } = Astro.props;
 const ultimoAno = anos?.lista.at(-1);
 const iconePlay = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-pausa" d="M8 5.5v13M16 5.5v13"/></svg>';
 
@@ -52,8 +55,8 @@ const viewBox = `${-margem.esquerda} ${-margem.cima} ${geo.largura + margem.esqu
 const opcoesCliente = opcoes.map((o) => (o.lista ? { ...o, lista: { ...o.lista, itens: o.lista.itens.map(({ iconeSvg, ...resto }) => resto) } } : o));
 const dadosCliente = { opcoes: opcoesCliente, opcaoInicial: opcao.id, visoes, anos };
 ---
-<div class={`mr${visao.icones ? ' com-icones' : ''}${opcao.largo ? ' so-painel' : ''}`} data-mapa-ranking data-matiz={visao.matiz} style={`--rotulo-fonte: "${ctx.textos.fonteEData ?? ctx.textos.fonte}";${visao.matiz ? ` --matiz: var(--${visao.matiz})` : ""}`}>
-  {(opcoes.length > 1 || listaOpcao || filtroOpcao || anos) && (
+<div class={`mr${visao.icones ? ' com-icones' : ''}${opcao.largo ? ' so-painel' : ''}${mapaOpcional ? ' mr-barras' : ''}${opcao.painel ? ' com-painel' : ''}`} data-mapa-ranking data-matiz={visao.matiz} style={`--rotulo-fonte: "${ctx.textos.fonteEData ?? ctx.textos.fonte}";${visao.matiz ? ` --matiz: var(--${visao.matiz})` : ""}`}>
+  {(opcoes.length > 1 || listaOpcao || filtroOpcao || anos || mapaOpcional) && (
     <div class="mr-controles">
       {opcoes.length > 1 && (
         <div class="mr-medidas" role="group" aria-label={ctx.textos.escolhaMedida}>
@@ -93,6 +96,12 @@ const dadosCliente = { opcoes: opcoesCliente, opcaoInicial: opcao.id, visoes, an
           ))}
         </div>
       )}
+      {mapaOpcional && (
+        <div class="mr-medidas mr-forma" role="group" aria-label={ctx.textos.escolhaForma} hidden={!!opcao.painel}>
+          <button type="button" data-forma-mr="barras" aria-pressed="true"><svg class="fi" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h10M3 15h6" /></svg>{ctx.textos.formaBarras}</button>
+          <button type="button" data-forma-mr="mapa" aria-pressed="false"><svg class="fi" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5l4.5-2 5 2L17 3v12l-4.5 2-5-2L3 17z M7.5 3v12 M12.5 5v12" /></svg>{ctx.textos.formaMapa}</button>
+        </div>
+      )}
       {listaOpcao && (
         <div class="mr-mais" data-mais={listaOpcao.id} data-atual={listaOpcao.lista!.padrao} hidden={opcao.id !== listaOpcao.id}>
           <button type="button" class="mr-mais-botao" aria-haspopup="listbox" aria-expanded="false" aria-controls={`mr-mais-${listaOpcao.id}`} aria-pressed="false">
@@ -126,7 +135,7 @@ const dadosCliente = { opcoes: opcoesCliente, opcaoInicial: opcao.id, visoes, an
   <div class="mr-grade">
     <div class="mr-esq">
     <div class="mr-painel" hidden={!opcao.painel} data-painel-inicial={opcao.painel ? opcao.id : undefined}><slot name="painel" /></div>
-    <figure class="mr-mapa" hidden={!!opcao.painel}>
+    <figure class="mr-mapa" hidden={!!opcao.painel || mapaOpcional}>
       <svg viewBox={viewBox} role="img" aria-label={preencher(ctx.textos.mapaDescricao, { titulo: visao.titulo, nivel: ctx.nivelSingular })}>
         <defs>
           <pattern id="mr-hachura" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">
@@ -182,7 +191,7 @@ const dadosCliente = { opcoes: opcoesCliente, opcaoInicial: opcao.id, visoes, an
             </button>
           </div>
         )}
-        <p class="mr-dica"><span class="so-pc">{preencher(ctx.textos.rankingDica, { nivel: ctx.nivelSingular })}</span><span class="so-cel">{preencher(ctx.textos.rankingDicaToque ?? ctx.textos.rankingDica, { nivel: ctx.nivelSingular })}</span></p>
+        <p class="mr-dica"><span class="so-pc">{preencher(ctx.textos.rankingDica, { nivel: ctx.nivelSingular })}</span><span class="so-cel dica-mapa">{preencher(ctx.textos.rankingDicaToque ?? ctx.textos.rankingDica, { nivel: ctx.nivelSingular })}</span><span class="so-cel dica-lista">{preencher(ctx.textos.rankingDicaToqueLista ?? ctx.textos.rankingDica, { nivel: ctx.nivelSingular })}</span></p>
       </div>
       <details class="mr-fonte-caixa" open><summary>{ctx.textos.fonteEMetodo ?? ctx.textos.fonte}</summary><p class="mr-fonte" set:html={visao.fonte} /></details>
     </div>
@@ -201,6 +210,25 @@ const dadosCliente = { opcoes: opcoesCliente, opcaoInicial: opcao.id, visoes, an
     let visao: Visao;
     let fixado: string | null = null;
     let previa: string | null = null;
+    // "Barras em ordem" ou "Mapa" (só nas abas com mapaOpcional).
+    let barras = raiz.classList.contains('mr-barras');
+    const formaMr = raiz.querySelector<HTMLElement>('.mr-forma');
+    function mostrarForma() {
+      const o = d.opcoes.find((x: any) => x.id === opcaoId);
+      raiz.classList.toggle('mr-barras', barras);
+      raiz.classList.toggle('com-painel', !!o?.painel);
+      raiz.querySelector<HTMLElement>('.mr-mapa')!.hidden = !!o?.painel || barras;
+      if (formaMr) {
+        formaMr.hidden = !!o?.painel;
+        formaMr.querySelectorAll('[data-forma-mr]').forEach((b) => b.setAttribute('aria-pressed', String((b.getAttribute('data-forma-mr') === 'barras') === barras)));
+      }
+    }
+    formaMr?.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLElement>('[data-forma-mr]');
+      if (!b) return;
+      barras = b.dataset.formaMr === 'barras';
+      mostrarForma();
+    });
 
     const $ = <T extends Element = HTMLElement>(s: string) => raiz.querySelector<T>(s);
     {
@@ -298,8 +326,8 @@ const dadosCliente = { opcoes: opcoesCliente, opcaoInicial: opcao.id, visoes, an
       const o = d.opcoes.find((x: any) => x.id === id);
       raiz.querySelectorAll('[data-opcao]').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-opcao') === id)));
       raiz.querySelectorAll<HTMLElement>('[data-carimbo-de]').forEach((c) => { c.hidden = c.dataset.carimboDe !== id; });
-      $('.mr-mapa')!.hidden = !!o.painel;
       $('.mr-painel')!.hidden = !o.painel;
+      mostrarForma();
       raiz.querySelectorAll<HTMLElement>('[data-painel-de]').forEach((el) => { el.hidden = el.dataset.painelDe !== id; });
       raiz.classList.toggle('so-painel', !!o.largo);
       if (mais) mais.hidden = !o.lista;
@@ -504,7 +532,7 @@ const dadosCliente = { opcoes: opcoesCliente, opcaoInicial: opcao.id, visoes, an
     function mostrarMapaEFicha() {
       const fixo = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topo-fixo')) || 0;
       const botoes = $('.mr-medidas')?.offsetHeight ?? 0;
-      const mapa = $('.mr-mapa')!.hidden ? $('.mr-painel') : $('.mr-mapa svg');
+      const mapa = !$('.mr-mapa')!.hidden ? $('.mr-mapa svg') : !$('.mr-painel')!.hidden ? $('.mr-painel') : ficha;
       const topoMapa = (mapa ?? ficha).getBoundingClientRect().top + scrollY - fixo - botoes - 16;
       const fimFicha = ficha.getBoundingClientRect().bottom + scrollY - innerHeight + 12;
       // O mapa aparece logo abaixo dos botões presos; se mapa + ficha não couberem, a ficha inteira é a prioridade.
@@ -616,6 +644,26 @@ const dadosCliente = { opcoes: opcoesCliente, opcaoInicial: opcao.id, visoes, an
   :global(.mr[data-matiz] [data-classe="c4"]) { --cor: var(--matiz); }
   /* o tom mais alto passa da cor do produto em direção ao texto (mais escuro no tema claro, mais claro no escuro) */
   :global(.mr[data-matiz] [data-classe="c5"]) { --cor: color-mix(in oklch, var(--matiz) 84%, var(--ink)); }
+
+  /* Botões "Barras em ordem | Mapa": ficam no fim da linha de controles */
+  .mr-forma { margin-left: auto; }
+  .mr-forma[hidden] { display: none; }
+  .mr-forma button { display: inline-flex; align-items: center; gap: 8px; }
+  .mr-forma .fi { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .mr-dica .dica-lista, .mr-barras:not(.com-painel) .mr-dica .dica-mapa { display: none; }
+  .mr-barras:not(.com-painel) .mr-dica .dica-lista { display: inline; }
+  /* Barras em ordem (sem mapa): o ranking vira a forma principal, largo à esquerda; a ficha fica presa à direita. */
+  .mr-barras:not(.com-painel) .mr-esq { display: none; }
+  :global(.mr-barras:not(.com-painel) .mr-ranking .linha) { grid-template-columns: 34px minmax(120px, 220px) minmax(0, 1fr) 110px; font-size: 17px; padding: 8px 14px; }
+  :global(.mr-barras:not(.com-painel) .mr-ranking .trilho) { height: 14px; }
+  @media (min-width: 1101px) {
+    .mr-barras:not(.com-painel) .mr-grade { grid-template-columns: minmax(0, 1fr) 440px; column-gap: 56px; row-gap: 0; }
+    .mr-barras:not(.com-painel) .mr-lado { display: contents; }
+    .mr-barras:not(.com-painel) .mr-lado > :global(*) { grid-column: 2; }
+    .mr-barras:not(.com-painel) .mr-lado > .mr-tabela { grid-column: 1; grid-row: 1; }
+    .mr-barras:not(.com-painel) .mr-lado > .mr-fonte-caixa { grid-column: 1; grid-row: 2; }
+    .mr-barras:not(.com-painel) .mr-lado > .mr-ficha { grid-row: 1 / span 2; align-self: start; position: sticky; top: 16px; }
+  }
 
   /* Mapa */
   .mr-esq { align-self: stretch; min-width: 0; }
@@ -787,4 +835,6 @@ const dadosCliente = { opcoes: opcoesCliente, opcaoInicial: opcao.id, visoes, an
     .mr-mais-painel { width: calc(100vw - 32px); }
     :global(.mr-ranking .linha) { grid-template-columns: 26px minmax(0, 1fr) 48px 84px; gap: 8px; padding: 6px 8px; font-size: 15px; }
   }
+  /* Celular: "Barras em ordem | Mapa" não gruda no topo (só os botões de medida grudam). */
+  @media (max-width: 760px) { .mr-medidas.mr-forma { position: static; box-shadow: none; margin-left: 0; } }
 </style>

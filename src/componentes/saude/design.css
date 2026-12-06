@@ -544,3 +544,13 @@ color-scheme:dark}
 .dss .sit{grid-template-columns:minmax(0,1fr);padding:16px 18px}
 .dss .kv b{font-size:32px}
 }
+
+/* "Barras em ordem | Mapa" (Saúde e Educação): sem mapa, o ranking ocupa o lugar dele, com barras largas. */
+.dss .seg.forma{margin-left:auto}
+.dss #map[hidden],.dss #legend[hidden]{display:none}
+.dss .grid.so-barras #rank{margin-top:16px}
+.dss .grid.so-barras .rk li{grid-template-columns:28px minmax(120px,240px) minmax(0,1fr) 96px;height:40px;font-size:17px}
+.dss .grid.so-barras .rk li.ic-on{grid-template-columns:28px 20px minmax(120px,220px) minmax(0,1fr) 96px}
+.dss .grid.so-barras .rk .bar{height:14px}
+@media (max-width:640px){.dss .seg.forma{margin-left:0}.dss .grid.so-barras .rk li{grid-template-columns:24px minmax(0,1fr) 64px 76px;height:36px;font-size:15px}.dss .grid.so-barras .rk .bar{height:10px}}
+@media (max-width:640px){.dss .ctrl:has(.seg.forma){flex-wrap:wrap;overflow:visible;margin:20px 0 0;padding:0}}

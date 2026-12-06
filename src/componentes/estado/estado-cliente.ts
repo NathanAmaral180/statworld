@@ -389,7 +389,7 @@ function paginaMunicipios(root: HTMLElement, G: Dados) {
     draw(); mapa.focus(st.sel);
     if (from === 'map' || from === 'pick') busca.inp.value = '';
     // Celular: escolher no ranking sobe até o mapa e a ficha.
-    if (from === 'rank' && isMob()) { const y = $('est-mapa').getBoundingClientRect().top + scrollY - 70; window.scrollTo({ top: y, behavior: calm() ? 'auto' : 'smooth' }); }
+    if (from === 'rank' && isMob()) { const y = (barras ? $('est-ficha') : $('est-mapa')).getBoundingClientRect().top + scrollY - 70; window.scrollTo({ top: y, behavior: calm() ? 'auto' : 'smooth' }); }
     salvar(); live.textContent = `${G.mun[st.sel].n} escolhida.`;
   };
   const M = () => ms.find((x) => x.id === st.m)!;
@@ -444,6 +444,22 @@ function paginaMunicipios(root: HTMLElement, G: Dados) {
       <div class="go"><span>${esc(fill(t.paginaCidade, { nome: mu.n }))}</span><em class="soon">em breve</em></div>${G.bandeiras?.[show] ? `<p class="est-cred-cid">Bandeira: <a href="${esc(G.bandeiras[show].p)}" rel="noopener">${esc(G.bandeiras[show].c)}</a></p>` : ''}</div>`;
     rank.render({ rows: codes.filter(inReg).map((c) => ({ c, v: d[c], txt: m.textos[c] })), sel: st.sel, hov: st.hov, col: m.coluna, ord: st.ord, scope: st.reg ? 'na região' : G.nivel.plural });
   };
+  // "Barras em ordem | Mapa": nas barras o ranking vai para o lugar do mapa (largo) e o mapa fica num botão.
+  const forma = root.querySelector<HTMLElement>('#est-forma');
+  let barras = false;
+  const largo = matchMedia('(min-width:1101px)');
+  largo.addEventListener('change', () => verForma(barras ? 'barras' : 'mapa'));
+  const verForma = (v: string) => {
+    barras = v === 'barras';
+    forma?.querySelectorAll<HTMLButtonElement>('button[data-f]').forEach((b) => { const on = b.dataset.f === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    $('est-mapa').hidden = barras; $('est-legenda').hidden = barras; $('est-dica').hidden = barras;
+    root.querySelector('.grid')!.classList.toggle('so-barras', barras);
+    // Só no computador o ranking vai para o lugar do mapa; no celular fica embaixo da ficha.
+    if (barras && largo.matches) $('est-legenda').after($('est-rank')); else $('est-ficha').after($('est-rank'));
+    if (!barras) { if (st.reg) mapa.fitBox(R[st.reg].b, false); else mapa.focus(st.sel, false); }
+  };
+  forma?.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('button[data-f]'); if (b) verForma(b.dataset.f!); });
+  if (forma) verForma(forma.dataset.inicial ?? 'barras');
   regWrap.classList.toggle('on', !!st.reg);
   if (ms.length > 1) seg?.querySelectorAll<HTMLButtonElement>('button[data-k]').forEach((x) => { const on = x.dataset.k === st.m; x.classList.toggle('on', on); x.setAttribute('aria-selected', String(on)); });
   draw(true);

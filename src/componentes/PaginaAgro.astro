@@ -72,7 +72,7 @@ const abas = abasDe('economia', pais);
     <p class="trilha">{trilha.join(' / ')}</p>
     <h1>{titulo}</h1>
     <Abas itens={abas} atual={temaId} rotulo="Economia" emBreve={site.textos.emBreve} />
-    <MapaRanking geo={geo} mapa={mapa} ctx={ctx} opcoes={opcoes} opcaoInicial="lider" visoes={visoes} anos={anos} />
+    <MapaRanking geo={geo} mapa={mapa} ctx={ctx} opcoes={opcoes} opcaoInicial="lider" visoes={visoes} anos={anos} mapaOpcional={tema.mapa === 'opcao'} />
     <EspacoAnuncio posicao="abaixo-ranking" />
   </section>
 </Base>

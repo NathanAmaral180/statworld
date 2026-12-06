@@ -89,6 +89,10 @@ const estiloCores = destaque ? `--est-destaque-claro:${destaque.claro};--est-des
             ? <div class="seg" id="est-seg" role="tablist" aria-label="Medida">{medidas.map((m: any, i: number) => <button type="button" role="tab" data-k={m.id} class={i === 0 ? 'on' : ''} aria-selected={i === 0 ? 'true' : 'false'}>{m.rotuloCurto ? <><span class="so-pc">{m.rotulo}</span><span class="so-cel">{m.rotuloCurto}</span></> : m.rotulo}</button>)}</div>
             : <div class="seg"><button type="button" class="on" aria-current="true" tabindex="-1">{medidas[0]?.rotulo}</button></div>}
           <p class="stamp" id="est-carimbo"></p>
+          {/* Mapa só quando o lugar é a história (decisão do dono, 6 dez 2026): a aba abre nas barras em ordem. */}
+          <div class="seg forma" id="est-forma" role="group" aria-label={t.verComo} data-inicial={tema.mapa === 'principal' ? 'mapa' : 'barras'}>
+            <button type="button" data-f="barras">{t.formaBarras}</button><button type="button" data-f="mapa">{t.formaMapa}</button>
+          </div>
         </div>
         {tema.aviso && <p class="est-aviso"><span class="i" aria-hidden="true">i</span><span>{tema.aviso}</span></p>}
         <div class="grid">

@@ -53,7 +53,7 @@
     "cemAria": "De cada R$ 100 do valor adicionado: R$ {a} do agro, R$ {i} da indústria e R$ {s} dos serviços.",
     "cemNota": "Valor adicionado: o PIB sem os impostos sobre produtos.",
     "fechar": "Fechar o cartão",
-    "vazio": "Passe o mouse ou toque num estado para ver a ficha dele aqui.",
+    "vazio": "Passe o mouse ou toque num estado para ver o cartão dele aqui, no lugar do Brasil.",
     "semDado": "sem dado",
     "verTodos": "Ver todos os {n}",
     "mostrarMenos": "Mostrar menos",
@@ -98,7 +98,8 @@
       "nota": "Fonte: {fonte}, {publicacao}, divulgada em {data}, e população estimada do IBGE. PIB por pessoa: conta nossa (PIB ÷ população); {pais}: PIB do país ÷ soma da população dos estados."
     }
   },
-  "fixoInicial": "lider",
+  "fixoInicial": "pais",
+  "limiteCrescimento": 10,
   "limitePorPessoa": 10,
   "topPeso": 10
 }

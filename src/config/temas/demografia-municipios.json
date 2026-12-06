@@ -1,5 +1,6 @@
 {
   "_explicacao": "Tema Demografia no nível de estado (mapa dos municípios), no molde da página de estado (src/componentes/estado/). Design: design/rodada-6-demografia/ (telas 10 a 12). Situações: 'mun' = mapa dos municípios; 'sem' = sem dado neste nível; 'breve' = em breve. Medidas lidas de dados/demografia/brasil-municipios.json (arquivo 'demografia' em estados.comPagina.<UF>.arquivos).",
+  "_mapa": "Cada aba abre nas barras em ordem, com o mapa num botão; \"mapa\": \"principal\" faz a aba abrir no mapa (só quando o lugar é a história).",
   "titulo": "A população {deEstado}",
   "descricao": "A população {deEstado} município por município: {medidas}. Mapa, ranking com busca e ficha de cada cidade, com dados do IBGE, fonte e data.",
   "abas": {
@@ -346,6 +347,7 @@
     },
     "indigenas-quilombolas": {
       "situacao": "mun",
+      "mapa": "principal",
       "medidas": [
         {
           "id": "indigenas",
@@ -493,6 +495,9 @@
     "semDadoTitulo": "{aba} não tem dado por município",
     "verDoBrasil": "Ver {aba} do Brasil",
     "comMapa": "Com mapa dos municípios {deEstado}:",
-    "verMunicipios": "Ver os municípios {deEstado}"
+    "verMunicipios": "Ver os municípios {deEstado}",
+    "verComo": "Ver como",
+    "formaBarras": "Barras em ordem",
+    "formaMapa": "Mapa"
   }
 }
