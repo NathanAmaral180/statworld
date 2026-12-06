@@ -4,6 +4,8 @@
 // dentro de .dss) e os números dos nossos scripts: src/lib/educacao-design.ts monta window.SW_EDU. Cabeçalho e rodapé são os do site.
 import Base from '../../layouts/Base.astro';
 import EspacoAnuncio from '../EspacoAnuncio.astro';
+import BlocosFormas from '../formas/BlocosFormas.astro';
+import { blocosDaAba, textosBlocos } from '../../lib/blocos-formas';
 import { dadosEducacao, configEducacao } from '../../lib/educacao-design';
 import demoCfg from '../../config/temas/demografia-design.json';
 import '../saude/design.css';
@@ -11,6 +13,8 @@ import './educacao.css';
 
 interface Props { pais: any; aba: string; uf?: string }
 const { pais, aba, uf } = Astro.props;
+// Formas da rodada 14 embaixo da tela (pontos cruzados, ranking que anda...): src/config/formas/blocos.json.
+const blocos = blocosDaAba(pais, 'educacao', aba, uf);
 const lv = uf ?? 'BR';
 const config = configEducacao(pais, uf);
 const [titulo, descricao] = config.paginas[lv][aba];
@@ -29,6 +33,7 @@ const inicio = `window.SW_PAGE=${json({ p: aba, lv })};window.SW_CFG=${json(conf
       <div id="body"></div>
     </main>
   </div>
+  {blocos.length > 0 && <div class="conteudo"><BlocosFormas blocos={blocos} textos={textosBlocos(pais)} /></div>}
   <div class="conteudo dss-anuncio"><EspacoAnuncio posicao="abaixo-ranking" /></div>
   <script is:inline set:html={inicio}></script>
   <script is:inline src="/saude/js/base.js"></script>

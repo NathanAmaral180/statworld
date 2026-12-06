@@ -1,0 +1,185 @@
+{
+  "_explicacao": "Blocos de formas da rodada 14 embaixo da forma principal de cada aba (sem a abertura grande, que o dono recusou em 6 dez 2026). Cada aba lista os seus blocos pelo id; as contas de cada id ficam em src/lib/blocos-formas.ts e aqui só os textos. {chaves} são preenchidas com os dados. Bloco sem dado no país some (nunca zero).",
+  "textos": {
+    "semDado": "sem dado",
+    "verTodos": "Ver todos os {n}",
+    "mostrarMenos": "Mostrar menos",
+    "de": "de",
+    "para": "para",
+    "anda": {
+      "tocar": "Ver os anos andando",
+      "pausar": "Pausar",
+      "ano": "Ano",
+      "ondeEstava": "onde estava em {ano}",
+      "posicoes": "▲ ▼ posições ganhas ou perdidas desde {ano}",
+      "de": "de {total}",
+      "semDado": "sem dado"
+    }
+  },
+  "abas": {
+    "economia/impostos": ["impostos-anda"],
+    "economia/trabalho-renda": ["trabalho-pontos"],
+    "economia/precos": ["precos-horas"],
+    "industria/lider": ["industria-partes"],
+    "servicos/lider": ["servicos-partes"],
+    "saude/geral": ["saude-mortes-antes"],
+    "saude/infantil": ["saude-infantil-anda"],
+    "saude/nasc": ["saude-cesareas-pontos"],
+    "saude/rede": ["saude-medicos-pontos"],
+    "saude/gasto": ["saude-gasto-pontos"],
+    "educacao/ideb": ["educacao-ideb-anda"],
+    "educacao/professores": ["educacao-formacao-pontos"],
+    "educacao/gasto": ["educacao-gasto-pontos"],
+    "demografia/01-br-visao-geral": ["demografia-cada100"],
+    "demografia/05-br-esperanca-de-vida": ["demografia-esperanca-anda"],
+    "demografia/06-br-cor-ou-raca": ["demografia-cor-partes"],
+    "demografia/08-br-domicilios": ["demografia-moradores-barras"]
+  },
+  "blocos": {
+    "impostos-anda": {
+      "titulo": "Onde os impostos pesam mais, ano a ano",
+      "desc": "Os {top} estados com mais impostos sobre produtos no PIB, de {ano0} a {ano1}. O tracinho mostra onde cada um estava em {ano0}.",
+      "aria": "Impostos sobre produtos em % do PIB de cada estado, ano a ano",
+      "nota": "Fonte: {fonte}, {publicacao}, série de {ano0} a {ano1}. Cálculo do StatWorld: (PIB − valor adicionado) ÷ PIB.",
+      "top": 10
+    },
+    "trabalho-pontos": {
+      "titulo": "Desemprego e renda andam juntos?",
+      "desc": "Cada ponto é um estado: quanto mais à direita, mais desemprego; quanto mais alto, maior a renda média de quem trabalha. As linhas tracejadas são {oPais}. Toque num ponto para ver o estado.",
+      "eixoX": "Desemprego",
+      "eixoY": "Renda média por mês",
+      "cimaEsq": "menos desemprego, renda maior",
+      "baixoDir": "mais desemprego, renda menor",
+      "aria": "Desemprego × renda média de cada estado",
+      "nota": "Fonte: {fonte}, {publicacao}; renda: {publicacao2}."
+    },
+    "precos-horas": {
+      "titulo": "Quantas horas de trabalho custa a cesta básica",
+      "desc": "Para quem ganha o salário mínimo e trabalha {horas} horas por mês: as horas de trabalho que pagam a cesta básica em cada capital, em {periodo}.",
+      "aria": "Horas de trabalho do salário mínimo para comprar a cesta básica, por capital",
+      "nota": "Fonte: {fonte}, {publicacao}; salário mínimo de {sm}. Cálculo do StatWorld: preço da cesta ÷ (salário mínimo ÷ {horas} horas).",
+      "horas": "{h} h {m} min",
+      "limite": 10
+    },
+    "industria-partes": {
+      "titulo": "Do que é feita a indústria de cada estado",
+      "desc": "Cada barra é a indústria de um estado, repartida pelos {k} setores que mais pesam no país; o resto fica em \"Outros setores\". Em ordem do tamanho da indústria.",
+      "outros": "Outros setores",
+      "sigilo": "Sem detalhe (sigilo)",
+      "aria": "Valor da transformação industrial de cada estado, por setor",
+      "dica": "{nome}: {lista}",
+      "nota": "Fonte: {fonte}, {publicacao}. \"Sem detalhe\" é a parte que o IBGE não publica para não identificar empresas.",
+      "k": 5,
+      "limite": 12
+    },
+    "servicos-partes": {
+      "titulo": "Do que são feitos os serviços de cada estado",
+      "desc": "Cada barra são os serviços de um estado, repartidos pelas atividades do IBGE. Em ordem da parte de administração, educação e saúde públicas: no alto, onde o governo pesa mais.",
+      "aria": "Valor adicionado dos serviços de cada estado, por atividade",
+      "ordem": "administracao-publica",
+      "dica": "{nome}: {lista}",
+      "nota": "Fonte: {fonte}, {publicacao}.",
+      "limite": 12
+    },
+    "saude-mortes-antes": {
+      "titulo": "As mortes caíram ou subiram em cada estado?",
+      "desc": "Mortes por 100 mil habitantes, padronizadas pela idade, em {ano0} (ponto vazio) e em {ano1} (ponto cheio). A linha entre os dois mostra o caminho.",
+      "aria": "Mortes por 100 mil habitantes em {ano0} e {ano1}, por estado",
+      "nota": "Fonte: {fonte}, {publicacao}; {consulta}. {ano1}: dado preliminar.",
+      "preliminar": " (preliminar)",
+      "limite": 12
+    },
+    "saude-infantil-anda": {
+      "titulo": "Onde mais bebês morrem antes de 1 ano, ano a ano",
+      "desc": "Os {top} estados com mais mortes de bebês por mil nascidos vivos, de {ano0} a {ano1}. O tracinho mostra onde cada um estava em {ano0}.",
+      "aria": "Mortalidade infantil por mil nascidos vivos de cada estado, ano a ano",
+      "nota": "Fonte: {fonte}, SIM e SINASC; {consulta}. {ano1}: dado preliminar.",
+      "top": 10
+    },
+    "saude-cesareas-pontos": {
+      "titulo": "Mais plano de saúde, mais cesárea?",
+      "desc": "Cada ponto é um estado: à direita, mais gente com plano de saúde; no alto, mais partos por cesárea. As linhas tracejadas são {oPais}.",
+      "eixoX": "Pessoas com plano de saúde",
+      "eixoY": "Partos por cesárea",
+      "aria": "Plano de saúde × cesáreas, por estado",
+      "nota": "Fontes: {fonte2}, {ref2}; {fonte}, SINASC {ano1} (preliminar); {consulta}."
+    },
+    "saude-medicos-pontos": {
+      "titulo": "Mais médicos, menos mortes de bebês?",
+      "desc": "Cada ponto é um estado: à direita, mais médicos por mil habitantes; no alto, mais mortes de bebês antes de 1 ano. As linhas tracejadas são {oPais}.",
+      "eixoX": "Médicos por mil habitantes",
+      "eixoY": "Mortes de bebês por mil nascidos",
+      "cimaEsq": "menos médicos, mais mortes",
+      "baixoDir": "mais médicos, menos mortes",
+      "aria": "Médicos por mil habitantes × mortalidade infantil, por estado",
+      "nota": "Fontes: {fonte2}, {ref2}; {fonte}, SIM e SINASC {ano1} (preliminar)."
+    },
+    "saude-gasto-pontos": {
+      "titulo": "Quem gasta mais com saúde tem menos mortes?",
+      "desc": "Cada ponto é um estado: à direita, mais gasto público com saúde por habitante (governo do estado + prefeituras); no alto, mais mortes por 100 mil, padronizadas pela idade. As linhas tracejadas são {oPais}.",
+      "eixoX": "Gasto público com saúde por habitante",
+      "eixoY": "Mortes por 100 mil",
+      "cimaEsq": "gasta menos, mais mortes",
+      "baixoDir": "gasta mais, menos mortes",
+      "aria": "Gasto público com saúde por habitante × mortes por 100 mil, por estado",
+      "nota": "Fontes: {fonte2}, {publicacao2}; {fonte}, SIM {ano1} (preliminar)."
+    },
+    "educacao-ideb-anda": {
+      "titulo": "Quem tem o melhor IDEB, ano a ano",
+      "desc": "IDEB dos anos iniciais do fundamental (1º ao 5º ano), rede pública: os {top} estados com a nota mais alta, de {ano0} a {ano1}. O tracinho mostra onde cada um estava em {ano0}.",
+      "aria": "IDEB dos anos iniciais, rede pública, de cada estado, ano a ano",
+      "nota": "Fonte: {fonte}, {publicacao}. O IDEB sai a cada 2 anos.",
+      "top": 10
+    },
+    "educacao-formacao-pontos": {
+      "titulo": "Professores com a formação certa, IDEB maior?",
+      "desc": "Cada ponto é um estado: à direita, mais disciplinas dos anos finais (6º ao 9º ano) dadas por professores formados na área; no alto, IDEB maior nos anos finais, rede pública. As linhas tracejadas são {oPais}.",
+      "eixoX": "Disciplinas com professor formado na área",
+      "eixoY": "IDEB, anos finais",
+      "aria": "Formação adequada dos professores × IDEB dos anos finais, por estado",
+      "nota": "Fontes: {fonte}, {publicacao}; {fonte2}, {publicacao2}."
+    },
+    "educacao-gasto-pontos": {
+      "titulo": "Quem gasta mais por aluno tem IDEB maior?",
+      "desc": "Cada ponto é um estado: à direita, mais gasto público por aluno; no alto, IDEB maior nos anos iniciais, rede pública. As linhas tracejadas são {oPais}.",
+      "eixoX": "Gasto público por aluno no ano",
+      "eixoY": "IDEB, anos iniciais",
+      "cimaEsq": "gasta menos, IDEB maior",
+      "baixoDir": "gasta mais, IDEB menor",
+      "aria": "Gasto público por aluno × IDEB dos anos iniciais, por estado",
+      "nota": "Fontes: {fonte}, {publicacao} (gasto de estados e prefeituras ÷ alunos das redes públicas); {fonte2}, {publicacao2}."
+    },
+    "demografia-cada100": {
+      "titulo": "De cada 100 pessoas {dePais}, quantas moram em cada estado",
+      "desc": "A parte da população {dePais} que mora em cada estado, no Censo {ano}.",
+      "aria": "Parte da população {dePais} em cada estado",
+      "nota": "Fonte: {fonte}, {publicacao}.",
+      "limite": 10
+    },
+    "demografia-esperanca-anda": {
+      "titulo": "Onde se vive mais, ano a ano",
+      "desc": "Os {top} estados com a maior esperança de vida ao nascer, de {ano0} a {ano1}. O tracinho mostra onde cada um estava em {ano0}.",
+      "aria": "Esperança de vida ao nascer de cada estado, ano a ano",
+      "nota": "Fonte: {fonte}, {publicacao}. Os anos depois do último Censo são projeção do IBGE.",
+      "top": 10,
+      "desde": 2010
+    },
+    "demografia-cor-partes": {
+      "titulo": "Como se divide a população de cada estado por cor ou raça",
+      "desc": "Cada barra é a população de um estado no Censo {ano}, pelas categorias do IBGE. Em ordem da parte que se declarou {ordemNome}.",
+      "grupos": ["Branca", "Preta", "Amarela", "Parda", "Indígena"],
+      "ordem": 3,
+      "aria": "Cor ou raça da população de cada estado",
+      "dica": "{nome}: {lista}",
+      "nota": "Fonte: {fonte}, {publicacao}.",
+      "limite": 12
+    },
+    "demografia-moradores-barras": {
+      "titulo": "Quantas pessoas moram em cada casa",
+      "desc": "Média de moradores por domicílio ocupado, no Censo {ano}. A linha tracejada é {oPais}.",
+      "aria": "Moradores por domicílio em cada estado",
+      "nota": "Fonte: {fonte}, {publicacao}.",
+      "limite": 10
+    }
+  }
+}

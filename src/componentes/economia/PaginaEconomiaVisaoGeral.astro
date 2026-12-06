@@ -28,24 +28,15 @@ const { abertura: a, cartaoPais: cp, bloco1: b1, bloco2: b2, bloco3: b3, textos:
     <h1>{d.titulo}</h1>
     <Abas itens={abas} atual="visao-geral" rotulo="Economia" emBreve={site.textos.emBreve} />
 
-    <!-- Abertura + primeira pergunta juntas: à esquerda a resposta e as barras que a provam; à direita UM cartão
-         (o do país, até a pessoa tocar num estado; aí vira o cartão do estado). No celular o cartão do país vem
-         logo depois do número, e o do estado sobe de baixo só com o toque. -->
+    <!-- Primeira pergunta: à esquerda as barras; à direita UM cartão (o do país, até a pessoa tocar num estado; aí vira
+         o cartão do estado). Sem frase e número grande no alto (decisão do dono, 6 dez 2026: "números muito grandes no começo").
+         No celular o cartão do estado sobe de baixo só com o toque. -->
     <section class="fm abertura" data-forma-grupo>
       <div class="fm-cols">
         <div>
-          <div class="fm-kick">{a.kick}</div>
-          <p class="fm-frase">{a.frase}</p>
-          <div class="fm-grande"><b>{a.grande}</b><span>{a.lado}</span></div>
-          <div class="fm-carimbo">{a.selos.map((s) => <span class="fm-selo">{s}</span>)}<span>{a.fonte}</span></div>
-          <div class="fm-so-cel cartao-cel">
-            <FormaCartao selo={cp.selo} sobre={cp.sobre} lugar={cp.lugar} numero={cp.numero} unidade={cp.unidade} rotulo={cp.rotulo}
-              titCoracao={cp.titCoracao} fatos={cp.fatos} fonte={cp.fonte} textos={{ fechar: t.fechar }}>
-              <CoracaoEconomia {...cp.coracao} />
-            </FormaCartao>
-          </div>
           <h2 class="pergunta">{b1.titulo}</h2>
           <p class="fm-bloco-desc">{b1.desc}</p>
+          <div class="fm-carimbo">{a.selos.map((s) => <span class="fm-selo">{s}</span>)}<span>{a.fonte}</span></div>
           <Seletor opcoes={b1.opcoes} atual="barras" rotulo={t.rotuloSeletor} />
           <div data-fm-area style="margin-top:20px">
           <div data-forma-painel="barras">
@@ -116,10 +107,9 @@ const { abertura: a, cartaoPais: cp, bloco1: b1, bloco2: b2, bloco3: b3, textos:
   .trilha { margin: 0 0 12px; color: var(--sub); font-size: 17px; }
   h1 { margin: 0 0 24px; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; }
   .abertura { margin-top: 36px; }
-  .pergunta { margin: 56px 0 0; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -.015em; }
-  .cartao-cel { margin-top: 24px; }
-  .dica { margin: 10px 4px 0; font-size: 13px; color: var(--faint); }
-  @media (max-width: 900px) { .pergunta { margin-top: 40px; font-size: 23px; } }
+  .pergunta { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -.015em; }
+    .dica { margin: 10px 4px 0; font-size: 13px; color: var(--faint); }
+  @media (max-width: 900px) { .pergunta { font-size: 23px; } }
   .anuncio { margin-top: 72px; }
   @media (max-width: 640px) {
     .pagina { padding-top: 16px; }

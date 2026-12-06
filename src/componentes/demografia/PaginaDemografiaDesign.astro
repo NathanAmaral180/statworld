@@ -5,11 +5,15 @@
 // O cabeçalho e o rodapé são os do site (Base.astro).
 import Base from '../../layouts/Base.astro';
 import EspacoAnuncio from '../EspacoAnuncio.astro';
+import BlocosFormas from '../formas/BlocosFormas.astro';
+import { blocosDaAba, textosBlocos } from '../../lib/blocos-formas';
 import { dadosDesign, configDesign } from '../../lib/demografia-design';
 import './design.css';
 
 interface Props { pais: any; tela: string; uf?: string; titulo: string; descricao: string }
 const { pais, tela, uf, titulo, descricao } = Astro.props;
+// Formas da rodada 14 embaixo da tela: src/config/formas/blocos.json (chave demografia/<tela>).
+const blocos = blocosDaAba(pais, 'demografia', tela, uf);
 const telas = import.meta.glob('./telas/*.json', { eager: true, import: 'default' }) as Record<string, { markup: string; js: string }>;
 const t = telas[`./telas/${tela}.json`];
 if (!t) throw new Error(`Tela de Demografia não encontrada: ${tela}`);
@@ -22,6 +26,7 @@ const tela_js = `window.DCLogic=window.DCLogic||class{};${t.js};new Component().
 ---
 <Base titulo={titulo} descricao={descricao} temaAtual="demografia">
   <div class="dsg" set:html={t.markup} />
+  {blocos.length > 0 && <div class="conteudo"><BlocosFormas blocos={blocos} textos={textosBlocos(pais)} /></div>}
   <div class="conteudo dsg-anuncio"><EspacoAnuncio posicao="abaixo-ranking" /></div>
   <script is:inline set:html={inicio}></script>
   <script is:inline src="/demografia/js/base.js"></script>

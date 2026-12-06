@@ -1,0 +1,44 @@
+---
+// Blocos de formas embaixo da forma principal de uma aba (rodada 14, sem a abertura grande, decisão do dono):
+// cada bloco é uma pergunta (título), uma frase de como ler, UMA forma (barras, antes e agora, ranking que anda,
+// pontos cruzados ou barras 100%) e a fonte. Os dados chegam prontos de src/lib/blocos-formas.ts.
+// Serve para qualquer tema (Economia, Saúde, Educação, Demografia): o tema só monta os blocos.
+import FormaBarras from './FormaBarras.astro';
+import FormaAntesAgora from './FormaAntesAgora.astro';
+import FormaRankingAnda from './FormaRankingAnda.astro';
+import FormaPontos from './FormaPontos.astro';
+import FormaPartes from './FormaPartes.astro';
+import './formas.css';
+
+interface Props { blocos: any[]; textos: any; foco?: boolean }
+const { blocos, textos, foco = true } = Astro.props;
+---
+{blocos.length > 0 && (
+  <div class="fm blocos-formas" {...(foco ? { 'data-fm-pagina': '' } : {})}>
+    {blocos.map((b) => (
+      <section class="fm-bloco" aria-label={b.titulo}>
+        <h2>{b.titulo}</h2>
+        {b.desc && <p class="fm-bloco-desc">{b.desc}</p>}
+        <div class="bf-forma">
+          {b.forma === 'barras' && <FormaBarras {...b.p} textos={textos} />}
+          {b.forma === 'antes' && <FormaAntesAgora {...b.p} textos={textos} />}
+          {b.forma === 'anda' && <div data-fm-area><FormaRankingAnda {...b.p} textos={{ ...textos.anda, ...b.p.textos }} /></div>}
+          {b.forma === 'pontos' && <FormaPontos {...b.p} textos={textos} />}
+          {b.forma === 'partes' && <FormaPartes {...b.p} textos={textos} />}
+        </div>
+        {b.nota && <p class="fm-nota">{b.nota}</p>}
+      </section>
+    ))}
+  </div>
+)}
+
+<script>
+  import './formas-cliente.ts';
+</script>
+
+<style>
+  .blocos-formas { margin-top: 24px; }
+  .blocos-formas .fm-bloco h2 { font-size: 28px; }
+  .bf-forma { max-width: 900px; }
+  @media (max-width: 900px) { .blocos-formas .fm-bloco h2 { font-size: 23px; } }
+</style>

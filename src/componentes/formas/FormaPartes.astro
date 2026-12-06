@@ -1,0 +1,62 @@
+---
+// Forma "Barras 100%" (rodada 14: como se divide): uma barra por lugar, repartida entre grupos (setores, atividades,
+// cor ou raça...), na ordem que quem chama escolheu. A legenda fica em cima; "Outros" é o último grupo, mais claro.
+// Lugar sem dado: linha com hachura. Cada linha participa do foco da página (data-foco = id do lugar).
+import './formas.css';
+
+interface Grupo { id: string; nome: string; cor: string }
+interface Linha { id: string; nome: string; partes: (number | null)[] | null; rot: string; dica: string }
+interface Props {
+  grupos: Grupo[];
+  itens: Linha[];
+  referencia?: { nome: string; partes: number[]; rot: string; dica: string };
+  limite?: number;
+  aria: string;
+  textos: { semDado: string; verTodos: string; mostrarMenos: string };
+}
+const { grupos, itens, referencia, limite = 0, aria, textos } = Astro.props;
+const temMais = limite > 0 && itens.length > limite;
+const segs = (p: (number | null)[]) => {
+  const tot = p.reduce<number>((s, v) => s + (v ?? 0), 0) || 1;
+  return p.map((v, k) => ({ w: ((v ?? 0) / tot) * 100, cor: grupos[k].cor, nome: grupos[k].nome })).filter((s) => s.w > 0);
+};
+---
+<div class={`fm fm-lista fm-partes${temMais ? '' : ' fm-todos'}`} data-fm-area>
+  <ul class="fpa-leg" aria-hidden="true">
+    {grupos.map((g) => <li><i style={`--cor:${g.cor}`}></i>{g.nome}</li>)}
+  </ul>
+  <div role="list" aria-label={aria}>
+    {referencia && (
+      <div class="fm-linha fm-linha-ref fpa-linha" role="listitem">
+        <span class="fm-nome">{referencia.nome}</span>
+        <span class="fpa-barra" title={referencia.dica}>{segs(referencia.partes).map((s) => <i style={`width:${s.w}%;--cor:${s.cor}`}></i>)}</span>
+        <span class="fm-val">{referencia.rot}</span>
+      </div>
+    )}
+    {itens.map((l, i) => (
+      <button type="button" class={`fm-linha fpa-linha${l.partes ? '' : ' fm-sem'}`} role="listitem" data-foco={l.id} aria-pressed="false"
+        data-extra={temMais && i >= limite ? '' : undefined} aria-label={`${l.nome}: ${l.partes ? l.dica : textos.semDado}`} title={l.partes ? l.dica : textos.semDado}>
+        <span class="fm-nome">{l.nome}</span>
+        {l.partes
+          ? <span class="fpa-barra">{segs(l.partes).map((s) => <i style={`width:${s.w}%;--cor:${s.cor}`}></i>)}</span>
+          : <span class="fpa-barra fm-hachura"></span>}
+        <span class="fm-val">{l.partes ? l.rot : textos.semDado}</span>
+      </button>
+    ))}
+  </div>
+  {temMais && <button type="button" class="fm-mais" data-fm-todos data-rot-mais={textos.verTodos} data-rot-menos={textos.mostrarMenos}>{textos.verTodos}</button>}
+</div>
+
+<style>
+  .fpa-leg { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 14px; padding: 0; font-size: 14px; color: var(--sub); }
+  .fpa-leg li { display: inline-flex; align-items: center; gap: 6px; }
+  .fpa-leg i { width: 12px; height: 12px; border-radius: 3px; background: var(--cor); box-shadow: inset 0 0 0 1px var(--line2); }
+  .fpa-linha { grid-template-columns: 150px minmax(0, 1fr) 96px; }
+  .fpa-barra { display: flex; height: 18px; border-radius: 3px; overflow: hidden; background: var(--track); }
+  .fpa-barra i { display: block; height: 100%; background: var(--cor); }
+  .fpa-barra i + i { box-shadow: inset 1px 0 0 var(--bg); }
+  .fm-ativo .fpa-barra { outline: 2px solid var(--accent); outline-offset: 1px; }
+  @media (max-width: 640px) {
+    .fpa-linha { grid-template-columns: 92px minmax(0, 1fr) 72px; gap: 8px; }
+  }
+</style>

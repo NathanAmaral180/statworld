@@ -5,6 +5,8 @@ import Base from '../layouts/Base.astro';
 import Abas from './Abas.astro';
 import MapaRanking from './mapa-ranking/MapaRanking.astro';
 import EspacoAnuncio from './EspacoAnuncio.astro';
+import BlocosFormas from './formas/BlocosFormas.astro';
+import { blocosDaAba, textosBlocos } from '../lib/blocos-formas';
 import AberturaAba from './formas/AberturaAba.astro';
 import { aberturaDaAba } from '../lib/abertura-abas';
 import { construirVisaoLider, construirVisaoProduto, temCor, iconeDoProduto } from './mapa-ranking/construir-producao';
@@ -17,6 +19,7 @@ import { carregarAgro, temaAgro, anosProducao } from '../lib/agro';
 interface Props { pais: any; teste?: boolean; temaId?: string }
 const { pais, teste = false, temaId = 'agro' } = Astro.props;
 const tema = temaAgro(pais, temaId);
+const blocos = blocosDaAba(pais, temaId, 'lider');
 
 const NIVEL = 'estado';
 const { geo, ctx: ctxPais, unidades, mapa } = contextoDoPais(pais, NIVEL);
@@ -79,6 +82,7 @@ const abertura = tema.abertura?.naAba ? aberturaDaAba(pais, tema) : null;
     <Abas itens={abas} atual={temaId} rotulo="Economia" emBreve={site.textos.emBreve} />
     {abertura && <AberturaAba a={abertura} />}
     <MapaRanking geo={geo} mapa={mapa} ctx={ctx} opcoes={opcoes} opcaoInicial="lider" visoes={visoes} anos={anos} mapaOpcional={tema.mapa === 'opcao'} />
+    <BlocosFormas blocos={blocos} textos={textosBlocos(pais)} />
     <EspacoAnuncio posicao="abaixo-ranking" />
   </section>
 </Base>

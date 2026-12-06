@@ -1,0 +1,106 @@
+---
+// Forma "Duas medidas cruzadas" (rodada 14: FormaPontos): cada lugar é um ponto (x, y); linhas tracejadas do país;
+// rótulos que não se atropelam (cada rótulo tenta direita, esquerda, em cima, embaixo; se não cabe, some).
+// Desenhada no servidor em dois tamanhos (computador e celular), para as letras não ficarem minúsculas no celular.
+// Cada ponto participa do foco da página (data-foco = id do lugar): ver formas-cliente.ts.
+import './formas.css';
+import { marcas } from './escala';
+
+interface Ponto { id: string; nome: string; x: number | null; y: number | null; rotX: string; rotY: string }
+interface Props {
+  itens: Ponto[];
+  referencia?: { nome: string; x: number; y: number };
+  eixoX: string;
+  eixoY: string;
+  // Rótulo das marcas de cada eixo, já formatado por quem chama (valor → texto).
+  marcaX: (v: number) => string;
+  marcaY: (v: number) => string;
+  // Textos dos cantos (ex.: "gasta menos, IDEB maior"), opcionais.
+  cantos?: { cimaEsq?: string; baixoDir?: string };
+  aria: string;
+  textos: { semDado: string; de: string };
+}
+const { itens, referencia, eixoX, eixoY, marcaX, marcaY, cantos, aria, textos } = Astro.props;
+const com = itens.filter((p) => p.x != null && p.y != null) as (Ponto & { x: number; y: number })[];
+const sem = itens.filter((p) => p.x == null || p.y == null);
+
+function desenho(W: number, H: number, fs: number) {
+  const L = Math.round(fs * 3.6), R = 14, T = Math.round(fs * 2.4), B = Math.round(fs * 3.2);
+  const xs = [...com.map((p) => p.x), ...(referencia ? [referencia.x] : [])], ys = [...com.map((p) => p.y), ...(referencia ? [referencia.y] : [])];
+  const pad = (a: number, b: number) => (b - a || Math.abs(a) || 1) * 0.06;
+  const x0 = Math.min(...xs) - pad(Math.min(...xs), Math.max(...xs)), x1 = Math.max(...xs) + pad(Math.min(...xs), Math.max(...xs));
+  const y0 = Math.min(...ys) - pad(Math.min(...ys), Math.max(...ys)), y1 = Math.max(...ys) + pad(Math.min(...ys), Math.max(...ys));
+  const X = (v: number) => L + ((v - x0) / (x1 - x0 || 1)) * (W - L - R);
+  const Y = (v: number) => H - B - ((v - y0) / (y1 - y0 || 1)) * (H - B - T);
+  const tx = marcas(x0, x1).filter((t) => t >= x0 && t <= x1).map((t) => ({ p: X(t), rot: marcaX(t) }));
+  const ty = marcas(y0, y1).filter((t) => t >= y0 && t <= y1).map((t) => ({ p: Y(t), rot: marcaY(t) }));
+  const r = Math.max(5, Math.round(fs * 0.5));
+  // Rótulos: a primeira posição livre entre seis; os pontos ocupam o lugar deles antes.
+  const caixas: number[][] = com.map((p) => [X(p.x) - r, Y(p.y) - r, X(p.x) + r, Y(p.y) + r]);
+  // O nome do país fica embaixo, junto do eixo, e ocupa o lugar dele antes dos rótulos.
+  const refRot = referencia ? { x: X(referencia.x) + 5, y: H - B - 6 } : null;
+  if (refRot && referencia) caixas.push([refRot.x, refRot.y - fs, refRot.x + referencia.nome.length * fs * 0.62, refRot.y + 2]);
+  const livre = (b: number[]) => b[0] >= L - 4 && b[2] <= W && b[1] >= 0 && b[3] <= H - B && caixas.every((c) => b[2] <= c[0] || b[0] >= c[2] || b[3] <= c[1] || b[1] >= c[3]);
+  const rotulos = [...com].sort((a, b) => a.x - b.x).map((p) => {
+    const px = X(p.x), py = Y(p.y), w = p.id.length * fs * 0.62, h = fs;
+    const opc: [number, number, 'start' | 'end' | 'middle'][] = [[px + r + 3, py + fs * 0.35, 'start'], [px - r - 3, py + fs * 0.35, 'end'], [px, py - r - 4, 'middle'], [px, py + r + fs, 'middle'], [px + r + 2, py - r, 'start'], [px + r + 2, py + r + fs * 0.7, 'start']];
+    const caixa = ([x, y, a]: [number, number, string]) => { const xa = a === 'start' ? x : a === 'end' ? x - w : x - w / 2; return [xa, y - h, xa + w, y + 2]; };
+    const esc = opc.find((o) => livre(caixa(o)));
+    if (!esc) return null;
+    caixas.push(caixa(esc));
+    return { id: p.id, x: esc[0], y: esc[1], a: esc[2] };
+  }).filter(Boolean) as { id: string; x: number; y: number; a: string }[];
+  return { W, H, L, R, T, B, X, Y, tx, ty, r, rotulos, fs, refRot };
+}
+const pc = com.length ? desenho(720, 440, 13) : null;
+const cel = com.length ? desenho(380, 400, 12) : null;
+---
+<div class="fm fm-pontos" data-fm-area>
+  {[pc, cel].map((d, k) => d && (
+    <svg class={k === 0 ? 'fm-so-pc' : 'fm-so-cel'} viewBox={`0 0 ${d.W} ${d.H}`} role="img" aria-label={aria} style={`font-size:${d.fs}px`}>
+      {d.tx.map((t) => <g><line x1={t.p} x2={t.p} y1={d.T} y2={d.H - d.B} class="fp-grade" /><text x={t.p} y={d.H - d.B + d.fs * 1.4} text-anchor="middle" class="fp-marca">{t.rot}</text></g>)}
+      {d.ty.map((t) => <g><line x1={d.L} x2={d.W - d.R} y1={t.p} y2={t.p} class="fp-grade" /><text x={d.L - 6} y={t.p + d.fs * 0.35} text-anchor="end" class="fp-marca">{t.rot}</text></g>)}
+      <text x={(d.L + d.W - d.R) / 2} y={d.H - 4} text-anchor="middle" class="fp-eixo">{eixoX} →</text>
+      <text x={4} y={d.fs * 1.1} class="fp-eixo">↑ {eixoY}</text>
+      {referencia && (
+        <g>
+          <line x1={d.X(referencia.x)} x2={d.X(referencia.x)} y1={d.T} y2={d.H - d.B} class="fp-ref" />
+          <line x1={d.L} x2={d.W - d.R} y1={d.Y(referencia.y)} y2={d.Y(referencia.y)} class="fp-ref" />
+          <text x={d.refRot!.x} y={d.refRot!.y} class="fp-ref-t">{referencia.nome}</text>
+        </g>
+      )}
+      {k === 0 && cantos?.cimaEsq && <text x={d.L + 6} y={d.T + d.fs * 2.4} class="fp-canto">{cantos.cimaEsq}</text>}
+      {k === 0 && cantos?.baixoDir && <text x={d.W - d.R - 6} y={d.H - d.B - 8} text-anchor="end" class="fp-canto">{cantos.baixoDir}</text>}
+      {com.map((p) => (
+        <circle cx={d.X(p.x)} cy={d.Y(p.y)} r={d.r} class="fp-pt" data-foco={p.id} tabindex="0" role="button" aria-pressed="false"
+          aria-label={`${p.nome}: ${eixoX} ${p.rotX}; ${eixoY} ${p.rotY}`}><title>{`${p.nome}: ${p.rotX} · ${p.rotY}`}</title></circle>
+      ))}
+      {d.rotulos.map((l) => <text x={l.x} y={l.y} text-anchor={l.a} class="fp-rot" data-foco={l.id}>{l.id}</text>)}
+    </svg>
+  ))}
+  <ul class="fp-lista" aria-label={aria}>
+    {com.map((p) => <li data-foco={p.id}><b>{p.nome}</b> <span>{p.rotX}</span> · <span>{p.rotY}</span></li>)}
+  </ul>
+  {sem.length > 0 && <p class="fp-sem">{textos.semDado}: {sem.map((p) => p.nome).join(', ')}</p>}
+</div>
+
+<style>
+  .fm-pontos svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .fp-grade { stroke: var(--line); stroke-width: 1; }
+  .fp-marca { fill: var(--faint); font-size: .85em; }
+  .fp-eixo { fill: var(--sub); font-weight: 600; }
+  .fp-ref { stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 4 4; }
+  .fp-ref-t { fill: var(--ink); font-weight: 700; }
+  .fp-canto { fill: var(--faint); font-style: italic; font-size: .9em; }
+  .fp-pt { fill: var(--rampa-5); stroke: var(--bg); stroke-width: 1.5; cursor: pointer; }
+  .fp-pt:focus-visible { outline: none; stroke: var(--accent); stroke-width: 3; }
+  .fp-pt.fm-ativo { fill: var(--accent); stroke: var(--ink); stroke-width: 2; background: none; box-shadow: none; }
+  .fp-rot { fill: var(--sub); font-weight: 600; pointer-events: none; }
+  .fp-rot.fm-ativo { fill: var(--ink); font-weight: 800; background: none; box-shadow: none; }
+  /* Lista para leitor de tela e para o estado escolhido (só ele aparece, embaixo do desenho). */
+  .fp-lista { list-style: none; margin: 10px 0 0; padding: 0; min-height: 24px; font-size: 15px; color: var(--sub); }
+  .fp-lista li { display: none; }
+  .fp-lista li.fm-ativo { display: block; background: none; box-shadow: none; }
+  .fp-lista b { color: var(--ink); }
+  .fp-sem { margin: 6px 0 0; font-size: 13px; color: var(--faint); }
+</style>

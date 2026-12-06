@@ -13,6 +13,8 @@ import PainelSeries from './PainelSeries.astro';
 import CadaCem from './CadaCem.astro';
 import Vistas from './Vistas.astro';
 import EspacoAnuncio from './EspacoAnuncio.astro';
+import BlocosFormas from './formas/BlocosFormas.astro';
+import { blocosDaAba, textosBlocos } from '../lib/blocos-formas';
 import AberturaAba from './formas/AberturaAba.astro';
 import { aberturaDaAba } from '../lib/abertura-abas';
 import { construirVisaoIndicador, type Medida } from './mapa-ranking/construir-indicador';
@@ -28,6 +30,8 @@ interface Props { pais: any; aba?: string; teste?: boolean }
 const { pais, aba = 'visao-geral', teste = false } = Astro.props;
 // Configuração da aba, com as trocas do país (ex.: EUA medem outro imposto): src/lib/economia-abas.ts.
 const tema = temaDaAba(pais, aba);
+// Formas da rodada 14 embaixo da forma principal (ranking que anda, pontos cruzados...): src/config/formas/blocos.json.
+const blocos = blocosDaAba(pais, 'economia', aba);
 
 const NIVEL = 'estado';
 const { geo, ctx, unidades, mapa } = contextoDoPais(pais, NIVEL);
@@ -197,6 +201,7 @@ const tituloPagina = aba === 'visao-geral' ? titulo : `${abas.find((a: any) => a
     </MapaRanking>}
     {/* Faixa "<Assunto> hoje": só aparece se a aba tiver "faixaHoje" na configuração (hoje nenhuma tem: o dono tirou). */}
     {hoje && <FaixaHoje rotulo={tema.faixaHoje.rotulo} descricao={tema.faixaHoje.descricao} indicadores={hoje.indicadores} ctx={ctx} />}
+    <BlocosFormas blocos={blocos} textos={textosBlocos(pais)} />
     <EspacoAnuncio posicao="abaixo-ranking" />
   </section>
 </Base>

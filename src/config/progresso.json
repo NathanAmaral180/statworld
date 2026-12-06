@@ -14,7 +14,7 @@
       "nome": "Economia · Brasil",
       "detalhe": "10 abas no ar",
       "peso": 20,
-      "pct": 98,
+      "pct": 99,
       "situacao": "\"O Brasil agora\" no ar (rodada 15, 6 dez 2026): 6 contadores ao vivo (população, nascimentos, mortes, exportações, impostos federais, dívida), cada um partindo do último dado oficial com fonte e data, o ano até agora (dengue e internações por cima dos anos anteriores, com o trecho em apuração), inflação, empregos e dólar do ano, e \"Como o contador acerta\" com o erro de cada contador. Visão geral no molde novo (rodada 14, 6 dez 2026): frase-resposta escrita a partir dos dados, cartão do país e de cada estado (de cada R$ 100: agro, indústria, serviços), barras em ordem, antes e agora, mapa como opção, ranking do peso no PIB que anda de 2002 a 2024 e PIB por pessoa contra a média do Brasil. Página de São Paulo no ar no molde do design (rodada 5): mapa dos 645 municípios, busca, região, ranking longo; 4 abas com mapa. Faltam outros estados, abas Agro/Indústria/Serviços/Preços/Contas por município, bloco \"Agora\", página de município, ICMS e arrecadação. Dados novos: os ~3 mil produtos da indústria (IBGE, 2014–2024) com estimativa de 2025 e 2026 (base das futuras \"cadeias\")",
       "falta": [
         "Levar o molde novo para as outras 9 abas da Economia",
@@ -85,7 +85,7 @@
       "id": "demografia",
       "nome": "Demografia (2º tema)",
       "peso": 15,
-      "pct": 93,
+      "pct": 95,
       "situacao": "No ar e fiel ao design: 9 abas do Brasil, SP (visão geral, crescimento em pontos, ficha do município) e as demais abas de SP no molde de estado"
     },
     {
@@ -93,7 +93,7 @@
       "nome": "Saúde (3º tema)",
       "detalhe": "12 abas do design (rodada 7), Brasil por estado e SP por município",
       "peso": 15,
-      "pct": 77,
+      "pct": 80,
       "situacao": "Fases 1 e 2 no ar e fiéis ao design: Visão geral (com gasto público), Causas de morte, Mortalidade infantil e materna, Nascimentos, Doenças acompanhadas (dengue e chikungunya semana a semana, tuberculose), Como as pessoas estão, Rede de saúde, Internações (SIH/SUS mês a mês), Gasto público (Tesouro) e Planos, no Brasil e em SP, com a ficha de cada município",
       "falta": [
         "Vacinação (o Ministério não publica arquivo com 2023 em diante)",
@@ -110,7 +110,7 @@
       "nome": "Educação",
       "detalhe": "Brasil por estado e São Paulo por município, fiel ao design (rodada 13)",
       "peso": 15,
-      "pct": 67,
+      "pct": 70,
       "situacao": "No ar: Visão geral (o caminho de 100 crianças, mapas de categoria), Quem está na escola, Pública e privada, O caminho, IDEB e metas, As escolas, Professores, Gasto por aluno e Gerações, com mapas reais e dados do INEP, do IBGE e do Tesouro; ficha de cada município de SP",
       "falta": [
         "Alfabetização (Criança Alfabetizada), ENEM e Ensino superior",
@@ -156,6 +156,19 @@
     }
   ],
   "historico": [
+    {
+      "data": "2026-12-06",
+      "titulo": "Formas novas em todos os temas",
+      "de": 71.1,
+      "para": 72.1,
+      "itens": [
+        "Economia · Visão geral sem a frase e o número grande no alto: abre direto na pergunta e nas barras",
+        "Economia: Impostos com o ranking que anda (2002–2024); Trabalho com desemprego × renda (cada estado um ponto); Preços com a cesta básica em horas de trabalho do salário mínimo; Indústria e Serviços com a barra de cada estado repartida por setor",
+        "Saúde: mortes antes e agora; mortalidade infantil que anda ano a ano; plano de saúde × cesárea; médicos × mortalidade infantil; gasto × mortes",
+        "Educação: IDEB que anda de 2005 a 2025; formação dos professores × IDEB; gasto por aluno × IDEB",
+        "Demografia: de cada 100 pessoas, quantas moram em cada estado; esperança de vida que anda; cor ou raça em barras 100%; moradores por casa"
+      ]
+    },
     {
       "data": "2026-12-06",
       "titulo": "Abertura grande saiu das abas",

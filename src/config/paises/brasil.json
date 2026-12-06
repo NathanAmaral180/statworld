@@ -35,6 +35,10 @@
       "plural": "municípios"
     }
   ],
+  "jornada": {
+    "_explicacao": "Horas de trabalho por mês de quem ganha o salário mínimo: jornada de 44 horas por semana = 220 horas por mês (CLT). É a mesma conta do DIEESE para o tempo de trabalho necessário para comprar a cesta básica.",
+    "horasMes": 220
+  },
   "arquivos": {
     "geo": {
       "estado": "brasil-estados"
