@@ -17,7 +17,7 @@ Proponha **3 direções de estilo diferentes**. Ideias para começar (pode propo
 
 Para cada direção, desenhe **o mesmo conjunto de teste** (são justamente os casos difíceis):
 - Agro: `milho`, `soja`, `cafe`, `romã` (só para o teste: hoje não temos romã), `maca`, `pessego`, `caqui`, `cenoura`, `banana`, `laranja`, `limao`, `tangerina`, `gado`, `frango`;
-- Indústria: `veiculos`, `farmaceuticos`;
+- Indústria: `veiculos`, `farmaceuticos`, e mais três para testar se o estilo aguenta coisas mais específicas: `carro-eletrico` (carro com tomada ou raio), `caminhao` e `caixa-de-remedio` (caixa genérica, sem marca);
 - Serviços: `financeiras`;
 - Saúde, causas de morte: `circ` (coração e circulação), `cancer` e `ext` (causas externas: acidentes de trânsito, quedas, afogamentos, violência; sugestão: sinal de trânsito ou faixa de pedestre).
 
@@ -32,6 +32,7 @@ Para cada direção, desenhe **o mesmo conjunto de teste** (são justamente os c
 - **Fundo transparente**; funcionar sobre o fundo claro e sobre o escuro do site. Se precisar, proponha um contorno ou disco atrás só no tema escuro.
 - **A cor de cada item continua sendo a cor dele no site**, por exemplo a soja verde e o gado vermelho-terroso: as cores do mapa já existem (`--p-*` no agro, `--s-*` na indústria, `--sv-*` nos serviços; nas causas, `--c1` a `--c9` da Saúde). O ícone pode ter mais tons, mas o tom principal deve combinar com essa cor, para a legenda e o mapa contarem a mesma história.
 - **Formato SVG** (vetor, arquivo leve, um por ícone, `id` igual ao nome da lista). Se uma direção só funcionar como imagem (textura de papel, por exemplo), diga quanto pesaria e mostre mesmo assim.
+- **Coisas, nunca marcas.** Os ícones desenham tipos de coisa (um carro elétrico, um SUV, um caminhão, uma caixa de remédio), sem marca, logo, nome comercial ou modelo reconhecível de um fabricante (nada de um carro que pareça um BMW ou um Porsche). Quando o site falar de uma empresa, ele vai usar o logo oficial dela num espaço separado, como já faz no pequeno universo dos Fios. O estilo precisa funcionar bem ao lado de um logo real sem parecer que o redesenhou.
 - **Um padrão para tudo**: mesma luz (vinda do alto à esquerda), mesmo ângulo (de frente ou três quartos, escolha um), mesma espessura de linha e mesmo "peso" visual entre os ícones, para que um milho e um carro pareçam da mesma família.
 
 ## Entrega
