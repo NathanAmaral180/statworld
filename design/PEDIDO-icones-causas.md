@@ -1,5 +1,7 @@
 # Pedido ao Claude Design: ícones das causas de morte
 
+> **NÃO COLAR AINDA (6 dez 2026).** O dono quer um padrão novo de ícones, coloridos e desenhados. Primeiro vai a rodada de teste `design/PEDIDO-novo-padrao-icones.md` (já traz 3 causas). Depois da escolha do estilo, este pedido deve ser reescrito no estilo escolhido: a lista de causas e as regras de respeito abaixo continuam valendo.
+
 Antes de colar, escolha no Claude Design o Design System **StatWorld** (https://claude.ai/artifact/YMjJ44DR6MjzvcKEkBqvwD). Ele já tem os prints da aba Causas de morte (grupo **Telas**). Depois copie o texto abaixo e cole.
 
 ---
