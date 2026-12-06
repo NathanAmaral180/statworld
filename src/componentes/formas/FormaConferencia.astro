@@ -1,0 +1,33 @@
+---
+// O momento em que sai o oficial (rodada 15: design/rodada-15-agora/FormaConferencia.dc.html):
+// "o contador marcaria ≈ X / o oficial veio Y / errou Z%" e o contador se acertando.
+import './formas.css';
+import './agora.css';
+
+interface Props {
+  c: { mes: string; proximo: string; marcou: string; oficial: string; erro: string; wMarcou: number; wOficial: number; saiu: string };
+  T: Record<string, string>;
+  simulado?: string;
+  todosHref?: string;
+}
+const { c, T, simulado, todosHref } = Astro.props;
+const P = (m: string, v: Record<string, string>) => m.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? `{${k}}`);
+---
+<section class="fm fm-conf" aria-label={T.selo}>
+  <div class="fm-of-topo"><span class="fm-selo fm-selo-parcial">{T.selo}</span>{simulado && <span class="fm-selo fm-selo-puxar">{simulado}</span>}</div>
+  <div class="fm-conf-frase">{P(T.frase, { mes: c.mes, erro: c.erro })}</div>
+  <div>
+    <div class="fm-conf-linha"><span>{T.marcou}</span><b class="fm-est">≈ {c.marcou}</b></div>
+    <div class="fm-conf-trilho"><span class="fm-conf-est" style={`width:${c.wMarcou.toFixed(1)}%`}></span></div>
+  </div>
+  <div>
+    <div class="fm-conf-linha"><span>{T.oficial}</span><b>{c.oficial}</b></div>
+    <div class="fm-conf-trilho"><span class="fm-conf-of" style={`width:${c.wOficial.toFixed(1)}%`}></span></div>
+  </div>
+  <div class="fm-conf-pe">
+    <svg aria-hidden="true" width="120" height="56" viewBox="0 0 120 56"><polyline points="4,50 30,40 56,30 70,24" fill="none" style="stroke:var(--rampa-5)" stroke-width="2" stroke-dasharray="4 3"></polyline><line x1="70" y1="24" x2="70" y2="30" style="stroke:var(--ink)" stroke-width="1.5"></line><circle cx="70" cy="30" r="4" style="fill:var(--ink)"></circle><polyline points="70,30 96,22 116,15" fill="none" style="stroke:var(--rampa-5)" stroke-width="2" stroke-dasharray="4 3"></polyline></svg>
+    <p>{P(T.acerto, { mes: c.mes, proximo: c.proximo })}</p>
+  </div>
+  <div class="fm-of-fonte">{c.saiu}</div>
+  {todosHref && <a href={todosHref}>{T.todos}</a>}
+</section>

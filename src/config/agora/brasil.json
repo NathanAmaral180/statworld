@@ -1,0 +1,110 @@
+{
+  "_explicacao": "Página \"Brasil agora\" e \"Como o contador acerta\" (rodada 15 do Claude Design: design/rodada-15-agora/). Só textos, ordem e links: os números vêm de dados/ e a conta do contador está em src/lib/agora.ts. Para outro lugar (São Paulo, outro país), criar outro arquivo igual com os contadores que existem lá. {ano} = ano corrente; {mes} = mês; {fonte} = fonte.",
+  "lugar": "brasil",
+  "caminho": "/agora",
+  "trilha": ["Agora", "Brasil"],
+  "titulo": "O Brasil agora",
+  "descricao": "Os números do Brasil andando agora: população, nascimentos, mortes, exportações, impostos e dívida, cada um com a fonte de onde parte e o quanto já errou.",
+  "lede": "Cada número parte do último dado oficial e anda no ritmo dos mesmos meses dos anos anteriores. Quando sai o dado oficial novo, ele se acerta. O que é estimativa vem com borda tracejada e \"≈\"; o que é contagem oficial, não.",
+  "legenda": [
+    { "classe": "vivo", "selo": "Ao vivo · estimativa", "texto": "anda por segundo" },
+    { "classe": "parcial", "selo": "Ano até agora · oficial", "texto": "soma real até o último mês publicado" },
+    { "classe": "apura", "selo": "Em apuração", "texto": "ainda chegando registros" }
+  ],
+  "heroi": "populacao",
+  "contadores": ["nascimentos", "obitos", "exportacoes", "impostos", "divida"],
+  "defs": {
+    "populacao": { "nomeCurto": "População", "rotulo": "População do Brasil", "sufixo": " pessoas", "ancora": "estimativa oficial do IBGE para 1º de julho de {ano} (atualizada em {data}), no ritmo da projeção do IBGE com nascimentos e mortes corrigidos pelo Registro Civil {anoRc}", "link": "/demografia/crescimento", "ir": "Ver em Crescimento →" },
+    "nascimentos": { "nomeCurto": "Nascimentos", "rotulo": "Nascimentos em {ano}", "sufixo": " bebês", "ancora": "zero em 1º de janeiro de {ano}; nascimentos previstos pelo IBGE para {ano}, corrigidos pelo que os cartórios registraram em {anoRc} (Registro Civil)", "link": "/demografia/nascimentos-e-mortes", "ir": "Ver em Nascimentos e mortes →" },
+    "obitos": { "nomeCurto": "Mortes", "rotulo": "Mortes em {ano}", "sufixo": "", "ancora": "zero em 1º de janeiro de {ano}; mortes previstas pelo IBGE para {ano}, corrigidas pelo que os cartórios registraram em {anoRc} (Registro Civil)", "link": "/demografia/nascimentos-e-mortes", "ir": "Ver em Nascimentos e mortes →" },
+    "exportacoes": { "nomeCurto": "Exportações", "rotulo": "Exportações em {ano}", "ancora": "exportações oficiais de janeiro a {mes} · {fonte}, Comex Stat · atualizado em {data}", "ancoraZero": "zero em 1º de janeiro de {ano}; o primeiro dado oficial do ano sai no começo de fevereiro · {fonte}, Comex Stat", "link": "/economia/comercio-exterior", "ir": "Ver em Comércio exterior →" },
+    "impostos": { "nomeCurto": "Impostos", "rotulo": "Impostos federais em {ano}", "ancora": "arrecadação federal oficial de janeiro a {mes} · {fonte}, dados abertos (consultado em {data})", "ancoraZero": "zero em 1º de janeiro de {ano}; o primeiro dado oficial do ano sai no fim de fevereiro · {fonte}", "link": "/economia/impostos", "ir": "Ver em Impostos →" },
+    "divida": { "nomeCurto": "Dívida do governo", "rotulo": "Dívida do governo", "ancora": "dívida bruta oficial do governo geral no fim de {mes} · {fonte}", "link": "/economia/contas-publicas", "ir": "Ver em Contas públicas →" }
+  },
+  "textosContador": {
+    "selo": "Ao vivo · estimativa",
+    "porMinuto": "A cada minuto:",
+    "porHora": "A cada hora:",
+    "lento": "Movimento reduzido: atualiza a cada minuto",
+    "parteDe": "Parte de:",
+    "como": "Como o contador acerta →",
+    "leitor": "{rotulo}: cerca de {valor}, estimativa atualizada a cada minuto",
+    "faixa": "Entre {min} e {max}: no último ano, a estimativa de um mês chegou a errar {erro}.",
+    "ritmoMedio": "Ritmo médio do ano: os cartórios não publicam nascimentos e mortes mês a mês com antecedência, então o contador anda igual todos os dias."
+  },
+  "blocos": {
+    "andando": { "titulo": "Andando agora", "desc": "Toque num número para ir à aba dele.", "metodoTit": "Como é a conta", "metodo": "Nenhum destes números é contado em tempo real: o governo publica uma vez por mês (ou por ano). O contador parte do último oficial e anda no ritmo dos anos anteriores. Quando sai o oficial novo, ele se acerta, e o erro fica registrado.", "metodoLink": "Ver quanto cada contador errou →" },
+    "ano": { "titulo": "O ano até agora", "desc": "Soma oficial de janeiro até o último dado publicado, por cima dos anos anteriores. O trecho pontilhado ainda recebe registros." },
+    "apura": { "titulo": "Ainda em apuração", "desc": "Números oficiais que ainda vão subir: os registros dos últimos dias continuam chegando." },
+    "proximo": { "titulo": "Sem contador: o próximo dado", "desc": "O que sai uma vez por ano (ou menos) não tem ritmo confiável para estimar. Aqui só dizemos quando chega o próximo." }
+  },
+  "anoAtual": {
+    "tocar": "Ver o ano se desenhar",
+    "pausar": "Pausar",
+    "parcial": "Parcial · até {periodo}",
+    "apura": "Em apuração · {periodo}",
+    "apuraFaixa": "ainda chegando registros",
+    "hoje": "último dado",
+    "legAtual": "{ano}, parcial",
+    "legApura": "em apuração: ainda pode subir",
+    "legCada": "cada ano de {anos}",
+    "legFaixa": "faixa desses anos",
+    "legMedia": "média",
+    "dengue": { "titulo": "Dengue no Brasil, semana a semana", "unidade": "casos prováveis", "apuracao": 3, "anosAntes": 5, "link": "/saude/doencas-acompanhadas", "ir": "Ver em Doenças acompanhadas →" },
+    "internacoes": { "titulo": "Internações no SUS, mês a mês", "unidade": "internações", "anosAntes": 5, "link": "/saude/internacoes", "ir": "Ver em Internações →" }
+  },
+  "oficiais": {
+    "ipca": { "rotulo": "Inflação de {ano} até agora", "link": "/economia/precos" },
+    "empregos": { "rotulo": "Empregos com carteira criados em {ano}", "link": "/economia/trabalho" },
+    "dolar": { "rotulo": "Dólar no fechamento mais recente", "desde": "{var} desde o fim de {anoAntes}", "link": "/economia/dinheiro-e-juros", "selo": "Diário · até {data}" }
+  },
+  "proximos": [
+    { "rotulo": "IDEB", "freq": "A cada 2 anos", "freqTxt": "bienal", "quando": "2º semestre de 2028", "mes": 9, "ultimo": "IDEB 2025 · Inep", "previsao": "Previsão pela data de costume: o IDEB de cada ano sai no segundo semestre do ano seguinte.", "link": "/educacao/ideb" },
+    { "rotulo": "PIB por estado", "freq": "Anual", "freqTxt": "anual", "quando": "novembro de 2027", "mes": 11, "ultimo": "Contas Regionais 2024 · IBGE · divulgado em 13 nov 2026", "previsao": "Previsão pela data de costume: as Contas Regionais saem em novembro.", "link": "/economia" },
+    { "rotulo": "Censo", "freq": "A cada 10 anos", "freqTxt": "decenal", "quando": "2030", "mes": 0, "ultimo": "Censo 2022 · IBGE", "previsao": "O IBGE planeja o próximo Censo para 2030.", "link": "/demografia" }
+  ],
+  "verAba": "Ver a aba →",
+  "seloApura": "Em apuração",
+  "proximoTextos": { "sai": "O próximo dado sai em", "ultimo": "Último dado: {ultimo}. Sem contador: este dado é {freq} e não tem um ritmo para estimar entre uma divulgação e outra." },
+  "acerta": {
+    "caminho": "/agora/como-o-contador-acerta",
+    "titulo": "Como o contador acerta",
+    "descricao": "Todo contador do StatWorld é uma estimativa. Aqui está o método e quanto cada contador errou quando saiu o número oficial.",
+    "lede": "Todo contador do StatWorld é uma estimativa. Quando sai o número oficial, comparamos e mostramos aqui quanto ele errou. Sem esconder.",
+    "passos": [
+      { "n": "1", "t": "Âncora", "d": "O contador começa no último número oficial e diz qual é, com fonte e data." },
+      { "n": "2", "t": "Ritmo", "d": "Anda como os mesmos meses andaram nos 3 anos anteriores, ajustado pelo quanto os últimos 12 meses ficaram acima ou abaixo deles." },
+      { "n": "3", "t": "Conferência", "d": "Os dados são baixados todo dia. Quando sai o oficial, o contador se acerta e a diferença fica registrada aqui." },
+      { "n": "4", "t": "Faixa", "d": "Onde o erro passado foi grande (mais de 10% num mês), o número vem com \"entre um valor e outro\"." },
+      { "n": "—", "t": "Sem ritmo, sem contador", "d": "IDEB, PIB por estado e Censo saem uma vez por ano ou menos: mostram só quando sai o próximo dado." }
+    ],
+    "erroTitulo": "Quanto o contador errou",
+    "erroSub": "Erro do número que o contador mostrava no fim de cada mês, contra o oficial que saiu depois.",
+    "erroSubAno": "Erro do total do ano que o contador teria mostrado, contra o oficial que saiu depois.",
+    "simulado": "Simulado",
+    "simuladoTxt": "Os meses antes de o contador existir (dezembro de 2026) foram refeitos com o mesmo método, usando só os dados que existiam em cada época.",
+    "acima": "↑ o contador marcou mais que o oficial",
+    "abaixo": "↓ marcou menos",
+    "legErro": "erro",
+    "legFaixa": "erro comum (metade dos meses ficou dentro)",
+    "medio": "Erro médio, sem sinal",
+    "maior": "Maior erro: {quando} ({erro}).",
+    "tabela": "Mês a mês",
+    "tabelaAno": "Ano a ano",
+    "colPeriodo": "Período",
+    "colMarcou": "O contador marcaria",
+    "colOficial": "O oficial veio",
+    "colErro": "Erro",
+    "conf": {
+      "selo": "Último dado oficial",
+      "frase": "Saiu o número oficial de {mes}. O contador teria errado {erro}.",
+      "marcou": "O contador marcaria",
+      "oficial": "O oficial veio",
+      "acerto": "O contador se acertou: agora parte do número oficial de {mes} e segue no ritmo de {proximo} dos anos anteriores.",
+      "paraMais": "para mais",
+      "paraMenos": "para menos",
+      "todos": "Ver todos os acertos do contador →"
+    },
+    "populacao": "População: a âncora é a estimativa oficial do IBGE para 1º de julho; o ritmo vem da projeção do IBGE (nascimentos, mortes e quem entra ou sai do país), com nascimentos e mortes corrigidos pelo que os cartórios registraram. A conferência é uma vez por ano, quando sai a estimativa nova."
+  }
+}

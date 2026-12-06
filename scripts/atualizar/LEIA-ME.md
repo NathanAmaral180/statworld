@@ -14,6 +14,7 @@ A rotina está em `.github/workflows/atualizar-dados.yml`. O programa que roda o
 | Dados | Quando roda | Com que frequência a fonte muda |
 |---|---|---|
 | Faixa "Agora" da página inicial (dólar, Selic, IPCA) | todo dia | diária |
+| Contadores do "Brasil agora" (exportações, impostos federais, dívida, empregos, inflação do ano) | todo dia | mensal |
 | Dinheiro e juros (Banco Central) | todo dia | diária e mensal |
 | Preços (IPCA, cesta básica, salário mínimo) | todo dia | mensal |
 | Trabalho e renda (PNAD Contínua) | todo dia | mensal e trimestral |

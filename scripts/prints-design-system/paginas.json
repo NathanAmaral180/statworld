@@ -3,6 +3,8 @@
   "site": "https://statworld.nathanjulho180.workers.dev",
   "paginas": [
     { "id": "inicio", "caminho": "/", "nome": "Página inicial" },
+    { "id": "agora", "caminho": "/agora/", "nome": "O Brasil agora (contadores ao vivo, ano até agora, em apuração, próximo dado)" },
+    { "id": "agora-acerta", "caminho": "/agora/como-o-contador-acerta/", "nome": "Como o contador acerta (erro de cada contador, conferência)" },
     { "id": "economia", "caminho": "/economia", "nome": "Economia · Visão geral (Brasil)" },
     { "id": "economia-agro", "caminho": "/economia/agro", "nome": "Economia · Agro (mapa com ícones: o lugar é a história)" },
     { "id": "economia-industria", "caminho": "/economia/industria", "nome": "Economia · Indústria" },

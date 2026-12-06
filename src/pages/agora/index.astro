@@ -1,0 +1,116 @@
+---
+// "O Brasil agora" (rodada 15 do Claude Design: design/rodada-15-agora/Agora.dc.html).
+// Contadores ao vivo (estimativa), números oficiais do ano até agora, o que ainda está em apuração e,
+// para os dados anuais, só quando sai o próximo. Números: src/lib/agora.ts; textos: src/config/agora/brasil.json.
+// Sem anúncios: nada de anúncio perto de contador, gráfico ou cartão.
+import Base from '../../layouts/Base.astro';
+import FormaContador from '../../componentes/formas/FormaContador.astro';
+import FormaAnoAtual from '../../componentes/formas/FormaAnoAtual.astro';
+import FormaProximoDado from '../../componentes/formas/FormaProximoDado.astro';
+import { dadosAgora, dadosAnoAtual, dadosOficiais, configAgora as cfg } from '../../lib/agora';
+
+const { contadores, T } = dadosAgora();
+const ano = dadosAnoAtual();
+const oficiais = dadosOficiais();
+const B = cfg.blocos;
+const mesHoje = new Date(Date.now() - 3 * 3600e3).getUTCMonth() + 1;
+const textos = T as unknown as Record<string, string>;
+---
+<Base titulo={cfg.titulo} descricao={cfg.descricao} temaAtual="agora" semAnuncios>
+  <section class="conteudo pagina fm">
+    <nav class="trilha" aria-label="Trilha">{cfg.trilha.join(' / ')}</nav>
+    <h1>{cfg.titulo}</h1>
+    <p class="lede">{cfg.lede}</p>
+    <div class="legenda">
+      {cfg.legenda.map((l) => <span><span class={`fm-selo fm-selo-${l.classe}`}>{l.selo}</span>{l.texto}</span>)}
+    </div>
+
+    <div class="heroi">
+      <FormaContador c={contadores[cfg.heroi]} tamanho="grande" textos={textos} comoHref={cfg.acerta.caminho} />
+    </div>
+
+    <section class="fm-bloco">
+      <h2>{B.andando.titulo}</h2>
+      <p class="fm-bloco-desc">{B.andando.desc}</p>
+      <div class="fm-grade-agora">
+        {cfg.contadores.map((id) => <FormaContador c={contadores[id]} tamanho="pequeno" textos={textos} comoHref={cfg.acerta.caminho} />)}
+        <div class="metodo">
+          <div class="fm-kick">{B.andando.metodoTit}</div>
+          <p>{B.andando.metodo}</p>
+          <a href={cfg.acerta.caminho}>{B.andando.metodoLink}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="fm-bloco">
+      <h2>{B.ano.titulo}</h2>
+      <p class="fm-bloco-desc">{B.ano.desc}</p>
+      <div class="fm-2">
+        <FormaAnoAtual id="dengue" d={ano.dengue} T={cfg.anoAtual} />
+        <FormaAnoAtual id="internacoes" d={ano.internacoes} T={cfg.anoAtual} />
+      </div>
+      <div class="fm-grade-agora" style="margin-top:40px">
+        {oficiais.map((o) => (
+          <div class="fm-of">
+            <div class="fm-of-topo"><span class="fm-selo fm-selo-parcial">{o.selo}</span></div>
+            <div class="fm-of-rot">{o.rotulo}</div>
+            <div class="fm-of-val">{o.valor}</div>
+            {o.extra && <div class="fm-of-extra">{o.extra}</div>}
+            <div class="fm-of-fonte">{o.fonte}</div>
+            <a href={o.link}>{cfg.verAba}</a>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {ano.apura.length > 0 && (
+      <section class="fm-bloco">
+        <h2>{B.apura.titulo}</h2>
+        <p class="fm-bloco-desc">{B.apura.desc}</p>
+        <div class="fm-grade-agora">
+          {ano.apura.map((a) => (
+            <div class="fm-of fm-apura">
+              <div class="fm-of-topo"><span class="fm-selo fm-selo-apura">{cfg.seloApura}</span></div>
+              <div class="fm-of-rot">{a.rotulo}</div>
+              <div class="fm-of-val">{a.valor}</div>
+              <div class="fm-of-extra">{a.nota}</div>
+              <div class="fm-of-fonte">{a.fonte}</div>
+              <a href={a.link}>{cfg.verAba}</a>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="fm-bloco">
+      <h2>{B.proximo.titulo}</h2>
+      <p class="fm-bloco-desc">{B.proximo.desc}</p>
+      <div class="fm-grade-agora">
+        {cfg.proximos.map((p) => <FormaProximoDado p={p} T={cfg.proximoTextos} mesHoje={mesHoje} />)}
+      </div>
+    </section>
+  </section>
+</Base>
+
+<script>
+  import '../../componentes/formas/agora-cliente.ts';
+</script>
+
+<style>
+  .pagina { padding-top: 32px; padding-bottom: 80px; }
+  .trilha { margin: 0 0 8px; color: var(--sub); font-size: 17px; }
+  h1 { margin: 0 0 16px; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; }
+  .lede { margin: 0; font-size: 18px; line-height: 1.5; color: var(--sub); max-width: 860px; }
+  .legenda { display: flex; gap: 10px 22px; flex-wrap: wrap; align-items: center; margin-top: 18px; font-size: 14px; color: var(--sub); }
+  .legenda > span { display: inline-flex; gap: 8px; align-items: center; }
+  .heroi { margin-top: 36px; }
+  .metodo { border: 1px dashed var(--line2); border-radius: 16px; padding: 20px 22px; font-size: 15px; line-height: 1.5; color: var(--sub); display: flex; flex-direction: column; gap: 8px; }
+  .metodo p { margin: 0; }
+  .metodo a { color: var(--accent); text-decoration: none; font-size: 14px; }
+  @media (max-width: 640px) {
+    .pagina { padding-top: 16px; }
+    .trilha { font-size: 14px; margin-bottom: 4px; }
+    h1 { font-size: 30px; }
+    .lede { font-size: 16px; }
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+// Contador ao vivo (rodada 15 do Claude Design: design/rodada-15-agora/FormaContador.dc.html).
+// Sempre estimativa: borda tracejada azul, "≈" e o selo "Ao vivo · estimativa". Parte da âncora oficial
+// (dita em "Parte de:") e anda no ritmo calculado em src/lib/agora.ts; o navegador soma os trechos que já passaram
+// (agora-cliente.ts). Anda a cada segundo; com movimento reduzido, a cada minuto. O número visível é aria-hidden;
+// o leitor de tela ouve um aria-live que muda só a cada minuto.
+import './formas.css';
+import './agora.css';
+import type { ContadorCliente } from '../../lib/agora';
+import { valorEm } from './agora-conta';
+
+interface Props {
+  c: ContadorCliente;
+  tamanho?: 'grande' | 'medio' | 'pequeno';
+  cartao?: boolean;
+  textos: Record<string, string>;
+  comoHref: string;
+}
+const { c, tamanho = 'medio', cartao = true, textos: T, comoHref } = Astro.props;
+// Valor na hora da publicação (o navegador troca na hora pelo valor de agora).
+const agora = Date.now();
+const r = valorEm(c, agora);
+const num = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 }).format(Math.floor(r.valor));
+const n = (c.prefixo + num).length + 1 + c.sufixo.length * 0.34;
+const rotulo = c.rotulo.replace('{ano}', String(r.ano));
+const ancora = c.ancoras[String(r.ano)] ?? c.ancoras['*'] ?? '';
+---
+<div class:list={['fm', 'fm-cont', `fm-cont-${tamanho}`, { 'fm-cont-cartao': cartao }]} data-fm-contador={JSON.stringify(c)}
+  data-textos={JSON.stringify({ leitor: T.leitor, faixa: T.faixa, porMinuto: T.porMinuto, porHora: T.porHora })}>
+  <div class="fm-cont-topo"><span class="fm-selo fm-selo-vivo">{T.selo}</span></div>
+  <div class="fm-cont-rot" data-rot>{rotulo}</div>
+  <div class="fm-cont-num fm-est" aria-hidden="true" style={`--n:${n.toFixed(1)}`}><span class="fm-aprox">≈</span><span data-num>{c.prefixo}{num}</span>{c.sufixo && <span class="fm-suf">{c.sufixo.trim()}</span>}</div>
+  <span class="fm-so-leitor" aria-live="polite" data-leitor></span>
+  <div class="fm-cont-faixa" data-faixa hidden></div>
+  <div class="fm-cont-ritmo"><span><span data-ritmo-rot>{T.porMinuto}</span> <b data-ritmo></b></span><span data-lento hidden>{T.lento}</span></div>
+  {c.ritmoMedio && <div class="fm-cont-ancora">{T.ritmoMedio}</div>}
+  <div class="fm-cont-ancora"><b>{T.parteDe}</b> <span data-ancora>{ancora}</span></div>
+  <div class="fm-cont-links"><a href={comoHref}>{T.como}</a>{c.ir && <a href={c.link}>{c.ir}</a>}</div>
+</div>

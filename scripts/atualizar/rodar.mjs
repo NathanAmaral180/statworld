@@ -20,6 +20,7 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 // Cada script, a frequência com que roda e os arquivos de dados que ele grava.
 const SCRIPTS = [
   { nome: 'Faixa "Agora" (dólar, Selic, IPCA)', script: 'brasil-agora', quando: 'diario', arquivos: ['dados/agora/brasil.json'] },
+  { nome: 'Contadores do Brasil agora (Comex Stat, Receita, Banco Central, IBGE)', script: 'agora-contadores', quando: 'diario', arquivos: ['dados/agora/brasil-contadores.json'] },
   { nome: 'Dinheiro e juros (Banco Central)', script: 'dinheiro', quando: 'diario', arquivos: ['dados/dinheiro/brasil-series.json'] },
   { nome: 'Preços (IPCA, cesta básica, salário mínimo)', script: 'precos', quando: 'diario', arquivos: ['dados/precos/brasil-ipca.json', 'dados/precos/brasil-estados.json', 'dados/precos/brasil-sm-cestas.json'] },
   { nome: 'Trabalho e renda (PNAD Contínua)', script: 'trabalho-estados', quando: 'diario', arquivos: ['dados/trabalho/brasil-estados.json', 'dados/trabalho/brasil-series.json'] },

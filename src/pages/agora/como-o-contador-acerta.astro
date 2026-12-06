@@ -1,0 +1,103 @@
+---
+// "Como o contador acerta" (rodada 15 do Claude Design: design/rodada-15-agora/Acerta.dc.html).
+// O método e o erro de cada contador quando saiu o número oficial. Os meses antes de o contador existir
+// foram refeitos com o mesmo método, só com os dados de cada época (selo "Simulado").
+// Números: src/lib/agora.ts (dadosAcerta); textos: src/config/agora/brasil.json (acerta).
+import Base from '../../layouts/Base.astro';
+import FormaConferencia from '../../componentes/formas/FormaConferencia.astro';
+import { dadosAcerta, configAgora as cfg } from '../../lib/agora';
+
+const A = cfg.acerta;
+const { painel } = dadosAcerta();
+const pct = (v: number) => new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 }).format(v * 100) + '%';
+---
+<Base titulo={A.titulo} descricao={A.descricao} temaAtual="agora" semAnuncios>
+  <section class="conteudo pagina fm" data-fm-acerta>
+    <nav class="trilha" aria-label="Trilha"><a href={cfg.caminho}>{cfg.trilha.join(' / ')}</a> / {A.titulo}</nav>
+    <h1>{A.titulo}</h1>
+    <p class="lede">{A.lede}</p>
+
+    <div class="fm-passos">
+      {A.passos.map((p) => <div><small>{p.n}</small><b>{p.t}</b><p>{p.d}</p></div>)}
+    </div>
+    <p class="fm-nota" style="max-width:860px">{A.populacao}</p>
+
+    <section class="fm-bloco">
+      <div class="tit"><h2>{A.erroTitulo}</h2><span class="fm-selo fm-selo-puxar">{A.simulado}</span></div>
+      <div class="fm-chips" role="group" aria-label="Contador" data-fm-chips>
+        {painel.map((p, i) => <button type="button" data-id={p.id} aria-pressed={String(i === 0)}>{p.nome}</button>)}
+      </div>
+      {painel.map((p, i) => {
+        // Escala: o maior erro (ou a faixa comum) ocupa quase metade da altura.
+        const lim = Math.max(...p.barras.map((b) => Math.abs(b.erro)), p.comum) * 1.15;
+        const h = (e: number) => (Math.abs(e) / lim) * 50;
+        const cols = `grid-template-columns:repeat(${p.barras.length},minmax(0,1fr))`;
+        return (
+          <div data-painel={p.id} hidden={i !== 0}>
+            <p class="fm-bloco-desc">{p.sub}</p>
+            <div class="fm-cols">
+              <div>
+                <div class="fm-erro-graf" role="img" aria-label={`Erro do contador de ${p.nome.toLowerCase()}: ${p.barras.map((b) => `${b.rot} ${b.txt}`).join(', ')}`}>
+                  <span class="fm-erro-faixa" style={`top:${50 - h(p.comum)}%;height:${2 * h(p.comum)}%`}></span>
+                  <span class="fm-erro-zero"></span>
+                  <span class="fm-erro-txt" style="top:4px">{A.acima}</span>
+                  <span class="fm-erro-txt" style="bottom:4px">{A.abaixo}</span>
+                  <div class="fm-erro-barras" style={cols}>
+                    {p.barras.map((b) => <div title={`${b.rot}: ${b.txt}`}><span style={b.erro >= 0 ? `bottom:50%;height:${h(b.erro)}%` : `top:50%;height:${h(b.erro)}%`}></span></div>)}
+                  </div>
+                </div>
+                <div class="fm-erro-x" aria-hidden="true" style={cols}>{p.barras.map((b) => <span>{b.rot}</span>)}</div>
+                <div class="fm-erro-leg">
+                  <span><i style="background:var(--rampa-4)"></i>{A.legErro}</span>
+                  <span><i style="background:var(--rampa-2);opacity:.6"></i>{A.legFaixa} (±{pct(p.comum)})</span>
+                </div>
+                <p class="fm-nota">{A.simuladoTxt}</p>
+              </div>
+              <aside class="lado">
+                <div class="fm-medio">
+                  <div class="sub">{A.medio}</div>
+                  <div class="fm-medio-n">{p.medio}</div>
+                  <div class="sub">{p.maior}</div>
+                </div>
+                <FormaConferencia c={p.conf} T={A.conf} simulado={A.simulado} />
+              </aside>
+            </div>
+
+            <h3>{p.tipo === 'ano' ? A.tabelaAno : A.tabela}</h3>
+            <div class="fm-tabela-caixa">
+              <table class="fm-tabela">
+                <thead><tr><th>{A.colPeriodo}</th><th>{A.colMarcou}</th><th>{A.colOficial}</th><th>{A.colErro}</th></tr></thead>
+                <tbody>
+                  {p.linhas.map((l) => <tr><td>{l.periodo}</td><td class="fm-est">≈ {l.marcou}</td><td class="fm-of-col">{l.oficial}</td><td>{l.erro}</td></tr>)}
+                </tbody>
+              </table>
+            </div>
+            <p class="fm-nota">Fonte do oficial: {p.fonte}.</p>
+          </div>
+        );
+      })}
+    </section>
+  </section>
+</Base>
+
+<script>
+  import '../../componentes/formas/agora-cliente.ts';
+</script>
+
+<style>
+  .pagina { padding-top: 32px; padding-bottom: 80px; }
+  .trilha { margin: 0 0 8px; color: var(--sub); font-size: 17px; }
+  .trilha a { color: var(--sub); }
+  h1 { margin: 0 0 16px; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; }
+  h3 { margin: 48px 0 0; font-size: 22px; }
+  .lede { margin: 0; font-size: 18px; line-height: 1.5; color: var(--sub); max-width: 860px; }
+  .tit { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .lado { display: flex; flex-direction: column; gap: 14px; }
+  .sub { font-size: 14px; color: var(--sub); }
+  @media (max-width: 640px) {
+    .pagina { padding-top: 16px; }
+    .trilha { font-size: 14px; }
+    h1 { font-size: 30px; }
+    .lede { font-size: 16px; }
+  }
+</style>

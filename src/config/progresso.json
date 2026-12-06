@@ -14,13 +14,13 @@
       "nome": "Economia · Brasil",
       "detalhe": "10 abas no ar",
       "peso": 20,
-      "pct": 96,
-      "situacao": "Visão geral no molde novo (rodada 14, 6 dez 2026): frase-resposta escrita a partir dos dados, cartão do país e de cada estado (de cada R$ 100: agro, indústria, serviços), barras em ordem, antes e agora, mapa como opção, ranking do peso no PIB que anda de 2002 a 2024 e PIB por pessoa contra a média do Brasil. Página de São Paulo no ar no molde do design (rodada 5): mapa dos 645 municípios, busca, região, ranking longo; 4 abas com mapa. Faltam outros estados, abas Agro/Indústria/Serviços/Preços/Contas por município, bloco \"Agora\", página de município, ICMS e arrecadação. Dados novos: os ~3 mil produtos da indústria (IBGE, 2014–2024) com estimativa de 2025 e 2026 (base das futuras \"cadeias\")",
+      "pct": 98,
+      "situacao": "\"O Brasil agora\" no ar (rodada 15, 6 dez 2026): 6 contadores ao vivo (população, nascimentos, mortes, exportações, impostos federais, dívida), cada um partindo do último dado oficial com fonte e data, o ano até agora (dengue e internações por cima dos anos anteriores, com o trecho em apuração), inflação, empregos e dólar do ano, e \"Como o contador acerta\" com o erro de cada contador. Visão geral no molde novo (rodada 14, 6 dez 2026): frase-resposta escrita a partir dos dados, cartão do país e de cada estado (de cada R$ 100: agro, indústria, serviços), barras em ordem, antes e agora, mapa como opção, ranking do peso no PIB que anda de 2002 a 2024 e PIB por pessoa contra a média do Brasil. Página de São Paulo no ar no molde do design (rodada 5): mapa dos 645 municípios, busca, região, ranking longo; 4 abas com mapa. Faltam outros estados, abas Agro/Indústria/Serviços/Preços/Contas por município, bloco \"Agora\", página de município, ICMS e arrecadação. Dados novos: os ~3 mil produtos da indústria (IBGE, 2014–2024) com estimativa de 2025 e 2026 (base das futuras \"cadeias\")",
       "falta": [
         "Levar o molde novo para as outras 9 abas da Economia",
+        "São Paulo agora e Campinas agora; contador na aba Comércio exterior e na página inicial",
         "Outros 26 estados (dados + cadastro)",
         "Agro, Indústria, Serviços, Preços e Contas públicas por município",
-        "Bloco \"Agora\" (pedir ao Claude Design)",
         "Página de cada município",
         "ICMS e arrecadação federal por estado"
       ]
@@ -156,6 +156,19 @@
     }
   ],
   "historico": [
+    {
+      "data": "2026-12-06",
+      "titulo": "O Brasil agora: contadores ao vivo",
+      "de": 70.1,
+      "para": 70.4,
+      "itens": [
+        "Página nova /agora: \"O Brasil agora\", com a população andando por segundo no topo e mais 5 contadores (nascimentos, mortes, exportações, impostos federais, dívida do governo); tudo que é estimativa tem borda tracejada, \"≈\" e o selo \"Ao vivo · estimativa\"",
+        "Cada contador parte do último número oficial (com fonte e data) e anda no ritmo dos mesmos meses dos 3 anos anteriores; quando sai o oficial novo, o robô diário baixa e o contador se acerta sozinho",
+        "O ano até agora: dengue semana a semana e internações mês a mês por cima dos anos anteriores, com o trecho \"em apuração\" e o botão \"Ver o ano se desenhar\"; inflação, empregos com carteira e dólar do ano",
+        "Página \"Como o contador acerta\": o método e quanto cada contador teria errado nos últimos 12 meses (ou anos), com a conferência do último dado oficial",
+        "Dados novos no robô diário: exportações mês a mês (Comex Stat), arrecadação federal (Receita), dívida em reais e estoque de empregos (Banco Central), inflação acumulada no ano (IBGE)"
+      ]
+    },
     {
       "data": "2026-12-06",
       "titulo": "Economia · Visão geral no molde novo",

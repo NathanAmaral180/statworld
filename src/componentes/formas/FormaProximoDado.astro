@@ -1,0 +1,27 @@
+---
+// Temas anuais (sem ritmo para estimar): "O próximo dado sai em <quando>", com a régua dos 12 meses e o último dado.
+// Rodada 15: design/rodada-15-agora/FormaProximoDado.dc.html. Sem contador.
+import './formas.css';
+import './agora.css';
+
+interface Props {
+  p: { rotulo: string; freq: string; freqTxt: string; quando: string; mes: number; ultimo: string; previsao: string; link: string };
+  T: { sai: string; ultimo: string };
+  mesHoje: number; // 1..12
+}
+const { p, T, mesHoje } = Astro.props;
+const M = ['j', 'f', 'm', 'a', 'm', 'j', 'j', 'a', 's', 'o', 'n', 'd'];
+const P = (m: string, v: Record<string, string>) => m.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? `{${k}}`);
+---
+<div class="fm fm-prox">
+  <div class="fm-of-topo"><span class="fm-selo">{p.freq}</span><a class="fm-of-rot" href={p.link} style="color:var(--ink);text-decoration:none">{p.rotulo}</a></div>
+  <div class="fm-prox-q">{T.sai}</div>
+  <div class="fm-prox-quando">{p.quando}</div>
+  {p.mes > 0 && (
+    <div class="fm-prox-regua" aria-hidden="true">
+      {M.map((r, k) => <div><i class:list={{ 'fm-alvo': k === p.mes - 1, 'fm-hoje': k === mesHoje - 1 && k !== p.mes - 1 }}></i><span class:list={{ 'fm-alvo': k === p.mes - 1 }}>{r}</span></div>)}
+    </div>
+  )}
+  <div class="fm-prox-txt">{p.previsao}</div>
+  <div class="fm-prox-txt">{P(T.ultimo, { ultimo: p.ultimo, freq: p.freqTxt })}</div>
+</div>

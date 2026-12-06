@@ -1,0 +1,92 @@
+---
+// O ano até agora por cima dos anos anteriores (rodada 15: design/rodada-15-agora/FormaAnoAtual.dc.html).
+// Linha grossa azul = ano corrente (oficial); trecho final pontilhado sobre hachura = em apuração (ainda chegam registros);
+// linhas finas = cada ano anterior; faixa = do menor ao maior desses anos; tracejada = média.
+// "Ver o ano se desenhar" revela a linha do ano corrente da esquerda para a direita (agora-cliente.ts).
+import './formas.css';
+import './agora.css';
+
+interface Props {
+  id: string;
+  d: { titulo: string; unidade: string; modo: 'semanal' | 'mensal'; anoAtual: number; anos: number[]; anteriores: number[][]; atual: number[]; apuracao: number; periodo: string; fonte: string; link: string; ir: string };
+  T: Record<string, any>;
+}
+const { id, d, T } = Astro.props;
+const P = (m: string, v: Record<string, string | number>) => m.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? `{${k}}`));
+const nf = new Intl.NumberFormat('pt-BR');
+const compacto = (v: number) => (v >= 1e6 ? new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 }).format(v / 1e6) + ' mi' : v >= 1e3 ? nf.format(Math.round(v / 1e3)) + ' mil' : nf.format(v));
+const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+
+const N = d.modo === 'semanal' ? 52 : 12;
+const ate = d.atual.length;
+const apu = Math.min(d.apuracao, ate - 1);
+let max = 0;
+for (const c of [...d.anteriores, d.atual]) for (const v of c) if (v > max) max = v;
+max *= 1.08;
+const X = (k: number) => (k / (N - 1)) * 1000;
+const Y = (v: number) => 300 - (v / max) * 300;
+const pts = (c: number[], desde = 0) => c.map((v, k) => `${X(k + desde).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+const mn: number[] = [], mx: number[] = [], md: number[] = [];
+for (let k = 0; k < N; k++) {
+  const col = d.anteriores.map((c) => c[k]).filter((v) => v != null);
+  mn.push(Math.min(...col)); mx.push(Math.max(...col)); md.push(col.reduce((s, v) => s + v, 0) / col.length);
+}
+const faixa = [...mx.map((v, k) => `${X(k).toFixed(1)},${Y(v).toFixed(1)}`), ...mn.map((v, k) => [k, v] as const).reverse().map(([k, v]) => `${X(k).toFixed(1)},${Y(v).toFixed(1)}`)].join(' ');
+const fechado = ate - apu;
+const linhaAtual = pts(d.atual.slice(0, fechado));
+const linhaApura = apu > 0 ? pts(d.atual.slice(fechado - 1), fechado - 1) : '';
+const lx = X(ate - 1) / 10, ly = Y(d.atual[ate - 1]) / 3;
+const ax0 = X(fechado - 1) / 10, ax1 = X(ate - 1) / 10;
+const meses = MES.map((m, k) => ({ rot: m, left: d.modo === 'semanal' ? (k / 12) * 100 + 4.2 : (k / 11) * 100 }));
+const anosRot = `${d.anos[0]} a ${d.anos.at(-1)}`;
+const unPer = d.modo === 'semanal' ? `na ${d.periodo}` : `em ${d.periodo}`;
+const pontaRot = `${nf.format(d.atual[ate - 1])} ${d.unidade} ${unPer}`;
+const periodoApura = d.modo === 'semanal' ? `últimas ${apu} semanas` : `últimos ${apu} meses`;
+const selo = P(T.parcial, { periodo: d.modo === 'semanal' ? `a ${d.periodo}` : d.periodo });
+const aria = `${d.titulo}: ${d.anoAtual} até ${d.periodo}, sobre a faixa de ${anosRot}${apu > 0 ? '; o trecho final ainda recebe registros' : ''}. ${pontaRot}.`;
+const dur = (d.modo === 'semanal' ? 90 : 320) * ate;
+---
+<div class="fm fm-aa" data-fm-ano data-dur={dur}>
+  <div class="fm-aa-tit">{d.titulo}</div>
+  <div class="fm-aa-topo">
+    <button type="button" class="fm-aa-tocar" data-tocar data-tocar-txt={T.tocar} data-pausar-txt={T.pausar}>
+      <svg class="fm-i-play" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"></path></svg>
+      <svg class="fm-i-pausa" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"></path></svg>
+      <span data-tocar-rot>{T.tocar}</span>
+    </button>
+    <span class="fm-selo fm-selo-parcial">{selo}</span>
+    {apu > 0 && <span class="fm-selo fm-selo-apura">{P(T.apura, { periodo: periodoApura })}</span>}
+  </div>
+  <div class="fm-aa-corpo">
+    <div class="fm-aa-y" aria-hidden="true"><span>{compacto(max)}</span><span>{compacto(max / 2)}</span><span>0</span></div>
+    <div class="fm-aa-area">
+      <div class="fm-aa-graf">
+        <span class="fm-grade" style="top:0"></span>
+        <span class="fm-grade" style="top:50%"></span>
+        {apu > 0 && <span class="fm-aa-hach" style={`left:${ax0}%;width:${ax1 - ax0}%`}></span>}
+        <svg role="img" aria-label={aria} viewBox="0 0 1000 300" preserveAspectRatio="none">
+          <defs><clipPath id={`fm-aa-clip-${id}`}><rect data-clip x="-10" y="-20" width="1020" height="340"></rect></clipPath></defs>
+          <polygon class="fm-aa-faixa" points={faixa}></polygon>
+          {d.anteriores.map((c) => <polyline class="fm-aa-ant" points={pts(c)} vector-effect="non-scaling-stroke"></polyline>)}
+          <polyline class="fm-aa-media" points={pts(md)} vector-effect="non-scaling-stroke"></polyline>
+          <g clip-path={`url(#fm-aa-clip-${id})`}>
+            <polyline class="fm-aa-atual" points={linhaAtual} vector-effect="non-scaling-stroke"></polyline>
+            {linhaApura && <polyline class="fm-aa-apura-l" points={linhaApura} vector-effect="non-scaling-stroke"></polyline>}
+          </g>
+        </svg>
+        {apu > 0 && <span class="fm-aa-hach-txt" style={`right:calc(${100 - ax0}% + 6px)`}>{T.apuraFaixa}</span>}
+        <span class="fm-aa-ponta" style={`left:${lx}%;top:${ly}%`}></span>
+        <span class="fm-aa-ponta-rot" style={`top:calc(${ly}% - 30px);${lx > 60 ? `right:calc(${100 - lx}% + 8px)` : `left:calc(${lx}% + 8px)`}`}><b>{T.hoje}</b> · {pontaRot}</span>
+      </div>
+      <div class="fm-aa-x" aria-hidden="true">{meses.map((m) => <span style={`left:${m.left}%`}>{m.rot}</span>)}</div>
+    </div>
+  </div>
+  <div class="fm-aa-leg">
+    <span><i style="height:3px;border-radius:2px;background:var(--rampa-5)"></i>{P(T.legAtual, { ano: d.anoAtual })}</span>
+    {apu > 0 && <span><i style="border-top:3px dotted var(--rampa-5)"></i>{T.legApura}</span>}
+    <span><i style="height:1.5px;background:var(--bar)"></i>{P(T.legCada, { anos: anosRot })}</span>
+    <span><i style="height:10px;background:var(--rampa-2);opacity:.7"></i>{T.legFaixa}</span>
+    <span><i style="border-top:1.5px dashed var(--sub)"></i>{T.legMedia}</span>
+  </div>
+  <div class="fm-aa-fonte">Fonte: {d.fonte}.<a href={d.link}>{d.ir}</a></div>
+</div>

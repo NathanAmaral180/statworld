@@ -213,7 +213,7 @@ const seta = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5
     </section>
 
     <section class="now" aria-label="Agora">
-      <div class="now-h"><span class="eyebrow">Agora</span><span>Indicadores do Brasil que mudam com frequência. Cada um traz a data a que se refere.</span></div>
+      <div class="now-h"><span class="eyebrow">Agora</span><span>Indicadores do Brasil que mudam com frequência. Cada um traz a data a que se refere.</span><a class="now-link" href="/agora">Ver o Brasil agora, com contadores →</a></div>
       <div class="now-cards">
       {kpis.map((k: any) => (
         <div class="kpi">
@@ -379,7 +379,9 @@ const seta = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5
   /* agora */
   .now { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 200px repeat(3, minmax(0, 1fr)); }
   .now-h { padding: 18px 0; display: flex; flex-direction: column; gap: 8px; }
-  .now-h span:last-child { font-size: 13px; color: var(--faint); line-height: 1.4; }
+  .now-h span:last-of-type { font-size: 13px; color: var(--faint); line-height: 1.4; }
+  .now-link { font-size: 14px; color: var(--accent); text-decoration: none; }
+  .now-link:hover { text-decoration: underline; }
   .now-cards { display: contents; }
   .kpi { padding: 16px 24px; border-left: 1px solid var(--line); display: grid; gap: 6px; align-content: start; min-width: 0; }
   .kpi-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
