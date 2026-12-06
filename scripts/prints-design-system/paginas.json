@@ -1,5 +1,5 @@
 {
-  "_explicacao": "Páginas do site que viram print para o Design System StatWorld (Claude Design). id = nome do arquivo; caminho = endereço no site; nome = como aparece no README do Design System. Para incluir uma página nova, acrescente uma linha.",
+  "_explicacao": "Páginas do site que viram print para o Design System StatWorld (Claude Design). id = nome do arquivo; caminho = endereço no site; nome = como aparece no README do Design System. Para incluir uma página nova, acrescente uma linha. Regra do dono (6 dez 2026): de estados, só São Paulo (é a base para todos); de países, só o Brasil, a não ser que outro país tenha um tema ou dado que o Brasil não tem (aí entra só essa página).",
   "site": "https://statworld.nathanjulho180.workers.dev",
   "paginas": [
     { "id": "inicio", "caminho": "/", "nome": "Página inicial" },
