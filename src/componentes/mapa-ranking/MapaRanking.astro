@@ -650,8 +650,12 @@ const dadosCliente = { opcoes: opcoesCliente, opcaoInicial: opcao.id, visoes, an
   .mr-forma[hidden] { display: none; }
   .mr-forma button { display: inline-flex; align-items: center; gap: 8px; }
   .mr-forma .fi { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .mr-dica .dica-lista, .mr-barras:not(.com-painel) .mr-dica .dica-mapa { display: none; }
-  .mr-barras:not(.com-painel) .mr-dica .dica-lista { display: inline; }
+  /* No celular a dica fala só da lista quando não há mapa (no computador vale a dica do mouse). */
+  .mr-dica .dica-lista { display: none; }
+  @media (max-width: 640px) {
+    .mr-barras:not(.com-painel) .mr-dica .dica-mapa { display: none; }
+    .mr-barras:not(.com-painel) .mr-dica .dica-lista { display: inline; }
+  }
   /* Barras em ordem (sem mapa): o ranking vira a forma principal, largo à esquerda; a ficha fica presa à direita. */
   .mr-barras:not(.com-painel) .mr-esq { display: none; }
   :global(.mr-barras:not(.com-painel) .mr-ranking .linha) { grid-template-columns: 34px minmax(120px, 220px) minmax(0, 1fr) 110px; font-size: 17px; padding: 8px 14px; }
