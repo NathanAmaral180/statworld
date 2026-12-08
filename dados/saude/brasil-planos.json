@@ -2,7 +2,7 @@
  "_explicacao": "Saúde: planos de saúde, Brasil (BR) e estados. Gerado por scripts/saude-planos/baixar.mjs. Não edite à mão.",
  "periodo": "set 2026",
  "frequencia": "mensal",
- "baixadoEm": "2026-11-28",
+ "baixadoEm": "2026-12-08",
  "fontes": {
   "ans": {
    "nome": "ANS",
@@ -18,115 +18,115 @@
  "calculo": "Cálculo do StatWorld: beneficiários de planos de assistência médica (sem os só odontológicos), pelo município de residência do contrato, ÷ população estimada pelo IBGE. Uma pessoa com dois planos conta duas vezes.",
  "valores": {
   "BR": {
-   "beneficiarios": 53108097,
+   "beneficiarios": 53152991,
    "pctPopulacao": 24.8
   },
   "AC": {
-   "beneficiarios": 47317,
+   "beneficiarios": 47281,
    "pctPopulacao": 5.3
   },
   "AL": {
-   "beneficiarios": 379366,
-   "pctPopulacao": 11.8
+   "beneficiarios": 386484,
+   "pctPopulacao": 12
   },
   "AP": {
-   "beneficiarios": 58735,
-   "pctPopulacao": 7.3
+   "beneficiarios": 58709,
+   "pctPopulacao": 7.2
   },
   "AM": {
-   "beneficiarios": 711061,
+   "beneficiarios": 712263,
    "pctPopulacao": 16.3
   },
   "BA": {
-   "beneficiarios": 1723965,
+   "beneficiarios": 1726771,
    "pctPopulacao": 11.6
   },
   "CE": {
-   "beneficiarios": 1489032,
-   "pctPopulacao": 16
+   "beneficiarios": 1493038,
+   "pctPopulacao": 16.1
   },
   "DF": {
-   "beneficiarios": 1023866,
-   "pctPopulacao": 34
+   "beneficiarios": 1028507,
+   "pctPopulacao": 34.2
   },
   "ES": {
-   "beneficiarios": 1421484,
+   "beneficiarios": 1420435,
    "pctPopulacao": 34.2
   },
   "GO": {
-   "beneficiarios": 1942159,
-   "pctPopulacao": 25.9
+   "beneficiarios": 1946866,
+   "pctPopulacao": 26
   },
   "MA": {
-   "beneficiarios": 531906,
+   "beneficiarios": 532575,
    "pctPopulacao": 7.6
   },
   "MT": {
-   "beneficiarios": 691415,
+   "beneficiarios": 691178,
    "pctPopulacao": 17.5
   },
   "MS": {
-   "beneficiarios": 673602,
+   "beneficiarios": 674178,
    "pctPopulacao": 22.9
   },
   "MG": {
-   "beneficiarios": 5895238,
+   "beneficiarios": 5893484,
    "pctPopulacao": 27.5
   },
   "PA": {
-   "beneficiarios": 891466,
+   "beneficiarios": 893152,
    "pctPopulacao": 10.2
   },
   "PB": {
-   "beneficiarios": 467378,
+   "beneficiarios": 468558,
    "pctPopulacao": 11.2
   },
   "PR": {
-   "beneficiarios": 3215309,
+   "beneficiarios": 3215642,
    "pctPopulacao": 26.9
   },
   "PE": {
-   "beneficiarios": 1436936,
+   "beneficiarios": 1437793,
    "pctPopulacao": 15
   },
   "PI": {
-   "beneficiarios": 409083,
+   "beneficiarios": 409405,
    "pctPopulacao": 12.1
   },
   "RJ": {
-   "beneficiarios": 5587300,
+   "beneficiarios": 5584674,
    "pctPopulacao": 32.4
   },
   "RN": {
-   "beneficiarios": 670842,
-   "pctPopulacao": 19.4
+   "beneficiarios": 669128,
+   "pctPopulacao": 19.3
   },
   "RS": {
-   "beneficiarios": 2667057,
+   "beneficiarios": 2666440,
    "pctPopulacao": 23.7
   },
   "RO": {
-   "beneficiarios": 172027,
+   "beneficiarios": 172058,
    "pctPopulacao": 9.8
   },
   "RR": {
-   "beneficiarios": 31775,
+   "beneficiarios": 31733,
    "pctPopulacao": 4.2
   },
   "SC": {
-   "beneficiarios": 1749323,
-   "pctPopulacao": 21
+   "beneficiarios": 1750012,
+   "pctPopulacao": 21.1
   },
   "SP": {
-   "beneficiarios": 18709845,
+   "beneficiarios": 18724021,
    "pctPopulacao": 40.5
   },
   "SE": {
-   "beneficiarios": 329138,
-   "pctPopulacao": 14.3
+   "beneficiarios": 331199,
+   "pctPopulacao": 14.4
   },
   "TO": {
-   "beneficiarios": 134483,
+   "beneficiarios": 134547,
    "pctPopulacao": 8.4
   }
  }
