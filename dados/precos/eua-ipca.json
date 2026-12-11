@@ -1,10 +1,10 @@
 {
   "_explicacao": "EUA: inflação em 12 meses (CPI-U, BLS) com a meta de longo prazo do Fed (2%, medida pelo PCE, sem intervalo de tolerância). Gerado por scripts/eua-precos/baixar.mjs. Não edite à mão.",
   "pais": "US",
-  "baixadoEm": "2026-11-23",
-  "periodo": "setembro de 2026",
+  "baixadoEm": "2026-12-11",
+  "periodo": "novembro de 2026",
   "ultimo": {
-    "valor": 3.74,
+    "valor": 3.68,
     "meta": 2,
     "min": 2,
     "max": 2
@@ -19,7 +19,7 @@
         "nome": "BLS (EUA)",
         "publicacao": "Consumer Price Index, todos os consumidores urbanos (série CUUR0000SA0)",
         "url": "https://www.bls.gov/cpi/",
-        "dataConsulta": "2026-11-23"
+        "dataConsulta": "2026-12-11"
       },
       {
         "nome": "Federal Reserve (EUA)",
@@ -776,6 +776,14 @@
         "periodo": "202610",
         "nome": "outubro 2026",
         "valor": null,
+        "meta": 2,
+        "min": 2,
+        "max": 2
+      },
+      {
+        "periodo": "202611",
+        "nome": "novembro 2026",
+        "valor": 3.68,
         "meta": 2,
         "min": 2,
         "max": 2

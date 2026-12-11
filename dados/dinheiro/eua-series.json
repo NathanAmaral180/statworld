@@ -1,7 +1,7 @@
 {
   "_explicacao": "EUA: séries do painel \"Dinheiro e juros\" (Fed, Tesouro dos EUA, Freddie Mac). Gerado por scripts/eua-dinheiro/baixar.mjs. Não edite à mão.",
   "pais": "US",
-  "baixadoEm": "2026-12-09",
+  "baixadoEm": "2026-12-11",
   "series": [
     {
       "id": "fed-funds",
@@ -16,18 +16,10 @@
           "nome": "Federal Reserve (EUA)",
           "publicacao": "H.15, taxa efetiva dos fundos federais (RIFSPFF_N.D)",
           "url": "https://www.federalreserve.gov/releases/h15/",
-          "dataConsulta": "2026-12-09"
+          "dataConsulta": "2026-12-11"
         }
       ],
       "pontos": [
-        {
-          "data": "2021-12-09",
-          "valor": 0.08
-        },
-        {
-          "data": "2021-12-10",
-          "valor": 0.08
-        },
         {
           "data": "2021-12-11",
           "valor": 0.08
@@ -7323,6 +7315,10 @@
         {
           "data": "2026-12-08",
           "valor": 3.89
+        },
+        {
+          "data": "2026-12-09",
+          "valor": 3.89
         }
       ]
     },
@@ -7339,18 +7335,10 @@
           "nome": "Tesouro dos EUA",
           "publicacao": "Daily Treasury Par Yield Curve Rates, 2 anos",
           "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
-          "dataConsulta": "2026-12-09"
+          "dataConsulta": "2026-12-11"
         }
       ],
       "pontos": [
-        {
-          "data": "2021-12-09",
-          "valor": 0.7
-        },
-        {
-          "data": "2021-12-10",
-          "valor": 0.67
-        },
         {
           "data": "2021-12-13",
           "valor": 0.66
@@ -12338,6 +12326,10 @@
         {
           "data": "2026-12-09",
           "valor": 4.78
+        },
+        {
+          "data": "2026-12-10",
+          "valor": 4.78
         }
       ]
     },
@@ -12354,18 +12346,10 @@
           "nome": "Tesouro dos EUA",
           "publicacao": "Daily Treasury Par Yield Curve Rates, 10 anos",
           "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
-          "dataConsulta": "2026-12-09"
+          "dataConsulta": "2026-12-11"
         }
       ],
       "pontos": [
-        {
-          "data": "2021-12-09",
-          "valor": 1.49
-        },
-        {
-          "data": "2021-12-10",
-          "valor": 1.48
-        },
         {
           "data": "2021-12-13",
           "valor": 1.42
@@ -17353,6 +17337,10 @@
         {
           "data": "2026-12-09",
           "valor": 4.92
+        },
+        {
+          "data": "2026-12-10",
+          "valor": 4.93
         }
       ]
     },
@@ -17369,14 +17357,10 @@
           "nome": "Freddie Mac (EUA)",
           "publicacao": "Primary Mortgage Market Survey, hipoteca de 30 anos com juro fixo",
           "url": "https://www.freddiemac.com/pmms",
-          "dataConsulta": "2026-12-09"
+          "dataConsulta": "2026-12-11"
         }
       ],
       "pontos": [
-        {
-          "data": "2021-12-09",
-          "valor": 3.1
-        },
         {
           "data": "2021-12-16",
           "valor": 3.12
@@ -18416,6 +18400,10 @@
         {
           "data": "2026-12-03",
           "valor": 7.21
+        },
+        {
+          "data": "2026-12-10",
+          "valor": 7.23
         }
       ]
     }
