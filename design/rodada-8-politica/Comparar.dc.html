@@ -14,22 +14,20 @@
 <main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
 <nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Política / Brasil / Eleições</nav>
 <h1 class="sw-h1" style="margin: 8px 0 24px">Uma eleição contra a outra</h1>
-<nav class="sw-scroll" aria-label="Grupos de abas" style="display: flex; gap: 28px; border-bottom: 1px solid var(--line); font-size: 17px; white-space: nowrap">
-<a href="Main.dc.html" style="padding: 0 0 12px; color: var(--sub)">Eleição 2026</a><a href="Comparecimento.dc.html" style="padding: 0 0 12px; color: var(--sub)">Quem vota</a><a href="#" aria-current="page" style="padding: 0 0 12px; margin-bottom: -1px; border-bottom: 2px solid var(--ink); color: var(--ink); font-weight: 600">Ao longo do tempo</a><a href="#" style="padding: 0 0 12px; color: var(--sub)">Candidaturas</a><a href="#" style="padding: 0 0 12px; color: var(--sub)">Eleição municipal (2024)</a>
-</nav>
-<nav class="sw-abas2 sw-scroll" aria-label="Abas do grupo"><a href="#" aria-current="page">Comparar eleições</a><a href="#">Comparecimento desde 1998 <span class="sw-selo" style="margin-left: 4px">Em breve</span></a></nav>
+<dc-import name="Abas" grupo="Ao longo do tempo" aba="Comparar eleições" hint-size="100%,110px"></dc-import>
 <div class="sw-controles" style="margin-top: 20px">
 <div class="sw-seg" role="group" aria-label="Eleições comparadas"><sc-for list="{{pares}}" as="v" hint-placeholder-count="2"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.rot}}</button></sc-for></div>
 <div class="sw-seg" role="group" aria-label="Nível"><sc-for list="{{niveis}}" as="v" hint-placeholder-count="2"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.rot}}</button></sc-for></div>
 </div>
 
+<p class="sw-breve" style="margin: 28px 0 0; max-width: 860px"><span class="sw-selo">Em breve</span>Esta aba fica para quando 2018 e 2022 entrarem no site. O desenho (o mapa de setas e o antes e agora) fica guardado e serve depois.</p>
 <sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
 <p class="sw-nota" style="margin: 32px 0 0"><span>1</span><span><b style="color: var(--ink)">Compara partidos, não pessoas.</b> De uma eleição para outra os candidatos mudam; o partido fica. A conta é a parte do partido nos votos válidos do 2º turno de presidente. Partido que não disputou num ano: "sem dado neste ano", com hachura.</span></p>
 </sc-if>
 <section class="sw-open" style="margin-top: 28px">
 <div>
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span class="sw-kick">Presidente · 2º turno · {{parRot}}</span><span class="sw-selo">Oficial</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
-<p class="sw-frase" style="margin: 12px 0 28px; max-width: 760px">De {{anoA}} para {{anoB}}, Partido 1 teve uma parte maior dos votos em 00 {{unidade}} e menor em 00. Partido 2, o contrário.</p>
+<p class="sw-frase" style="margin: 10px 0 16px; max-width: 760px">De {{anoA}} para {{anoB}}, Partido 1 teve uma parte maior dos votos em 00 {{unidade}} e menor em 00. Partido 2, o contrário.</p>
 <div class="sw-cand">
 <sc-for list="{{placar}}" as="c" hint-placeholder-count="2">
 <div style="{{c.caixa}}">

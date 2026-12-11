@@ -113,3 +113,29 @@
 @media (max-width:900px){.sw-cor-linha{grid-template-columns:minmax(0,1fr) 48px 20px 48px;gap:10px}.sw-cor-linha>span:last-child{grid-column:1/-1}}
 .sw-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media (max-width:900px){.sw-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* rodada 8 · complemento: topo sem número gigante */
+.sw-frase{font-size:18px;line-height:1.5;font-weight:400;letter-spacing:0}
+.sw-big{font-size:36px;line-height:1.1;letter-spacing:-.015em}
+.sw-num{font-size:30px;line-height:1.1;letter-spacing:-.01em}
+/* fotos e logos oficiais: todos do mesmo tamanho, mesmo corte, mesmo tratamento */
+.sw-foto{flex:none;position:relative;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--surf);border:1px dashed var(--line2);color:var(--faint);font-size:8px;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;text-align:center;overflow:hidden}
+.sw-foto::after{content:"foto oficial";padding:0 4px}
+.sw-foto.g{width:96px;height:96px;font-size:11px}
+.sw-foto.p{width:32px;height:32px;font-size:6.5px}
+.sw-foto.p::after{content:"foto"}
+.sw-foto.vazio{border-style:solid}
+.sw-foto.vazio::after{content:"sem foto"}
+.sw-logo{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;background:#fff;border:1px solid var(--line2);color:#676d76;font-size:6.5px;line-height:1.05;letter-spacing:.04em;text-transform:uppercase;text-align:center;overflow:hidden}
+.sw-logo::after{content:"logo"}
+.sw-logo.g{width:44px;height:44px;font-size:8px}
+.sw-logo.g::after{content:"logo oficial"}
+.sw-logo.p{width:20px;height:20px;font-size:5px;border-radius:4px}
+.sw-logo.vazio::after{content:"sem logo"}
+.sw-breve{display:flex;gap:12px;align-items:center;padding:14px 16px;border:1px dashed var(--line2);border-radius:12px;font-size:15px;color:var(--sub)}
+.sw-pessoa{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center}
+@media (max-width:900px){
+.sw-frase{font-size:16px}
+.sw-big{font-size:30px}
+.sw-num{font-size:26px}
+}
+@media (max-width:900px){.sw-placar1{grid-template-columns:150px minmax(0,1fr) 54px}}

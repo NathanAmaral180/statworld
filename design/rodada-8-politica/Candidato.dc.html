@@ -14,7 +14,7 @@
 <main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
 <nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Política / Brasil / Eleições 2026 / Presidente</nav>
 <h1 class="sw-h1" style="margin: 8px 0 24px">Um candidato de cada vez</h1>
-<nav class="sw-abas2 sw-scroll" aria-label="Abas do grupo"><a href="PrimeiroTurno.dc.html" aria-current="page">Presidente</a><a href="#">Governador</a><a href="Congresso.dc.html">Senado</a><a href="Congresso.dc.html">Câmara dos Deputados</a><a href="#">Assembleias</a></nav>
+<dc-import name="Abas" grupo="Eleição 2026" aba="Presidente" hint-size="100%,110px"></dc-import>
 <div class="sw-controles" style="margin-top: 20px">
 <nav class="sw-seg" aria-label="Turno"><a href="#" aria-current="page">1º turno</a><a href="Main.dc.html">2º turno</a></nav>
 <div class="sw-seg" role="group" aria-label="Nível"><sc-for list="{{niveis}}" as="n" hint-placeholder-count="2"><button type="button" aria-pressed="{{n.on}}" onClick="{{n.pick}}">{{n.rot}}</button></sc-for></div>
@@ -32,7 +32,7 @@
 <section class="sw-open" style="margin-top: 28px">
 <div>
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span class="sw-kick">Presidente · 1º turno · {{lugarNivel}}</span><span class="sw-selo">Oficial</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
-<p class="sw-frase" style="margin: 12px 0 28px; max-width: 760px">{{frase}}</p>
+<p class="sw-frase" style="margin: 10px 0 16px; max-width: 760px">{{frase}}</p>
 <div style="display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap">
 <span class="sw-big">00,0%</span>
 <span style="font-size: 16px; line-height: 1.45; color: var(--sub); max-width: 320px; padding-bottom: 6px">dos votos válidos {{noLugar}}. 00.000.000 votos. {{posTxt}}.</span>
@@ -41,7 +41,7 @@
 </div>
 <article class="sw-card" aria-label="{{ariaCand}}" style="background: var(--bg); border: 1px solid var(--line2); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; gap: 8px; align-items: center"><span class="sw-selo">Candidatura</span><span style="font-size: 15px; color: var(--sub)">Presidente · 2026</span></div>
-<div style="display: flex; align-items: center; gap: 12px"><span class="sw-ponto" style="{{pontoCand}}; width: 18px; height: 18px"></span><h3 style="margin: 0; font-size: 26px; font-weight: 600">{{nomeCand}}</h3></div>
+<div style="display: flex; align-items: center; gap: 16px"><span class="sw-foto g" role="img" aria-label="Foto oficial de {{nomeCand}}"></span><div style="min-width: 0"><h3 style="margin: 0; font-size: 26px; font-weight: 600; display: flex; align-items: center; gap: 8px"><span class="sw-ponto" style="{{pontoCand}}"></span>{{nomeCand}}</h3><div style="display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 15px; color: var(--sub)"><span class="sw-logo" role="img" aria-label="Logo oficial do {{partidoCand}}"></span>{{partidoCand}}</div></div></div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden">
 <div style="background: var(--surf); padding: 12px 14px"><div style="font-size: 13px; color: var(--sub)">Partido</div><div style="font-size: 18px; font-weight: 700; margin-top: 2px">{{partidoCand}}</div></div>
 <div style="background: var(--surf); padding: 12px 14px"><div style="font-size: 13px; color: var(--sub)">Número</div><div style="font-size: 18px; font-weight: 700; margin-top: 2px">00</div></div>

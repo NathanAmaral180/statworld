@@ -28,7 +28,7 @@
 <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--ink)"><span style="display: inline-flex; align-items: center; gap: 6px"><span class="sw-ponto" style="{{pontoA}}"></span>{{nomeA}} mais forte</span><span style="display: inline-flex; align-items: center; gap: 6px; text-align: right">{{nomeB}} mais forte<span class="sw-ponto" style="{{pontoB}}"></span></span></div>
 </sc-if>
 <sc-if value="{{legCab}}" hint-placeholder-val="{{ false }}">
-<div style="display: grid; grid-template-columns: minmax(0, 132px) repeat(3, minmax(0, 1fr)); gap: 4px; font-size: 12px; color: var(--faint)"><span>Venceu por</span><span>até 5 pts</span><span>5 a 15 pts</span><span>mais de 15</span></div>
+<div style="display: grid; grid-template-columns: minmax(0, 132px) repeat(3, minmax(0, 1fr)); gap: 4px; font-size: 12px; color: var(--faint)"><sc-for list="{{cab}}" as="x" hint-placeholder-count="4"><span>{{x}}</span></sc-for></div>
 </sc-if>
 <sc-for list="{{legLinhas}}" as="l" hint-placeholder-count="1">
 <div style="{{l.grade}}">
@@ -47,7 +47,7 @@
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"geo":{"editor":null},"modo":{"editor":"enum","options":["dois","varios","um","seq","setas"],"default":"dois"},"valores":{"editor":null},"cands":{"editor":null},"cand":{"editor":"int","default":0},"cortes":{"editor":null},"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"foco":{"editor":null},"onFoco":{"editor":null},"filtro":{"editor":null},"rotulo":{"editor":null},"legenda":{"editor":"boolean","default":true},"cortesRot":{"editor":null},"semRot":{"editor":null},"nota":{"editor":null},"altMax":{"editor":null},"uid":{"editor":null},"$preview":{"width":800,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"geo":{"editor":null},"modo":{"editor":"enum","options":["dois","varios","um","seq","setas"],"default":"dois"},"valores":{"editor":null},"cands":{"editor":null},"cand":{"editor":"int","default":0},"cortes":{"editor":null},"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"foco":{"editor":null},"onFoco":{"editor":null},"filtro":{"editor":null},"rotulo":{"editor":null},"legenda":{"editor":"boolean","default":true},"cortesRot":{"editor":null},"cortesVar":{"editor":null},"cabVar":{"editor":null},"semRot":{"editor":null},"nota":{"editor":null},"altMax":{"editor":null},"uid":{"editor":null},"$preview":{"width":800,"height":900}}'>
 // Escala das cores de partido e candidato.
 // Regra de neutralidade: cada partido entra só com o MATIZ (h) da sua cor oficial; a claridade (L) e a saturação (C)
 // de cada degrau são as mesmas para todos. Nenhum lado fica mais vivo ou mais escuro que o outro.
@@ -55,7 +55,7 @@ const ESC = {
   claro:  { L: [0.93, 0.85, 0.76, 0.66, 0.56, 0.46], C: [0.035, 0.06, 0.09, 0.115, 0.13, 0.125], empate: 'oklch(0.87 0.004 90)' },
   escuro: { L: [0.33, 0.42, 0.52, 0.62, 0.72, 0.82], C: [0.04, 0.065, 0.09, 0.11, 0.12, 0.10], empate: 'oklch(0.43 0.004 90)' }
 };
-function cor(h, passo, tema) { const e = ESC[tema] || ESC.claro; return 'oklch(' + e.L[passo] + ' ' + e.C[passo] + ' ' + h + ')'; }
+function cor(h, passo, tema) { if (h === null || h === undefined) return tema === 'escuro' ? 'oklch(' + (0.34 + passo * 0.06) + ' 0 0)' : 'oklch(' + (0.9 - passo * 0.06) + ' 0 0)'; const e = ESC[tema] || ESC.claro; return 'oklch(' + e.L[passo] + ' ' + e.C[passo] + ' ' + h + ')'; }
 function num(v) { return String(v).replace('.', ','); }
 // vantagem do 1º sobre o 2º, em pontos de votos válidos
 const VANT2 = [2, 10, 25];          // 2 candidatos: até 2 = quase empate; 2 a 10; 10 a 25; mais de 25
@@ -87,7 +87,7 @@ class Component extends DCLogic {
         return cor(m > 0 ? cands[0].h : cands[1].h, passo, tema);
       }
       if (modo === 'varios') {
-        const passo = v.m > VANTN[1] ? 5 : v.m > VANTN[0] ? 3 : 1;
+        const vn = this.props.cortesVar ?? VANTN; const passo = v.m > vn[1] ? 5 : v.m > vn[0] ? 3 : 1;
         return cor(cands[v.w].h, passo, tema);
       }
       if (modo === 'um' || modo === 'seq') {
@@ -149,7 +149,7 @@ class Component extends DCLogic {
       sair: () => onFoco && onFoco(null, 'sair'),
       rotulo: this.props.rotulo ?? 'Mapa',
       temLegenda: this.props.legenda ?? true,
-      legDois: modo === 'dois', legCab: modo === 'varios', legSetas: modo === 'setas', legLinhas,
+      cab: this.props.cabVar ?? ['Venceu por', 'até 5 pts', '5 a 15 pts', 'mais de 15'], legDois: modo === 'dois', legCab: modo === 'varios', legSetas: modo === 'setas', legLinhas,
       nomeA: cands[0].nome, nomeB: (cands[1] || cands[0]).nome,
       pontoA: 'background:' + cor(cands[0].h, 4, tema), pontoB: 'background:' + cor((cands[1] || cands[0]).h, 4, tema),
       setaA: 'stroke:' + cor(cands[0].h, 4, tema) + ';stroke-width:2.4;stroke-linecap:round', setaAp: 'fill:' + cor(cands[0].h, 4, tema),

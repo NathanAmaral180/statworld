@@ -14,10 +14,7 @@
 <main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
 <nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Política / Brasil / São Paulo / Eleições 2026</nav>
 <h1 class="sw-h1" style="margin: 8px 0 24px">As eleições de 2026 em São Paulo</h1>
-<nav class="sw-scroll" aria-label="Grupos de abas" style="display: flex; gap: 28px; border-bottom: 1px solid var(--line); font-size: 17px; white-space: nowrap">
-<a href="#" aria-current="page" style="padding: 0 0 12px; margin-bottom: -1px; border-bottom: 2px solid var(--ink); color: var(--ink); font-weight: 600">Eleição 2026</a><a href="#" style="padding: 0 0 12px; color: var(--sub)">Quem vota</a><a href="#" style="padding: 0 0 12px; color: var(--sub)">Ao longo do tempo</a><a href="#" style="padding: 0 0 12px; color: var(--sub)">Candidaturas</a><a href="#" style="padding: 0 0 12px; color: var(--sub)">Eleição municipal (2024)</a>
-</nav>
-<nav class="sw-abas2 sw-scroll" aria-label="Abas do grupo"><a href="#" aria-current="page">Presidente</a><a href="#">Governador</a><a href="#">Senado</a><a href="#">Câmara dos Deputados</a><a href="#">Assembleia Legislativa</a></nav>
+<dc-import name="Abas" grupo="Eleição 2026" aba="Presidente" hint-size="100%,110px"></dc-import>
 <div class="sw-controles" style="margin-top: 20px">
 <nav class="sw-seg" aria-label="Turno"><a href="#">1º turno</a><a href="#" aria-current="page">2º turno</a></nav>
 <nav class="sw-seg" aria-label="Nível"><a href="Main.dc.html">Brasil por estado</a><a href="#" aria-current="page">São Paulo por cidade</a></nav>
@@ -26,14 +23,12 @@
 <section class="sw-open" style="margin-top: 32px">
 <div>
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span class="sw-kick">Presidente · 2º turno · São Paulo</span><span class="sw-selo">Oficial</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
-<p class="sw-frase" style="margin: 12px 0 28px; max-width: 760px">Em São Paulo, Candidato A teve 00,0% dos votos válidos e Candidato B, 00,0%. Candidato A foi o mais votado em 000 das 645 cidades.</p>
+<p class="sw-frase" style="margin: 10px 0 16px; max-width: 760px">Em São Paulo, Candidato A teve 00,0% dos votos válidos e Candidato B, 00,0%. Candidato A foi o mais votado em 000 das 645 cidades.</p>
 <div class="sw-cand">
 <sc-for list="{{placar}}" as="c" hint-placeholder-count="2">
 <div style="{{c.caixa}}">
-<div style="display: flex; align-items: center; gap: 10px"><span class="sw-ponto" style="{{c.ponto}}; width: 14px; height: 14px"></span><span style="font-size: 20px; font-weight: 600">{{c.nome}}</span></div>
-<div style="font-size: 15px; color: var(--sub); margin-top: 2px">{{c.partido}}</div>
-<div class="sw-num" style="margin-top: 18px">00,0%</div>
-<div style="font-size: 15px; color: var(--sub); margin-top: 8px">00.000.000 votos · mais votado em 000 cidades</div>
+<div class="sw-pessoa"><span class="sw-foto" role="img" aria-label="Foto oficial de {{c.nome}}"></span><span style="min-width: 0"><span style="display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600"><span class="sw-ponto" style="{{c.ponto}}; width: 10px; height: 10px"></span>{{c.nome}}</span><span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--sub); margin-top: 4px"><span class="sw-logo p" role="img" aria-label="Logo oficial do {{c.partido}}"></span>{{c.partido}}</span></span><span class="sw-num">00,0%</span></div>
+<div style="font-size: 14px; color: var(--sub); margin-top: 8px">00.000.000 votos · mais votado em 000 cidades</div>
 </div>
 </sc-for>
 </div>

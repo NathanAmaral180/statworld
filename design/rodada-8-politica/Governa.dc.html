@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Política · Quem governa cada cidade</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Política" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Política / {{trilha}} / Quem governa</nav>
+<h1 class="sw-h1" style="margin: 8px 0 24px">Quem governa cada cidade</h1>
+<dc-import name="Abas" grupo="Quem governa" aba="Prefeituras" hint-size="100%,110px"></dc-import>
+<div class="sw-controles" style="margin-top: 20px">
+<div class="sw-seg" role="group" aria-label="Nível"><sc-for list="{{niveis}}" as="v" hint-placeholder-count="2"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.rot}}</button></sc-for></div>
+<span style="font-size: 14px; color: var(--sub)">Prefeitos eleitos em 2024 · mandato 2025 a 2028</span>
+</div>
+
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-nota" style="margin: 28px 0 0"><span>1</span><span><b style="color: var(--ink)">O lugar é a história, então o mapa abre a aba.</b> Cada cidade na cor do partido do prefeito, pela regra da folha de cores (só o matiz da cor oficial). O tom diz quantas cadeiras o partido do prefeito tem na câmara da cidade: claro até um terço, médio até a metade, forte com maioria. No Brasil, por estado, o mapa mostra o partido com mais prefeituras em cada estado; o mapa das 5.570 cidades entra quando o site tiver a malha do país por cidade.</span></p>
+</sc-if>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 28px"><span class="sw-kick">Prefeituras por partido · {{lugar}}</span><span class="sw-selo">Oficial</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p class="sw-frase" style="margin: 10px 0 20px; max-width: 860px">{{frase}}</p>
+<section class="sw-cols">
+<div>
+<div style="max-width: 860px"><dc-import name="Mapa" geo="{{geo}}" modo="varios" valores="{{vals}}" cands="{{partidos}}" cortes-var="{{cortesVar}}" cab-var="{{cabVar}}" tema="{{tema}}" foco="{{foco}}" on-foco="{{mudaFoco}}" sem-rot="{{semRot}}" rotulo="{{mapaRot}}" hint-size="100%,760px"></dc-import></div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Resultados das Eleições Municipais 2024 (prefeitos e vereadores eleitos); eleições suplementares até 00/00/2026. Cores de exemplo.</p>
+</div>
+<aside class="sw-lado" style="display: flex; flex-direction: column; gap: 24px">
+<div aria-live="polite" style="border: 1px solid var(--line2); border-radius: 16px; padding: 16px 18px; min-height: 108px">
+<sc-if value="{{temFoco}}" hint-placeholder-val="{{ true }}">
+<div style="font-size: 13px; color: var(--sub)">{{focoSobre}}</div>
+<div style="font-size: 22px; font-weight: 600; margin-top: 2px">{{focoNome}}</div>
+<div class="sw-pessoa" style="margin-top: 10px"><span class="{{fotoCls}}" role="img" aria-label="{{ariaFoto}}"></span><span style="min-width: 0"><span style="display: block; font-size: 15px">{{focoQuem}}</span><span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--sub); margin-top: 4px"><span class="sw-logo p" role="img" aria-label="{{ariaLogo}}"></span>{{focoPartido}}</span></span><span></span></div>
+<div style="font-size: 14px; color: var(--sub); margin-top: 10px">{{focoDetalhe}}</div>
+</sc-if>
+<sc-if value="{{semFoco}}" hint-placeholder-val="{{ false }}"><div style="font-size: 15px; color: var(--sub)">Passe o mouse ou toque num lugar do mapa.</div></sc-if>
+</div>
+<div>
+<h2 style="margin: 0; font-size: 20px; font-weight: 600">Quantas prefeituras e quanta gente cada partido governa</h2>
+<div style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--sub); margin: 8px 0 12px"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 16px; height: 10px; background: var(--ink); border-radius: 2px"></span>Cidades</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 16px; height: 10px; border: 1.5px solid var(--ink); border-radius: 2px"></span>População</span></div>
+<div onMouseLeave="{{sairP}}">
+<sc-for list="{{lista}}" as="p" hint-placeholder-count="11">
+<div style="{{p.fundo}}" onMouseEnter="{{p.en}}">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 15px"><sc-if value="{{p.temLogo}}" hint-placeholder-val="{{ true }}"><span class="sw-logo p" role="img" aria-label="{{p.ariaLogo}}"></span></sc-if><span class="sw-ponto" style="{{p.ponto}}; width: 10px; height: 10px"></span><span style="flex: 1">{{p.nome}}</span><span style="font-size: 14px; color: var(--sub)">{{p.txt}}</span></div>
+<div style="display: grid; gap: 3px; margin-top: 6px"><span style="display: block; height: 8px; background: var(--track); border-radius: 2px"><span style="{{p.b1}}"></span></span><span style="display: block; height: 8px; border-radius: 2px"><span style="{{p.b2}}"></span></span></div>
+</div>
+</sc-for>
+</div>
+<p style="margin: 10px 0 0; font-size: 13px; color: var(--faint)">Na ordem do número de prefeituras. População: IBGE, estimativa de 1º de julho de 2025.</p>
+</div>
+</aside>
+</section>
+
+<section id="filiados" style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-nota" style="margin: 0 0 20px"><span>2</span><span><b style="color: var(--ink)">Filiados: aqui o lugar não é a história.</b> Abre em barras com a linha do Brasil; o mapa fica no seletor, na escala azul (é um número, não um partido).</span></p>
+</sc-if>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">De cada mil eleitores, quantos são filiados a um partido</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 20px; font-size: 16px; color: var(--sub)">Filiados regulares, de qualquer partido, para cada mil eleitores do lugar.</p>
+<div class="sw-seg" role="group" aria-label="Forma"><button type="button" aria-pressed="true">Barras em ordem</button><button type="button" aria-pressed="false">Mapa</button></div>
+<div class="sw-cols" style="margin-top: 20px">
+<div>
+<sc-for list="{{filiados}}" as="b" hint-placeholder-count="20">
+<div class="sw-linha" style="cursor: default">
+<span style="font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{b.nome}}</span>
+<span style="position: relative; display: block; height: 14px; background: var(--track); border-radius: 2px"><span style="{{b.barra}}"></span><span style="{{refSt}}"></span></span>
+<span style="font-size: 15px; font-weight: 600; text-align: right">00</span>
+</div>
+</sc-for>
+<p style="margin: 10px 0 0; font-size: 13px; color: var(--sub)">┆ Linha: {{refNome}}, 00 por mil. {{filNota}}</p>
+</div>
+<div class="sw-desk" style="font-size: 15px; line-height: 1.5; color: var(--sub)"><div class="sw-kick" style="margin-bottom: 8px">O que o número não diz</div>Filiação não é voto nem militância: muita gente segue filiada sem participar, e as listas dos partidos são atualizadas duas vezes por ano.</div>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Estatísticas de filiação partidária, lista de 00/00/2026; TSE, Estatísticas do eleitorado.</p>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"anot":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":2900}}'>
+const GEO_BR = '/_blob/9e4db3b50c22ff79f6b1bcf2efd4e3a1', GEO_SP = '/_blob/7549b72795822f3e10237bccd82a2fd9';
+const UFS=[['AC','Acre','Norte'],['AL','Alagoas','Nordeste'],['AP','Amapá','Norte'],['AM','Amazonas','Norte'],['BA','Bahia','Nordeste'],['CE','Ceará','Nordeste'],['DF','Distrito Federal','Centro-Oeste'],['ES','Espírito Santo','Sudeste'],['GO','Goiás','Centro-Oeste'],['MA','Maranhão','Nordeste'],['MT','Mato Grosso','Centro-Oeste'],['MS','Mato Grosso do Sul','Centro-Oeste'],['MG','Minas Gerais','Sudeste'],['PA','Pará','Norte'],['PB','Paraíba','Nordeste'],['PR','Paraná','Sul'],['PE','Pernambuco','Nordeste'],['PI','Piauí','Nordeste'],['RJ','Rio de Janeiro','Sudeste'],['RN','Rio Grande do Norte','Nordeste'],['RS','Rio Grande do Sul','Sul'],['RO','Rondônia','Norte'],['RR','Roraima','Norte'],['SC','Santa Catarina','Sul'],['SP','São Paulo','Sudeste'],['SE','Sergipe','Nordeste'],['TO','Tocantins','Norte']];
+const ESC={claro:{L:[0.93,0.85,0.76,0.66,0.56,0.46],C:[0.035,0.06,0.09,0.115,0.13,0.125]},escuro:{L:[0.33,0.42,0.52,0.62,0.72,0.82],C:[0.04,0.065,0.09,0.11,0.12,0.10]}};
+function cor(h,p,t){if(h===null||h===undefined)return t==='escuro'?'oklch(0.55 0 0)':'oklch(0.70 0 0)';const e=ESC[t]||ESC.claro;return 'oklch('+e.L[p]+' '+e.C[p]+' '+h+')';}
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+// Partidos de exemplo, na ordem do número de prefeituras (no site: da configuração e dos dados). Mais de 10: "Outros" em cinza.
+const HS=[175,70,335,125,15,285,205,40,150,310];
+const PESO=[18,15,13,11,9,8,7,6,5,4,4];
+const PARTIDOS=HS.map((h,i)=>({id:'p'+(i+1),nome:'Partido '+(i+1),h})).concat([{id:'outros',nome:'Outros (00 partidos)',h:null}]);
+function sorteia(r){const s=PESO.reduce((a,b)=>a+b,0);let x=r()*s;for(let i=0;i<PESO.length;i++){x-=PESO[i];if(x<=0)return i;}return PESO.length-1;}
+function fictSP(g){const r=rng(17),o={};g.u.forEach(u=>{o[u[0]]=u[0]==='3500105'?null:{w:sorteia(r),m:15+r()*60};});return o;}
+const RB=rng(29), FBR={};UFS.forEach(u=>{const w=sorteia(RB);FBR[u[0]]={w:w,m:12+RB()*35};});
+const RF=rng(3), FIL={};UFS.forEach(u=>FIL[u[0]]=70+RF()*90);
+const CEL=()=>{try{return window.matchMedia('(max-width: 900px)').matches;}catch(e){return false;}};
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={br:null,sp:null,spv:null,nivel:'sp',fixo:CEL()?null:'3509502',previa:null,fp:null};}
+  componentDidMount(){fetch(GEO_BR).then(r=>r.json()).then(g=>this.setState({br:g})).catch(()=>{});fetch(GEO_SP).then(r=>r.json()).then(g=>this.setState({sp:g,spv:fictSP(g)})).catch(()=>{});}
+  renderVals(){
+    const t=this.props.tema??'claro', br=this.state.nivel==='br', foco=this.state.previa??this.state.fixo;
+    const mudaFoco=(id,m)=>{if(m==='previa')this.setState({previa:id});else if(m==='fixar')this.setState(s=>({fixo:s.fixo===id?null:id,previa:null}));else this.setState({previa:null});};
+    const niveis=[['br','Brasil por estado'],['sp','São Paulo por cidade']].map(x=>({rot:x[1],on:x[0]===this.state.nivel?'true':'false',pick:()=>this.setState({nivel:x[0],fixo:x[0]==='br'?'MG':'3509502',previa:null})}));
+    const vals=br?FBR:(this.state.spv||{});
+    const geo=br?this.state.br:this.state.sp;
+    // foco
+    let focoNome='',focoSobre='',focoQuem='',focoPartido='',focoDetalhe='',temFoco=false,fotoCls='sw-foto',ariaFoto='',ariaLogo='';
+    if(foco&&geo){const u=geo.u.find(x=>x[0]===foco);if(u){temFoco=true;const v=vals[foco];
+      if(br){focoNome=u[1];focoSobre=u[2]+' · estado';const p=PARTIDOS[v.w];focoQuem='Partido com mais prefeituras';focoPartido=p.nome;focoDetalhe='000 das 000 cidades do estado (00%). Governador: Partido 0.';fotoCls='sw-logo g';ariaFoto='Logo oficial do '+p.nome;ariaLogo='Logo oficial do '+p.nome;}
+      else if(v){const p=PARTIDOS[v.w];focoNome=u[1];focoSobre='Região de '+u[2]+' · cidade';focoQuem='Prefeito(a) Exemplo';focoPartido=p.nome;focoDetalhe='O partido do prefeito tem 0 das 00 cadeiras da câmara ('+(v.m>50?'maioria':v.m>33.3?'de um terço à metade':'até um terço')+').';ariaFoto='Foto oficial do prefeito de '+u[1];ariaLogo='Logo oficial do '+p.nome;}
+      else{focoNome=u[1];focoSobre='Região de '+u[2]+' · cidade';focoQuem='Resultado pendente no TSE';focoPartido='Eleição suplementar marcada';focoDetalhe='Sem prefeito eleito no momento: o mapa mostra hachura, nunca zero.';fotoCls='sw-foto vazio';ariaFoto='Sem foto';ariaLogo='Sem logo';}}}
+    const fp=this.state.fp, tot=PESO.reduce((a,b)=>a+b,0);
+    const lista=PARTIDOS.map((p,i)=>{const c=PESO[i]/tot*100,pop=Math.max(1,c*(0.6+((i*37)%10)/10));const col=cor(p.h,4,t);
+      return {nome:p.nome,temLogo:p.h!==null,ariaLogo:'Logo oficial do '+p.nome,ponto:'background:'+col,txt:'000 cidades · 00,0%',fundo:'padding:8px;border-radius:8px;'+(fp===p.id?'background:var(--surf)':''),
+        b1:'display:block;height:100%;border-radius:2px;width:'+(c/20*100)+'%;background:'+col,b2:'display:block;height:100%;border-radius:2px;box-sizing:border-box;width:'+Math.min(100,pop/20*100)+'%;border:1.5px solid '+col,en:()=>this.setState({fp:p.id})};});
+    lista.push({nome:'Eleição suplementar (sem prefeito)',temLogo:false,ariaLogo:'',ponto:'background:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 0 1px var(--line2)',txt:'0 cidades',fundo:'padding:8px;border-radius:8px',
+      b1:'display:block;height:100%;width:1%;background:var(--hatch)',b2:'display:none',en:()=>{}});
+    const filL=br?UFS.slice().sort((a,b)=>FIL[b[0]]-FIL[a[0]]).map(u=>({nome:u[1],v:FIL[u[0]]})):(this.state.sp?this.state.sp.u.slice(0,40).map((u,i)=>({nome:u[1],v:60+((i*53)%120)})).sort((a,b)=>b.v-a.v).slice(0,20):[]);
+    const filiados=filL.map(x=>({nome:x.nome,barra:'display:block;height:100%;border-radius:2px;width:'+(x.v/200*100)+'%;background:var(--bar)'}));
+    return {
+      tema:t, temaRot:t==='escuro'?'Tema claro':'Tema escuro', anot:this.props.anot??true,
+      niveis, trilha:br?'Brasil':'Brasil / São Paulo', lugar:br?'Brasil':'São Paulo',
+      frase:br?'Partido 1 governa mais prefeituras: 000 das 5.570 cidades, onde moram 00,0% dos brasileiros.':'Em São Paulo, Partido 1 governa mais cidades: 000 das 645, onde moram 00,0% dos paulistas.',
+      geo, vals, partidos:PARTIDOS, foco, mudaFoco,
+      cortesVar:br?[20,35]:[33.3,50], cabVar:br?['Mais prefeituras','até 20% das cidades','20 a 35%','mais de 35%']:['Na câmara','até 1/3','1/3 à metade','maioria'],
+      semRot:'Resultado pendente no TSE', mapaRot:br?'Mapa do Brasil por estado na cor do partido com mais prefeituras (exemplo).':'Mapa de São Paulo com as 645 cidades na cor do partido do prefeito; o tom diz quantas cadeiras o partido tem na câmara (exemplo).',
+      temFoco, semFoco:!temFoco, focoNome, focoSobre, focoQuem, focoPartido, focoDetalhe, fotoCls, ariaFoto, ariaLogo,
+      lista, sairP:()=>this.setState({fp:null}),
+      filiados, refSt:'position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink);left:'+(118/200*100)+'%', refNome:br?'Brasil':'estado de São Paulo',
+      filNota:br?'':'As 10 cidades com mais e as 10 com menos; a lista inteira tem busca.'
+    };
+  }
+}
+</script>
+</body>
+</html>

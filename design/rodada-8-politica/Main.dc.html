@@ -14,34 +14,24 @@
 <main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
 <nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Política / Brasil / Eleições 2026</nav>
 <h1 class="sw-h1" style="margin: 8px 0 24px">As eleições de 2026 no Brasil</h1>
-<nav class="sw-scroll" aria-label="Grupos de abas" style="display: flex; gap: 28px; border-bottom: 1px solid var(--line); font-size: 17px; white-space: nowrap">
-<sc-for list="{{grupos}}" as="g" hint-placeholder-count="5"><a href="#" aria-current="{{g.atual}}" onClick="{{g.pick}}" style="{{g.estilo}}">{{g.nome}}</a></sc-for>
-</nav>
-<nav class="sw-abas2 sw-scroll" aria-label="Abas do grupo">
-<sc-for list="{{subs}}" as="t" hint-placeholder-count="6">
-<sc-if value="{{t.rotulo}}" hint-placeholder-val="{{ false }}"><span class="sw-grupo">{{t.nome}}</span></sc-if>
-<sc-if value="{{t.link}}" hint-placeholder-val="{{ true }}"><a href="{{t.href}}" aria-current="{{t.atual}}">{{t.nome}}</a></sc-if>
-</sc-for>
-</nav>
+<dc-import name="Abas" grupo="Eleição 2026" aba="Presidente" hint-size="100%,110px"></dc-import>
 <div class="sw-controles" style="margin-top: 20px">
 <nav class="sw-seg" aria-label="Turno"><a href="PrimeiroTurno.dc.html">1º turno · 4 out</a><a href="#" aria-current="page">2º turno · 25 out</a></nav>
-<button type="button" class="sw-campo" aria-haspopup="listbox" style="cursor: pointer"><span style="color: var(--sub)">Eleição</span><b>2026</b><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"></path></svg></button>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--sub)">Eleição de <b style="color: var(--ink)">2026</b><span class="sw-selo">2022 e 2018 em breve</span></span>
 </div>
 
 <sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
-<p class="sw-nota" style="margin: 32px 0 0"><span>1</span><span><b style="color: var(--ink)">A resposta, sem adjetivo.</b> A frase sai de um molde fixo ("{vencedor} foi eleito com {pct} dos votos válidos"; na apuração, "com {seções} das seções apuradas, {1º} tem {pct}"). Os dois candidatos têm o mesmo tamanho de letra, de número e de barra. Quem vem primeiro é quem tem mais votos.</span></p>
+<p class="sw-nota" style="margin: 32px 0 0"><span>1</span><span><b style="color: var(--ink)">A resposta, sem número gigante.</b> A frase fica em texto normal, uma linha acima do placar, e o placar tem o tamanho da ficha. Foto oficial e logo oficial do partido em quadros iguais para todos. A frase sai de um molde fixo ("{vencedor} foi eleito com {pct} dos votos válidos"; na apuração, "com {seções} das seções apuradas, {1º} tem {pct}"). Os dois candidatos têm o mesmo tamanho de letra, de número e de barra. Quem vem primeiro é quem tem mais votos.</span></p>
 </sc-if>
 <section class="sw-open" style="margin-top: 28px">
 <div>
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span class="sw-kick">Presidente · 2º turno</span><span class="{{seloCls}}">{{seloTxt}}</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
-<p class="sw-frase" style="margin: 12px 0 28px; max-width: 760px">{{frase}}</p>
+<p class="sw-frase" style="margin: 10px 0 16px; max-width: 760px">{{frase}}</p>
 <div class="sw-cand">
 <sc-for list="{{placar}}" as="c" hint-placeholder-count="2">
 <div style="{{c.caixa}}">
-<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span class="sw-ponto" style="{{c.ponto}}; width: 14px; height: 14px"></span><span style="font-size: 20px; font-weight: 600">{{c.nome}}</span><sc-if value="{{c.eleito}}" hint-placeholder-val="{{ false }}"><span class="sw-selo">Eleito</span></sc-if></div>
-<div style="font-size: 15px; color: var(--sub); margin-top: 2px">{{c.partido}}</div>
-<div class="sw-num" style="margin-top: 18px">{{c.pct}}</div>
-<div style="font-size: 15px; color: var(--sub); margin-top: 8px">00.000.000 votos</div>
+<div class="sw-pessoa"><span class="sw-foto" role="img" aria-label="{{c.ariaFoto}}"></span><span style="min-width: 0"><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 18px; font-weight: 600"><span class="sw-ponto" style="{{c.ponto}}; width: 10px; height: 10px"></span>{{c.nome}}<sc-if value="{{c.eleito}}" hint-placeholder-val="{{ false }}"><span class="sw-selo">Eleito</span></sc-if></span><span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--sub); margin-top: 4px"><span class="sw-logo p" role="img" aria-label="{{c.ariaLogo}}"></span>{{c.partido}}</span></span><span class="sw-num">{{c.pct}}</span></div>
+<div style="font-size: 14px; color: var(--sub); margin-top: 8px">00.000.000 votos</div>
 </div>
 </sc-for>
 </div>
@@ -161,7 +151,7 @@ class Component extends DCLogic {
     const subs=GR[g0].map((x,i)=>({nome:x[0],href:x[1],rotulo:false,link:true,atual:(g0==='Eleição 2026'&&i===0)?'page':'false'}));
     // placar
     const placar=CANDS.map((c,i)=>({nome:c.nome,partido:c.partido,pct:'00,0%',eleito:!apura&&i===0,ponto:'background:'+cor(c.h,4,tema),
-      caixa:'border-top:4px solid '+cor(c.h,4,tema)+';padding-top:16px'}));
+      caixa:'border-top:4px solid '+cor(c.h,4,tema)+';padding-top:14px',ariaFoto:'Foto oficial de '+c.nome,ariaLogo:'Logo oficial do '+c.partido}));
     const wA=apura?50.9:nacA;
     const barraA='display:block;height:100%;width:'+wA+'%;background:'+cor(CANDS[0].h,4,tema);
     const barraB='display:block;height:100%;width:'+(100-wA)+'%;background:'+cor(CANDS[1].h,4,tema);

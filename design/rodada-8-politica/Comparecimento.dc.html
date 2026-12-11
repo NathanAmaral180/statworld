@@ -14,10 +14,7 @@
 <main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
 <nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Política / Brasil / Eleições 2026</nav>
 <h1 class="sw-h1" style="margin: 8px 0 24px">As eleições de 2026 no Brasil</h1>
-<nav class="sw-scroll" aria-label="Grupos de abas" style="display: flex; gap: 28px; border-bottom: 1px solid var(--line); font-size: 17px; white-space: nowrap">
-<a href="Main.dc.html" style="padding: 0 0 12px; color: var(--sub)">Eleição 2026</a><a href="#" aria-current="page" style="padding: 0 0 12px; margin-bottom: -1px; border-bottom: 2px solid var(--ink); color: var(--ink); font-weight: 600">Quem vota</a><a href="Comparar.dc.html" style="padding: 0 0 12px; color: var(--sub)">Ao longo do tempo</a><a href="#" style="padding: 0 0 12px; color: var(--sub)">Candidaturas</a><a href="#" style="padding: 0 0 12px; color: var(--sub)">Eleição municipal (2024)</a>
-</nav>
-<nav class="sw-abas2 sw-scroll" aria-label="Abas do grupo"><a href="#" aria-current="page">Comparecimento e abstenção</a><a href="Eleitorado.dc.html">Perfil do eleitorado</a></nav>
+<dc-import name="Abas" grupo="Quem vota" aba="Comparecimento e abstenção" hint-size="100%,110px"></dc-import>
 <div class="sw-controles" style="margin-top: 20px">
 <div class="sw-seg" role="group" aria-label="Turno"><sc-for list="{{turnos}}" as="v" hint-placeholder-count="2"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.rot}}</button></sc-for></div>
 </div>
@@ -25,10 +22,10 @@
 <section class="sw-open" style="margin-top: 32px">
 <div>
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span class="sw-kick">Comparecimento · {{turnoRot}}</span><span class="sw-selo">Oficial</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
-<p class="sw-frase" style="margin: 12px 0 28px; max-width: 760px">00,0% dos eleitores foram votar no {{turnoRot}} de 2026. 00,0 milhões não foram.</p>
+<p class="sw-frase" style="margin: 10px 0 16px; max-width: 760px">00,0% dos eleitores foram votar no {{turnoRot}} de 2026. 00,0 milhões não foram.</p>
 <div style="display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap">
 <span class="sw-big">00,0%</span>
-<span style="font-size: 16px; line-height: 1.45; color: var(--sub); max-width: 320px; padding-bottom: 6px">de comparecimento. Em 2022, no mesmo turno, foram 00,0%. Votar é obrigatório dos 18 aos 70 anos.</span>
+<span style="font-size: 16px; line-height: 1.45; color: var(--sub); max-width: 320px; padding-bottom: 6px">de comparecimento. Votar é obrigatório dos 18 aos 69 anos.</span>
 </div>
 <p style="margin: 22px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Resultados das Eleições 2026 (comparecimento e abstenção), divulgado em 00 de outubro de 2026.</p>
 </div>
@@ -90,7 +87,8 @@
 </section>
 
 <section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
-<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">Três eleições, cada estado</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">Três eleições, cada estado</h2><span class="sw-selo">Em breve</span></div>
+<p class="sw-breve" style="margin: 12px 0 0; max-width: 760px"><span class="sw-selo">Em breve</span>Por enquanto, só a eleição de 2026. O desenho fica guardado para quando 2018 e 2022 entrarem.</p>
 <p style="margin: 10px 0 20px; font-size: 16px; color: var(--sub); max-width: 760px">Comparecimento no mesmo turno em 2018, 2022 e 2026. Os estados com a maior mudança primeiro.</p>
 <div style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; color: var(--sub); margin-bottom: 12px"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: var(--r2)"></span>2018</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: var(--r4)"></span>2022</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: var(--r6)"></span>2026</span></div>
 <div class="sw-cols">

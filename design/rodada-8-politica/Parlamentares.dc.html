@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Política · Parlamentares: ranking e ficha</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}
+.pl-linha{display:grid;grid-template-columns:52px 32px minmax(0,1.2fr) minmax(0,1fr) 100px;gap:12px;align-items:center;width:100%;border:0;background:transparent;padding:5px 8px;margin:0;text-align:left;cursor:pointer;border-radius:8px;font-size:15px;min-height:44px}
+.pl-linha:hover,.pl-linha[aria-pressed=true]{background:var(--surf)}
+.pl-cmp{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:4px 10px;align-items:center;font-size:14px}
+@media (max-width:900px){.pl-linha{grid-template-columns:40px 32px minmax(0,1fr) 76px;gap:8px;font-size:14px}.pl-linha .pl-barra{display:none}}
+</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Política" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Política / Brasil / Congresso</nav>
+<h1 class="sw-h1" style="margin: 8px 0 24px">Os parlamentares, um por um</h1>
+<dc-import name="Abas" grupo="Congresso" aba="Parlamentares" hint-size="100%,110px"></dc-import>
+<div class="sw-controles" style="margin-top: 20px">
+<div class="sw-seg" role="group" aria-label="Casa"><sc-for list="{{casas}}" as="v" hint-placeholder-count="2"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.rot}}</button></sc-for></div>
+<div class="sw-seg" role="group" aria-label="O que medir"><sc-for list="{{medidas}}" as="v" hint-placeholder-count="4"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.rot}}</button></sc-for></div>
+</div>
+
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-nota" style="margin: 28px 0 0"><span>1</span><span><b style="color: var(--ink)">Lista inteira, sem apelido.</b> Sempre os {{total}}, com busca e "Maiores | Menores". A ordem vem só do número; o título diz o que se mede; nenhuma linha ganha cor, rótulo ou destaque ("gastão", "faltoso"). Cada medida traz o que o número não diz. Foto e logo oficiais em quadros iguais.</span></p>
+</sc-if>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 28px"><h2 class="sw-h2">{{titulo}}</h2><span class="sw-selo">{{freq}}</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 0; font-size: 16px; color: var(--sub); max-width: 860px">{{explica}}</p>
+<div class="sw-breve" style="margin-top: 16px; max-width: 860px; align-items: flex-start"><span class="sw-selo" style="flex: none">O que o número não diz</span><span>{{naoDiz}}</span></div>
+
+<div class="sw-cols" style="margin-top: 24px">
+<div>
+<div class="sw-controles">
+<label class="sw-campo" style="flex: 1 1 260px; max-width: 420px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span class="sw-so-leitor">Buscar parlamentar</span><input type="search" placeholder="Nome, partido ou estado" value="{{busca}}" onInput="{{digitar}}"></label>
+<div class="sw-seg" role="group" aria-label="Ordem"><sc-for list="{{ordens}}" as="v" hint-placeholder-count="2"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.rot}}</button></sc-for></div>
+</div>
+<div style="font-size: 13px; color: var(--sub); margin: 14px 0 6px">{{contagem}}</div>
+<div role="list" aria-label="{{titulo}}" tabindex="0" style="display: flex; flex-direction: column; gap: 2px; max-height: 760px; overflow-y: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<sc-for list="{{lista}}" as="p" hint-placeholder-count="20">
+<button type="button" role="listitem" class="pl-linha" aria-pressed="{{p.on}}" aria-label="{{p.aria}}" onClick="{{p.cl}}" onFocus="{{p.cl}}">
+<span style="color: var(--sub); font-size: 14px">{{p.pos}}</span>
+<span class="sw-foto p" aria-hidden="true"></span>
+<span style="min-width: 0"><span style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.nome}}</span><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--faint)"><span class="sw-logo p" aria-hidden="true"></span>{{p.partido}} · {{p.uf}}</span></span>
+<span class="pl-barra" style="display: block; height: 10px; background: var(--track); border-radius: 2px"><span style="{{p.barra}}"></span></span>
+<span style="font-weight: 600; text-align: right">{{valRot}}</span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 14px 0 0; font-size: 13px; color: var(--faint)">Fonte: {{fonte}}.</p>
+</div>
+<sc-if value="{{temFoco}}" hint-placeholder-val="{{ false }}"><button type="button" class="sw-fundo" aria-label="Fechar a ficha" onClick="{{fechar}}"></button></sc-if>
+<aside class="sw-aside {{abertaCls}}" aria-live="polite">
+<sc-if value="{{temFoco}}" hint-placeholder-val="{{ true }}">
+<article class="sw-card" aria-label="Ficha de {{f.nome}}" style="background: var(--bg); border: 1px solid var(--line2); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 18px">
+<button type="button" class="sw-alca" aria-label="Fechar a ficha" onClick="{{fechar}}" style="justify-content: center; align-items: center; width: 100%; height: 22px; margin: -10px 0 -8px; border: 0; background: transparent"><span style="width: 40px; height: 4px; border-radius: 2px; background: var(--line2)"></span></button>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="sw-selo">Em exercício</span><span style="font-size: 15px; color: var(--sub)">{{casaNome}}</span></div>
+<div style="display: flex; gap: 16px; align-items: center">
+<span class="sw-foto g" role="img" aria-label="Foto oficial de {{f.nome}}"></span>
+<div style="min-width: 0"><h3 style="margin: 0; font-size: 24px; font-weight: 600">{{f.nome}}</h3><div style="display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 15px; color: var(--sub)"><span class="sw-logo" role="img" aria-label="Logo oficial do {{f.partido}}"></span>{{f.partido}} · {{f.ufNome}}</div></div>
+</div>
+<sc-for list="{{fichaMedidas}}" as="m" hint-placeholder-count="4">
+<div style="border-top: 1px solid var(--line); padding-top: 14px">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: baseline"><span style="font-size: 14px; color: var(--sub)">{{m.rot}}</span><span style="font-size: 13px; color: var(--sub)">{{m.pos}}</span></div>
+<div style="font-size: 24px; font-weight: 700; margin: 2px 0 10px">{{m.val}}</div>
+<sc-for list="{{m.cmp}}" as="c" hint-placeholder-count="3"><div class="pl-cmp"><span style="position: relative; display: block; height: 8px; background: var(--track); border-radius: 2px"><span style="{{c.barra}}"></span><span style="{{c.marca}}"></span></span><span style="color: var(--sub)">{{c.rot}}</span></div></sc-for>
+</div>
+</sc-for>
+<div style="font-size: 13px; color: var(--faint)">Barra: a média do grupo. Risco preto: {{f.nome}}. <span class="sw-selo sw-selo-ex">Exemplo</span></div>
+</article>
+</sc-if>
+<sc-if value="{{semFoco}}" hint-placeholder-val="{{ false }}"><div style="border: 1px dashed var(--line2); border-radius: 16px; padding: 24px; font-size: 15px; color: var(--sub)">Escolha um parlamentar na lista para ver a ficha dele aqui.</div></sc-if>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"anot":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":3000}}'>
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+const CEL=()=>{try{return window.matchMedia('(max-width: 900px)').matches;}catch(e){return false;}};
+const DEP=[['SP','São Paulo',70,0.9],['MG','Minas Gerais',53,0.7],['RJ','Rio de Janeiro',46,0.9],['BA','Bahia',39,1.1],['RS','Rio Grande do Sul',31,1.2],['PR','Paraná',30,1],['PE','Pernambuco',25,1.2],['CE','Ceará',22,1.3],['MA','Maranhão',18,1.2],['GO','Goiás',17,0.5],['PA','Pará',17,1.3],['SC','Santa Catarina',16,1.1],['PB','Paraíba',12,1.3],['ES','Espírito Santo',10,0.9],['PI','Piauí',10,1.1],['AL','Alagoas',9,1.2],['AC','Acre',8,1.5],['AP','Amapá',8,1.5],['AM','Amazonas',8,1.5],['DF','Distrito Federal',8,0.3],['MT','Mato Grosso',8,0.9],['MS','Mato Grosso do Sul',8,0.8],['RN','Rio Grande do Norte',8,1.3],['RO','Rondônia',8,1.4],['RR','Roraima',8,1.6],['SE','Sergipe',8,1.2],['TO','Tocantins',8,0.8]];
+const PESO=[18,15,12,10,9,8,7,6,5,4,3,3];
+function sorteia(r){const s=PESO.reduce((a,b)=>a+b,0);let x=r()*s;for(let i=0;i<PESO.length;i++){x-=PESO[i];if(x<=0)return i;}return 0;}
+// FICTÍCIO: só para desenhar a lista e a ficha. A distância até Brasília pesa no gasto da cota (passagens).
+function gera(casa){const r=rng(casa==='camara'?71:72),L=[];let n=0;
+  DEP.forEach(d=>{const q=casa==='camara'?d[2]:3;for(let i=0;i<q;i++){n++;const p=sorteia(r);
+    L.push({id:casa+n,nome:(casa==='camara'?'Deputado(a) ':'Senador(a) ')+'Exemplo '+String(n).padStart(3,'0'),partido:'Partido '+(p+1),uf:d[0],ufNome:d[1],
+      v:{cota:(250+r()*350)*d[3],presenca:70+r()*29,propostas:Math.floor(Math.pow(r(),1.6)*90),emendas:30+r()*40}});}});
+  return L;}
+const DADOS={camara:gera('camara'),senado:gera('senado')};
+const MED={
+ cota:{rot:'Gasto da cota',titulo:'Quanto cada parlamentar gastou da cota em 2026',freq:'Mensal',un:v=>'R$ 000 mil',max:900,
+   explica:'Cota para o exercício da atividade parlamentar: passagens, aluguel de escritório, combustível, divulgação. Valor reembolsado de janeiro a 00 de 2026.',
+   naoDiz:'O teto da cota muda por estado: quem vem de longe de Brasília tem cota maior e gasta mais com passagem. Gastar a cota é permitido; o número não diz se o gasto foi bom ou ruim.',
+   fonte:'Câmara dos Deputados e Senado Federal, Dados Abertos, cota parlamentar'},
+ presenca:{rot:'Presença',titulo:'Presença nas sessões de votação em 2026',freq:'Semanal',un:v=>'00%',max:100,
+   explica:'Parte das sessões deliberativas do plenário em que o parlamentar registrou presença.',
+   naoDiz:'Falta pode ter justificativa aceita pela Casa (doença, missão oficial, licença). A presença não mede o trabalho nas comissões nem no estado.',
+   fonte:'Câmara dos Deputados e Senado Federal, Dados Abertos, presenças'},
+ propostas:{rot:'Propostas',titulo:'Propostas apresentadas desde 2023',freq:'Diário',un:v=>'00',max:90,
+   explica:'Projetos de lei, de emenda à Constituição e outras propostas em que o parlamentar é o primeiro autor.',
+   naoDiz:'Muitas propostas não quer dizer muitas leis: a maioria não chega a ser votada. Uma proposta pode ser grande ou pequena.',
+   fonte:'Câmara dos Deputados e Senado Federal, Dados Abertos, proposições'},
+ emendas:{rot:'Emendas indicadas',titulo:'Emendas ao Orçamento de 2026 indicadas',freq:'Mensal',un:v=>'R$ 00,0 mi',max:80,
+   explica:'Valor das emendas individuais que o parlamentar indicou no Orçamento de 2026. O que foi de fato pago está na aba Emendas.',
+   naoDiz:'Todo parlamentar tem o mesmo limite de emendas individuais; a diferença vem de emendas de bancada e de comissão divididas entre vários autores.',
+   fonte:'Portal da Transparência, emendas parlamentares'}};
+const sem=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={casa:'camara',med:'cota',ordem:'maiores',busca:'',fixo:CEL()?null:'camara312'};}
+  renderVals(){
+    const t=this.props.tema??'claro', casa=this.state.casa, mk=this.state.med, M=MED[mk], L=DADOS[casa], total=L.length;
+    const casas=[['camara','Câmara (513)'],['senado','Senado (81)']].map(x=>({rot:x[1],on:x[0]===casa?'true':'false',pick:()=>this.setState({casa:x[0],fixo:CEL()?null:x[0]+'1',busca:''})}));
+    const medidas=Object.keys(MED).map(k=>({rot:MED[k].rot,on:k===mk?'true':'false',pick:()=>this.setState({med:k})}));
+    const ordens=[['maiores','Maiores'],['menores','Menores']].map(x=>({rot:x[1],on:x[0]===this.state.ordem?'true':'false',pick:()=>this.setState({ordem:x[0]})}));
+    const ord=L.slice().sort((a,b)=>b.v[mk]-a.v[mk]); const pos={};ord.forEach((p,i)=>pos[p.id]=i+1);
+    let vis=this.state.ordem==='maiores'?ord:ord.slice().reverse();
+    const q=sem(this.state.busca.trim()); if(q)vis=vis.filter(p=>sem(p.nome+' '+p.partido+' '+p.uf+' '+p.ufNome).includes(q));
+    const lista=vis.map(p=>({pos:pos[p.id]+'º',nome:p.nome,partido:p.partido,uf:p.uf,on:p.id===this.state.fixo?'true':'false',aria:pos[p.id]+'º de '+total+': '+p.nome+', '+p.partido+', '+p.ufNome+' (exemplo)',
+      barra:'display:block;height:100%;border-radius:2px;width:'+Math.min(100,p.v[mk]/M.max*100)+'%;background:var(--bar)',cl:()=>this.setState({fixo:p.id})}));
+    const f=L.find(p=>p.id===this.state.fixo);
+    const media=(arr,k)=>arr.reduce((a,b)=>a+b.v[k],0)/Math.max(1,arr.length);
+    const fichaMedidas=f?Object.keys(MED).map(k=>{const m=MED[k];const o=L.slice().sort((a,b)=>b.v[k]-a.v[k]);const ps=o.indexOf(f)+1;const x=Math.min(100,f.v[k]/m.max*100);
+      const grupos=[['Média do '+f.partido,L.filter(p=>p.partido===f.partido)],['Média de '+f.ufNome,L.filter(p=>p.uf===f.uf)],['Média da Casa',L]];
+      return {rot:m.rot,val:m.un(),pos:ps+'º de '+total,cmp:grupos.map(g=>({rot:g[0].length>22?g[0].slice(0,21)+'…':g[0],barra:'display:block;height:100%;border-radius:2px;width:'+Math.min(100,media(g[1],k)/m.max*100)+'%;background:var(--bar)',marca:'position:absolute;top:-4px;bottom:-4px;border-left:2.5px solid var(--ink);left:'+x+'%'}))};}):[];
+    return {
+      tema:t, temaRot:t==='escuro'?'Tema claro':'Tema escuro', anot:this.props.anot??true,
+      casas, medidas, ordens, total, titulo:M.titulo, freq:M.freq, explica:M.explica, naoDiz:M.naoDiz, fonte:M.fonte, valRot:M.un(),
+      busca:this.state.busca, digitar:e=>this.setState({busca:e.target.value}),
+      contagem:q?(vis.length+' de '+total+' encontrados'):('Todos os '+total+', do '+(this.state.ordem==='maiores'?'maior para o menor':'menor para o maior')),
+      lista, temFoco:!!f, semFoco:!f, abertaCls:(f&&CEL())?'sw-aberta':'', fechar:()=>this.setState({fixo:null}),
+      f:f||{nome:'',partido:'',ufNome:''}, casaNome:casa==='camara'?'Câmara dos Deputados':'Senado Federal', fichaMedidas
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -14,10 +14,7 @@
 <main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
 <nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Política / Brasil / Eleições 2026</nav>
 <h1 class="sw-h1" style="margin: 8px 0 24px">As eleições de 2026 no Brasil</h1>
-<nav class="sw-scroll" aria-label="Grupos de abas" style="display: flex; gap: 28px; border-bottom: 1px solid var(--line); font-size: 17px; white-space: nowrap">
-<a href="#" aria-current="page" style="padding: 0 0 12px; margin-bottom: -1px; border-bottom: 2px solid var(--ink); color: var(--ink); font-weight: 600">Eleição 2026</a><a href="Comparecimento.dc.html" style="padding: 0 0 12px; color: var(--sub)">Quem vota</a><a href="Comparar.dc.html" style="padding: 0 0 12px; color: var(--sub)">Ao longo do tempo</a><a href="#" style="padding: 0 0 12px; color: var(--sub)">Candidaturas</a><a href="#" style="padding: 0 0 12px; color: var(--sub)">Eleição municipal (2024)</a>
-</nav>
-<nav class="sw-abas2 sw-scroll" aria-label="Abas do grupo"><a href="#" aria-current="page">Presidente</a><a href="#">Governador</a><a href="Congresso.dc.html">Senado</a><a href="Congresso.dc.html">Câmara dos Deputados</a><a href="#">Assembleias</a></nav>
+<dc-import name="Abas" grupo="Eleição 2026" aba="Presidente" hint-size="100%,110px"></dc-import>
 <div class="sw-controles" style="margin-top: 20px">
 <nav class="sw-seg" aria-label="Turno"><a href="#" aria-current="page">1º turno · 4 out</a><a href="Main.dc.html">2º turno · 25 out</a></nav>
 </div>
@@ -25,11 +22,11 @@
 <section class="sw-open" style="margin-top: 32px">
 <div>
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span class="sw-kick">Presidente · 1º turno</span><span class="sw-selo">Oficial</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
-<p class="sw-frase" style="margin: 12px 0 28px; max-width: 760px">Candidato A e Candidato B tiveram mais votos e vão ao 2º turno, com 00,0% e 00,0% dos votos válidos. Nenhum passou da metade.</p>
+<p class="sw-frase" style="margin: 10px 0 16px; max-width: 760px">Candidato A e Candidato B tiveram mais votos e vão ao 2º turno, com 00,0% e 00,0% dos votos válidos. Nenhum passou da metade.</p>
 <div role="list" aria-label="Votos válidos de cada candidato" style="display: flex; flex-direction: column; gap: 4px; position: relative">
 <sc-for list="{{placar}}" as="c" hint-placeholder-count="6">
-<div role="listitem" class="sw-placar1" style="align-items: center; min-height: 48px">
-<div style="display: flex; align-items: center; gap: 10px; min-width: 0"><span class="sw-ponto" style="{{c.ponto}}"></span><span style="min-width: 0"><span style="display: block; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.nome}}</span><span style="display: block; font-size: 13px; color: var(--faint)">{{c.partido}} · 00.000.000 votos</span></span></div>
+<div role="listitem" class="sw-placar1" style="align-items: center; min-height: 52px">
+<div style="display: flex; align-items: center; gap: 10px; min-width: 0"><span class="sw-foto p" role="img" aria-label="Foto oficial de {{c.nome}}"></span><span style="min-width: 0"><span style="display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span class="sw-ponto" style="{{c.ponto}}; width: 10px; height: 10px"></span>{{c.nome}}</span><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--faint)"><span class="sw-logo p" role="img" aria-label="Logo oficial do {{c.partido}}"></span>{{c.partido}}</span></span></div>
 <span style="position: relative; display: block; height: 16px; background: var(--track); border-radius: 2px"><span style="{{c.barra}}"></span><span style="position: absolute; left: 50%; top: -6px; bottom: -6px; border-left: 1.5px dashed var(--ink)"></span></span>
 <span style="font-size: 22px; font-weight: 700; text-align: right">00,0%</span>
 </div>

@@ -14,10 +14,7 @@
 <main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
 <nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Política / {{trilha}} / Eleições 2026</nav>
 <h1 class="sw-h1" style="margin: 8px 0 24px">Quem vota {{noLugar}}</h1>
-<nav class="sw-scroll" aria-label="Grupos de abas" style="display: flex; gap: 28px; border-bottom: 1px solid var(--line); font-size: 17px; white-space: nowrap">
-<a href="Main.dc.html" style="padding: 0 0 12px; color: var(--sub)">Eleição 2026</a><a href="#" aria-current="page" style="padding: 0 0 12px; margin-bottom: -1px; border-bottom: 2px solid var(--ink); color: var(--ink); font-weight: 600">Quem vota</a><a href="Comparar.dc.html" style="padding: 0 0 12px; color: var(--sub)">Ao longo do tempo</a><a href="#" style="padding: 0 0 12px; color: var(--sub)">Candidaturas</a><a href="#" style="padding: 0 0 12px; color: var(--sub)">Eleição municipal (2024)</a>
-</nav>
-<nav class="sw-abas2 sw-scroll" aria-label="Abas do grupo"><a href="Comparecimento.dc.html">Comparecimento e abstenção</a><a href="#" aria-current="page">Perfil do eleitorado</a></nav>
+<dc-import name="Abas" grupo="Quem vota" aba="Perfil do eleitorado" hint-size="100%,110px"></dc-import>
 <div class="sw-controles" style="margin-top: 20px">
 <div class="sw-seg" role="group" aria-label="Lugar"><sc-for list="{{lugares}}" as="v" hint-placeholder-count="3"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.rot}}</button></sc-for></div>
 </div>
@@ -25,7 +22,7 @@
 <section class="sw-open" style="margin-top: 32px">
 <div>
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span class="sw-kick">Eleitorado · julho de 2026</span><span class="sw-selo">Oficial</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
-<p class="sw-frase" style="margin: 12px 0 28px; max-width: 760px">{{frase}}</p>
+<p class="sw-frase" style="margin: 10px 0 16px; max-width: 760px">{{frase}}</p>
 <div style="display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap">
 <span class="sw-big">{{grande}}</span>
 <span style="font-size: 16px; line-height: 1.45; color: var(--sub); max-width: 320px; padding-bottom: 6px">eleitores aptos a votar. 00,0% a mais que em 2022.</span>

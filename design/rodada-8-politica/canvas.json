@@ -44,7 +44,7 @@
   },
   {
    "id": "comparar",
-   "name": "7 · Comparar eleições"
+   "name": "7 · Comparar eleições (em breve)"
   },
   {
    "id": "cores",
@@ -53,6 +53,34 @@
   {
    "id": "plano",
    "name": "9 · As abas e os níveis"
+  },
+  {
+   "id": "governa",
+   "name": "10 · Quem governa cada cidade"
+  },
+  {
+   "id": "cem",
+   "name": "11 · Se a Câmara tivesse 100 lugares"
+  },
+  {
+   "id": "parlamentares",
+   "name": "12 · Parlamentares: ranking e ficha"
+  },
+  {
+   "id": "trabalho",
+   "name": "13 · Votações, troca de partido, o Congresso trabalhando"
+  },
+  {
+   "id": "emendas",
+   "name": "14 · Emendas parlamentares"
+  },
+  {
+   "id": "custo",
+   "name": "15 · Quanto custa o Legislativo"
+  },
+  {
+   "id": "gastos",
+   "name": "16 · Gastos de campanha"
   },
   {
    "id": "comp",
@@ -224,7 +252,7 @@
    "x": 0,
    "y": 0,
    "w": 1440,
-   "h": 3300,
+   "h": 3500,
    "page": "congresso",
    "title": "Câmara e Senado · claro · 1440",
    "expand": "fill",
@@ -234,7 +262,7 @@
    "x": 1520,
    "y": 0,
    "w": 1440,
-   "h": 3300,
+   "h": 3500,
    "page": "congresso",
    "title": "Câmara e Senado · escuro · 1440",
    "expand": "fill",
@@ -244,7 +272,7 @@
    "x": 3040,
    "y": 0,
    "w": 375,
-   "h": 4500,
+   "h": 4800,
    "page": "congresso",
    "title": "Câmara e Senado · claro · 375",
    "expand": "fill",
@@ -254,7 +282,7 @@
    "x": 3495,
    "y": 0,
    "w": 375,
-   "h": 4500,
+   "h": 4800,
    "page": "congresso",
    "title": "Câmara e Senado · escuro · 375",
    "expand": "fill",
@@ -264,7 +292,7 @@
    "x": 0,
    "y": 0,
    "w": 1440,
-   "h": 3100,
+   "h": 3700,
    "page": "municipio",
    "title": "Ficha do município · claro · 1440",
    "expand": "fill",
@@ -274,7 +302,7 @@
    "x": 1520,
    "y": 0,
    "w": 1440,
-   "h": 3100,
+   "h": 3700,
    "page": "municipio",
    "title": "Ficha do município · escuro · 1440",
    "expand": "fill",
@@ -284,7 +312,7 @@
    "x": 3040,
    "y": 0,
    "w": 375,
-   "h": 4700,
+   "h": 5800,
    "page": "municipio",
    "title": "Ficha do município · claro · 375",
    "expand": "fill",
@@ -294,7 +322,7 @@
    "x": 3495,
    "y": 0,
    "w": 375,
-   "h": 4700,
+   "h": 5800,
    "page": "municipio",
    "title": "Ficha do município · escuro · 375",
    "expand": "fill",
@@ -480,6 +508,286 @@
    "expand": "fill",
    "is_interactive": true
   },
+  "Governa.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2800,
+   "page": "governa",
+   "title": "Quem governa · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "GovernaEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2800,
+   "page": "governa",
+   "title": "Quem governa · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "GovernaCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3600,
+   "page": "governa",
+   "title": "Quem governa · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "GovernaCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3600,
+   "page": "governa",
+   "title": "Quem governa · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Cem.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2500,
+   "page": "cem",
+   "title": "Se a Câmara tivesse 100 lugares · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CemEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2500,
+   "page": "cem",
+   "title": "Se a Câmara tivesse 100 lugares · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CemCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3300,
+   "page": "cem",
+   "title": "Se a Câmara tivesse 100 lugares · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CemCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3300,
+   "page": "cem",
+   "title": "Se a Câmara tivesse 100 lugares · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Parlamentares.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2000,
+   "page": "parlamentares",
+   "title": "Parlamentares · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ParlamentaresEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2000,
+   "page": "parlamentares",
+   "title": "Parlamentares · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ParlamentaresCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 2500,
+   "page": "parlamentares",
+   "title": "Parlamentares · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ParlamentaresCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 2500,
+   "page": "parlamentares",
+   "title": "Parlamentares · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Trabalho.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2900,
+   "page": "trabalho",
+   "title": "Congresso trabalhando · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TrabalhoEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2900,
+   "page": "trabalho",
+   "title": "Congresso trabalhando · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TrabalhoCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3300,
+   "page": "trabalho",
+   "title": "Congresso trabalhando · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TrabalhoCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3300,
+   "page": "trabalho",
+   "title": "Congresso trabalhando · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Emendas.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2900,
+   "page": "emendas",
+   "title": "Emendas · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EmendasEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2900,
+   "page": "emendas",
+   "title": "Emendas · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EmendasCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3600,
+   "page": "emendas",
+   "title": "Emendas · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EmendasCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3600,
+   "page": "emendas",
+   "title": "Emendas · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Custo.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3400,
+   "page": "custo",
+   "title": "Quanto custa o Legislativo · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CustoEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3400,
+   "page": "custo",
+   "title": "Quanto custa o Legislativo · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CustoCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 4300,
+   "page": "custo",
+   "title": "Quanto custa o Legislativo · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CustoCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 4300,
+   "page": "custo",
+   "title": "Quanto custa o Legislativo · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Gastos.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2200,
+   "page": "gastos",
+   "title": "Gastos de campanha · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "GastosEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2200,
+   "page": "gastos",
+   "title": "Gastos de campanha · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "GastosCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 2800,
+   "page": "gastos",
+   "title": "Gastos de campanha · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "GastosCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 2800,
+   "page": "gastos",
+   "title": "Gastos de campanha · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
   "MainApuracao.dc.html": {
    "x": 3950,
    "y": 0,
@@ -504,7 +812,7 @@
    "x": 3950,
    "y": 0,
    "w": 1440,
-   "h": 3000,
+   "h": 3600,
    "page": "municipio",
    "title": "Ficha do município · Borá (cidade pequena) · claro · 1440",
    "expand": "fill",
@@ -514,7 +822,7 @@
    "x": 5470,
    "y": 0,
    "w": 375,
-   "h": 4300,
+   "h": 5400,
    "page": "municipio",
    "title": "Ficha do município · Borá · claro · 375",
    "expand": "fill",
@@ -544,6 +852,15 @@
    "h": 760,
    "page": "comp",
    "title": "Ficha do lugar (eleição)",
+   "is_interactive": true
+  },
+  "Abas.dc.html": {
+   "x": 0,
+   "y": 1260,
+   "w": 1360,
+   "h": 110,
+   "page": "comp",
+   "title": "Abas do tema (todos os grupos)",
    "is_interactive": true
   },
   "Hemiciclo.dc.html": {
@@ -599,6 +916,34 @@
   "CoresCelEscuro.dc.html",
   "Plano.dc.html",
   "PlanoCel.dc.html",
+  "Governa.dc.html",
+  "GovernaEscuro.dc.html",
+  "GovernaCel.dc.html",
+  "GovernaCelEscuro.dc.html",
+  "Cem.dc.html",
+  "CemEscuro.dc.html",
+  "CemCel.dc.html",
+  "CemCelEscuro.dc.html",
+  "Parlamentares.dc.html",
+  "ParlamentaresEscuro.dc.html",
+  "ParlamentaresCel.dc.html",
+  "ParlamentaresCelEscuro.dc.html",
+  "Trabalho.dc.html",
+  "TrabalhoEscuro.dc.html",
+  "TrabalhoCel.dc.html",
+  "TrabalhoCelEscuro.dc.html",
+  "Emendas.dc.html",
+  "EmendasEscuro.dc.html",
+  "EmendasCel.dc.html",
+  "EmendasCelEscuro.dc.html",
+  "Custo.dc.html",
+  "CustoEscuro.dc.html",
+  "CustoCel.dc.html",
+  "CustoCelEscuro.dc.html",
+  "Gastos.dc.html",
+  "GastosEscuro.dc.html",
+  "GastosCel.dc.html",
+  "GastosCelEscuro.dc.html",
   "MainApuracao.dc.html",
   "MainApuracaoCel.dc.html",
   "MunicipioBora.dc.html",
@@ -606,6 +951,7 @@
   "Cabecalho.dc.html",
   "Mapa.dc.html",
   "Ficha.dc.html",
+  "Abas.dc.html",
   "Hemiciclo.dc.html"
  ],
  "notes": {
@@ -616,7 +962,7 @@
    "page": "geral",
    "fill": "blue",
    "size": "m",
-   "text": "Rodada 8 · Política e eleições. Tudo com nomes de exemplo (Candidato A, Partido 1), cores de exemplo e números \"00,0\" com o selo Exemplo. Os tons do mapa vêm de valores fictícios só para mostrar a escala. A versão \"em apuração\" está à direita."
+   "text": "Rodada 8 · Política e eleições. Tudo com nomes de exemplo (Candidato A, Partido 1), cores de exemplo e números \"00,0\" com o selo Exemplo. Os tons do mapa vêm de valores fictícios só para mostrar a escala. A versão \"em apuração\" está à direita. Complemento: topo sem número gigante, fotos e logos, só 2026 (Comparar em breve), 505 de 513 na Câmara, e as páginas 10 a 16 (entre eleições e gastos de campanha)."
   }
  },
  "designSystems": [
