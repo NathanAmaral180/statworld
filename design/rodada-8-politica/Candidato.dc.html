@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Eleições 2026 · Um candidato só</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Política" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Política / Brasil / Eleições 2026 / Presidente</nav>
+<h1 class="sw-h1" style="margin: 8px 0 24px">Um candidato de cada vez</h1>
+<nav class="sw-abas2 sw-scroll" aria-label="Abas do grupo"><a href="PrimeiroTurno.dc.html" aria-current="page">Presidente</a><a href="#">Governador</a><a href="Congresso.dc.html">Senado</a><a href="Congresso.dc.html">Câmara dos Deputados</a><a href="#">Assembleias</a></nav>
+<div class="sw-controles" style="margin-top: 20px">
+<nav class="sw-seg" aria-label="Turno"><a href="#" aria-current="page">1º turno</a><a href="Main.dc.html">2º turno</a></nav>
+<div class="sw-seg" role="group" aria-label="Nível"><sc-for list="{{niveis}}" as="n" hint-placeholder-count="2"><button type="button" aria-pressed="{{n.on}}" onClick="{{n.pick}}">{{n.rot}}</button></sc-for></div>
+</div>
+<div style="margin-top: 20px">
+<div style="font-size: 13px; color: var(--sub); margin-bottom: 8px">Escolha o candidato (na ordem dos votos no país)</div>
+<div class="sw-scroll" role="group" aria-label="Candidato" style="display: flex; gap: 8px; padding-bottom: 2px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="6"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="{{c.estilo}}"><span class="sw-ponto" style="{{c.ponto}}"></span>{{c.nome}}</button></sc-for>
+</div>
+</div>
+
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-nota" style="margin: 32px 0 0"><span>1</span><span><b style="color: var(--ink)">Um candidato só, no tom da cor dele.</b> Seis tons, do mais claro (onde foi fraco) ao mais forte (onde foi forte), com os mesmos cortes para qualquer candidato. Trocar de candidato troca só a cor; a escala e os textos não mudam. Os botões seguem a ordem dos votos, todos do mesmo tamanho.</span></p>
+</sc-if>
+<section class="sw-open" style="margin-top: 28px">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span class="sw-kick">Presidente · 1º turno · {{lugarNivel}}</span><span class="sw-selo">Oficial</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p class="sw-frase" style="margin: 12px 0 28px; max-width: 760px">{{frase}}</p>
+<div style="display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap">
+<span class="sw-big">00,0%</span>
+<span style="font-size: 16px; line-height: 1.45; color: var(--sub); max-width: 320px; padding-bottom: 6px">dos votos válidos {{noLugar}}. 00.000.000 votos. {{posTxt}}.</span>
+</div>
+<p style="margin: 22px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Resultados das Eleições 2026, 1º turno, divulgado em 00 de outubro de 2026.</p>
+</div>
+<article class="sw-card" aria-label="{{ariaCand}}" style="background: var(--bg); border: 1px solid var(--line2); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 8px; align-items: center"><span class="sw-selo">Candidatura</span><span style="font-size: 15px; color: var(--sub)">Presidente · 2026</span></div>
+<div style="display: flex; align-items: center; gap: 12px"><span class="sw-ponto" style="{{pontoCand}}; width: 18px; height: 18px"></span><h3 style="margin: 0; font-size: 26px; font-weight: 600">{{nomeCand}}</h3></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden">
+<div style="background: var(--surf); padding: 12px 14px"><div style="font-size: 13px; color: var(--sub)">Partido</div><div style="font-size: 18px; font-weight: 700; margin-top: 2px">{{partidoCand}}</div></div>
+<div style="background: var(--surf); padding: 12px 14px"><div style="font-size: 13px; color: var(--sub)">Número</div><div style="font-size: 18px; font-weight: 700; margin-top: 2px">00</div></div>
+<div style="background: var(--surf); padding: 12px 14px"><div style="font-size: 13px; color: var(--sub)">Situação</div><div style="font-size: 18px; font-weight: 700; margin-top: 2px">{{situacao}}</div></div>
+<div style="background: var(--surf); padding: 12px 14px"><div style="font-size: 13px; color: var(--sub)">Colocação</div><div style="font-size: 18px; font-weight: 700; margin-top: 2px">{{colocacao}}</div></div>
+<div style="background: var(--surf); padding: 12px 14px"><div style="font-size: 13px; color: var(--sub)">Gastos de campanha</div><div style="font-size: 18px; font-weight: 700; margin-top: 2px">R$ 00,0 mi</div></div>
+<div style="background: var(--surf); padding: 12px 14px"><div style="font-size: 13px; color: var(--sub)">Bens declarados</div><div style="font-size: 18px; font-weight: 700; margin-top: 2px">R$ 00,0 mi</div></div>
+</div>
+<div style="font-size: 14px; color: var(--sub)">Coligação: Partido 0, Partido 0</div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--faint)"><span class="sw-selo sw-selo-ex">Exemplo</span><span>TSE, Candidaturas 2026 e Prestação de contas</span></div>
+</article>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">Onde {{nomeCand}} foi forte e onde foi fraco</h2>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub)">Quanto mais forte o tom, maior a parte dos votos válidos. Passe o mouse ou toque {{numLugar}}.</p>
+<div class="sw-cols">
+<div>
+<div style="max-width: 820px"><dc-import name="Mapa" geo="{{geo}}" modo="um" valores="{{vals}}" cands="{{cands}}" cand="{{ci}}" cortes="{{cortes}}" tema="{{tema}}" foco="{{foco}}" on-foco="{{mudaFoco}}" regioes="{{ false }}" rotulo="{{mapaRot}}" hint-size="100%,860px"></dc-import></div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Resultados das Eleições 2026, 1º turno, {{fonteNivel}}. Tons de exemplo: valores fictícios.</p>
+</div>
+<aside class="sw-lado" style="display: flex; flex-direction: column; gap: 28px">
+<div aria-live="polite" style="background: var(--surf); border-radius: 12px; padding: 16px 18px; min-height: 92px">
+<sc-if value="{{temFoco}}" hint-placeholder-val="{{ true }}"><div style="font-size: 13px; color: var(--sub)">{{focoSobre}}</div><div style="font-size: 22px; font-weight: 600; margin-top: 2px">{{focoNome}}</div><div style="font-size: 15px; color: var(--sub); margin-top: 4px">{{nomeCand}}: <b style="color: var(--ink)">00,0%</b> · 0º lugar ali</div></sc-if>
+<sc-if value="{{semFoco}}" hint-placeholder-val="{{ false }}"><div style="font-size: 15px; color: var(--sub)">Passe o mouse ou toque {{numLugar}} para ver o resultado de {{nomeCand}} ali.</div></sc-if>
+</div>
+<div>
+<div class="sw-kick" style="margin-bottom: 10px">Mais forte</div>
+<sc-for list="{{fortes}}" as="b" hint-placeholder-count="5"><button type="button" class="sw-linha" aria-label="{{b.aria}}" onMouseEnter="{{b.en}}" onFocus="{{b.en}}" onClick="{{b.cl}}" style="{{b.fundo}}"><span style="font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{b.nome}}</span><span style="display: block; height: 12px; background: var(--track); border-radius: 2px"><span style="{{b.barra}}"></span></span><span style="font-size: 15px; font-weight: 600; text-align: right">00,0%</span></button></sc-for>
+</div>
+<div>
+<div class="sw-kick" style="margin-bottom: 10px">Mais fraco</div>
+<sc-for list="{{fracos}}" as="b" hint-placeholder-count="5"><button type="button" class="sw-linha" aria-label="{{b.aria}}" onMouseEnter="{{b.en}}" onFocus="{{b.en}}" onClick="{{b.cl}}" style="{{b.fundo}}"><span style="font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{b.nome}}</span><span style="display: block; height: 12px; background: var(--track); border-radius: 2px"><span style="{{b.barra}}"></span></span><span style="font-size: 15px; font-weight: 600; text-align: right">00,0%</span></button></sc-for>
+</div>
+</aside>
+</div>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">{{tituloFaixa}}</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub)">Cada ponto é {{umLugar}}. A linha é o resultado de {{nomeCand}} {{noLugar}}.</p>
+<svg role="img" aria-label="{{ariaFaixa}}" viewBox="0 0 1000 125" style="display: block; width: 100%; height: auto; max-height: 220px" onMouseLeave="{{sair}}">
+<line x1="20" y1="70" x2="980" y2="70" style="stroke: var(--line2); stroke-width: 1"></line>
+<line x1="{{brX}}" y1="14" x2="{{brX}}" y2="120" style="stroke: var(--ink); stroke-width: 2"></line>
+<sc-for list="{{pontos}}" as="p" hint-placeholder-count="27"><circle cx="{{p.x}}" cy="{{p.y}}" r="{{p.r}}" style="{{p.st}}" onMouseEnter="{{p.en}}" onClick="{{p.cl}}"></circle></sc-for>
+</svg>
+<div style="position: relative; height: 22px; font-size: 13px; color: var(--sub); margin-top: 2px"><span style="position: absolute; left: 2%">0%</span><span style="{{brRotSt}}">{{brRot}}</span><span style="position: absolute; right: 2%">{{maxRot}}</span></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"anot":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":2900}}'>
+const GEO_BR = '/_blob/9e4db3b50c22ff79f6b1bcf2efd4e3a1', GEO_SP = '/_blob/7549b72795822f3e10237bccd82a2fd9';
+const UFS=[['AC','Acre','Norte'],['AL','Alagoas','Nordeste'],['AP','Amapá','Norte'],['AM','Amazonas','Norte'],['BA','Bahia','Nordeste'],['CE','Ceará','Nordeste'],['DF','Distrito Federal','Centro-Oeste'],['ES','Espírito Santo','Sudeste'],['GO','Goiás','Centro-Oeste'],['MA','Maranhão','Nordeste'],['MT','Mato Grosso','Centro-Oeste'],['MS','Mato Grosso do Sul','Centro-Oeste'],['MG','Minas Gerais','Sudeste'],['PA','Pará','Norte'],['PB','Paraíba','Nordeste'],['PR','Paraná','Sul'],['PE','Pernambuco','Nordeste'],['PI','Piauí','Nordeste'],['RJ','Rio de Janeiro','Sudeste'],['RN','Rio Grande do Norte','Nordeste'],['RS','Rio Grande do Sul','Sul'],['RO','Rondônia','Norte'],['RR','Roraima','Norte'],['SC','Santa Catarina','Sul'],['SP','São Paulo','Sudeste'],['SE','Sergipe','Nordeste'],['TO','Tocantins','Norte']];
+const CANDS=[{id:'A',nome:'Candidato A',partido:'Partido 1',h:175,w:38},{id:'B',nome:'Candidato B',partido:'Partido 2',h:70,w:33},{id:'C',nome:'Candidato C',partido:'Partido 3',h:335,w:11},{id:'D',nome:'Candidato D',partido:'Partido 4',h:125,w:8},{id:'E',nome:'Candidato E',partido:'Partido 5',h:15,w:5},{id:'F',nome:'Candidato F',partido:'Partido 6',h:285,w:3}];
+const ESC={claro:{L:[0.93,0.85,0.76,0.66,0.56,0.46],C:[0.035,0.06,0.09,0.115,0.13,0.125]},escuro:{L:[0.33,0.42,0.52,0.62,0.72,0.82],C:[0.04,0.065,0.09,0.11,0.12,0.10]}};
+function cor(h,p,t){const e=ESC[t]||ESC.claro;return 'oklch('+e.L[p]+' '+e.C[p]+' '+h+')';}
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+// FICTÍCIO (mesmo sorteio da tela do 1º turno)
+const R=rng(77), SH={};
+UFS.forEach(u=>{const w=CANDS.map((c,i)=>c.w*(i<2?0.45+R()*1.1:0.3+R()*1.7));if(u[0]==='AP'||u[0]==='SE')w[2]*=4.2;if(u[0]==='RR')w[3]*=5;const s=w.reduce((a,b)=>a+b,0)/98;SH[u[0]]=w.map(x=>x/s);});
+function fictSP(geo){const r=rng(5),o={};geo.u.forEach(u=>{const x=u[4][0],y=u[4][1];o[u[0]]=CANDS.map((c,i)=>Math.max(0.2,c.w*(1+0.7*Math.sin(x/(90+i*25)+i)+0.5*Math.cos(y/(70+i*18)-i)+(r()-0.5)*0.6)));});return o;}
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={br:null,sp:null,spv:null,nivel:'br',ci:2,fixo:null,previa:null};}
+  componentDidMount(){fetch(GEO_BR).then(r=>r.json()).then(g=>this.setState({br:g})).catch(()=>{});fetch(GEO_SP).then(r=>r.json()).then(g=>this.setState({sp:g,spv:fictSP(g)})).catch(()=>{});}
+  renderVals(){
+    const tema=this.props.tema??'claro', ci=this.state.ci, C=CANDS[ci], nivel=this.state.nivel, br=nivel==='br';
+    const foco=this.state.previa??this.state.fixo;
+    const mudaFoco=(id,m)=>{if(m==='previa')this.setState({previa:id});else if(m==='fixar')this.setState(s=>({fixo:s.fixo===id?null:id,previa:null}));else this.setState({previa:null});};
+    const chips=CANDS.map((c,i)=>{const on=i===ci;return {nome:c.nome,on:on?'true':'false',ponto:'background:'+cor(c.h,4,tema),pick:()=>this.setState({ci:i,fixo:null,previa:null}),
+      estilo:'flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;cursor:pointer;font-size:15px;white-space:nowrap;border:1px solid '+(on?'var(--ink)':'var(--line2)')+';background:'+(on?'var(--surf)':'var(--bg)')+';font-weight:'+(on?600:400)};});
+    const niveis=[['br','Brasil por estado'],['sp','São Paulo por cidade']].map(n=>({rot:n[1],on:n[0]===nivel?'true':'false',pick:()=>this.setState({nivel:n[0],fixo:null,previa:null})}));
+    // lugares
+    let L=[];
+    if(br)L=UFS.map(u=>({id:u[0],nome:u[1],sobre:u[2],v:SH[u[0]][ci]}));
+    else if(this.state.sp){const V=this.state.spv;L=this.state.sp.u.map(u=>{const s=V[u[0]],t=s.reduce((a,b)=>a+b,0)/98;return {id:u[0],nome:u[1],sobre:'Região de '+u[2],v:s[ci]/t};});}
+    const vals={};L.forEach(l=>vals[l.id]=l.v);
+    const ord=L.slice().sort((a,b)=>b.v-a.v);
+    const max=ci<2?60:40; // eixo fixo por faixa de candidato, não pelo dado
+    const linha=l=>({nome:l.nome,aria:l.nome+': 00,0% (exemplo)',fundo:l.id===foco?'background:var(--surf)':'',barra:'display:block;height:100%;border-radius:2px;width:'+Math.min(100,l.v/max*100)+'%;background:'+cor(C.h,4,tema),en:()=>mudaFoco(l.id,'previa'),cl:()=>mudaFoco(l.id,'fixar')});
+    const fortes=ord.slice(0,5).map(linha), fracos=ord.slice(-5).reverse().map(linha);
+    const cortes=ci<2?[25,30,35,40,45]:[5,10,15,20,25];
+    const lf=L.find(l=>l.id===foco);
+    const r=rng(3); const escX=v=>20+Math.min(v,max)/max*960;
+    const pontos=L.map(l=>{const on=l.id===foco;return {x:escX(l.v),y:70+(r()-0.5)*(br?36:70),r:br?9:3.4,on,st:'fill:'+cor(C.h,on?5:3,tema)+';stroke:'+(on?'var(--ink)':'var(--bg)')+';stroke-width:'+(on?2.5:0.8)+';cursor:pointer',en:()=>mudaFoco(l.id,'previa'),cl:()=>mudaFoco(l.id,'fixar')};}).sort((a,b)=>a.on-b.on);
+    const lugarNivel=br?'Brasil':'São Paulo';
+    return {
+      tema, temaRot:tema==='escuro'?'Tema claro':'Tema escuro', anot:this.props.anot??true,
+      chips, niveis, lugarNivel, noLugar:br?'no país':'no estado de São Paulo',
+      frase:C.nome+' teve 00,0% dos votos válidos '+(br?'no país':'em São Paulo')+'. Teve a maior parte em '+(ord[0]?ord[0].nome:'…')+' e a menor em '+(ord.length?ord[ord.length-1].nome:'…')+'.',
+      posTxt:(ci+1)+'º lugar '+(br?'no país':'no estado'),
+      nomeCand:C.nome, partidoCand:C.partido, pontoCand:'background:'+cor(C.h,4,tema), ariaCand:'Candidatura de '+C.nome,
+      situacao:ci<2?'Vai ao 2º turno':'Não vai ao 2º turno', colocacao:(ci+1)+'º no país',
+      geo:br?this.state.br:this.state.sp, vals, cands:CANDS, ci, cortes, foco, mudaFoco, sair:()=>this.setState({previa:null}),
+      mapaRot:'Mapa '+(br?'do Brasil por estado':'de São Paulo por cidade')+' no tom de '+C.nome+': mais forte onde teve mais votos (exemplo).',
+      fonteNivel:br?'por estado':'por município', numLugar:br?'num estado':'numa cidade', umLugar:br?'um estado':'uma das 645 cidades',
+      temFoco:!!lf, semFoco:!lf, focoNome:lf?lf.nome:'', focoSobre:lf?lf.sobre:'',
+      fortes, fracos, pontos, brX:escX(C.w), brRot:(br?'Brasil':'São Paulo')+' 00,0%', brRotSt:'position:absolute;transform:translateX(-50%);white-space:nowrap;font-weight:600;color:var(--ink);left:'+(escX(C.w)/10)+'%', maxRot:max+'%',
+      tituloFaixa:br?'Os 27 estados numa linha só':'As 645 cidades numa linha só',
+      ariaFaixa:'Parte de '+C.nome+' nos votos válidos em cada lugar, com a linha do país (exemplo).'
+    };
+  }
+}
+</script>
+</body>
+</html>

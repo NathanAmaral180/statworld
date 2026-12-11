@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mapa da eleição</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw" style="width: 100%">
+<sc-if value="{{carregando}}" hint-placeholder-val="{{ false }}">
+<div class="sw-hatch" style="width: 100%; aspect-ratio: {{proporcao}}; border-radius: 12px; display: flex; align-items: center; justify-content: center"><span style="background: var(--bg); padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line2); font-size: 14px; color: var(--sub)">Carregando o mapa…</span></div>
+</sc-if>
+<sc-if value="{{pronto}}" hint-placeholder-val="{{ true }}">
+<svg class="sw-mapa" role="img" aria-label="{{rotulo}}" viewBox="{{vb}}" onMouseLeave="{{sair}}" style="max-height: {{altMax}}">
+<defs><pattern id="{{pid}}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill: var(--bg)"></rect><line x1="0" y1="0" x2="0" y2="7" style="stroke: var(--hatch); stroke-width: 1.6"></line></pattern></defs>
+<sc-for list="{{lugares}}" as="p" hint-placeholder-count="27"><path d="{{p.d}}" style="{{p.st}}" vector-effect="non-scaling-stroke" onMouseEnter="{{p.en}}" onClick="{{p.cl}}"></path></sc-for>
+<sc-for list="{{regioes}}" as="r" hint-placeholder-count="0"><path d="{{r}}" vector-effect="non-scaling-stroke" style="fill: none; stroke: var(--bg); stroke-width: 2.2; pointer-events: none"></path></sc-for>
+<sc-for list="{{setas}}" as="s" hint-placeholder-count="0"><g style="pointer-events: none"><line x1="{{s.x1}}" y1="{{s.y1}}" x2="{{s.x2}}" y2="{{s.y2}}" vector-effect="non-scaling-stroke" style="{{s.st}}"></line><polygon points="{{s.ponta}}" style="{{s.pst}}"></polygon></g></sc-for>
+<sc-if value="{{temFoco}}" hint-placeholder-val="{{ false }}"><path d="{{focoD}}" vector-effect="non-scaling-stroke" style="fill: none; stroke: var(--ink); stroke-width: 2.5; pointer-events: none"></path></sc-if>
+</svg>
+</sc-if>
+<sc-if value="{{temLegenda}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 16px; font-size: 13px; color: var(--sub)">
+<sc-if value="{{legDois}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--ink)"><span style="display: inline-flex; align-items: center; gap: 6px"><span class="sw-ponto" style="{{pontoA}}"></span>{{nomeA}} mais forte</span><span style="display: inline-flex; align-items: center; gap: 6px; text-align: right">{{nomeB}} mais forte<span class="sw-ponto" style="{{pontoB}}"></span></span></div>
+</sc-if>
+<sc-if value="{{legCab}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: minmax(0, 132px) repeat(3, minmax(0, 1fr)); gap: 4px; font-size: 12px; color: var(--faint)"><span>Venceu por</span><span>até 5 pts</span><span>5 a 15 pts</span><span>mais de 15</span></div>
+</sc-if>
+<sc-for list="{{legLinhas}}" as="l" hint-placeholder-count="1">
+<div style="{{l.grade}}">
+<sc-if value="{{l.temNome}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink); min-width: 0"><span class="sw-ponto" style="{{l.ponto}}"></span><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{l.nome}}</span></span></sc-if>
+<sc-for list="{{l.cels}}" as="c" hint-placeholder-count="6"><span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="{{c.st}}"></span><span style="font-size: 12px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.rot}}</span></span></sc-for>
+</div>
+</sc-for>
+<sc-if value="{{legSetas}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; color: var(--ink)"><span style="display: inline-flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="34" height="18" viewBox="0 0 34 18"><line x1="30" y1="16" x2="8" y2="5" style="{{setaA}}"></line><polygon points="4,3 12,3 9,9" style="{{setaAp}}"></polygon></svg>ganhou {{nomeA}}</span><span style="display: inline-flex; align-items: center; gap: 8px">ganhou {{nomeB}}<svg aria-hidden="true" width="34" height="18" viewBox="0 0 34 18"><line x1="4" y1="16" x2="26" y2="5" style="{{setaB}}"></line><polygon points="30,3 22,3 25,9" style="{{setaBp}}"></polygon></svg></span></div>
+</sc-if>
+<div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span class="sw-hatch" style="width: 18px; height: 12px; border: 1px solid var(--line2)"></span>{{semRot}}</span>
+<sc-if value="{{temNota}}" hint-placeholder-val="{{ false }}"><span>{{nota}}</span></sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"geo":{"editor":null},"modo":{"editor":"enum","options":["dois","varios","um","seq","setas"],"default":"dois"},"valores":{"editor":null},"cands":{"editor":null},"cand":{"editor":"int","default":0},"cortes":{"editor":null},"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"foco":{"editor":null},"onFoco":{"editor":null},"filtro":{"editor":null},"rotulo":{"editor":null},"legenda":{"editor":"boolean","default":true},"cortesRot":{"editor":null},"semRot":{"editor":null},"nota":{"editor":null},"altMax":{"editor":null},"uid":{"editor":null},"$preview":{"width":800,"height":900}}'>
+// Escala das cores de partido e candidato.
+// Regra de neutralidade: cada partido entra só com o MATIZ (h) da sua cor oficial; a claridade (L) e a saturação (C)
+// de cada degrau são as mesmas para todos. Nenhum lado fica mais vivo ou mais escuro que o outro.
+const ESC = {
+  claro:  { L: [0.93, 0.85, 0.76, 0.66, 0.56, 0.46], C: [0.035, 0.06, 0.09, 0.115, 0.13, 0.125], empate: 'oklch(0.87 0.004 90)' },
+  escuro: { L: [0.33, 0.42, 0.52, 0.62, 0.72, 0.82], C: [0.04, 0.065, 0.09, 0.11, 0.12, 0.10], empate: 'oklch(0.43 0.004 90)' }
+};
+function cor(h, passo, tema) { const e = ESC[tema] || ESC.claro; return 'oklch(' + e.L[passo] + ' ' + e.C[passo] + ' ' + h + ')'; }
+function num(v) { return String(v).replace('.', ','); }
+// vantagem do 1º sobre o 2º, em pontos de votos válidos
+const VANT2 = [2, 10, 25];          // 2 candidatos: até 2 = quase empate; 2 a 10; 10 a 25; mais de 25
+const VANTN = [5, 15];              // vários: até 5; 5 a 15; mais de 15
+let SEQ = 0;
+class Component extends DCLogic {
+  constructor(p) { super(p); SEQ += 1; this.pid = 'hachura-' + SEQ + '-' + Math.floor(Math.random() * 1e6); }
+  renderVals() {
+    const tema = this.props.tema ?? 'claro';
+    const geo = this.props.geo;
+    const modo = this.props.modo ?? 'dois';
+    const cands = this.props.cands ?? [{ nome: 'Candidato A', h: 175 }, { nome: 'Candidato B', h: 60 }];
+    const vals = this.props.valores ?? {};
+    const cortes = this.props.cortes ?? [10, 20, 30, 40, 50];
+    const ci = this.props.cand ?? 0;
+    const foco = this.props.foco;
+    const filtro = this.props.filtro;
+    const onFoco = this.props.onFoco;
+    const muitos = geo && geo.u.length > 100;
+    const linha = muitos ? 0.45 : 1;
+    const hachura = 'url(#' + this.pid + ')';
+    const preencher = (id) => {
+      const v = vals[id];
+      if (v === null || v === undefined) return hachura;
+      if (modo === 'dois') {
+        const m = (v - 50) * 2, a = Math.abs(m);
+        if (a <= VANT2[0]) return ESC[tema].empate;
+        const passo = a > VANT2[2] ? 5 : a > VANT2[1] ? 3 : 1;
+        return cor(m > 0 ? cands[0].h : cands[1].h, passo, tema);
+      }
+      if (modo === 'varios') {
+        const passo = v.m > VANTN[1] ? 5 : v.m > VANTN[0] ? 3 : 1;
+        return cor(cands[v.w].h, passo, tema);
+      }
+      if (modo === 'um' || modo === 'seq') {
+        let k = 0; while (k < 5 && v > cortes[k]) k++;
+        return modo === 'seq' ? 'var(--r' + (k + 1) + ')' : cor(cands[ci].h, k, tema);
+      }
+      return 'var(--track)';
+    };
+    let lugares = [], focoD = '', setas = [], regioes = [];
+    if (geo) {
+      lugares = geo.u.map(u => {
+        const fora = filtro && u[2] !== filtro;
+        if (u[0] === foco) focoD = u[3];
+        return {
+          d: u[3],
+          st: 'fill:' + preencher(u[0]) + ';stroke:var(--bg);stroke-width:' + linha + ';cursor:pointer;opacity:' + (fora ? 0.22 : 1),
+          en: () => onFoco && onFoco(u[0], 'previa'),
+          cl: () => onFoco && onFoco(u[0], 'fixar')
+        };
+      });
+      if (geo.r && this.props.regioes !== false) regioes = geo.r.map(r => r[2]);
+      if (modo === 'setas') {
+        const k = muitos ? 3.2 : 5.2;
+        geo.u.forEach(u => {
+          const v = vals[u[0]]; if (v === null || v === undefined || Math.abs(v) < 0.3) return;
+          const h = v > 0 ? cands[0].h : cands[1].h, c = cor(h, 4, tema);
+          const x1 = u[4][0], y1 = u[4][1], dx = -v * k, dy = -Math.abs(v) * k * 0.85;
+          const x2 = x1 + dx, y2 = y1 + dy, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, s = muitos ? 5 : 9;
+          const bx = x2 - ux * s, by = y2 - uy * s;
+          setas.push({ x1, y1, x2: bx, y2: by, st: 'stroke:' + c + ';stroke-width:' + (muitos ? 1.4 : 2.4) + ';stroke-linecap:round',
+            ponta: x2 + ',' + y2 + ' ' + (bx - uy * s * 0.5) + ',' + (by + ux * s * 0.5) + ' ' + (bx + uy * s * 0.5) + ',' + (by - ux * s * 0.5), pst: 'fill:' + c });
+        });
+      }
+    }
+    // legenda
+    const sw = (c) => 'display:block;height:14px;border-radius:2px;background:' + c;
+    let legLinhas = [];
+    if (modo === 'dois') {
+      const rA = ['+25', '+10', '+2'], cel = [];
+      [5, 3, 1].forEach((p, i) => cel.push({ st: sw(cor(cands[0].h, p, tema)), rot: rA[i] }));
+      cel.push({ st: sw(ESC[tema].empate), rot: 'até 2' });
+      [1, 3, 5].forEach((p, i) => cel.push({ st: sw(cor(cands[1].h, p, tema)), rot: rA[2 - i] }));
+      legLinhas = [{ temNome: false, grade: 'display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px', cels: cel }];
+    } else if (modo === 'varios') {
+      const presentes = cands.map((c, i) => i).filter(i => Object.keys(vals).some(k => vals[k] && vals[k].w === i));
+      legLinhas = presentes.map(i => ({ temNome: true, nome: cands[i].nome, ponto: 'background:' + cor(cands[i].h, 4, tema),
+        grade: 'display:grid;grid-template-columns:minmax(0,132px) repeat(3,minmax(0,1fr));gap:4px;align-items:start',
+        cels: [1, 3, 5].map(p => ({ st: sw(cor(cands[i].h, p, tema)), rot: '' })) }));
+    } else if (modo === 'um' || modo === 'seq') {
+      const rot = this.props.cortesRot ?? ['até ' + num(cortes[0]) + '%'].concat(cortes.slice(1).map((c, i) => num(cortes[i]) + '–' + num(c))).concat([num(cortes[4]) + '+']);
+      legLinhas = [{ temNome: false, grade: 'display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px',
+        cels: [0, 1, 2, 3, 4, 5].map(k => ({ st: sw(modo === 'seq' ? 'var(--r' + (k + 1) + ')' : cor(cands[ci].h, k, tema)), rot: rot[k] })) }];
+    }
+    const nota = this.props.nota;
+    return {
+      carregando: !geo, pronto: !!geo, proporcao: '1000 / 900',
+      vb: geo ? '0 0 ' + geo.w + ' ' + geo.h : '0 0 1000 1000', altMax: this.props.altMax ?? 'none',
+      pid: this.pid, lugares, regioes, setas, focoD, temFoco: !!focoD,
+      sair: () => onFoco && onFoco(null, 'sair'),
+      rotulo: this.props.rotulo ?? 'Mapa',
+      temLegenda: this.props.legenda ?? true,
+      legDois: modo === 'dois', legCab: modo === 'varios', legSetas: modo === 'setas', legLinhas,
+      nomeA: cands[0].nome, nomeB: (cands[1] || cands[0]).nome,
+      pontoA: 'background:' + cor(cands[0].h, 4, tema), pontoB: 'background:' + cor((cands[1] || cands[0]).h, 4, tema),
+      setaA: 'stroke:' + cor(cands[0].h, 4, tema) + ';stroke-width:2.4;stroke-linecap:round', setaAp: 'fill:' + cor(cands[0].h, 4, tema),
+      setaB: 'stroke:' + cor((cands[1] || cands[0]).h, 4, tema) + ';stroke-width:2.4;stroke-linecap:round', setaBp: 'fill:' + cor((cands[1] || cands[0]).h, 4, tema),
+      semRot: this.props.semRot ?? 'Ainda sem resultado',
+      temNota: !!nota, nota: nota || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

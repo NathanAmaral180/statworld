@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Eleições 2026 · Comparecimento e abstenção</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Política" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Política / Brasil / Eleições 2026</nav>
+<h1 class="sw-h1" style="margin: 8px 0 24px">As eleições de 2026 no Brasil</h1>
+<nav class="sw-scroll" aria-label="Grupos de abas" style="display: flex; gap: 28px; border-bottom: 1px solid var(--line); font-size: 17px; white-space: nowrap">
+<a href="Main.dc.html" style="padding: 0 0 12px; color: var(--sub)">Eleição 2026</a><a href="#" aria-current="page" style="padding: 0 0 12px; margin-bottom: -1px; border-bottom: 2px solid var(--ink); color: var(--ink); font-weight: 600">Quem vota</a><a href="Comparar.dc.html" style="padding: 0 0 12px; color: var(--sub)">Ao longo do tempo</a><a href="#" style="padding: 0 0 12px; color: var(--sub)">Candidaturas</a><a href="#" style="padding: 0 0 12px; color: var(--sub)">Eleição municipal (2024)</a>
+</nav>
+<nav class="sw-abas2 sw-scroll" aria-label="Abas do grupo"><a href="#" aria-current="page">Comparecimento e abstenção</a><a href="Eleitorado.dc.html">Perfil do eleitorado</a></nav>
+<div class="sw-controles" style="margin-top: 20px">
+<div class="sw-seg" role="group" aria-label="Turno"><sc-for list="{{turnos}}" as="v" hint-placeholder-count="2"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.rot}}</button></sc-for></div>
+</div>
+
+<section class="sw-open" style="margin-top: 32px">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span class="sw-kick">Comparecimento · {{turnoRot}}</span><span class="sw-selo">Oficial</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p class="sw-frase" style="margin: 12px 0 28px; max-width: 760px">00,0% dos eleitores foram votar no {{turnoRot}} de 2026. 00,0 milhões não foram.</p>
+<div style="display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap">
+<span class="sw-big">00,0%</span>
+<span style="font-size: 16px; line-height: 1.45; color: var(--sub); max-width: 320px; padding-bottom: 6px">de comparecimento. Em 2022, no mesmo turno, foram 00,0%. Votar é obrigatório dos 18 aos 70 anos.</span>
+</div>
+<p style="margin: 22px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Resultados das Eleições 2026 (comparecimento e abstenção), divulgado em 00 de outubro de 2026.</p>
+</div>
+<div style="border: 1px solid var(--line2); border-radius: 16px; padding: 20px 24px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span class="sw-kick">De cada 100 eleitores</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<div role="img" aria-label="De cada 100 eleitores: 00 votaram num candidato, 0 em branco, 0 nulo e 00 não foram votar (exemplo)." style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; margin-top: 16px">
+<sc-for list="{{cem}}" as="q" hint-placeholder-count="100"><span style="{{q}}"></span></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin-top: 18px">
+<sc-for list="{{cemLeg}}" as="l" hint-placeholder-count="4"><div style="display: flex; gap: 8px; align-items: flex-start"><span style="{{l.st}}"></span><div><div style="font-size: 20px; font-weight: 700">00</div><div style="font-size: 14px; color: var(--sub)">{{l.rot}}</div></div></div></sc-for>
+</div>
+</div>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-nota" style="margin: 0 0 20px"><span>1</span><span><b style="color: var(--ink)">Aqui o mapa não é de partido.</b> Comparecimento é um número, então usa a escala azul do site (a mesma das outras abas), nunca as cores de partido. Pela regra "menos mapa", abre em barras; o mapa fica no seletor.</span></p>
+</sc-if>
+<h2 class="sw-h2">Onde mais gente foi votar</h2>
+<p style="margin: 10px 0 20px; font-size: 16px; color: var(--sub)">Passe o mouse ou toque num estado; clique para fixar.</p>
+<div class="sw-seg" role="group" aria-label="Forma"><sc-for list="{{formas}}" as="v" hint-placeholder-count="2"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.rot}}</button></sc-for></div>
+<div class="sw-cols" style="margin-top: 24px">
+<div>
+<sc-if value="{{fBarras}}" hint-placeholder-val="{{ true }}">
+<div onMouseLeave="{{sair}}">
+<sc-for list="{{barras}}" as="b" hint-placeholder-count="27">
+<button type="button" class="sw-linha" aria-pressed="{{b.on}}" aria-label="{{b.aria}}" onMouseEnter="{{b.en}}" onFocus="{{b.en}}" onClick="{{b.cl}}" style="{{b.fundo}}">
+<span style="font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{b.nome}}</span>
+<span style="position: relative; display: block; height: 14px; background: var(--track); border-radius: 2px"><span style="{{b.barra}}"></span><span style="{{refSt}}"></span></span>
+<span style="font-size: 15px; font-weight: 600; text-align: right">00,0%</span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 10px 0 0; font-size: 13px; color: var(--sub)">┆ Linha: Brasil, 00,0%. Barras começam no zero.</p>
+</sc-if>
+<sc-if value="{{fMapa}}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 820px"><dc-import name="Mapa" geo="{{geo}}" modo="seq" valores="{{vals}}" cortes="{{cortes}}" cortes-rot="{{cortesRot}}" tema="{{tema}}" foco="{{foco}}" on-foco="{{mudaFoco}}" sem-rot="Sem dado" rotulo="Mapa do comparecimento por estado, na escala azul (exemplo)." hint-size="100%,900px"></dc-import></div>
+</sc-if>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Resultados das Eleições 2026, por estado. Valores de exemplo.</p>
+</div>
+<aside class="sw-lado">
+<div aria-live="polite" style="border: 1px solid var(--line2); border-radius: 16px; padding: 20px 24px">
+<sc-if value="{{temFoco}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 8px; align-items: center"><span class="sw-selo">Oficial</span><span style="font-size: 15px; color: var(--sub)">{{focoReg}} · estado</span></div>
+<h3 style="margin: 12px 0 0; font-size: 26px; font-weight: 600">{{focoNome}}</h3>
+<div style="display: flex; align-items: baseline; gap: 6px; margin-top: 8px"><span style="font-size: 52px; line-height: 1; font-weight: 700">00,0%</span><span style="font-size: 18px; color: var(--sub)">foram votar</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: 16px">
+<div style="background: var(--surf); padding: 12px 14px"><div style="font-size: 13px; color: var(--sub)">Não foram</div><div style="font-size: 20px; font-weight: 700">00,0%</div></div>
+<div style="background: var(--surf); padding: 12px 14px"><div style="font-size: 13px; color: var(--sub)">Posição</div><div style="font-size: 20px; font-weight: 700">{{focoPos}}</div></div>
+<div style="background: var(--surf); padding: 12px 14px"><div style="font-size: 13px; color: var(--sub)">Brancos</div><div style="font-size: 20px; font-weight: 700">0,0%</div></div>
+<div style="background: var(--surf); padding: 12px 14px"><div style="font-size: 13px; color: var(--sub)">Nulos</div><div style="font-size: 20px; font-weight: 700">0,0%</div></div>
+</div>
+<div style="font-size: 13px; color: var(--faint); margin-top: 12px"><span class="sw-selo sw-selo-ex">Exemplo</span> TSE, Resultados 2026</div>
+</sc-if>
+<sc-if value="{{semFoco}}" hint-placeholder-val="{{ false }}"><div style="font-size: 15px; color: var(--sub)">Toque ou passe o mouse num estado para ver os números dele aqui.</div></sc-if>
+</div>
+</aside>
+</div>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">Três eleições, cada estado</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 20px; font-size: 16px; color: var(--sub); max-width: 760px">Comparecimento no mesmo turno em 2018, 2022 e 2026. Os estados com a maior mudança primeiro.</p>
+<div style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; color: var(--sub); margin-bottom: 12px"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: var(--r2)"></span>2018</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: var(--r4)"></span>2022</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: var(--r6)"></span>2026</span></div>
+<div class="sw-cols">
+<div>
+<sc-for list="{{tres}}" as="x" hint-placeholder-count="10">
+<div class="sw-linha" style="cursor: default">
+<span style="font-size: 15px">{{x.nome}}</span>
+<span style="position: relative; display: block; height: 22px"><span style="position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line)"></span><span style="{{x.haste}}"></span><span style="{{x.p1}}"></span><span style="{{x.p2}}"></span><span style="{{x.p3}}"></span></span>
+<span style="font-size: 14px; text-align: right">{{x.dif}}</span>
+</div>
+</sc-for>
+<div class="sw-linha" style="cursor: default"><span></span><span style="display: flex; justify-content: space-between; font-size: 12px; color: var(--faint)"><span>65%</span><span>75%</span><span>85%</span><span>95%</span></span><span></span></div>
+</div>
+<div class="sw-desk" style="font-size: 15px; line-height: 1.5; color: var(--sub)"><div class="sw-kick" style="margin-bottom: 8px">Por que o eixo não começa no zero</div>Aqui o que importa é a mudança entre eleições, de poucos pontos. O eixo vai de 65% a 95% e está escrito embaixo.</div>
+</div>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">Brancos e nulos em cada cargo</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub)">Parte dos votos dados, 1º turno de 2026, Brasil.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 900px">
+<sc-for list="{{bn}}" as="x" hint-placeholder-count="5">
+<div class="sw-linha" style="cursor: default">
+<span style="font-size: 15px">{{x.nome}}</span>
+<span style="display: flex; height: 18px; background: var(--track); border-radius: 2px; overflow: hidden"><span style="{{x.b}}"></span><span style="{{x.n}}"></span></span>
+<span style="font-size: 15px; font-weight: 600; text-align: right">00,0%</span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; color: var(--sub); margin-top: 12px"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 18px; height: 12px; background: var(--r3)"></span>Brancos</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 18px; height: 12px; background: var(--r5)"></span>Nulos</span></div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Resultados das Eleições 2026, 1º turno.</p>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"anot":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":2900}}'>
+const GEO_BR = '/_blob/9e4db3b50c22ff79f6b1bcf2efd4e3a1';
+const UFS=[['AC','Acre','Norte'],['AL','Alagoas','Nordeste'],['AP','Amapá','Norte'],['AM','Amazonas','Norte'],['BA','Bahia','Nordeste'],['CE','Ceará','Nordeste'],['DF','Distrito Federal','Centro-Oeste'],['ES','Espírito Santo','Sudeste'],['GO','Goiás','Centro-Oeste'],['MA','Maranhão','Nordeste'],['MT','Mato Grosso','Centro-Oeste'],['MS','Mato Grosso do Sul','Centro-Oeste'],['MG','Minas Gerais','Sudeste'],['PA','Pará','Norte'],['PB','Paraíba','Nordeste'],['PR','Paraná','Sul'],['PE','Pernambuco','Nordeste'],['PI','Piauí','Nordeste'],['RJ','Rio de Janeiro','Sudeste'],['RN','Rio Grande do Norte','Nordeste'],['RS','Rio Grande do Sul','Sul'],['RO','Rondônia','Norte'],['RR','Roraima','Norte'],['SC','Santa Catarina','Sul'],['SP','São Paulo','Sudeste'],['SE','Sergipe','Nordeste'],['TO','Tocantins','Norte']];
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+const CEL=()=>{try{return window.matchMedia('(max-width: 900px)').matches;}catch(e){return false;}};
+// FICTÍCIO: comparecimento por estado em 2018, 2022, 2026
+const R=rng(31), CP={};
+UFS.forEach(u=>{const b=72+R()*14;CP[u[0]]=[b+(R()-0.5)*4,b+(R()-0.5)*4,b+(R()-0.5)*5];});
+const BR=79.4;
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={geo:null,fixo:CEL()?null:'PI',previa:null,forma:'barras',turno:'2'};}
+  componentDidMount(){fetch(GEO_BR).then(r=>r.json()).then(g=>this.setState({geo:g})).catch(()=>{});}
+  renderVals(){
+    const t=this.props.tema??'claro', foco=this.state.previa??this.state.fixo;
+    const mudaFoco=(id,m)=>{if(m==='previa')this.setState({previa:id});else if(m==='fixar')this.setState(s=>({fixo:s.fixo===id?null:id,previa:null}));else this.setState({previa:null});};
+    const tn=this.state.turno, k=tn==='2'?2:1;
+    const turnos=[['1','1º turno'],['2','2º turno']].map(x=>({rot:x[1],on:x[0]===tn?'true':'false',pick:()=>this.setState({turno:x[0]})}));
+    const formas=[['barras','Barras'],['mapa','Mapa']].map(f=>({rot:f[1],on:f[0]===this.state.forma?'true':'false',pick:()=>this.setState({forma:f[0]})}));
+    const v=id=>CP[id][2]-(k===2?1.2:0);
+    const ord=UFS.slice().sort((a,b)=>v(b[0])-v(a[0]));
+    const barras=ord.map(u=>({nome:u[1],on:u[0]===foco?'true':'false',aria:u[1]+': 00,0% foram votar (exemplo)',fundo:u[0]===foco?'background:var(--surf)':'',
+      barra:'display:block;height:100%;border-radius:2px;width:'+v(u[0])+'%;background:'+(u[0]===foco?'var(--accent)':'var(--bar)'),en:()=>mudaFoco(u[0],'previa'),cl:()=>mudaFoco(u[0],'fixar')}));
+    const vals={};UFS.forEach(u=>vals[u[0]]=v(u[0]));
+    const cem=[];const grupos=[[74,'background:var(--r5)'],[2,'background:var(--r3)'],[3,'background:var(--r2)'],[21,'background:transparent;box-shadow:inset 0 0 0 1.5px var(--line2)']];
+    grupos.forEach(g=>{for(let i=0;i<g[0];i++)cem.push('display:block;aspect-ratio:1;border-radius:2px;'+g[1]);});
+    const cemLeg=[['votaram num candidato','background:var(--r5)'],['votaram em branco','background:var(--r3)'],['anularam o voto','background:var(--r2)'],['não foram votar','box-shadow:inset 0 0 0 1.5px var(--line2)']].map(x=>({rot:x[0],st:'flex:none;width:16px;height:16px;border-radius:2px;margin-top:5px;'+x[1]}));
+    const esc=x=>Math.max(0,Math.min(100,(x-65)/30*100));
+    const tres=UFS.slice().sort((a,b)=>Math.abs(CP[b[0]][2]-CP[b[0]][0])-Math.abs(CP[a[0]][2]-CP[a[0]][0])).slice(0,10).map(u=>{const c=CP[u[0]],a=Math.min(...c),b=Math.max(...c);const pt=(x,cv)=>'position:absolute;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:'+cv+';box-shadow:0 0 0 1.5px var(--bg);left:'+esc(x)+'%';
+      return {nome:u[1],haste:'position:absolute;top:50%;height:2px;margin-top:-1px;background:var(--line2);left:'+esc(a)+'%;width:'+(esc(b)-esc(a))+'%',p1:pt(c[0],'var(--r2)'),p2:pt(c[1],'var(--r4)'),p3:pt(c[2],'var(--r6)'),dif:(c[2]>=c[0]?'▲':'▼')+' 0,0 pt'};});
+    const bn=[['Presidente',1.2,2.4],['Governador',2.6,4.1],['Senado',4.8,6.2],['Deputado federal',3.4,4.6],['Deputado estadual',3.1,4.4]].map(x=>({nome:x[0],b:'display:block;height:100%;width:'+(x[1]/12*100)+'%;background:var(--r3)',n:'display:block;height:100%;width:'+(x[2]/12*100)+'%;background:var(--r5)'}));
+    const u=UFS.find(x=>x[0]===foco);
+    return {
+      tema:t, temaRot:t==='escuro'?'Tema claro':'Tema escuro', anot:this.props.anot??true,
+      turnos, turnoRot:tn==='2'?'2º turno':'1º turno', formas, fBarras:this.state.forma==='barras', fMapa:this.state.forma==='mapa',
+      barras, refSt:'position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink);left:'+BR+'%', sair:()=>this.setState({previa:null}),
+      geo:this.state.geo, vals, cortes:[74,76,78,80,82], cortesRot:['até 74%','74–76','76–78','78–80','80–82','82+'], foco, mudaFoco,
+      cem, cemLeg, tres, bn,
+      temFoco:!!u, semFoco:!u, focoNome:u?u[1]:'', focoReg:u?u[2]:'', focoPos:u?(ord.indexOf(u)+1)+'º de 27':''
+    };
+  }
+}
+</script>
+</body>
+</html>
