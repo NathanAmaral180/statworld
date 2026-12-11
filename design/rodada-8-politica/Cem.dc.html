@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Política · Se a Câmara tivesse 100 lugares</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}
+.cem-par{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+@media (max-width:900px){.cem-par{grid-template-columns:92px minmax(0,1fr) 70px;gap:8px;font-size:13px}}
+</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Política" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Política / {{trilha}} / Quem está lá</nav>
+<h1 class="sw-h1" style="margin: 8px 0 24px">Se {{casaCurta}} tivesse 100 lugares</h1>
+<dc-import name="Abas" grupo="Congresso" aba="Quem está lá" hint-size="100%,110px"></dc-import>
+<div class="sw-controles" style="margin-top: 20px">
+<div class="sw-seg" role="group" aria-label="Casa"><sc-for list="{{casas}}" as="v" hint-placeholder-count="3"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.rot}}</button></sc-for></div>
+<sc-if value="{{ehCidade}}" hint-placeholder-val="{{ false }}"><div class="sw-seg" role="group" aria-label="Cidade"><sc-for list="{{cidades}}" as="v" hint-placeholder-count="2"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.rot}}</button></sc-for></div></sc-if>
+</div>
+
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-nota" style="margin: 28px 0 0"><span>1</span><span><b style="color: var(--ink)">Quem está lá, ao lado de quem é o país.</b> A Casa em 100 lugares e o lugar em 100 pessoas, com a mesma cor e o mesmo desenho. O número de pessoas vem sempre junto da porcentagem; em câmara pequena, o desenho mostra as pessoas de verdade (9 lugares, não 100).</span></p>
+</sc-if>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 28px"><span class="sw-kick">{{casaNome}} · {{periodo}}</span><span class="sw-selo">Oficial</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p class="sw-frase" style="margin: 10px 0 24px; max-width: 860px">{{frase}}</p>
+
+<section class="sw-2">
+<div>
+<h2 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">{{tituloCasa}}</h2>
+<div style="font-size: 14px; color: var(--sub); margin-bottom: 14px">{{subCasa}}</div>
+<sc-if value="{{ehCem}}" hint-placeholder-val="{{ true }}">
+<div role="img" aria-label="{{ariaCasa}}" style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; max-width: 420px"><sc-for list="{{cemCasa}}" as="q" hint-placeholder-count="100"><span style="{{q}}"></span></sc-for></div>
+</sc-if>
+<sc-if value="{{ehPessoas}}" hint-placeholder-val="{{ false }}">
+<div role="img" aria-label="{{ariaCasa}}" style="display: flex; flex-wrap: wrap; gap: 8px; max-width: 420px"><sc-for list="{{pessoas}}" as="q" hint-placeholder-count="9"><span style="{{q}}"></span></sc-for></div>
+</sc-if>
+<div style="font-size: 16px; margin-top: 14px"><b>{{casaNum}}</b> <span style="color: var(--sub)">são mulheres</span></div>
+</div>
+<div>
+<h2 style="margin: 0 0 4px; font-size: 20px; font-weight: 600">{{tituloLugar}}</h2>
+<div style="font-size: 14px; color: var(--sub); margin-bottom: 14px">{{subLugar}}</div>
+<div role="img" aria-label="{{ariaLugar}}" style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; max-width: 420px"><sc-for list="{{cemLugar}}" as="q" hint-placeholder-count="100"><span style="{{q}}"></span></sc-for></div>
+<div style="font-size: 16px; margin-top: 14px"><b>00 de cada 100</b> <span style="color: var(--sub)">são mulheres</span></div>
+</div>
+</section>
+<div style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; color: var(--sub); margin-top: 16px"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; background: var(--r5)"></span>Mulheres</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px var(--line2)"></span>Homens</span></div>
+<p style="margin: 12px 0 0; font-size: 13px; color: var(--faint)">Fonte: {{fonteCasa}}; IBGE, Censo 2022 (população de 18 anos ou mais).</p>
+
+<section style="margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">Idade</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 16px; font-size: 16px; color: var(--sub)">De cada 100. Cheio: {{casaCurta}}. Contorno: {{lugarCurto}}, só quem tem 18 anos ou mais.</p>
+<div style="max-width: 900px"><sc-for list="{{idade}}" as="x" hint-placeholder-count="6"><div class="cem-par"><span style="font-size: 15px">{{x.nome}}</span><span style="display: grid; gap: 3px"><span style="{{x.a}}"></span><span style="{{x.b}}"></span></span><span style="font-size: 14px; text-align: right"><b>00</b> · 00</span></div></sc-for></div>
+</section>
+
+<section style="margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">Cor ou raça</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 16px; font-size: 16px; color: var(--sub)">Como cada pessoa se declarou: ao TSE, na candidatura, e ao IBGE, no Censo. As categorias ficam na ordem do IBGE e todas na mesma cor.</p>
+<div style="max-width: 900px"><sc-for list="{{raca}}" as="x" hint-placeholder-count="6"><div class="cem-par"><span style="font-size: 15px">{{x.nome}}</span><span style="display: grid; gap: 3px"><span style="{{x.a}}"></span><span style="{{x.b}}"></span></span><span style="font-size: 14px; text-align: right">{{x.rot}}</span></div></sc-for></div>
+</section>
+
+<section style="margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">O que faziam antes</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 16px; font-size: 16px; color: var(--sub)">Ocupação declarada ao TSE na candidatura, as 8 mais comuns. Não há conta do IBGE com as mesmas categorias, então não existe "o Brasil em 100" aqui.</p>
+<div class="sw-cols">
+<div><sc-for list="{{ocup}}" as="x" hint-placeholder-count="8"><div class="sw-linha" style="cursor: default"><span style="font-size: 15px">{{x.nome}}</span><span style="display: block; height: 14px; background: var(--track); border-radius: 2px"><span style="{{x.a}}"></span></span><span style="font-size: 15px; font-weight: 600; text-align: right">00</span></div></sc-for></div>
+<div class="sw-breve" style="align-self: start"><span class="sw-hatch" style="flex: none; width: 40px; height: 40px; border-radius: 6px"></span><span><span class="sw-selo">Sem dado comparável</span><br>A ocupação do TSE é escrita pelo próprio candidato e não bate com a classificação do IBGE.</span></div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"anot":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":2900}}'>
+// As Casas e cidades vêm de configuração; números de exemplo (no site: TSE, candidatos eleitos; Câmara e Senado; IBGE, Censo 2022).
+const CASAS={camara:{rot:'Câmara (513)',nome:'Câmara dos Deputados',curta:'a Câmara',total:513,mulheres:18,periodo:'eleitos em 2026',fonte:'TSE, Candidatos eleitos 2026'},
+  senado:{rot:'Senado (81)',nome:'Senado Federal',curta:'o Senado',total:81,mulheres:16,periodo:'a partir de 2027',fonte:'TSE, Candidatos eleitos 2018 e 2026'},
+  cidade:{rot:'Câmara de vereadores',nome:'Câmara Municipal',curta:'a câmara',total:0,mulheres:0,periodo:'eleitos em 2024',fonte:'TSE, Candidatos eleitos 2024'}};
+const CID={campinas:{rot:'Campinas',n:33,m:5,txt:'0 de 33 pessoas (00%)',frase:'Na câmara de Campinas, 0 dos 33 vereadores são mulheres: 00%.'},bora:{rot:'Borá',n:9,m:1,txt:'1 de 9 pessoas (11%)',frase:'Na câmara de Borá, 1 dos 9 vereadores é mulher: 11%.'}};
+const IDADE=[['18 a 29',4,20],['30 a 39',14,21],['40 a 49',27,19],['50 a 59',30,16],['60 a 69',19,13],['70 ou mais',6,11]];
+const RACA=[['Branca',64,43],['Preta',6,10],['Parda',27,45],['Amarela',1,0.4],['Indígena',1,0.6],['Não informada',1,null]];
+const OCUP=[['Deputado ou vereador',31],['Empresário',14],['Advogado',11],['Médico',6],['Servidor público',5],['Professor',4],['Agricultor',3],['Policial',3]];
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={casa:'camara',cid:'bora'};}
+  renderVals(){
+    const t=this.props.tema??'claro', k=this.state.casa, C=CASAS[k], ehCid=k==='cidade', ci=CID[this.state.cid];
+    const casas=Object.keys(CASAS).map(x=>({rot:CASAS[x].rot,on:x===k?'true':'false',pick:()=>this.setState({casa:x})}));
+    const cidades=Object.keys(CID).map(x=>({rot:CID[x].rot,on:x===this.state.cid?'true':'false',pick:()=>this.setState({cid:x})}));
+    const qd=(on)=>'display:block;aspect-ratio:1;border-radius:3px;'+(on?'background:var(--r5)':'box-shadow:inset 0 0 0 1.5px var(--line2)');
+    const mC=ehCid?Math.round(ci.m/ci.n*100):C.mulheres;
+    const cemCasa=[];for(let i=0;i<100;i++)cemCasa.push(qd(i<mC));
+    const cemLugar=[];for(let i=0;i<100;i++)cemLugar.push(qd(i<52));
+    const pessoas=ehCid?Array.from({length:ci.n},(x,i)=>'display:block;width:22px;height:32px;border-radius:11px 11px 4px 4px;'+(i<ci.m?'background:var(--r5)':'box-shadow:inset 0 0 0 1.5px var(--line2)')):[];
+    const lugarCurto=ehCid?ci.rot:'o Brasil';
+    const par=(a,b,max)=>({a:'display:block;height:10px;border-radius:2px;width:'+(a/max*100)+'%;background:var(--r5)',
+      b:b===null?'display:block;height:10px;border-radius:2px;width:100%;background:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 5px)':'display:block;height:10px;border-radius:2px;box-sizing:border-box;width:'+Math.max(1,b/max*100)+'%;border:1.5px solid var(--r5)'});
+    const idade=IDADE.map(x=>Object.assign({nome:x[0]},par(x[1],x[2],35)));
+    const raca=RACA.map(x=>Object.assign({nome:x[0],rot:x[2]===null?'00 · sem dado':'00 · 00'},par(x[1],x[2],70)));
+    const ocup=OCUP.map(x=>({nome:x[0],a:'display:block;height:100%;border-radius:2px;width:'+(x[1]/35*100)+'%;background:var(--r5)'}));
+    const casaNum=ehCid?ci.txt:'00 de '+C.total+' pessoas (00%)';
+    return {
+      tema:t, temaRot:t==='escuro'?'Tema claro':'Tema escuro', anot:this.props.anot??true,
+      casas, cidades, ehCidade:ehCid, trilha:ehCid?'Brasil / São Paulo / '+ci.rot:'Brasil', casaCurta:ehCid?'a câmara de '+ci.rot:C.curta, casaNome:ehCid?'Câmara Municipal de '+ci.rot:C.nome, periodo:C.periodo,
+      frase:ehCid?(ci.frase+' Se '+ci.rot+' tivesse 100 pessoas adultas, 00 seriam mulheres.'):('Se '+C.curta+' tivesse 100 lugares, 00 seriam de mulheres. Se o Brasil tivesse 100 pessoas adultas, 00 seriam mulheres.'),
+      tituloCasa:ehCid?'A câmara, pessoa por pessoa':C.curta.charAt(0).toUpperCase()+C.curta.slice(1)+' em 100 lugares', subCasa:ehCid?ci.n+' vereadores: cada figura é uma pessoa.':C.total+' cadeiras, arredondadas para 100.',
+      tituloLugar:(ehCid?ci.rot:'O Brasil')+' em 100 pessoas', subLugar:'Adultos, pelo Censo 2022.',
+      ehCem:!ehCid, ehPessoas:ehCid, cemCasa, cemLugar, pessoas, casaNum, lugarCurto,
+      ariaCasa:ehCid?(ci.m+' mulheres entre '+ci.n+' vereadores (exemplo)'):('De 100 lugares de '+C.curta+', 00 de mulheres (exemplo)'), ariaLugar:'De 100 adultos, 00 mulheres (exemplo)',
+      fonteCasa:C.fonte, idade, raca, ocup
+    };
+  }
+}
+</script>
+</body>
+</html>

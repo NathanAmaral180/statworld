@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Eleições 2026 · Gastos de campanha</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}
+.gc-linha{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 150px;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+@media (max-width:900px){.gc-linha{grid-template-columns:minmax(0,1fr) 104px;gap:6px 10px}.gc-linha .gc-barra{grid-column:1/-1;grid-row:2}}
+</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Política" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Política / Brasil / Eleições 2026</nav>
+<h1 class="sw-h1" style="margin: 8px 0 24px">Gastos de campanha</h1>
+<dc-import name="Abas" grupo="Candidaturas" aba="Gastos de campanha" hint-size="100%,110px"></dc-import>
+<div class="sw-controles" style="margin-top: 20px">
+<div class="sw-seg" role="group" aria-label="Cargo"><sc-for list="{{cargos}}" as="v" hint-placeholder-count="3"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.rot}}</button></sc-for></div>
+</div>
+
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-nota" style="margin: 28px 0 0"><span>1</span><span><b style="color: var(--ink)">Gasto por voto, na ordem dos votos.</b> Cada candidatura com foto e logo oficiais, na ordem dos votos que recebeu (nunca na ordem do gasto). A barra mostra quanto foi gasto para cada voto recebido; o total e a origem do dinheiro ficam ao lado.</span></p>
+</sc-if>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 28px"><span class="sw-kick">{{cargoNome}} · 2026</span><span class="sw-selo">Oficial</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p class="sw-frase" style="margin: 10px 0 20px; max-width: 860px">{{frase}}</p>
+<div class="sw-cols">
+<div>
+<div class="gc-linha sw-desk" style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--sub); border-bottom-color: var(--line2)"><span>Candidatura · votos</span><span>Gasto por voto recebido</span><span style="text-align: right">Por voto · total</span></div>
+<sc-for list="{{cands}}" as="c" hint-placeholder-count="6">
+<div class="gc-linha" role="group" aria-label="{{c.aria}}">
+<span style="display: flex; align-items: center; gap: 10px; min-width: 0"><span class="sw-foto p" role="img" aria-label="Foto oficial de {{c.nome}}"></span><span style="min-width: 0"><span style="display: block; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.nome}}</span><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--faint)"><span class="sw-logo p" role="img" aria-label="Logo oficial do {{c.partido}}"></span>{{c.partido}} · {{c.votos}}</span></span></span>
+<span class="gc-barra" style="display: block; height: 12px; background: var(--track); border-radius: 2px"><span style="{{c.barra}}"></span></span>
+<span style="text-align: right"><b style="font-size: 16px">R$ 0,00</b><span style="display: block; font-size: 13px; color: var(--sub)">R$ 00,0 mi</span></span>
+</div>
+</sc-for>
+</div>
+<div class="sw-breve" style="align-self: start; flex-direction: column; align-items: flex-start"><span class="sw-selo">O que o número não diz</span><span>É o gasto declarado pela própria candidatura ao TSE, que ainda pode ser corrigido até o julgamento das contas. Candidatura com poucos votos tem gasto por voto alto mesmo gastando pouco. O dinheiro do fundo eleitoral é dividido pelos partidos por regras da lei, não pelo desempenho.</span></div>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Prestação de contas eleitorais 2026 (despesas contratadas), dados de 00/00/2026; TSE, Resultados 2026.</p>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">De onde veio o dinheiro</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 16px; font-size: 16px; color: var(--sub)">Receitas declaradas de cada candidatura, de cada R$ 100. Mesma ordem: a dos votos.</p>
+<div style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--sub); margin-bottom: 14px"><sc-for list="{{fontes}}" as="f" hint-placeholder-count="5"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="{{f.st}}"></span>{{f.nome}}</span></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 980px">
+<sc-for list="{{origem}}" as="o" hint-placeholder-count="6">
+<div class="sw-linha" style="cursor: default"><span style="font-size: 15px">{{o.nome}}</span><span role="img" aria-label="{{o.aria}}" style="display: flex; height: 18px; border-radius: 2px; overflow: hidden"><sc-for list="{{o.partes}}" as="p" hint-placeholder-count="5"><span style="{{p}}"></span></sc-for></span><span style="font-size: 13px; color: var(--sub); text-align: right">R$ 00 mi</span></div>
+</sc-for>
+</div>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">Por partido</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 20px; font-size: 16px; color: var(--sub)">Soma de todas as candidaturas do partido para {{cargoMin}}, e o gasto por voto. Na ordem dos votos do partido.</p>
+<div class="sw-cols">
+<div>
+<sc-for list="{{partidos}}" as="p" hint-placeholder-count="10">
+<div class="sw-linha sw-linha2" style="cursor: default"><span style="display: flex; align-items: center; gap: 8px; font-size: 15px"><span class="sw-logo p" role="img" aria-label="Logo oficial do {{p.nome}}"></span>{{p.nome}}</span><span style="display: block; height: 12px; background: var(--track); border-radius: 2px"><span style="{{p.barra}}"></span></span><span style="font-size: 14px; text-align: right"><b>R$ 0,00</b> <span style="color: var(--sub)">· R$ 00 mi</span></span></div>
+</sc-for>
+</div>
+<div class="sw-desk" style="font-size: 15px; line-height: 1.5; color: var(--sub)"><div class="sw-kick" style="margin-bottom: 8px">Como ler</div>A barra é o gasto por voto. O total do partido fica ao lado, em cinza. Logo oficial sempre num quadro branco, do mesmo tamanho, sem recolorir.</div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"anot":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":2900}}'>
+const ESC={claro:{L:[0.93,0.85,0.76,0.66,0.56,0.46],C:[0.035,0.06,0.09,0.115,0.13,0.125]},escuro:{L:[0.33,0.42,0.52,0.62,0.72,0.82],C:[0.04,0.065,0.09,0.11,0.12,0.10]}};
+function cor(h,p,t){const e=ESC[t]||ESC.claro;return 'oklch('+e.L[p]+' '+e.C[p]+' '+h+')';}
+const CARGOS={pres:{rot:'Presidente',nome:'Presidente',min:'presidente',
+  c:[['Candidato A','Partido 1',175,3.1],['Candidato B','Partido 2',70,2.6],['Candidato C','Partido 3',335,5.2],['Candidato D','Partido 4',125,4.0],['Candidato E','Partido 5',15,7.5],['Candidato F','Partido 6',285,11]]},
+  gov:{rot:'Governador · SP',nome:'Governador de São Paulo',min:'governador em São Paulo',
+  c:[['Candidato G','Partido 8',40,2.2],['Candidato H','Partido 7',205,2.8],['Candidato I','Partido 10',310,6.1],['Candidato J','Partido 4',125,9.0]]},
+  dep:{rot:'Deputado federal · SP',nome:'Deputado federal por São Paulo',min:'deputado federal em São Paulo',
+  c:[['Deputado(a) Exemplo 001','Partido 1',175,4.4],['Deputado(a) Exemplo 002','Partido 2',70,6.0],['Deputado(a) Exemplo 003','Partido 3',335,3.8],['Deputado(a) Exemplo 004','Partido 1',175,8.2],['Deputado(a) Exemplo 005','Partido 5',15,12],['Deputado(a) Exemplo 006','Partido 4',125,5.5]]}};
+const FONTES=[['Fundo eleitoral','var(--r6)'],['Fundo partidário','var(--r5)'],['Doações de pessoas','var(--r3)'],['Recursos próprios','var(--r2)'],['Outros','var(--track)']];
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={cargo:'pres'};}
+  renderVals(){
+    const t=this.props.tema??'claro', K=CARGOS[this.state.cargo];
+    const cargos=Object.keys(CARGOS).map(k=>({rot:CARGOS[k].rot,on:k===this.state.cargo?'true':'false',pick:()=>this.setState({cargo:k})}));
+    const max=12;
+    const cands=K.c.map(x=>({nome:x[0],partido:x[1],votos:'00.000.000 votos',aria:x[0]+', '+x[1]+': R$ 0,00 por voto, R$ 00,0 milhões no total (exemplo)',
+      barra:'display:block;height:100%;border-radius:2px;width:'+(x[3]/max*100)+'%;background:'+cor(x[2],4,t)}));
+    const fontes=FONTES.map(f=>({nome:f[0],st:'width:14px;height:14px;border-radius:2px;background:'+f[1]+(f[1]==='var(--track)'?';box-shadow:inset 0 0 0 1px var(--line2)':'')}));
+    const origem=K.c.map((x,i)=>{const a=[52-i*4,14+i,10+i*2,8+i,0];a[4]=100-a[0]-a[1]-a[2]-a[3];
+      return {nome:x[0],aria:x[0]+': de onde veio o dinheiro (exemplo)',partes:a.map((v,k)=>'display:block;height:100%;width:'+v+'%;background:'+FONTES[k][1]+(k===4?';box-shadow:inset 0 0 0 1px var(--line2)':''))};});
+    const PH=[175,70,335,125,15,285,205,40,150,310];
+    const partidos=PH.map((h,i)=>({nome:'Partido '+(i+1),barra:'display:block;height:100%;border-radius:2px;width:'+(20+((i*37)%70))+'%;background:'+cor(h,4,t)}));
+    return {tema:t,temaRot:t==='escuro'?'Tema claro':'Tema escuro',anot:this.props.anot??true,
+      cargos,cargoNome:K.nome,cargoMin:K.min,
+      frase:'Para '+K.min+', as candidaturas declararam R$ 000,0 milhões em gastos. O gasto por voto recebido foi de R$ 0,00 a R$ 00,00.',
+      cands,fontes,origem,partidos};
+  }
+}
+</script>
+</body>
+</html>

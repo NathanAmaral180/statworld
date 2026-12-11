@@ -1,0 +1,977 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-11T00:20:00Z"
+ },
+ "title": "StatWorld · Rodada 8 · Política e eleições",
+ "launch": {
+  "view": "canvas",
+  "page": "geral"
+ },
+ "pages": [
+  {
+   "id": "geral",
+   "name": "1 · Visão geral · 2º turno (Brasil)"
+  },
+  {
+   "id": "sp",
+   "name": "2 · São Paulo por município"
+  },
+  {
+   "id": "turno1",
+   "name": "3 · 1º turno, vários candidatos"
+  },
+  {
+   "id": "um",
+   "name": "4 · Um candidato só"
+  },
+  {
+   "id": "congresso",
+   "name": "5 · Câmara e Senado"
+  },
+  {
+   "id": "municipio",
+   "name": "6 · Ficha do município (Campinas)"
+  },
+  {
+   "id": "comparecimento",
+   "name": "7 · Comparecimento e abstenção"
+  },
+  {
+   "id": "eleitorado",
+   "name": "7 · Perfil do eleitorado"
+  },
+  {
+   "id": "comparar",
+   "name": "7 · Comparar eleições (em breve)"
+  },
+  {
+   "id": "cores",
+   "name": "8 · Cores e neutralidade"
+  },
+  {
+   "id": "plano",
+   "name": "9 · As abas e os níveis"
+  },
+  {
+   "id": "governa",
+   "name": "10 · Quem governa cada cidade"
+  },
+  {
+   "id": "cem",
+   "name": "11 · Se a Câmara tivesse 100 lugares"
+  },
+  {
+   "id": "parlamentares",
+   "name": "12 · Parlamentares: ranking e ficha"
+  },
+  {
+   "id": "trabalho",
+   "name": "13 · Votações, troca de partido, o Congresso trabalhando"
+  },
+  {
+   "id": "emendas",
+   "name": "14 · Emendas parlamentares"
+  },
+  {
+   "id": "custo",
+   "name": "15 · Quanto custa o Legislativo"
+  },
+  {
+   "id": "gastos",
+   "name": "16 · Gastos de campanha"
+  },
+  {
+   "id": "comp",
+   "name": "Componentes"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3400,
+   "page": "geral",
+   "title": "Presidente · 2º turno · Brasil · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MainEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3400,
+   "page": "geral",
+   "title": "Presidente · 2º turno · Brasil · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MainCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 4400,
+   "page": "geral",
+   "title": "Presidente · 2º turno · Brasil · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MainCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 4400,
+   "page": "geral",
+   "title": "Presidente · 2º turno · Brasil · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaoPaulo.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3500,
+   "page": "sp",
+   "title": "Presidente · 2º turno · SP por município · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaoPauloEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3500,
+   "page": "sp",
+   "title": "Presidente · 2º turno · SP por município · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaoPauloCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3800,
+   "page": "sp",
+   "title": "Presidente · 2º turno · SP por município · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaoPauloCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3800,
+   "page": "sp",
+   "title": "Presidente · 2º turno · SP por município · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PrimeiroTurno.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3900,
+   "page": "turno1",
+   "title": "Presidente · 1º turno · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PrimeiroTurnoEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3900,
+   "page": "turno1",
+   "title": "Presidente · 1º turno · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PrimeiroTurnoCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3700,
+   "page": "turno1",
+   "title": "Presidente · 1º turno · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PrimeiroTurnoCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3700,
+   "page": "turno1",
+   "title": "Presidente · 1º turno · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Candidato.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2800,
+   "page": "um",
+   "title": "Um candidato só · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CandidatoEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2800,
+   "page": "um",
+   "title": "Um candidato só · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CandidatoCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3100,
+   "page": "um",
+   "title": "Um candidato só · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CandidatoCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3100,
+   "page": "um",
+   "title": "Um candidato só · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Congresso.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3500,
+   "page": "congresso",
+   "title": "Câmara e Senado · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CongressoEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3500,
+   "page": "congresso",
+   "title": "Câmara e Senado · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CongressoCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 4800,
+   "page": "congresso",
+   "title": "Câmara e Senado · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CongressoCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 4800,
+   "page": "congresso",
+   "title": "Câmara e Senado · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Municipio.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3700,
+   "page": "municipio",
+   "title": "Ficha do município · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MunicipioEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3700,
+   "page": "municipio",
+   "title": "Ficha do município · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MunicipioCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 5800,
+   "page": "municipio",
+   "title": "Ficha do município · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MunicipioCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 5800,
+   "page": "municipio",
+   "title": "Ficha do município · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Comparecimento.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3200,
+   "page": "comparecimento",
+   "title": "Comparecimento e abstenção · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ComparecimentoEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3200,
+   "page": "comparecimento",
+   "title": "Comparecimento e abstenção · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ComparecimentoCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3700,
+   "page": "comparecimento",
+   "title": "Comparecimento e abstenção · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ComparecimentoCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3700,
+   "page": "comparecimento",
+   "title": "Comparecimento e abstenção · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Eleitorado.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2300,
+   "page": "eleitorado",
+   "title": "Perfil do eleitorado · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EleitoradoEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2300,
+   "page": "eleitorado",
+   "title": "Perfil do eleitorado · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EleitoradoCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 2900,
+   "page": "eleitorado",
+   "title": "Perfil do eleitorado · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EleitoradoCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 2900,
+   "page": "eleitorado",
+   "title": "Perfil do eleitorado · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Comparar.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2900,
+   "page": "comparar",
+   "title": "Comparar eleições · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CompararEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2900,
+   "page": "comparar",
+   "title": "Comparar eleições · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CompararCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3100,
+   "page": "comparar",
+   "title": "Comparar eleições · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CompararCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3100,
+   "page": "comparar",
+   "title": "Comparar eleições · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Cores.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2700,
+   "page": "cores",
+   "title": "Cores e neutralidade · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CoresEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2700,
+   "page": "cores",
+   "title": "Cores e neutralidade · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CoresCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 4000,
+   "page": "cores",
+   "title": "Cores e neutralidade · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CoresCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 4000,
+   "page": "cores",
+   "title": "Cores e neutralidade · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Plano.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2800,
+   "page": "plano",
+   "title": "Abas e níveis · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PlanoCel.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 375,
+   "h": 3100,
+   "page": "plano",
+   "title": "Abas e níveis · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Governa.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2800,
+   "page": "governa",
+   "title": "Quem governa · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "GovernaEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2800,
+   "page": "governa",
+   "title": "Quem governa · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "GovernaCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3600,
+   "page": "governa",
+   "title": "Quem governa · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "GovernaCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3600,
+   "page": "governa",
+   "title": "Quem governa · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Cem.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2500,
+   "page": "cem",
+   "title": "Se a Câmara tivesse 100 lugares · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CemEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2500,
+   "page": "cem",
+   "title": "Se a Câmara tivesse 100 lugares · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CemCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3300,
+   "page": "cem",
+   "title": "Se a Câmara tivesse 100 lugares · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CemCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3300,
+   "page": "cem",
+   "title": "Se a Câmara tivesse 100 lugares · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Parlamentares.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2000,
+   "page": "parlamentares",
+   "title": "Parlamentares · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ParlamentaresEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2000,
+   "page": "parlamentares",
+   "title": "Parlamentares · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ParlamentaresCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 2500,
+   "page": "parlamentares",
+   "title": "Parlamentares · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ParlamentaresCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 2500,
+   "page": "parlamentares",
+   "title": "Parlamentares · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Trabalho.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2900,
+   "page": "trabalho",
+   "title": "Congresso trabalhando · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TrabalhoEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2900,
+   "page": "trabalho",
+   "title": "Congresso trabalhando · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TrabalhoCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3300,
+   "page": "trabalho",
+   "title": "Congresso trabalhando · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TrabalhoCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3300,
+   "page": "trabalho",
+   "title": "Congresso trabalhando · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Emendas.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2900,
+   "page": "emendas",
+   "title": "Emendas · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EmendasEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2900,
+   "page": "emendas",
+   "title": "Emendas · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EmendasCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3600,
+   "page": "emendas",
+   "title": "Emendas · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EmendasCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3600,
+   "page": "emendas",
+   "title": "Emendas · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Custo.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3400,
+   "page": "custo",
+   "title": "Quanto custa o Legislativo · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CustoEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3400,
+   "page": "custo",
+   "title": "Quanto custa o Legislativo · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CustoCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 4300,
+   "page": "custo",
+   "title": "Quanto custa o Legislativo · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CustoCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 4300,
+   "page": "custo",
+   "title": "Quanto custa o Legislativo · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Gastos.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2200,
+   "page": "gastos",
+   "title": "Gastos de campanha · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "GastosEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2200,
+   "page": "gastos",
+   "title": "Gastos de campanha · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "GastosCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 2800,
+   "page": "gastos",
+   "title": "Gastos de campanha · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "GastosCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 2800,
+   "page": "gastos",
+   "title": "Gastos de campanha · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MainApuracao.dc.html": {
+   "x": 3950,
+   "y": 0,
+   "w": 1440,
+   "h": 3400,
+   "page": "geral",
+   "title": "Presidente · 2º turno · em apuração · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MainApuracaoCel.dc.html": {
+   "x": 5470,
+   "y": 0,
+   "w": 375,
+   "h": 4400,
+   "page": "geral",
+   "title": "Presidente · 2º turno · em apuração · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MunicipioBora.dc.html": {
+   "x": 3950,
+   "y": 0,
+   "w": 1440,
+   "h": 3600,
+   "page": "municipio",
+   "title": "Ficha do município · Borá (cidade pequena) · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MunicipioBoraCel.dc.html": {
+   "x": 5470,
+   "y": 0,
+   "w": 375,
+   "h": 5400,
+   "page": "municipio",
+   "title": "Ficha do município · Borá · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Cabecalho.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 120,
+   "page": "comp",
+   "title": "Cabeçalho"
+  },
+  "Mapa.dc.html": {
+   "x": 0,
+   "y": 240,
+   "w": 800,
+   "h": 900,
+   "page": "comp",
+   "title": "Mapa (dois, vários, um, sequencial, setas)",
+   "is_interactive": true
+  },
+  "Ficha.dc.html": {
+   "x": 880,
+   "y": 240,
+   "w": 420,
+   "h": 760,
+   "page": "comp",
+   "title": "Ficha do lugar (eleição)",
+   "is_interactive": true
+  },
+  "Abas.dc.html": {
+   "x": 0,
+   "y": 1260,
+   "w": 1360,
+   "h": 110,
+   "page": "comp",
+   "title": "Abas do tema (todos os grupos)",
+   "is_interactive": true
+  },
+  "Hemiciclo.dc.html": {
+   "x": 1380,
+   "y": 240,
+   "w": 720,
+   "h": 520,
+   "page": "comp",
+   "title": "Hemiciclo",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "MainEscuro.dc.html",
+  "MainCel.dc.html",
+  "MainCelEscuro.dc.html",
+  "SaoPaulo.dc.html",
+  "SaoPauloEscuro.dc.html",
+  "SaoPauloCel.dc.html",
+  "SaoPauloCelEscuro.dc.html",
+  "PrimeiroTurno.dc.html",
+  "PrimeiroTurnoEscuro.dc.html",
+  "PrimeiroTurnoCel.dc.html",
+  "PrimeiroTurnoCelEscuro.dc.html",
+  "Candidato.dc.html",
+  "CandidatoEscuro.dc.html",
+  "CandidatoCel.dc.html",
+  "CandidatoCelEscuro.dc.html",
+  "Congresso.dc.html",
+  "CongressoEscuro.dc.html",
+  "CongressoCel.dc.html",
+  "CongressoCelEscuro.dc.html",
+  "Municipio.dc.html",
+  "MunicipioEscuro.dc.html",
+  "MunicipioCel.dc.html",
+  "MunicipioCelEscuro.dc.html",
+  "Comparecimento.dc.html",
+  "ComparecimentoEscuro.dc.html",
+  "ComparecimentoCel.dc.html",
+  "ComparecimentoCelEscuro.dc.html",
+  "Eleitorado.dc.html",
+  "EleitoradoEscuro.dc.html",
+  "EleitoradoCel.dc.html",
+  "EleitoradoCelEscuro.dc.html",
+  "Comparar.dc.html",
+  "CompararEscuro.dc.html",
+  "CompararCel.dc.html",
+  "CompararCelEscuro.dc.html",
+  "Cores.dc.html",
+  "CoresEscuro.dc.html",
+  "CoresCel.dc.html",
+  "CoresCelEscuro.dc.html",
+  "Plano.dc.html",
+  "PlanoCel.dc.html",
+  "Governa.dc.html",
+  "GovernaEscuro.dc.html",
+  "GovernaCel.dc.html",
+  "GovernaCelEscuro.dc.html",
+  "Cem.dc.html",
+  "CemEscuro.dc.html",
+  "CemCel.dc.html",
+  "CemCelEscuro.dc.html",
+  "Parlamentares.dc.html",
+  "ParlamentaresEscuro.dc.html",
+  "ParlamentaresCel.dc.html",
+  "ParlamentaresCelEscuro.dc.html",
+  "Trabalho.dc.html",
+  "TrabalhoEscuro.dc.html",
+  "TrabalhoCel.dc.html",
+  "TrabalhoCelEscuro.dc.html",
+  "Emendas.dc.html",
+  "EmendasEscuro.dc.html",
+  "EmendasCel.dc.html",
+  "EmendasCelEscuro.dc.html",
+  "Custo.dc.html",
+  "CustoEscuro.dc.html",
+  "CustoCel.dc.html",
+  "CustoCelEscuro.dc.html",
+  "Gastos.dc.html",
+  "GastosEscuro.dc.html",
+  "GastosCel.dc.html",
+  "GastosCelEscuro.dc.html",
+  "MainApuracao.dc.html",
+  "MainApuracaoCel.dc.html",
+  "MunicipioBora.dc.html",
+  "MunicipioBoraCel.dc.html",
+  "Cabecalho.dc.html",
+  "Mapa.dc.html",
+  "Ficha.dc.html",
+  "Abas.dc.html",
+  "Hemiciclo.dc.html"
+ ],
+ "notes": {
+  "leia": {
+   "x": 0,
+   "y": -760,
+   "w": 560,
+   "page": "geral",
+   "fill": "blue",
+   "size": "m",
+   "text": "Rodada 8 · Política e eleições. Tudo com nomes de exemplo (Candidato A, Partido 1), cores de exemplo e números \"00,0\" com o selo Exemplo. Os tons do mapa vêm de valores fictícios só para mostrar a escala. A versão \"em apuração\" está à direita. Complemento: topo sem número gigante, fotos e logos, só 2026 (Comparar em breve), 505 de 513 na Câmara, e as páginas 10 a 16 (entre eleições e gastos de campanha)."
+  }
+ },
+ "designSystems": [
+  {
+   "title": "StatWorld",
+   "namespace": "statworld",
+   "artifact": "https://claude.ai/code/artifact/fdf03d0c-66ac-4cfd-ad91-68afd12a17fc",
+   "version": "1796947955-ccdd",
+   "copiedAt": "2026-12-11T00:20:00Z"
+  }
+ ]
+}

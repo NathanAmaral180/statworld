@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Abas do tema Política</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw">
+<nav class="sw-scroll" aria-label="Grupos de abas" style="display: flex; gap: 28px; align-items: flex-end; border-bottom: 1px solid var(--line); font-size: 17px; white-space: nowrap">
+<sc-for list="{{grupos}}" as="g" hint-placeholder-count="9">
+<sc-if value="{{g.familia}}" hint-placeholder-val="{{ false }}"><span style="{{g.famEst}}">{{g.nome}}</span></sc-if>
+<sc-if value="{{g.link}}" hint-placeholder-val="{{ true }}"><a href="#" aria-current="{{g.atual}}" onClick="{{g.pick}}" style="{{g.estilo}}"><span class="sw-desk">{{g.nome}}</span><span class="sw-cel">{{g.curto}}</span></a></sc-if>
+</sc-for>
+</nav>
+<nav class="sw-abas2 sw-scroll" aria-label="Abas do grupo">
+<sc-for list="{{abas}}" as="t" hint-placeholder-count="5">
+<sc-if value="{{t.ativa}}" hint-placeholder-val="{{ true }}"><a href="{{t.href}}" aria-current="{{t.atual}}">{{t.nome}}</a></sc-if>
+<sc-if value="{{t.breve}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; color: var(--faint); padding: 12px 0 11px">{{t.nome}}<span class="sw-selo">Em breve</span></span></sc-if>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"grupo":{"editor":"enum","options":["Eleição 2026","Quem vota","Candidaturas","Eleição municipal (2024)","Ao longo do tempo","Quem governa","Congresso","Dinheiro"],"default":"Eleição 2026"},"aba":{"editor":"text","default":"Presidente"},"$preview":{"width":1360,"height":110}}'>
+// Os grupos e as abas vêm do cadastro do tema (no site: src/config/catalogo.json). Aqui, a lista do desenho.
+// href = a tela deste canvas que desenha a aba; breve = "Em breve".
+const FAM=[
+ ['Eleições',[
+  ['Eleição 2026','Eleição 2026',[['Presidente','Main.dc.html'],['Governador','#'],['Senado','Congresso.dc.html#senado'],['Câmara dos Deputados','Congresso.dc.html'],['Assembleias','#']]],
+  ['Quem vota','Quem vota',[['Comparecimento e abstenção','Comparecimento.dc.html'],['Perfil do eleitorado','Eleitorado.dc.html']]],
+  ['Candidaturas','Candidaturas',[['Gastos de campanha','Gastos.dc.html'],['Bens declarados',null]]],
+  ['Eleição municipal (2024)','Municipal 2024',[['Prefeitos','Governa.dc.html'],['Vereadores','Cem.dc.html']]],
+  ['Ao longo do tempo','Ao longo do tempo',[['Comparar eleições',null],['Comparecimento desde 1998',null]]]]],
+ ['Entre eleições',[
+  ['Quem governa','Quem governa',[['Prefeituras','Governa.dc.html'],['Governos dos estados',null],['Filiados','Governa.dc.html#filiados']]],
+  ['Congresso','Congresso',[['Quem está lá','Cem.dc.html'],['Parlamentares','Parlamentares.dc.html'],['Votações','Trabalho.dc.html#votacoes'],['Troca de partido','Trabalho.dc.html#troca'],['O Congresso trabalhando','Trabalho.dc.html']]],
+  ['Dinheiro','Dinheiro',[['Emendas parlamentares','Emendas.dc.html'],['Quanto custa o Legislativo','Custo.dc.html'],['Cota parlamentar','Custo.dc.html#cota']]]]]];
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={visto:null};}
+  renderVals(){
+    const atualG=this.props.grupo??'Eleição 2026', atualA=this.props.aba??'Presidente', visto=this.state.visto??atualG;
+    const grupos=[];let todas={};
+    FAM.forEach((f,fi)=>{
+      grupos.push({familia:true,link:false,nome:f[0],famEst:'font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding:0 0 14px;'+(fi>0?'margin-left:12px;padding-left:28px;border-left:1px solid var(--line)':'')});
+      f[1].forEach(g=>{todas[g[0]]=g[2];const on=g[0]===visto;
+        grupos.push({familia:false,link:true,nome:g[0],curto:g[1],atual:g[0]===atualG?'page':'false',pick:e=>{if(e&&e.preventDefault)e.preventDefault();this.setState({visto:g[0]});},
+          estilo:'padding:0 0 12px;margin-bottom:-1px;border-bottom:2px solid '+(on?'var(--ink)':'transparent')+';color:'+(on?'var(--ink);font-weight:600':'var(--sub)')});});});
+    const abas=(todas[visto]||[]).map(a=>({nome:a[0],href:a[1]||'#',ativa:!!a[1],breve:!a[1],atual:(visto===atualG&&a[0]===atualA)?'page':'false'}));
+    return {grupos,abas};
+  }
+}
+</script>
+</body>
+</html>

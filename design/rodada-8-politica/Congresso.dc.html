@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Eleições 2026 · Câmara e Senado</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Política" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Política / Brasil / Eleições 2026 / Congresso</nav>
+<h1 class="sw-h1" style="margin: 8px 0 24px">O Congresso eleito em 2026</h1>
+<dc-import name="Abas" grupo="Eleição 2026" aba="Câmara dos Deputados" hint-size="100%,110px"></dc-import>
+
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-nota" style="margin: 32px 0 0"><span>1</span><span><b style="color: var(--ink)">Hemiciclo sem lado.</b> Os partidos entram da esquerda para a direita na ordem do número de cadeiras, nunca por ideologia (o site não classifica partidos). Todas as cadeiras têm o mesmo tamanho; passar o mouse num partido acende as cadeiras dele aqui, na lista e nos estados.</span></p>
+</sc-if>
+<section style="margin-top: 28px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span class="sw-kick">Câmara dos Deputados · 2027 a 2031</span><span class="sw-selo">Oficial</span><span class="sw-selo sw-selo-apura">505 de 513 cadeiras definidas</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p class="sw-frase" style="margin: 10px 0 16px; max-width: 860px">Partido 1 elegeu a maior bancada da Câmara: 00 dos 513 deputados. 505 das 513 cadeiras estão definidas; as 8 do Amapá aguardam o resultado no TSE.</p>
+<div class="sw-cols">
+<div>
+<dc-import name="Hemiciclo" partidos="{{camara}}" fileiras="12" tema="{{tema}}" foco="{{foco}}" on-foco="{{mudaFoco}}" marcas="{{marcasC}}" total-rot="505" total-sub="de 513 cadeiras definidas" on-cadeira="{{verCadeira}}" rotulo="Hemiciclo da Câmara: 513 cadeiras, coloridas por partido, na ordem do tamanho das bancadas (exemplo)." hint-size="100%,420px"></dc-import>
+<div aria-live="polite" style="display: flex; align-items: center; gap: 12px; min-height: 72px; margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px">
+<sc-if value="{{temCad}}" hint-placeholder-val="{{ false }}"><span class="sw-foto" role="img" aria-label="Foto oficial de {{cad.nome}}"></span><span style="flex: 1; min-width: 0"><b style="font-size: 16px">{{cad.nome}}</b><span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--sub); margin-top: 4px"><span class="sw-logo p" role="img" aria-label="Logo oficial do {{cad.partido}}"></span>{{cad.partido}} · {{cad.uf}}</span></span><span class="sw-selo">{{cad.selo}}</span></sc-if>
+<sc-if value="{{temPend}}" hint-placeholder-val="{{ false }}"><span class="sw-foto vazio" role="img" aria-label="Sem foto"></span><span style="font-size: 15px; color: var(--sub)">Cadeira do Amapá: resultado pendente no TSE.</span></sc-if>
+<sc-if value="{{semCad}}" hint-placeholder-val="{{ true }}"><span style="font-size: 15px; color: var(--sub)">Passe o mouse ou toque numa cadeira para ver quem está nela.</span></sc-if>
+</div>
+<p style="margin: 12px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Candidatos eleitos 2026; Câmara dos Deputados, Dados Abertos. Divisão por partido de exemplo.</p>
+</div>
+<div onMouseLeave="{{sair}}">
+<div class="sw-cab2 sw-cab" style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--sub); padding-bottom: 6px"><span>Bancada</span><span></span><span style="text-align: right">Cadeiras</span></div>
+<sc-for list="{{listaC}}" as="p" hint-placeholder-count="13">
+<button type="button" class="sw-linha sw-linha2" aria-pressed="{{p.on}}" aria-label="{{p.aria}}" onMouseEnter="{{p.en}}" onFocus="{{p.en}}" onClick="{{p.cl}}" style="{{p.fundo}}">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 15px; min-width: 0"><sc-if value="{{p.temLogo}}" hint-placeholder-val="{{ true }}"><span class="sw-logo p" role="img" aria-label="{{p.ariaLogo}}"></span></sc-if><sc-if value="{{p.pend}}" hint-placeholder-val="{{ false }}"><span class="sw-hatch" style="flex: none; width: 20px; height: 20px; border-radius: 4px; border: 1px solid var(--line2)"></span></sc-if><span class="sw-ponto" style="{{p.ponto}}; width: 10px; height: 10px"></span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.nome}}</span></span>
+<span style="display: block; height: 12px; background: var(--track); border-radius: 2px"><span style="{{p.barra}}"></span></span>
+<span style="font-size: 15px; text-align: right"><b>{{p.num}}</b></span>
+</button>
+</sc-for>
+<p style="margin: 10px 0 0; font-size: 13px; color: var(--faint)">Na ordem das cadeiras. "Outros" junta os partidos com menos de 00 deputados, em cinza.</p>
+</div>
+</div>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-nota" style="margin: 0 0 20px"><span>2</span><span><b style="color: var(--ink)">Forma nova: a Câmara por estado.</b> Cada estado é um bloco com um ponto por deputado, na ordem do tamanho da bancada do estado (São Paulo 70, Roraima 8: os números de 2022, mantidos para 2026). No nível "estado", este bloco vira a página da bancada do estado.</span></p>
+</sc-if>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">De onde vêm os 513 deputados</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub)">Um ponto por deputado, na cor do partido. Passe o mouse num partido da lista acima para acender os dele.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 24px" onMouseLeave="{{sair}}">
+<sc-for list="{{estados}}" as="e" hint-placeholder-count="27">
+<div role="img" aria-label="{{e.aria}}">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; border-top: 1px solid var(--line2); padding-top: 8px"><span style="font-size: 15px; font-weight: 600">{{e.nome}}</span><span style="font-size: 14px; color: var(--sub)">{{e.n}}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 3px; margin-top: 8px"><sc-for list="{{e.pts}}" as="p" hint-placeholder-count="8"><span style="{{p}}"></span></sc-for></div>
+<sc-if value="{{e.pend}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: var(--sub); margin-top: 6px">Resultado pendente no TSE</div></sc-if>
+</div>
+</sc-for>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Cadeiras por estado: Lei Complementar 78/1993, mantida para 2026 pelo STF. Partidos de exemplo.</p>
+</section>
+
+<section id="senado" style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-nota" style="margin: 0 0 20px"><span>3</span><span><b style="color: var(--ink)">Senado: quem chegou agora e quem continua.</b> Em 2026 o Senado renova dois terços: 54 cadeiras, duas por estado. As 27 que continuam até 2031 aparecem só com o contorno, na mesma cor do partido.</span></p>
+</sc-if>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span class="sw-kick">Senado Federal · a partir de 2027</span><span class="sw-selo">Oficial</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p class="sw-frase" style="margin: 10px 0 16px; max-width: 860px">Foram eleitos 54 senadores, dois por estado. Com os 27 que continuam, Partido 1 terá a maior bancada: 00 dos 81.</p>
+<div class="sw-cols">
+<div>
+<dc-import name="Hemiciclo" partidos="{{senado}}" fileiras="5" tema="{{tema}}" foco="{{foco}}" on-foco="{{mudaFoco}}" marcas="{{marcasS}}" total-rot="81" total-sub="senadores" on-cadeira="{{verCadeira}}" rotulo="Hemiciclo do Senado: 81 cadeiras; cheias as eleitas em 2026, só contorno as que continuam (exemplo)." hint-size="100%,420px"></dc-import>
+<div aria-live="polite" style="display: flex; align-items: center; gap: 12px; min-height: 72px; margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px">
+<sc-if value="{{temCad}}" hint-placeholder-val="{{ false }}"><span class="sw-foto" role="img" aria-label="Foto oficial de {{cad.nome}}"></span><span style="flex: 1; min-width: 0"><b style="font-size: 16px">{{cad.nome}}</b><span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--sub); margin-top: 4px"><span class="sw-logo p" role="img" aria-label="Logo oficial do {{cad.partido}}"></span>{{cad.partido}} · {{cad.uf}}</span></span><span class="sw-selo">{{cad.selo}}</span></sc-if>
+<sc-if value="{{temPend}}" hint-placeholder-val="{{ false }}"><span class="sw-foto vazio" role="img" aria-label="Sem foto"></span><span style="font-size: 15px; color: var(--sub)">Cadeira do Amapá: resultado pendente no TSE.</span></sc-if>
+<sc-if value="{{semCad}}" hint-placeholder-val="{{ true }}"><span style="font-size: 15px; color: var(--sub)">Passe o mouse ou toque numa cadeira para ver quem está nela.</span></sc-if>
+</div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; color: var(--sub); margin-top: 8px"><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 50%; background: var(--sub)"></span>Eleito em 2026</span><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--sub)"></span>Mandato até 2031</span></div>
+</div>
+<div onMouseLeave="{{sair}}">
+<div class="sw-cab2 sw-cab" style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--sub); padding-bottom: 6px"><span>Bancada</span><span></span><span style="text-align: right">Eleitos · total</span></div>
+<sc-for list="{{listaS}}" as="p" hint-placeholder-count="12">
+<button type="button" class="sw-linha sw-linha2" aria-pressed="{{p.on}}" aria-label="{{p.aria}}" onMouseEnter="{{p.en}}" onFocus="{{p.en}}" onClick="{{p.cl}}" style="{{p.fundo}}">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 15px; min-width: 0"><sc-if value="{{p.temLogo}}" hint-placeholder-val="{{ true }}"><span class="sw-logo p" role="img" aria-label="{{p.ariaLogo}}"></span></sc-if><sc-if value="{{p.pend}}" hint-placeholder-val="{{ false }}"><span class="sw-hatch" style="flex: none; width: 20px; height: 20px; border-radius: 4px; border: 1px solid var(--line2)"></span></sc-if><span class="sw-ponto" style="{{p.ponto}}; width: 10px; height: 10px"></span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.nome}}</span></span>
+<span style="display: flex; height: 12px; background: var(--track); border-radius: 2px; overflow: hidden"><span style="{{p.barra}}"></span><span style="{{p.barra2}}"></span></span>
+<span style="font-size: 15px; text-align: right">0 · <b>00</b></span>
+</button>
+</sc-for>
+</div>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Candidatos eleitos 2026; Senado Federal, Dados Abertos. Divisão por partido de exemplo.</p>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">Votos e cadeiras na Câmara</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub); max-width: 760px">Para cada partido, a parte dos votos para deputado federal (vazio) e a parte das cadeiras (cheio). As regras de divisão das vagas fazem os dois números serem diferentes.</p>
+<div class="sw-cols">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{halteres}}" as="h" hint-placeholder-count="12">
+<div class="sw-linha" style="cursor: default">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 15px"><span class="sw-ponto" style="{{h.ponto}}"></span>{{h.nome}}</span>
+<span style="position: relative; display: block; height: 20px"><span style="position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line)"></span><span style="{{h.haste}}"></span><span style="{{h.vazio}}"></span><span style="{{h.cheio}}"></span></span>
+<span style="font-size: 13px; color: var(--sub); text-align: right">0,0 pt</span>
+</div>
+</sc-for>
+</div>
+<div class="sw-desk" style="font-size: 15px; line-height: 1.5; color: var(--sub)"><div class="sw-kick" style="margin-bottom: 8px">Como ler</div>O círculo vazio é a parte dos votos; o cheio, a parte das cadeiras. A diferença, em pontos, fica à direita. Sem juízo: só a conta das regras.</div>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Resultados 2026 (deputado federal) e Candidatos eleitos 2026.</p>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"anot":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":3200}}'>
+const ESC={claro:{L:[0.93,0.85,0.76,0.66,0.56,0.46],C:[0.035,0.06,0.09,0.115,0.13,0.125]},escuro:{L:[0.33,0.42,0.52,0.62,0.72,0.82],C:[0.04,0.065,0.09,0.11,0.12,0.10]}};
+function cor(h,p,t){if(h===null||h===undefined)return t==='escuro'?'oklch(0.55 0 0)':'oklch(0.70 0 0)';const e=ESC[t]||ESC.claro;return 'oklch('+e.L[p]+' '+e.C[p]+' '+h+')';}
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+// Partidos de exemplo (nome e matiz vêm de configuração). Cadeiras de exemplo, na ordem do tamanho.
+const HS=[175,70,335,125,15,285,205,40,150,310,95,240];
+const CAM=[92,81,58,47,44,40,36,30,24,20,16,10];
+const SEN=[14,12,10,9,8,7,6,5,4,3,2,1], NOV=[10,8,7,6,5,5,4,3,2,2,1,1];
+const camara=CAM.map((n,i)=>({id:'p'+(i+1),nome:'Partido '+(i+1),n,h:HS[i]})).concat([{id:'outros',nome:'Outros (0 partidos)',n:7,h:null},{id:'pendente',nome:'Pendente no TSE (Amapá)',n:8,h:null,pendente:true}]);
+const senado=SEN.map((n,i)=>({id:'p'+(i+1),nome:'Partido '+(i+1),n,novos:NOV[i],h:HS[i]}));
+// Cadeiras por estado (LC 78/1993, mantidas para 2026)
+const DEP=[['São Paulo',70],['Minas Gerais',53],['Rio de Janeiro',46],['Bahia',39],['Rio Grande do Sul',31],['Paraná',30],['Pernambuco',25],['Ceará',22],['Maranhão',18],['Goiás',17],['Pará',17],['Santa Catarina',16],['Paraíba',12],['Espírito Santo',10],['Piauí',10],['Alagoas',9],['Acre',8],['Amapá',8],['Amazonas',8],['Distrito Federal',8],['Mato Grosso',8],['Mato Grosso do Sul',8],['Rio Grande do Norte',8],['Rondônia',8],['Roraima',8],['Sergipe',8],['Tocantins',8]];
+const R=rng(19); const DIST=DEP.map(d=>{if(d[0]==='Amapá')return camara.map(p=>p.pendente?8:0);const w=camara.map(p=>p.pendente?0:p.n*(0.3+R()*1.4));const s=w.reduce((a,b)=>a+b,0);const c=w.map(x=>Math.floor(x/s*d[1]));let f=d[1]-c.reduce((a,b)=>a+b,0);let k=0;while(f>0){c[k%c.length]++;f--;k+=3;}return c;});
+const UFSIG=['SP','MG','RJ','BA','RS','PR','PE','CE','MA','GO','PA','SC','PB','ES','PI','AL','AC','AP','AM','DF','MT','MS','RN','RO','RR','SE','TO'];
+const VOT=[16.1,14.9,10.6,9.4,8.9,8.3,7.4,6.5,5.4,4.6,3.9,2.8];
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={fixo:null,previa:null,cad:null};}
+  renderVals(){
+    const t=this.props.tema??'claro', foco=this.state.previa??this.state.fixo;
+    const mudaFoco=(id,m)=>{if(m==='previa')this.setState({previa:id});else if(m==='fixar')this.setState(s=>({fixo:s.fixo===id?null:id,previa:null}));else this.setState({previa:null});};
+    const linha=(p,max,extra)=>Object.assign({num:'00',temLogo:!p.pendente&&p.h!==null,pend:!!p.pendente,ariaLogo:'Logo oficial do '+p.nome,nome:p.nome,on:p.id===foco?'true':'false',aria:p.nome+': 00 cadeiras (exemplo)',ponto:'background:'+cor(p.h,4,t),
+      fundo:p.id===foco?'background:var(--surf)':(foco?'opacity:.45':''),barra:'display:block;height:100%;border-radius:2px;width:'+(p.n/max*100)+'%;background:'+cor(p.h,4,t),
+      en:()=>mudaFoco(p.id,'previa'),cl:()=>mudaFoco(p.id,'fixar')},extra||{});
+    const listaC=camara.map(p=>linha(p,CAM[0],p.pendente?{num:'8',barra:'display:block;height:100%;border-radius:2px;width:'+(8/CAM[0]*100)+'%;background:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 5px);box-shadow:inset 0 0 0 1px var(--line2)',aria:'8 cadeiras do Amapá: resultado pendente no TSE'}:{}));
+    const listaS=senado.map(p=>linha(p,SEN[0],{barra:'display:block;height:100%;width:'+(p.novos/SEN[0]*100)+'%;background:'+cor(p.h,4,t),
+      barra2:'display:block;height:100%;box-sizing:border-box;width:'+((p.n-p.novos)/SEN[0]*100)+'%;border:1.5px solid '+cor(p.h,4,t)+';border-left:0'}));
+    const estados=DEP.map((d,k)=>{const pts=[];DIST[k].forEach((n,i)=>{const p=camara[i];for(let j=0;j<n;j++)pts.push(p.pendente?'display:block;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line2);background:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 3px)':'display:block;width:10px;height:10px;border-radius:50%;background:'+cor(p.h,4,t)+';opacity:'+(foco&&foco!==p.id?0.18:1));});
+      return {nome:d[0],n:d[1]+' deputados',pts,pend:d[0]==='Amapá',aria:d[0]+(d[0]==='Amapá'?': 8 deputados, resultado pendente no TSE':': '+d[1]+' deputados federais, por partido (exemplo)')};});
+    const tot=513, maxV=18;
+    const halteres=camara.slice(0,12).map((p,i)=>{const v=VOT[i],c=p.n/tot*100,a=Math.min(v,c),b=Math.max(v,c),k=x=>(x/maxV*100);const col=cor(p.h,4,t);
+      return {nome:p.nome,ponto:'background:'+col,haste:'position:absolute;top:50%;height:3px;margin-top:-1.5px;left:'+k(a)+'%;width:'+(k(b)-k(a))+'%;background:'+col,
+        vazio:'position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;box-sizing:border-box;background:var(--bg);border:2px solid '+col+';left:'+k(v)+'%',
+        cheio:'position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:'+col+';left:'+k(c)+'%'};});
+    return {
+      tema:t, temaRot:t==='escuro'?'Tema claro':'Tema escuro', anot:this.props.anot??true,
+      camara, senado, foco, mudaFoco, sair:()=>this.setState({previa:null}),
+      marcasC:[{n:257,rot:'Maioria: 257',tracejado:true},{n:308,rot:'3/5: 308 (muda a Constituição)',tracejado:true}],
+      marcasS:[{n:41,rot:'Maioria: 41',tracejado:true},{n:49,rot:'3/5: 49',tracejado:true}],
+      listaC, listaS, estados, halteres,
+      verCadeira:c=>this.setState({cad:c?{n:c.i,j:c.j,p:c.partido}:null}),
+      temCad:!!(this.state.cad&&!this.state.cad.p.pendente), temPend:!!(this.state.cad&&this.state.cad.p.pendente), semCad:!this.state.cad,
+      cad:this.state.cad?{nome:'Parlamentar '+String(this.state.cad.n).padStart(3,'0'),partido:this.state.cad.p.nome,uf:UFSIG[this.state.cad.n%27],selo:(this.state.cad.p.novos!==undefined&&this.state.cad.j>=this.state.cad.p.novos)?'Mandato até 2031':'Eleito em 2026'}:{nome:'',partido:'',uf:'',selo:''}
+    };
+  }
+}
+</script>
+</body>
+</html>
