@@ -2,38 +2,201 @@
   "_explicacao": "Páginas do site que viram print para o Design System StatWorld (Claude Design). id = nome do arquivo; caminho = endereço no site; nome = como aparece no README do Design System. Para incluir uma página nova, acrescente uma linha. Regra do dono (6 dez 2026): de estados, só São Paulo (é a base para todos); de países, só o Brasil, a não ser que outro país tenha um tema ou dado que o Brasil não tem (aí entra só essa página). Cidades: Campinas é a cidade modelo (todas as cidades usam as mesmas telas) e Borá, a menor de SP, mostra como ficam \"poucos casos\" e \"sem dado\".",
   "site": "https://statworld.nathanjulho180.workers.dev",
   "paginas": [
-    { "id": "inicio", "caminho": "/", "nome": "Página inicial" },
-    { "id": "agora", "caminho": "/agora/", "nome": "O Brasil agora (contadores ao vivo, ano até agora, em apuração, próximo dado)" },
-    { "id": "agora-acerta", "caminho": "/agora/como-o-contador-acerta/", "nome": "Como o contador acerta (erro de cada contador, conferência)" },
-    { "id": "economia", "caminho": "/economia", "nome": "Economia · Visão geral (Brasil)" },
-    { "id": "economia-agro", "caminho": "/economia/agro", "nome": "Economia · Agro (mapa com ícones: o lugar é a história)" },
-    { "id": "economia-industria", "caminho": "/economia/industria", "nome": "Economia · Indústria" },
-    { "id": "economia-trabalho", "caminho": "/economia/trabalho", "nome": "Economia · Trabalho e renda" },
-    { "id": "economia-precos", "caminho": "/economia/precos", "nome": "Economia · Preços" },
-    { "id": "economia-impostos", "caminho": "/economia/impostos", "nome": "Economia · Impostos" },
-    { "id": "economia-servicos", "caminho": "/economia/servicos", "nome": "Economia · Serviços" },
-    { "id": "economia-comercio", "caminho": "/economia/comercio-exterior", "nome": "Economia · Comércio exterior" },
-    { "id": "economia-dinheiro", "caminho": "/economia/dinheiro-e-juros", "nome": "Economia · Dinheiro e juros (só séries)" },
-    { "id": "economia-contas", "caminho": "/economia/contas-publicas", "nome": "Economia · Contas públicas (cada R$ 100)" },
-    { "id": "sp-economia", "caminho": "/sp/economia", "nome": "São Paulo por município · Economia" },
-    { "id": "demografia", "caminho": "/demografia", "nome": "Demografia · Visão geral" },
-    { "id": "demografia-piramide", "caminho": "/demografia/piramide", "nome": "Demografia · Pirâmide etária (com ▶)" },
-    { "id": "demografia-migracao", "caminho": "/demografia/migracao", "nome": "Demografia · Migração" },
-    { "id": "saude", "caminho": "/saude", "nome": "Saúde · Visão geral" },
-    { "id": "saude-causas", "caminho": "/saude/causas-de-morte", "nome": "Saúde · Causas de morte" },
-    { "id": "saude-doencas", "caminho": "/saude/doencas-acompanhadas", "nome": "Saúde · Doenças acompanhadas (semana a semana)" },
-    { "id": "sp-saude", "caminho": "/sp/saude", "nome": "São Paulo por município · Saúde" },
-    { "id": "cidade-economia", "caminho": "/sp/economia#cidade=3509502", "nome": "Cidade modelo (Campinas) · Economia: a cidade escolhida no mapa de SP" },
-    { "id": "cidade-demografia", "caminho": "/sp/demografia/municipio/?m=3509502", "nome": "Cidade modelo (Campinas) · Ficha da Demografia" },
-    { "id": "cidade-saude", "caminho": "/sp/saude/municipio/?m=3509502", "nome": "Cidade modelo (Campinas) · Ficha da Saúde" },
-    { "id": "cidade-educacao", "caminho": "/sp/educacao/municipio/?m=3509502", "nome": "Cidade modelo (Campinas) · Ficha da Educação" },
-    { "id": "cidade-pequena-saude", "caminho": "/sp/saude/municipio/?m=3507209", "nome": "Cidade pequena (Borá, a menor de SP) · Ficha da Saúde: como ficam \"poucos casos\" e \"sem dado\"" },
-    { "id": "cidade-pequena-educacao", "caminho": "/sp/educacao/municipio/?m=3507209", "nome": "Cidade pequena (Borá) · Ficha da Educação: como ficam \"poucos alunos\" e \"sem dado\"" },
-    { "id": "educacao", "caminho": "/educacao", "nome": "Educação · Visão geral (as 100 crianças)" },
-    { "id": "educacao-ideb", "caminho": "/educacao/ideb", "nome": "Educação · IDEB e metas" },
-    { "id": "educacao-escolas", "caminho": "/educacao/as-escolas", "nome": "Educação · As escolas (planta da escola)" },
-    { "id": "fios-trilha", "caminho": "/fios/telegrafo-ao-smartphone", "nome": "Fios · Do telégrafo ao smartphone" },
-    { "id": "amostra-formas", "caminho": "/amostras/mapa-ou-outra-forma", "nome": "Amostra aprovada: o mesmo dado de duas formas (a direção nova: menos mapa)" }
+    {
+      "id": "inicio",
+      "caminho": "/",
+      "nome": "Página inicial"
+    },
+    {
+      "id": "agora",
+      "caminho": "/agora/",
+      "nome": "O Brasil agora (contadores ao vivo, ano até agora, em apuração, próximo dado)"
+    },
+    {
+      "id": "agora-acerta",
+      "caminho": "/agora/como-o-contador-acerta/",
+      "nome": "Como o contador acerta (erro de cada contador, conferência)"
+    },
+    {
+      "id": "economia",
+      "caminho": "/economia",
+      "nome": "Economia · Visão geral (Brasil)"
+    },
+    {
+      "id": "economia-agro",
+      "caminho": "/economia/agro",
+      "nome": "Economia · Agro (mapa com ícones: o lugar é a história)"
+    },
+    {
+      "id": "economia-industria",
+      "caminho": "/economia/industria",
+      "nome": "Economia · Indústria"
+    },
+    {
+      "id": "economia-trabalho",
+      "caminho": "/economia/trabalho",
+      "nome": "Economia · Trabalho e renda"
+    },
+    {
+      "id": "economia-precos",
+      "caminho": "/economia/precos",
+      "nome": "Economia · Preços"
+    },
+    {
+      "id": "economia-impostos",
+      "caminho": "/economia/impostos",
+      "nome": "Economia · Impostos"
+    },
+    {
+      "id": "economia-servicos",
+      "caminho": "/economia/servicos",
+      "nome": "Economia · Serviços"
+    },
+    {
+      "id": "economia-comercio",
+      "caminho": "/economia/comercio-exterior",
+      "nome": "Economia · Comércio exterior"
+    },
+    {
+      "id": "economia-dinheiro",
+      "caminho": "/economia/dinheiro-e-juros",
+      "nome": "Economia · Dinheiro e juros (só séries)"
+    },
+    {
+      "id": "economia-contas",
+      "caminho": "/economia/contas-publicas",
+      "nome": "Economia · Contas públicas (cada R$ 100)"
+    },
+    {
+      "id": "sp-economia",
+      "caminho": "/sp/economia",
+      "nome": "São Paulo por município · Economia"
+    },
+    {
+      "id": "demografia",
+      "caminho": "/demografia",
+      "nome": "Demografia · Visão geral"
+    },
+    {
+      "id": "demografia-piramide",
+      "caminho": "/demografia/piramide",
+      "nome": "Demografia · Pirâmide etária (com ▶)"
+    },
+    {
+      "id": "demografia-migracao",
+      "caminho": "/demografia/migracao",
+      "nome": "Demografia · Migração"
+    },
+    {
+      "id": "saude",
+      "caminho": "/saude",
+      "nome": "Saúde · Visão geral"
+    },
+    {
+      "id": "saude-causas",
+      "caminho": "/saude/causas-de-morte",
+      "nome": "Saúde · Causas de morte"
+    },
+    {
+      "id": "saude-doencas",
+      "caminho": "/saude/doencas-acompanhadas",
+      "nome": "Saúde · Doenças acompanhadas (semana a semana)"
+    },
+    {
+      "id": "sp-saude",
+      "caminho": "/sp/saude",
+      "nome": "São Paulo por município · Saúde"
+    },
+    {
+      "id": "cidade-economia",
+      "caminho": "/sp/economia#cidade=3509502",
+      "nome": "Cidade modelo (Campinas) · Economia: a cidade escolhida no mapa de SP"
+    },
+    {
+      "id": "cidade-demografia",
+      "caminho": "/sp/demografia/municipio/?m=3509502",
+      "nome": "Cidade modelo (Campinas) · Ficha da Demografia"
+    },
+    {
+      "id": "cidade-saude",
+      "caminho": "/sp/saude/municipio/?m=3509502",
+      "nome": "Cidade modelo (Campinas) · Ficha da Saúde"
+    },
+    {
+      "id": "cidade-educacao",
+      "caminho": "/sp/educacao/municipio/?m=3509502",
+      "nome": "Cidade modelo (Campinas) · Ficha da Educação"
+    },
+    {
+      "id": "cidade-pequena-saude",
+      "caminho": "/sp/saude/municipio/?m=3507209",
+      "nome": "Cidade pequena (Borá, a menor de SP) · Ficha da Saúde: como ficam \"poucos casos\" e \"sem dado\""
+    },
+    {
+      "id": "cidade-pequena-educacao",
+      "caminho": "/sp/educacao/municipio/?m=3507209",
+      "nome": "Cidade pequena (Borá) · Ficha da Educação: como ficam \"poucos alunos\" e \"sem dado\""
+    },
+    {
+      "id": "educacao",
+      "caminho": "/educacao",
+      "nome": "Educação · Visão geral (as 100 crianças)"
+    },
+    {
+      "id": "educacao-ideb",
+      "caminho": "/educacao/ideb",
+      "nome": "Educação · IDEB e metas"
+    },
+    {
+      "id": "educacao-escolas",
+      "caminho": "/educacao/as-escolas",
+      "nome": "Educação · As escolas (planta da escola)"
+    },
+    {
+      "id": "fios-trilha",
+      "caminho": "/fios/telegrafo-ao-smartphone",
+      "nome": "Fios · Do telégrafo ao smartphone"
+    },
+    {
+      "id": "amostra-formas",
+      "caminho": "/amostras/mapa-ou-outra-forma",
+      "nome": "Amostra aprovada: o mesmo dado de duas formas (a direção nova: menos mapa)"
+    },
+    {
+      "id": "politica",
+      "caminho": "/politica",
+      "nome": "Política · Presidente (placar do 2º turno, estados em barras divididas ou mapa de duas cores)"
+    },
+    {
+      "id": "politica-camara",
+      "caminho": "/politica/camara",
+      "nome": "Política · A Câmara eleita (hemiciclo, cores dos partidos)"
+    },
+    {
+      "id": "politica-prefeitos",
+      "caminho": "/politica/prefeitos",
+      "nome": "Política · Prefeitos (partido com mais prefeituras em cada estado)"
+    },
+    {
+      "id": "politica-parlamentares",
+      "caminho": "/politica/parlamentares",
+      "nome": "Política · Os deputados federais (lista inteira, cota, presença, propostas)"
+    },
+    {
+      "id": "politica-votacoes",
+      "caminho": "/politica/votacoes",
+      "nome": "Política · Votações do Plenário (hemiciclo sem cor de partido)"
+    },
+    {
+      "id": "politica-custo",
+      "caminho": "/politica/custo-do-legislativo",
+      "nome": "Política · Quanto custa o Legislativo"
+    }
   ],
-  "escuro": ["inicio", "economia", "saude"]
+  "escuro": [
+    "inicio",
+    "economia",
+    "saude",
+    "politica-camara"
+  ]
 }

@@ -104,7 +104,7 @@ if (escuras.length) {
     } catch (e) { console.error('ERRO', p.id, 'escuro', e.message); }
   }
 }
-fs.writeFileSync(path.join(SAIDA, 'lista.json'), JSON.stringify({ tiradoEm: new Date().toISOString().slice(0, 10), site: SITE, paginas: cfg.paginas.map((p) => ({ ...p, arquivos: fs.readdirSync(SAIDA).filter((f) => f.startsWith(p.id) && /^-(pc|cel)-\d(-escuro)?\.jpg$/.test(f.slice(p.id.length))).sort() })) }, null, 2));
+fs.writeFileSync(path.join(SAIDA, 'lista.json'), JSON.stringify({ tiradoEm: new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }), site: SITE, paginas: cfg.paginas.map((p) => ({ ...p, arquivos: fs.readdirSync(SAIDA).filter((f) => f.startsWith(p.id) && /^-(pc|cel)-\d(-escuro)?\.jpg$/.test(f.slice(p.id.length))).sort() })) }, null, 2));
 console.log(`\n${feitos.length} prints em design/telas-atuais/`);
 ws.close(); edge.kill();
 try { fs.rmSync(perfil, { recursive: true, force: true }); } catch {}

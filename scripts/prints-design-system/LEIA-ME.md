@@ -4,7 +4,17 @@
 
 **De onde:** o próprio site no ar (`https://statworld.nathanjulho180.workers.dev`). As visitas desses prints **não contam** no contador (o script bloqueia o `/api/`). O aviso de cookies não aparece: o script guarda a escolha "só o necessário" antes.
 
-**Como rodar** (na pasta `statworld`):
+## Robô dos prints (o jeito mais barato, desde 11 dez 2026)
+
+Um comando só, na pasta `statworld`:
+```
+node scripts/prints-design-system/robo.mjs politica,politica-camara
+```
+(sem os nomes = todas as páginas). Ele tira os prints, compara com os que já estão no Design System e separa **só os novos ou mudados** em `design/telas-atuais/envio.json`. No fim ele mostra uma frase curta: cole essa frase no Claude.
+
+O Claude então só faz três coisas, sem abrir nenhuma imagem: envia os arquivos pelo caminho (`upload_asset`), roda `node scripts/prints-design-system/enviar.mjs aplicar <ids.json> <pasta>` (atualiza `blobs.json`, o índice `design-system.json` e a lista `Telas.md`) e publica os dois arquivos de texto (`publish_files`). O envio ao claude.ai precisa da conta do dono, por isso essa última parte não roda sozinha.
+
+**Como rodar só os prints, sem o robô** (na pasta `statworld`):
 - Todas as páginas: `node scripts/prints-design-system/tirar-prints.mjs`
 - Só as que mudaram: `SO=saude,educacao-ideb node scripts/prints-design-system/tirar-prints.mjs` (os nomes são os `id` de `paginas.json`)
 
