@@ -1,6 +1,10 @@
 // Prepara e aplica o envio dos prints ao Design System StatWorld (claude.ai), sem a IA precisar ler imagens nem os
 // arquivos do Design System: tudo passa por caminhos de arquivo. Ver LEIA-ME.md ("Robô dos prints").
 //
+//   node scripts/prints-design-system/enviar.mjs baixar
+//     → baixa os prints da última rodada do robô do GitHub (.github/workflows/prints-design-system.yml) para
+//       design/telas-atuais e já roda o "preparar" (precisa do programa gh, já ligado à conta do GitHub).
+//
 //   node scripts/prints-design-system/enviar.mjs preparar
 //     → compara design/telas-atuais/*.jpg com o que já foi enviado (blobs.json) e grava envio.json
 //       com os prints novos ou mudados, em lotes de até 25 (o limite de upload_asset).
@@ -12,6 +16,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const TELAS = path.join(RAIZ, 'design/telas-atuais');
@@ -21,7 +27,19 @@ const ENVIO = path.join(TELAS, 'envio.json');
 const ler = (f, padrao) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : padrao);
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 
-const [modo, ...args] = process.argv.slice(2);
+let [modo, ...args] = process.argv.slice(2);
+if (modo === 'baixar') {
+  const gh = (...a) => execFileSync('gh', a, { cwd: RAIZ, encoding: 'utf8' }).trim();
+  const run = JSON.parse(gh('run', 'list', '-w', 'prints-design-system.yml', '-s', 'success', '-L', '1', '--json', 'databaseId,createdAt,headSha'))[0];
+  if (!run) { console.error('O robô do GitHub ainda não terminou nenhuma rodada.'); process.exit(1); }
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'statworld-telas-'));
+  gh('run', 'download', String(run.databaseId), '-n', 'telas', '-D', tmp);
+  fs.mkdirSync(TELAS, { recursive: true });
+  for (const f of fs.readdirSync(tmp)) fs.copyFileSync(path.join(tmp, f), path.join(TELAS, f));
+  fs.rmSync(tmp, { recursive: true, force: true });
+  console.log(`Prints da rodada de ${run.createdAt.slice(0, 16).replace('T', ' ')} (UTC) baixados.`);
+  modo = 'preparar';
+}
 const lista = ler(LISTA, null);
 if (!lista) { console.error('Falta design/telas-atuais/lista.json: rode antes tirar-prints.mjs.'); process.exit(1); }
 const blobs = ler(BLOBS, {});

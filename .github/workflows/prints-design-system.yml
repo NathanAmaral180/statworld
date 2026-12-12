@@ -1,0 +1,55 @@
+# Robô dos prints: depois de cada publicação que muda o VISUAL (não os números), espera a Cloudflare pôr a versão
+# no ar e tira os prints de todas as páginas de scripts/prints-design-system/paginas.json, sem gastar nada no Claude.
+# Os prints ficam guardados 30 dias nesta rotina (aba Actions → a rodada → "telas"). O Claude só os baixa e envia ao
+# Design System quando o dono pedir: node scripts/prints-design-system/enviar.mjs baixar  (ver LEIA-ME.md).
+name: Prints para o Design System
+
+on:
+  push:
+    branches: [main]
+    # Só mudança de visual (código das páginas, estilos, textos e configuração das telas). Não roda na atualização
+    # diária de números (pasta dados/), nem no painel de progresso e na página do administrador.
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'scripts/prints-design-system/paginas.json'
+      - '!src/config/progresso.json'
+      - '!src/config/monetizacao.json'
+      - '!src/pages/admin/**'
+  workflow_dispatch: # botão "Run workflow" na aba Actions, para tirar os prints na hora
+
+concurrency:
+  group: prints-design-system
+  cancel-in-progress: true # publicou de novo antes de acabar: vale só a rodada mais nova
+
+jobs:
+  prints:
+    runs-on: windows-latest # já vem com o Microsoft Edge, o mesmo navegador usado no computador do dono
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Esperar a Cloudflare publicar esta versão
+        shell: bash
+        run: |
+          for i in $(seq 1 60); do
+            v=$(curl -s https://statworld.nathanjulho180.workers.dev/ | grep -o 'name="versao" content="[0-9a-f]*"' | grep -o '[0-9a-f]\{40\}' || true)
+            if [ "$v" = "$GITHUB_SHA" ]; then echo "Versão no ar."; exit 0; fi
+            sleep 20
+          done
+          echo "A versão não apareceu em 20 minutos; tiro os prints do que está no ar."
+
+      - name: Tirar os prints
+        run: node scripts/prints-design-system/tirar-prints.mjs
+
+      - name: Guardar os prints
+        uses: actions/upload-artifact@v4
+        with:
+          name: telas
+          path: |
+            design/telas-atuais/*.jpg
+            design/telas-atuais/lista.json
+          retention-days: 30

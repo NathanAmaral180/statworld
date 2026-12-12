@@ -4,15 +4,17 @@
 
 **De onde:** o próprio site no ar (`https://statworld.nathanjulho180.workers.dev`). As visitas desses prints **não contam** no contador (o script bloqueia o `/api/`). O aviso de cookies não aparece: o script guarda a escolha "só o necessário" antes.
 
-## Robô dos prints (o jeito mais barato, desde 11 dez 2026)
+## Robô dos prints no GitHub (desde 12 dez 2026)
 
-Um comando só, na pasta `statworld`:
-```
-node scripts/prints-design-system/robo.mjs politica,politica-camara
-```
-(sem os nomes = todas as páginas). Ele tira os prints, compara com os que já estão no Design System e separa **só os novos ou mudados** em `design/telas-atuais/envio.json`. No fim ele mostra uma frase curta: cole essa frase no Claude.
+**Ninguém precisa lembrar:** a rotina `.github/workflows/prints-design-system.yml` roda sozinha no GitHub toda vez que uma publicação muda o **visual** do site (pastas `src/` e `public/`, ou a lista `paginas.json`). A atualização diária de números (pasta `dados/`) **não** dispara prints. Ela espera a Cloudflare pôr a versão nova no ar, tira os prints de todas as páginas (máquina Windows do GitHub, com o Edge) e os guarda por 30 dias na própria rodada (aba **Actions** → "Prints para o Design System" → a rodada → **telas**). Não gasta nada no Claude.
 
-O Claude então só faz três coisas, sem abrir nenhuma imagem: envia os arquivos pelo caminho (`upload_asset`), roda `node scripts/prints-design-system/enviar.mjs aplicar <ids.json> <pasta>` (atualiza `blobs.json`, o índice `design-system.json` e a lista `Telas.md`) e publica os dois arquivos de texto (`publish_files`). O envio ao claude.ai precisa da conta do dono, por isso essa última parte não roda sozinha.
+**Para levar ao Design System** (só quando o dono pedir): o Claude roda
+```
+node scripts/prints-design-system/enviar.mjs baixar
+```
+que baixa a última rodada e separa só os prints novos ou mudados em `design/telas-atuais/envio.json`. Depois ele envia os arquivos pelo caminho (`upload_asset`), roda `enviar.mjs aplicar <ids.json> <pasta>` (atualiza `blobs.json`, o índice `design-system.json` e a lista `Telas.md`) e publica os dois arquivos de texto (`publish_files`), sem abrir nenhuma imagem. O envio ao claude.ai precisa da conta do dono, por isso fica com o Claude.
+
+**Tirar na hora, no computador:** `node scripts/prints-design-system/robo.mjs <ids>` (tira e já prepara o `envio.json`).
 
 **Como rodar só os prints, sem o robô** (na pasta `statworld`):
 - Todas as páginas: `node scripts/prints-design-system/tirar-prints.mjs`

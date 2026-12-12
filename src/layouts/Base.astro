@@ -17,12 +17,15 @@ const { titulo, descricao = site.slogan, temaAtual, naoIndexar = false, semAnunc
 const telaMinima = anuncios.posicoes.lateral.telaMinima;
 const cssLaterais = `.anuncios-laterais{display:none}@media (min-width:${telaMinima}px){.anuncios-laterais{display:block}}`;
 const tituloCompleto = titulo ? `${titulo} · ${site.nome}` : `${site.nome} · ${site.slogan}`;
+// Versão publicada (o código do envio no GitHub, dado pela Cloudflare no build): o robô dos prints espera ela entrar no ar.
+const versao = process.env.WORKERS_CI_COMMIT_SHA ?? '';
 ---
 <!doctype html>
 <html lang={site.idiomaPadrao}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {versao && <meta name="versao" content={versao} />}
     <title>{tituloCompleto}</title>
     <meta name="description" content={descricao} />
     {naoIndexar && <meta name="robots" content="noindex" />}
