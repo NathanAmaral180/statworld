@@ -91,6 +91,11 @@
 .fm-mapa .fm-uf.fm-ativo { stroke: var(--accent); stroke-width: 3; }
 .fm-mapa .fm-rot { font-size: 13px; font-weight: 600; fill: var(--ink); pointer-events: none; }
 .fm-mapa .fm-rot[data-escuro] { fill: var(--bg); }
+.fm-mapa .fm-rot[data-cor] { fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.fm-leg-faixas .fm-faixa-tons { display: inline-flex; }
+.fm-leg-faixas .fm-faixa-tons i { border-radius: 0; }
+.fm-leg-faixas .fm-faixa-tons i:first-child { border-radius: 3px 0 0 3px; }
+.fm-leg-faixas .fm-faixa-tons i:last-child { border-radius: 0 3px 3px 0; }
 .fm-mapa .fm-chamada line { stroke: var(--sub); stroke-width: 1.2; }
 .fm-mapa .fm-chamada circle { fill: var(--sub); }
 .fm-mapa .fm-chamada text { font-size: 13px; font-weight: 600; fill: var(--ink); cursor: pointer; }

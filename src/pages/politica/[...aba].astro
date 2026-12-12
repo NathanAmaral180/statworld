@@ -1,0 +1,14 @@
+---
+// Política do Brasil (design da rodada 8): as abas e os endereços vêm do cadastro (src/config/catalogo.json,
+// tema "politica-eleicoes"); cada aba é montada em src/lib/politica.ts. Abas sem endereço aparecem "em breve".
+import PaginaPolitica from '../../componentes/politica/PaginaPolitica.astro';
+import pais from '../../config/paises/brasil.json';
+import catalogo from '../../config/catalogo.json';
+
+export function getStaticPaths() {
+  const tema = catalogo.temas.find((t: any) => t.id === 'politica-eleicoes') as any;
+  return tema.abas.itens.filter((a: any) => a.href).map((a: any) => ({ params: { aba: a.href.replace(/^\/politica\/?/, '') || undefined }, props: { aba: a.id } }));
+}
+const { aba } = Astro.props;
+---
+<PaginaPolitica pais={pais} aba={aba} />

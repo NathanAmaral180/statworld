@@ -11,14 +11,20 @@ interface Props {
   rotulos: Record<string, string>;
   cortes: number[];
   legenda: { classe: string; rot: string }[];
+  // Cor própria de cada lugar (ex.: partido, vantagem de um candidato), no lugar dos cortes. null = sem dado.
+  cores?: Record<string, string | null>;
+  legendaCores?: { cor: string; rot: string }[];
+  // Legenda em faixas de tons (ex.: vantagem de cada candidato), no lugar da lista.
+  legendaFaixas?: { nome: string; cores: string[] }[];
   aria: string;
 }
-const { geo, mapa, valores, rotulos, cortes, legenda, aria } = Astro.props;
+const { geo, mapa, valores, rotulos, cortes, legenda, cores, legendaCores, legendaFaixas, aria } = Astro.props;
 const { margem, chamadas } = mapa;
 const viewBox = `${-margem.esquerda} ${-margem.cima} ${geo.largura + margem.esquerda + margem.direita} ${geo.altura + margem.cima + margem.baixo}`;
 // Negativo tem cor própria (encolheu); o resto segue os cortes (6 tons).
-const classe = (v: number | null) => {
-  if (v == null) return 'sem';
+const classe = (v: number | null, sigla?: string) => {
+  if (v == null || (cores && sigla && cores[sigla] == null)) return 'sem';
+  if (cores) return 'cor';
   if (v < 0) return 'neg';
   const i = cortes.findIndex((c) => v <= c);
   return 'c' + (i === -1 ? cortes.length : i);
@@ -33,12 +39,12 @@ const corDe: Record<string, string> = { c0: 'var(--rampa-1)', c1: 'var(--rampa-2
       </pattern>
     </defs>
     {geo.unidades.map((u) => (
-      <path class="fm-uf" d={u.caminho} data-foco={u.sigla} data-classe={classe(valores[u.sigla])} tabindex="0" role="button"
+      <path class="fm-uf" d={u.caminho} data-foco={u.sigla} data-classe={classe(valores[u.sigla], u.sigla)} style={cores?.[u.sigla] ? `--cor:${cores[u.sigla]}` : undefined} tabindex="0" role="button"
         aria-label={`${u.nome}: ${rotulos[u.sigla]}`}><title>{u.nome}: {rotulos[u.sigla]}</title></path>
     ))}
     {geo.unidades.map((u) => {
       const ch = chamadas[u.sigla];
-      const c = classe(valores[u.sigla]);
+      const c = classe(valores[u.sigla], u.sigla);
       return ch ? (
         <g class="fm-chamada" data-foco={u.sigla} aria-hidden="true">
           <line x1={u.centro[0]} y1={u.centro[1]} x2={ch[0] - 6} y2={ch[1]} />
@@ -47,11 +53,19 @@ const corDe: Record<string, string> = { c0: 'var(--rampa-1)', c1: 'var(--rampa-2
         </g>
       ) : (
         <text class="fm-rot" x={u.centro[0]} y={u.centro[1]} text-anchor="middle" dominant-baseline="central" aria-hidden="true"
-          data-escuro={['c4', 'c5', 'neg'].includes(c) ? '' : undefined}>{u.sigla}</text>
+          data-escuro={['c4', 'c5', 'neg'].includes(c) ? '' : undefined} data-cor={c === 'cor' ? '' : undefined}>{u.sigla}</text>
       );
     })}
   </svg>
-  <ul class="fm-legenda">
+  {legendaFaixas && (
+    <ul class="fm-legenda fm-leg-faixas">
+      {legendaFaixas.map((f) => <li><span class="fm-faixa-tons">{f.cores.map((c) => <i style={`--cor:${c}`}></i>)}</span>{f.nome}</li>)}
+    </ul>
+  )}
+  {!legendaFaixas && legendaCores && (
+    <ul class="fm-legenda">{legendaCores.map((l) => <li><i style={`--cor:${l.cor}`}></i>{l.rot}</li>)}</ul>
+  )}
+  <ul class="fm-legenda" hidden={legenda.length === 0}>
     {legenda.map((l) => (
       <li><i class={l.classe === 'sem' ? 'fm-hachura' : ''} style={`--cor:${corDe[l.classe] ?? 'transparent'}`}></i>{l.rot}</li>
     ))}

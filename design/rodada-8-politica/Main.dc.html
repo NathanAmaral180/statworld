@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Eleições 2026 · Presidente · 2º turno · Brasil</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Política" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Política / Brasil / Eleições 2026</nav>
+<h1 class="sw-h1" style="margin: 8px 0 24px">As eleições de 2026 no Brasil</h1>
+<dc-import name="Abas" grupo="Eleição 2026" aba="Presidente" hint-size="100%,110px"></dc-import>
+<div class="sw-controles" style="margin-top: 20px">
+<nav class="sw-seg" aria-label="Turno"><a href="PrimeiroTurno.dc.html">1º turno · 4 out</a><a href="#" aria-current="page">2º turno · 25 out</a></nav>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--sub)">Eleição de <b style="color: var(--ink)">2026</b><span class="sw-selo">2022 e 2018 em breve</span></span>
+</div>
+
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-nota" style="margin: 32px 0 0"><span>1</span><span><b style="color: var(--ink)">A resposta, sem número gigante.</b> A frase fica em texto normal, uma linha acima do placar, e o placar tem o tamanho da ficha. Foto oficial e logo oficial do partido em quadros iguais para todos. A frase sai de um molde fixo ("{vencedor} foi eleito com {pct} dos votos válidos"; na apuração, "com {seções} das seções apuradas, {1º} tem {pct}"). Os dois candidatos têm o mesmo tamanho de letra, de número e de barra. Quem vem primeiro é quem tem mais votos.</span></p>
+</sc-if>
+<section class="sw-open" style="margin-top: 28px">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span class="sw-kick">Presidente · 2º turno</span><span class="{{seloCls}}">{{seloTxt}}</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p class="sw-frase" style="margin: 10px 0 16px; max-width: 760px">{{frase}}</p>
+<div class="sw-cand">
+<sc-for list="{{placar}}" as="c" hint-placeholder-count="2">
+<div style="{{c.caixa}}">
+<div class="sw-pessoa"><span class="sw-foto" role="img" aria-label="{{c.ariaFoto}}"></span><span style="min-width: 0"><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 18px; font-weight: 600"><span class="sw-ponto" style="{{c.ponto}}; width: 10px; height: 10px"></span>{{c.nome}}<sc-if value="{{c.eleito}}" hint-placeholder-val="{{ false }}"><span class="sw-selo">Eleito</span></sc-if></span><span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--sub); margin-top: 4px"><span class="sw-logo p" role="img" aria-label="{{c.ariaLogo}}"></span>{{c.partido}}</span></span><span class="sw-num">{{c.pct}}</span></div>
+<div style="font-size: 14px; color: var(--sub); margin-top: 8px">00.000.000 votos</div>
+</div>
+</sc-for>
+</div>
+<div style="margin-top: 24px">
+<div role="img" aria-label="{{ariaBarra}}" style="position: relative; display: flex; height: 22px; border-radius: 3px; overflow: hidden; background: var(--track)">
+<span style="{{barraA}}"></span><span style="{{barraB}}"></span>
+<span style="position: absolute; left: 50%; top: -4px; bottom: -4px; border-left: 2px solid var(--ink)"></span>
+</div>
+<div style="display: flex; justify-content: center; font-size: 13px; color: var(--sub); margin-top: 6px">metade dos votos válidos</div>
+</div>
+<div style="margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center">
+<span style="display: block; height: 6px; border-radius: 3px; background: var(--track); overflow: hidden"><span style="{{apuraBarra}}"></span></span>
+<span style="font-size: 14px; color: var(--sub)">{{apuraTxt}}</span>
+</div>
+<div class="sw-4" style="margin-top: 24px; border-top: 1px solid var(--line); padding-top: 16px">
+<sc-for list="{{resumo}}" as="r" hint-placeholder-count="4"><div><div style="font-size: 13px; color: var(--sub)">{{r.r}}</div><div style="font-size: 22px; font-weight: 700; margin-top: 2px">{{r.v}}</div></div></sc-for>
+</div>
+<p style="margin: 18px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Resultados das Eleições 2026 (dados abertos), {{fonteData}}. Votos válidos não contam brancos e nulos.</p>
+</div>
+<dc-import name="Ficha" dados="{{fichaBrasil}}" tema="{{tema}}" hint-size="100%,640px"></dc-import>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-nota" style="margin: 0 0 20px"><span>2</span><span><b style="color: var(--ink)">A ideia do mapa.</b> Cada candidato tem a sua cor; o tom diz a força dele em cada lugar. Com dois candidatos, as duas cores se misturam numa escala só, com os mesmos cortes dos dois lados e um cinza para "quase empate". As duas cores têm a mesma claridade e a mesma saturação: muda só o matiz. Em "Só Candidato A" o mapa vira o tom da cor dele, de onde foi fraco a onde foi forte.</span></p>
+</sc-if>
+<h2 class="sw-h2">Onde cada um teve mais votos</h2>
+<p style="margin: 10px 0 20px; font-size: 16px; color: var(--sub)">Passe o mouse ou toque num estado para ver a ficha dele; clique para fixar.</p>
+<div class="sw-controles">
+<div class="sw-seg" role="group" aria-label="O que o mapa mostra"><sc-for list="{{vistas}}" as="v" hint-placeholder-count="3"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}"><sc-if value="{{v.temPonto}}" hint-placeholder-val="{{ false }}"><span class="sw-ponto" style="{{v.ponto}}"></span></sc-if>{{v.rot}}</button></sc-for></div>
+<div class="sw-seg" role="group" aria-label="Forma"><sc-for list="{{formas}}" as="v" hint-placeholder-count="2"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.rot}}</button></sc-for></div>
+</div>
+<div class="sw-cols" style="margin-top: 24px">
+<div>
+<sc-if value="{{fMapa}}" hint-placeholder-val="{{ true }}">
+<div style="max-width: 820px"><dc-import name="Mapa" geo="{{geo}}" modo="{{mapaModo}}" valores="{{mapaVals}}" cands="{{cands}}" cand="{{mapaCand}}" cortes="{{cortes}}" tema="{{tema}}" foco="{{foco}}" on-foco="{{mudaFoco}}" rotulo="{{mapaRot}}" hint-size="100%,900px"></dc-import></div>
+</sc-if>
+<sc-if value="{{fBarras}}" hint-placeholder-val="{{ false }}">
+<div class="sw-div" aria-hidden="true" style="cursor: default; background: transparent; font-size: 13px; color: var(--sub)"><span></span><span>{{nomeA}}</span><span style="text-align: center">← metade →</span><span style="text-align: right">{{nomeB}}</span></div>
+<div onMouseLeave="{{sair}}">
+<sc-for list="{{barras}}" as="b" hint-placeholder-count="27">
+<button type="button" class="sw-div" aria-pressed="{{b.on}}" aria-label="{{b.aria}}" onMouseEnter="{{b.en}}" onFocus="{{b.en}}" onClick="{{b.cl}}">
+<span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{b.nome}}</span>
+<span style="font-weight: 600">{{b.pa}}</span>
+<span style="position: relative; display: flex; height: 14px; border-radius: 2px; overflow: hidden"><span style="{{b.a}}"></span><span style="{{b.b}}"></span><span style="position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1.5px solid var(--bg)"></span></span>
+<span style="font-weight: 600; text-align: right">{{b.pb}}</span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 12px 0 0; font-size: 13px; color: var(--faint)">Em ordem da parte de {{nomeA}}, o mais votado no país. Estado ainda sem resultado: no fim, com hachura.</p>
+</sc-if>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Resultados das Eleições 2026, por estado, {{fonteData}}. Tons de exemplo: valores fictícios.</p>
+</div>
+<sc-if value="{{temFoco}}" hint-placeholder-val="{{ false }}"><button type="button" class="sw-fundo" aria-label="Fechar a ficha" onClick="{{fecharFoco}}"></button></sc-if>
+<aside class="sw-aside {{abertaCls}}" aria-live="polite">
+<sc-if value="{{temFoco}}" hint-placeholder-val="{{ true }}"><dc-import name="Ficha" dados="{{fichaFoco}}" tema="{{tema}}" hint-size="100%,640px"></dc-import></sc-if>
+<sc-if value="{{semFoco}}" hint-placeholder-val="{{ false }}"><div style="border: 1px dashed var(--line2); border-radius: 16px; padding: 24px; font-size: 15px; color: var(--sub)">Toque ou passe o mouse num estado para ver a ficha dele aqui.</div></sc-if>
+</aside>
+</div>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-nota" style="margin: 0 0 20px"><span>3</span><span><b style="color: var(--ink)">O mapa mostra chão, não gente.</b> Um estado grande no mapa pode ter poucos eleitores. Por isso, logo abaixo, os votos de cada região em barras do tamanho de cada uma.</span></p>
+</sc-if>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">De onde vieram os votos</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub); max-width: 760px">Cada barra tem o tamanho dos votos válidos da região. Dentro dela, a parte de cada candidato.</p>
+<div class="sw-cols">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<sc-for list="{{regioes}}" as="r" hint-placeholder-count="5">
+<div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; margin-bottom: 6px"><b>{{r.nome}}</b><span style="color: var(--sub)">00,0 mi de votos válidos</span></div>
+<div role="img" aria-label="{{r.aria}}" style="{{r.caixa}}"><span style="{{r.a}}"></span><span style="{{r.b}}"></span></div>
+<div style="{{r.rotCaixa}}"><span>{{nomeA}} 00,0%</span><span>{{nomeB}} 00,0%</span></div>
+</div>
+</sc-for>
+</div>
+<div class="sw-desk" style="font-size: 15px; line-height: 1.5; color: var(--sub)"><div class="sw-kick" style="margin-bottom: 8px">Como ler</div>O comprimento é a quantidade de votos válidos da região. As cores são as mesmas do mapa, no tom mais forte. O placar do país é a soma das cinco.</div>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Resultados das Eleições 2026, por município, somados por região, {{fonteData}}.</p>
+</section>
+
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-nota" style="margin: 56px 0 0"><span>4</span><span><b style="color: var(--ink)">Sem anúncio aqui.</b> Nas páginas de eleição, nenhum espaço de anúncio entre o placar, o mapa, a ficha e os gráficos. Se houver, só no rodapé, depois de "Como lemos os dados".</span></p>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"situacao":{"editor":"enum","options":["final","apuracao"],"default":"final"},"anot":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":3500}}'>
+const GEO_BR = '/_blob/9e4db3b50c22ff79f6b1bcf2efd4e3a1';
+const UFS=[['AC','Acre','Norte'],['AL','Alagoas','Nordeste'],['AP','Amapá','Norte'],['AM','Amazonas','Norte'],['BA','Bahia','Nordeste'],['CE','Ceará','Nordeste'],['DF','Distrito Federal','Centro-Oeste'],['ES','Espírito Santo','Sudeste'],['GO','Goiás','Centro-Oeste'],['MA','Maranhão','Nordeste'],['MT','Mato Grosso','Centro-Oeste'],['MS','Mato Grosso do Sul','Centro-Oeste'],['MG','Minas Gerais','Sudeste'],['PA','Pará','Norte'],['PB','Paraíba','Nordeste'],['PR','Paraná','Sul'],['PE','Pernambuco','Nordeste'],['PI','Piauí','Nordeste'],['RJ','Rio de Janeiro','Sudeste'],['RN','Rio Grande do Norte','Nordeste'],['RS','Rio Grande do Sul','Sul'],['RO','Rondônia','Norte'],['RR','Roraima','Norte'],['SC','Santa Catarina','Sul'],['SP','São Paulo','Sudeste'],['SE','Sergipe','Nordeste'],['TO','Tocantins','Norte']];
+// Candidatos e partidos vêm de configuração. Aqui, nomes e cores de exemplo (só o matiz h; ver Mapa.dc.html).
+const CANDS=[{id:'A',nome:'Candidato A',partido:'Partido 1',h:175},{id:'B',nome:'Candidato B',partido:'Partido 2',h:60}];
+const ESC={claro:{L:[0.93,0.85,0.76,0.66,0.56,0.46],C:[0.035,0.06,0.09,0.115,0.13,0.125]},escuro:{L:[0.33,0.42,0.52,0.62,0.72,0.82],C:[0.04,0.065,0.09,0.11,0.12,0.10]}};
+function cor(h,p,t){const e=ESC[t]||ESC.claro;return 'oklch('+e.L[p]+' '+e.C[p]+' '+h+')';}
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+const CEL=()=>{try{return window.matchMedia('(max-width: 900px)').matches;}catch(e){return false;}};
+// valores FICTÍCIOS, só para desenhar a escala (parte do Candidato A nos votos válidos, por estado)
+const R=rng(23); const PA={}; UFS.forEach(u=>{PA[u[0]]=Math.round((50+(R()-0.5)*46)*10)/10;}); PA.GO=50.6; PA.PI=49.3;
+const PARCIAL=['AM','RR','MT'];
+const REG=[['Sudeste',43,47],['Nordeste',27,58],['Sul',14,44],['Norte',8,52],['Centro-Oeste',8,46]];
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={geo:null,fixo:CEL()?null:'MG',previa:null,vista:'dois',forma:'mapa',grupo:'Eleição 2026'};}
+  componentDidMount(){fetch(GEO_BR).then(r=>r.json()).then(g=>this.setState({geo:g})).catch(()=>{});}
+  renderVals(){
+    const tema=this.props.tema??'claro', apura=(this.props.situacao??'final')==='apuracao';
+    const nome=id=>(UFS.find(u=>u[0]===id)||[id,id])[1];
+    const val=id=>(apura&&PARCIAL.includes(id))?null:PA[id];
+    const foco=this.state.previa??this.state.fixo;
+    const mudaFoco=(id,m)=>{if(m==='previa')this.setState({previa:id});else if(m==='fixar')this.setState(s=>({fixo:s.fixo===id?null:id,previa:null}));else this.setState({previa:null});};
+    const fonteData=apura?'atualizado às 00h00 de 25 de outubro de 2026':'divulgado em 00 de outubro de 2026';
+    const nacA=52.4;
+    // abas
+    const GR={'Eleição 2026':[['Presidente','#'],['Governador','#'],['Senado','Congresso.dc.html'],['Câmara dos Deputados','Congresso.dc.html'],['Assembleias','#']],'Quem vota':[['Comparecimento e abstenção','Comparecimento.dc.html'],['Perfil do eleitorado','Eleitorado.dc.html']],'Ao longo do tempo':[['Comparar eleições','Comparar.dc.html']],'Candidaturas':[['Gastos de campanha','#'],['Bens declarados','#']],'Eleição municipal (2024)':[['Prefeitos','#'],['Vereadores','#']]};
+    const g0=this.state.grupo;
+    const grupos=Object.keys(GR).map(n=>({nome:n,atual:n===g0?'page':'false',pick:e=>{if(e&&e.preventDefault)e.preventDefault();this.setState({grupo:n});},estilo:'padding:0 0 12px;margin-bottom:-1px;border-bottom:2px solid '+(n===g0?'var(--ink)':'transparent')+';color:'+(n===g0?'var(--ink);font-weight:600':'var(--sub)')}));
+    const subs=GR[g0].map((x,i)=>({nome:x[0],href:x[1],rotulo:false,link:true,atual:(g0==='Eleição 2026'&&i===0)?'page':'false'}));
+    // placar
+    const placar=CANDS.map((c,i)=>({nome:c.nome,partido:c.partido,pct:'00,0%',eleito:!apura&&i===0,ponto:'background:'+cor(c.h,4,tema),
+      caixa:'border-top:4px solid '+cor(c.h,4,tema)+';padding-top:14px',ariaFoto:'Foto oficial de '+c.nome,ariaLogo:'Logo oficial do '+c.partido}));
+    const wA=apura?50.9:nacA;
+    const barraA='display:block;height:100%;width:'+wA+'%;background:'+cor(CANDS[0].h,4,tema);
+    const barraB='display:block;height:100%;width:'+(100-wA)+'%;background:'+cor(CANDS[1].h,4,tema);
+    const frase=apura?'Com 00,00% das seções apuradas, Candidato A tem 00,0% dos votos válidos e Candidato B, 00,0%.':'Candidato A foi eleito presidente com 00,0% dos votos válidos. Candidato B teve 00,0%.';
+    const resumo=[{r:'Comparecimento',v:'00,0%'},{r:'Abstenção',v:'00,0%'},{r:'Brancos',v:'0,0%'},{r:'Nulos',v:'0,0%'}];
+    // vistas do mapa
+    const v0=this.state.vista;
+    const vistas=[{id:'dois',rot:'Os dois',temPonto:false}].concat(CANDS.map(c=>({id:c.id,rot:'Só '+c.nome,temPonto:true,ponto:'background:'+cor(c.h,4,tema)}))).map(v=>Object.assign(v,{on:v.id===v0?'true':'false',pick:()=>this.setState({vista:v.id})}));
+    const formas=[['mapa','Mapa'],['barras','Barras']].map(f=>({rot:f[1],on:f[0]===this.state.forma?'true':'false',pick:()=>this.setState({forma:f[0]})}));
+    const mapaVals={}; let mapaModo='dois', mapaCand=0;
+    UFS.forEach(u=>{const v=val(u[0]);mapaVals[u[0]]=v===null?null:(v0==='B'?100-v:v);});
+    if(v0!=='dois'){mapaModo='um';mapaCand=v0==='A'?0:1;}
+    const mapaRot=v0==='dois'?'Mapa do Brasil por estado: cada estado na cor do candidato com mais votos, mais forte onde a vantagem foi maior.':'Mapa do Brasil por estado no tom de '+CANDS[mapaCand].nome+': mais forte onde teve mais votos.';
+    // barras divididas
+    const ord=UFS.slice().sort((a,b)=>{const x=val(a[0]),y=val(b[0]);if(x===null)return 1;if(y===null)return -1;return y-x;});
+    const barras=ord.map(u=>{const v=val(u[0]),on=u[0]===foco;
+      return {nome:u[1],on:on?'true':'false',pa:v===null?'—':'00,0',pb:v===null?'—':'00,0',aria:u[1]+(v===null?': ainda sem resultado':''),
+        a:v===null?'display:block;flex:1':'display:block;height:100%;width:'+v+'%;background:'+cor(CANDS[0].h,4,tema),
+        b:v===null?'display:block;flex:1':'display:block;height:100%;width:'+(100-v)+'%;background:'+cor(CANDS[1].h,4,tema),
+        en:()=>mudaFoco(u[0],'previa'),cl:()=>mudaFoco(u[0],'fixar')};});
+    barras.forEach(b=>{if(b.pa==='—'){b.a='display:block;flex:1;background:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 6px)';b.b='display:none';}});
+    // fichas
+    const linhaCands=(wa,ele,rot)=>CANDS.map((c,i)=>({nome:c.nome,partido:c.partido,h:c.h,pct:'00,0%',votos:'00.000.000 votos',w:i===0?wa:100-wa,venceu:ele===i,venceuRot:rot}));
+    const fichaBrasil={selo:apura?'Em apuração':'Oficial',sobre:'País · 27 estados',lugar:'Brasil',rotulo:'Presidente · 2º turno · 2026',cands:linhaCands(wA,apura?-1:0,'Eleito'),
+      fatos:[{r:'Estados com mais votos para A',v:'00'},{r:'Estados com mais votos para B',v:'00'},{r:'Eleitores',v:'000,0 mi'},{r:'Seções apuradas',v:apura?'00,00%':'100%'}],
+      anterior:{rot:'Na eleição de 2022 (2º turno)',linhas:[{nome:'Partido 1',h:175,pct:'00,0%'},{nome:'Partido 2',h:60,pct:'00,0%'}]},fonte:'TSE, Resultados 2026 · '+(apura?'atualizado às 00h00':'divulgado em 00 out 2026'),exemplo:true};
+    let fichaFoco=null;
+    if(foco){const v=val(foco),u=UFS.find(x=>x[0]===foco);
+      fichaFoco={selo:v===null?'Em apuração':(apura?'Em apuração':'Oficial'),sobre:u[2]+' · estado',lugar:u[1],rotulo:'Presidente · 2º turno · 2026',
+        cands:v===null?[]:linhaCands(v,v>=50?0:1,'Mais votado'),outros:v===null?'Ainda sem resultado neste estado.':'',
+        fatos:[{r:'Comparecimento',v:'00,0%'},{r:'Abstenção',v:'00,0%'},{r:'Brancos',v:'0,0%'},{r:'Nulos',v:'0,0%'}],
+        anterior:{rot:'Na eleição de 2022 (2º turno)',linhas:[{nome:'Partido 1',h:175,pct:'00,0%'},{nome:'Partido 2',h:60,pct:'00,0%'}]},
+        fonte:'TSE, Resultados 2026, '+u[1],exemplo:true,folha:true,fechar:()=>this.setState({fixo:null,previa:null})};}
+    // regiões
+    const max=REG[0][1];
+    const regioes=REG.map(r=>({nome:r[0],aria:r[0]+': parte de cada candidato nos votos válidos (exemplo)',
+      caixa:'display:flex;height:28px;border-radius:3px;overflow:hidden;width:'+(r[1]/max*100)+'%',
+      a:'display:block;height:100%;width:'+r[2]+'%;background:'+cor(CANDS[0].h,4,tema),b:'display:block;height:100%;width:'+(100-r[2])+'%;background:'+cor(CANDS[1].h,4,tema),
+      rotCaixa:'display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--sub);margin-top:4px;min-width:220px;width:'+(r[1]/max*100)+'%'}));
+    return {
+      tema, temaRot:tema==='escuro'?'Tema claro':'Tema escuro', anot:this.props.anot??true,
+      grupos, subs, placar, barraA, barraB, frase, resumo, fonteData,
+      ariaBarra:'Parte de cada candidato nos votos válidos: Candidato A 00,0%, Candidato B 00,0% (exemplo).',
+      apuraBarra:'display:block;height:100%;background:var(--sub);width:'+(apura?64:100)+'%',
+      apuraTxt:apura?'Seções apuradas: 00,00%':'Seções apuradas: 100%',
+      seloCls:apura?'sw-selo sw-selo-apura':'sw-selo', seloTxt:apura?'Em apuração':'Oficial',
+      fichaBrasil, fichaFoco, temFoco:!!fichaFoco, semFoco:!fichaFoco, abertaCls:foco?'sw-aberta':'', fecharFoco:()=>this.setState({fixo:null,previa:null}),
+      vistas, formas, fMapa:this.state.forma==='mapa', fBarras:this.state.forma==='barras',
+      geo:this.state.geo, mapaModo, mapaVals, mapaCand, cands:CANDS, cortes:[35,45,50,55,65], mapaRot, foco, mudaFoco, sair:()=>this.setState({previa:null}),
+      barras, nomeA:CANDS[0].nome, nomeB:CANDS[1].nome, regioes
+    };
+  }
+}
+</script>
+</body>
+</html>

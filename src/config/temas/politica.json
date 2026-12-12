@@ -1,0 +1,608 @@
+{
+  "_explicacao": "Tema Política (design da rodada 8, design/rodada-8-politica/). Abas, textos e cores dos partidos. Os números vêm de dados/politica/ (montados em src/lib/politica.ts); aqui só textos, com {marcas} preenchidas pelos dados. Nenhum número fica escrito aqui.",
+  "trilha": "Política",
+  "rotuloAbas": "Política",
+  "partidos": {
+    "_explicacao": "Cor de cada partido (regra da folha de cores do design da rodada 8): só o MATIZ (h, de 0 a 360, em OKLCH) de uma cor do LOGO OFICIAL do partido; claridade e saturação iguais para todos (escala abaixo), nos dois temas. 'corOficial' = a cor do logo usada e o matiz dela antes do afastamento. Cores medidas pixel a pixel nos logos oficiais publicados na Wikipédia/Wikimedia Commons (11 dez 2026). Escolha: cada partido usa a cor principal do logo; quando ela fica a menos de 25° de um partido maior, usa outra cor do próprio logo (PSD verde, Republicanos amarelo); depois os pares ainda parecidos se afastam igualmente até 25° (no máximo 22° de mudança). Só os 10 partidos com mais deputados eleitos em 2026 têm cor (o design pede no máximo 10); os outros aparecem em cinza, sempre com o nome escrito. Refazer a cada eleição: script em scripts/politica-cores/ (LEIA-ME lá). 'nome' = como o site escreve a sigla; 'apelidos' = outras grafias nos arquivos (TSE, Câmara).",
+    "lista": {
+      "PT": {
+        "nome": "PT",
+        "h": 13,
+        "corOficial": "vermelho #e4142c (principal), 25°"
+      },
+      "PSB": {
+        "nome": "PSB",
+        "h": 38,
+        "corOficial": "vermelho #e21f26 (principal), 27°"
+      },
+      "PSDB": {
+        "nome": "PSDB"
+      },
+      "PODE": {
+        "nome": "Podemos",
+        "h": 237,
+        "corOficial": "azul #478ecc (principal), 247°"
+      },
+      "MDB": {
+        "nome": "MDB",
+        "h": 152,
+        "corOficial": "verde #079233 (principal), 147°"
+      },
+      "PSD": {
+        "nome": "PSD",
+        "h": 127,
+        "corOficial": "verde #7fc342 (do logo; o azul ficaria junto do PL), 133°"
+      },
+      "PP": {
+        "nome": "PP",
+        "h": 212,
+        "corOficial": "azul-claro #43b8ea (principal), 230°"
+      },
+      "UNIÃO": {
+        "nome": "União",
+        "h": 287,
+        "corOficial": "azul #254aa5 (principal), 264°"
+      },
+      "PL": {
+        "nome": "PL",
+        "h": 262,
+        "corOficial": "azul #004f9f (principal), 255°"
+      },
+      "REPUBLICANOS": {
+        "nome": "Republicanos",
+        "h": 87,
+        "corOficial": "amarelo #fdc400 (do logo; o azul ficaria junto do PL), 87°"
+      },
+      "PSOL": {
+        "nome": "PSOL",
+        "h": 313,
+        "corOficial": "roxo #68008e (principal), 313°"
+      },
+      "PDT": {
+        "nome": "PDT"
+      },
+      "NOVO": {
+        "nome": "Novo"
+      },
+      "AVANTE": {
+        "nome": "Avante"
+      },
+      "PC do B": {
+        "nome": "PCdoB",
+        "apelidos": [
+          "PCDOB",
+          "PCdoB"
+        ]
+      },
+      "PV": {
+        "nome": "PV"
+      },
+      "REDE": {
+        "nome": "Rede"
+      },
+      "PRD": {
+        "nome": "PRD"
+      },
+      "SOLIDARIEDADE": {
+        "nome": "Solidariedade"
+      },
+      "CIDADANIA": {
+        "nome": "Cidadania"
+      },
+      "MOBILIZA": {
+        "nome": "Mobiliza"
+      },
+      "MISSÃO": {
+        "nome": "Missão"
+      },
+      "DEMOCRATA": {
+        "nome": "Democrata"
+      },
+      "AGIR": {
+        "nome": "Agir"
+      },
+      "PSC": {
+        "nome": "PSC"
+      },
+      "PTB": {
+        "nome": "PTB"
+      },
+      "PATRIOTA": {
+        "nome": "Patriota"
+      },
+      "PROS": {
+        "nome": "PROS"
+      }
+    },
+    "fusoes": {
+      "PSC": "PODE",
+      "PTB": "PRD",
+      "PATRIOTA": "PRD",
+      "PROS": "SOLIDARIEDADE"
+    },
+    "escala": {
+      "claro": {
+        "L": [
+          0.93,
+          0.85,
+          0.76,
+          0.66,
+          0.56,
+          0.46
+        ],
+        "C": [
+          0.035,
+          0.06,
+          0.09,
+          0.115,
+          0.13,
+          0.125
+        ]
+      },
+      "escuro": {
+        "L": [
+          0.33,
+          0.42,
+          0.52,
+          0.62,
+          0.72,
+          0.82
+        ],
+        "C": [
+          0.04,
+          0.065,
+          0.09,
+          0.11,
+          0.12,
+          0.1
+        ]
+      },
+      "cinza": {
+        "claro": "oklch(0.70 0 0)",
+        "escuro": "oklch(0.55 0 0)"
+      }
+    },
+    "maxNaTela": 10,
+    "outros": "Outros",
+    "quaseEmpate": 2
+  },
+  "textos": {
+    "fonteTse2026": "Fonte: TSE, Resultados das Eleições 2026 (dados abertos), arquivos gerados em {data}.",
+    "fonteTse2024": "Fonte: TSE, Eleições Municipais 2024 (dados abertos), consultado em {data}.",
+    "oficial": "Oficial",
+    "pendenteTse": "Resultado pendente no TSE",
+    "semDado": "sem dado",
+    "verTodos": "Ver todos",
+    "mostrarMenos": "Mostrar menos",
+    "fechar": "Fechar",
+    "rotuloSeletor": "Forma",
+    "vazio": "Toque ou passe o mouse num estado para ver a ficha dele aqui.",
+    "buscar": "Buscar pelo nome",
+    "maiores": "Maiores",
+    "menores": "Menores",
+    "votos": "votos",
+    "eleito": "Eleito",
+    "eleita": "Eleita",
+    "segundoTurno": "2º turno",
+    "outros": "Outros",
+    "emBreve": "Em breve"
+  },
+  "abas": {
+    "presidente": {
+      "titulo": "As eleições de 2026 no Brasil",
+      "descricao": "Resultado oficial da eleição para presidente de 2026: votos de cada candidato no Brasil e em cada estado, no 1º e no 2º turno.",
+      "kick": "Presidente · {turno}",
+      "frase": "{vencedor} foi eleito presidente com {pct} dos votos válidos. {segundo} teve {pct2}.",
+      "metade": "metade dos votos válidos",
+      "resumo": [
+        "Comparecimento",
+        "Abstenção",
+        "Brancos",
+        "Nulos"
+      ],
+      "nota": "Votos válidos não contam brancos e nulos.",
+      "estados": {
+        "titulo": "Onde cada um teve mais votos",
+        "desc": "Cada estado com a parte de cada candidato nos votos válidos. Toque num estado para ver a ficha dele.",
+        "comoLer": "Em ordem da parte de {nome}, o mais votado no país. No mapa, cada estado fica na cor de quem teve mais votos; o tom diz o tamanho da vantagem. Até {empate} pontos de diferença, cinza (quase empate).",
+        "formas": {
+          "barras": "Barras",
+          "mapa": "Mapa"
+        },
+        "legendaEmpate": "Quase empate",
+        "legendaVantagem": "Vantagem de {nome}",
+        "rotuloCartao": "Presidente · {turno} · 2026",
+        "fatos": [
+          "Comparecimento",
+          "Abstenção",
+          "Brancos e nulos"
+        ]
+      },
+      "regioes": {
+        "titulo": "De onde vieram os votos",
+        "desc": "O mapa mostra chão, não gente: um estado grande pode ter poucos eleitores. Aqui, cada barra tem o tamanho dos votos válidos da região, e dentro dela a parte de cada candidato.",
+        "validos": "{n} de votos válidos"
+      },
+      "primeiro": {
+        "titulo": "No 1º turno",
+        "desc": "Votos válidos de cada candidatura no 1º turno ({data}), no Brasil.",
+        "aria": "Parte de cada candidatura nos votos válidos do 1º turno"
+      }
+    },
+    "governador": {
+      "titulo": "Governadores eleitos em 2026",
+      "descricao": "Quem foi eleito governador em cada estado em 2026, com o partido, a parte dos votos válidos e o turno.",
+      "partidos": {
+        "titulo": "Quantos estados cada partido vai governar",
+        "desc": "Governadores eleitos em 2026, pelo partido da candidatura (mandato de 2027 a 2030).",
+        "aria": "Estados por partido do governador eleito"
+      },
+      "mapa": {
+        "titulo": "O partido eleito em cada estado",
+        "desc": "A cor é a do partido do governador eleito; o nome do partido vai também na lista, para não depender só da cor."
+      },
+      "lista": {
+        "titulo": "Os 27 eleitos",
+        "desc": "Em ordem da parte dos votos válidos no turno em que a pessoa foi eleita.",
+        "cols": [
+          "Estado",
+          "Eleito(a)",
+          "Partido",
+          "Votos válidos",
+          "Turno"
+        ]
+      }
+    },
+    "senado": {
+      "titulo": "O Senado eleito em 2026",
+      "descricao": "Os senadores eleitos em 2026, dois por estado, e quantos cada partido elegeu.",
+      "frase": "Foram eleitos {n} senadores, dois por estado. {partido} elegeu mais: {m}.",
+      "hemiciclo": {
+        "titulo": "Cadeiras eleitas em 2026, por partido",
+        "desc": "Cada ponto é um senador eleito em 2026 (mandato de 2027 a 2035). As outras 27 cadeiras são dos eleitos em 2022, que continuam até 2031.",
+        "total": "eleitos em 2026"
+      },
+      "lista": {
+        "titulo": "Os eleitos em cada estado",
+        "desc": "Cada eleitor votou em dois nomes; a parte é dos votos válidos do estado.",
+        "cols": [
+          "Estado",
+          "Eleito(a)",
+          "Partido",
+          "Votos válidos"
+        ]
+      }
+    },
+    "camara": {
+      "titulo": "A Câmara eleita em 2026",
+      "descricao": "As bancadas da Câmara dos Deputados eleita em 2026 (2027 a 2031), a diferença para a posse de 2023 e de onde vêm os deputados.",
+      "frase": "{partido} elegeu a maior bancada da Câmara: {n} dos {total} deputados.",
+      "pendente": "{definidas} das {total} cadeiras estão definidas; as {pend} de {estados} aguardam o resultado no TSE.",
+      "hemiciclo": {
+        "titulo": "A nova Câmara, por partido",
+        "desc": "Partidos da esquerda para a direita na ordem do número de cadeiras (o site não classifica partidos). Cadeira com hachura: resultado ainda pendente no TSE.",
+        "total": "deputados",
+        "pendentes": "Resultado pendente no TSE ({uf})"
+      },
+      "bancadas": {
+        "titulo": "Cada bancada e a diferença para 2023",
+        "desc": "Eleitos em 2026 e, ao lado, a bancada que tomou posse em fevereiro de 2023. Partidos que se juntaram depois de 2022 contam juntos: {fusoes}.",
+        "cols": [
+          "Partido",
+          "Eleitos em 2026",
+          "Posse em 2023",
+          "Diferença"
+        ]
+      },
+      "votos": {
+        "titulo": "Votos e cadeiras",
+        "desc": "A parte dos votos de cada partido na eleição para deputado federal e a parte das cadeiras. A diferença é a conta das regras (quociente e sobras), sem juízo.",
+        "cols": [
+          "Partido",
+          "Votos",
+          "Cadeiras",
+          "Diferença"
+        ],
+        "nota": "Sem os estados com resultado pendente."
+      },
+      "estados": {
+        "titulo": "De onde vêm os deputados",
+        "desc": "Cada estado elege de 8 a 70 deputados, pelo tamanho da população. Um ponto por deputado, na cor do partido."
+      }
+    },
+    "comparecimento": {
+      "titulo": "Quem foi votar em 2026",
+      "descricao": "Comparecimento e abstenção na eleição de 2026 em cada estado, e votos brancos e nulos em cada cargo.",
+      "estados": {
+        "titulo": "Abstenção em cada estado",
+        "desc": "Parte dos eleitores aptos que não foi votar, no 1º turno da eleição para presidente.",
+        "aria": "Abstenção por estado, 1º turno",
+        "ref": "Brasil"
+      },
+      "turno2": {
+        "rot": "2º turno"
+      },
+      "cargos": {
+        "titulo": "Brancos e nulos em cada cargo",
+        "desc": "No Brasil, no 1º turno. Quanto mais longe do topo da cédula, mais gente vota em branco ou anula.",
+        "aria": "Brancos e nulos por cargo",
+        "grupos": [
+          "Brancos",
+          "Nulos"
+        ]
+      },
+      "cargosNomes": {
+        "presidente": "Presidente",
+        "governador": "Governador",
+        "senador": "Senado",
+        "deputadoFederal": "Deputado federal",
+        "deputadoEstadual": "Deputado estadual ou distrital"
+      }
+    },
+    "gastos": {
+      "titulo": "Quanto custaram as campanhas de 2026",
+      "descricao": "Despesas declaradas pelas campanhas de 2026 ao TSE: quanto gastou cada candidatura a presidente, quanto custou cada voto, de onde veio o dinheiro e quanto foi para cada cargo.",
+      "aviso": "São os valores declarados pelas próprias campanhas na prestação de contas; a Justiça Eleitoral ainda julga as contas.",
+      "presidente": {
+        "titulo": "As campanhas para presidente",
+        "desc": "Despesas contratadas de cada candidatura, em reais.",
+        "aria": "Despesas das campanhas para presidente"
+      },
+      "porVoto": {
+        "titulo": "Quanto custou cada voto",
+        "desc": "Despesas contratadas ÷ votos no 1º turno, só das candidaturas a presidente com pelo menos {min} votos.",
+        "aria": "Gasto por voto no 1º turno"
+      },
+      "cargos": {
+        "titulo": "Quanto foi para cada cargo",
+        "desc": "Soma das despesas contratadas de todas as candidaturas de cada cargo, no país.",
+        "aria": "Despesas por cargo"
+      },
+      "fontes": {
+        "titulo": "De onde veio o dinheiro",
+        "desc": "Receitas declaradas, por fonte: Fundo Especial de Financiamento de Campanha (dinheiro público), Fundo Partidário (também público) e outros recursos (doações de pessoas, recursos próprios, financiamento coletivo).",
+        "aria": "Receitas por fonte e cargo",
+        "grupos": {
+          "FUNDO ESPECIAL": "Fundo eleitoral",
+          "FUNDO PARTIDARIO": "Fundo Partidário",
+          "OUTROS RECURSOS": "Outros recursos"
+        }
+      },
+      "partidos": {
+        "titulo": "Campanhas para deputado federal, por partido",
+        "desc": "Soma das despesas contratadas das candidaturas de cada partido.",
+        "aria": "Despesas para deputado federal por partido"
+      }
+    },
+    "prefeitos": {
+      "titulo": "Quem governa as cidades",
+      "descricao": "Os prefeitos eleitos em 2024 (e nas eleições suplementares depois) em cada cidade do Brasil: partidos, prefeitas e o partido com mais prefeituras em cada estado.",
+      "partidos": {
+        "titulo": "Prefeituras de cada partido",
+        "desc": "Prefeitos eleitos, pelo partido da candidatura. Vale a eleição mais recente de cada cidade (inclui as suplementares).",
+        "aria": "Prefeituras por partido"
+      },
+      "mapa": {
+        "titulo": "O partido com mais prefeituras em cada estado",
+        "desc": "A cor é a do partido que governa mais cidades no estado."
+      },
+      "prefeitas": {
+        "titulo": "Prefeitas em cada estado",
+        "desc": "Parte das prefeituras com uma mulher eleita.",
+        "aria": "Prefeitas por estado",
+        "ref": "Brasil"
+      },
+      "notaPendentes": "{sem} cidades estavam sem prefeito eleito nos dados do TSE (eleição anulada, candidatura barrada ou suplementar sem resultado). {cassados}: o TSE marca a cassação, mas ainda cabe recurso."
+    },
+    "vereadores": {
+      "titulo": "As câmaras de vereadores",
+      "descricao": "Os vereadores eleitos em 2024 em todo o Brasil: partidos e mulheres nas câmaras de cada estado.",
+      "cem": {
+        "titulo": "Se as câmaras do Brasil tivessem 100 lugares",
+        "desc": "Os {n} vereadores eleitos, divididos em 100 lugares pelo partido.",
+        "aria": "Vereadores por partido em 100 lugares"
+      },
+      "vereadoras": {
+        "titulo": "Vereadoras em cada estado",
+        "desc": "Parte das cadeiras das câmaras municipais ocupada por mulheres eleitas em 2024.",
+        "aria": "Vereadoras por estado",
+        "ref": "Brasil"
+      },
+      "notaPendentes": "{pend} vagas em {camaras} câmaras ainda sem eleito nos dados do TSE (situação pendente): ficam fora das contas, nunca como zero."
+    },
+    "filiados": {
+      "titulo": "Filiados a partidos",
+      "descricao": "Quantas pessoas são filiadas a partidos políticos em cada estado, para cada mil eleitores, e os partidos com mais filiados.",
+      "estados": {
+        "titulo": "Filiados para cada mil eleitores",
+        "desc": "Pessoas filiadas a algum partido para cada mil eleitores aptos em 2026.",
+        "aria": "Filiados por mil eleitores",
+        "ref": "Brasil"
+      },
+      "partidos": {
+        "titulo": "Os partidos com mais filiados",
+        "desc": "Filiações regulares em {mes}.",
+        "aria": "Filiados por partido"
+      },
+      "mulheres": {
+        "titulo": "Mulheres entre os filiados",
+        "desc": "Parte das filiações de mulheres em cada partido (dos {n} com mais filiados).",
+        "aria": "Mulheres filiadas por partido"
+      }
+    },
+    "congresso": {
+      "titulo": "Quem está no Congresso hoje",
+      "descricao": "As bancadas da Câmara dos Deputados hoje e na posse de 2023, e os senadores em exercício por partido.",
+      "camara": {
+        "titulo": "A Câmara hoje, por partido",
+        "desc": "Os 513 deputados em exercício em {data}, pelo partido de hoje.",
+        "total": "deputados"
+      },
+      "mudou": {
+        "titulo": "Como as bancadas mudaram desde a posse",
+        "desc": "Bancada na posse (fevereiro de 2023) e hoje. Muda com trocas de partido, suplentes que assumem e fusões ({fusoes}).",
+        "cols": [
+          "Partido",
+          "Na posse",
+          "Hoje",
+          "Diferença"
+        ]
+      },
+      "senado": {
+        "titulo": "O Senado hoje, por partido",
+        "desc": "Os {n} senadores em exercício.",
+        "total": "senadores"
+      }
+    },
+    "parlamentares": {
+      "titulo": "Os deputados federais",
+      "descricao": "Todos os 513 deputados em exercício com a cota parlamentar gasta, a presença nas sessões do Plenário e as propostas apresentadas em 2026.",
+      "medidas": {
+        "cota": "Gasto da cota em {ano}",
+        "presenca": "Presença no Plenário em {ano}",
+        "propostas": "Propostas apresentadas em {ano}"
+      },
+      "colsFixas": [
+        "Deputado(a)",
+        "Partido",
+        "Estado"
+      ],
+      "naoDiz": {
+        "titulo": "O que o número não diz",
+        "itens": [
+          "Cota: quem mora longe de Brasília gasta mais com passagens; o teto muda de estado para estado.",
+          "Presença: não mostra faltas justificadas (missão oficial, licença médica). Só conta o tempo em que a pessoa estava no mandato; quem assumiu há pouco tem poucas sessões.",
+          "Propostas: contar projetos não mede a qualidade nem o efeito deles. Só autoria principal de PL, PLP, PEC e PDL."
+        ]
+      },
+      "nota": "Fonte: Câmara dos Deputados, Dados Abertos (cota até {mes}; {sessoes} sessões deliberativas do Plenário em {ano}), consultado em {data}. Fotos oficiais da Câmara.",
+      "poucas": "poucas sessões"
+    },
+    "votacoes": {
+      "titulo": "As votações do Plenário",
+      "descricao": "As votações nominais do Plenário da Câmara em 2026: o placar e o voto de cada deputado, sem cor de partido.",
+      "desc": "As {n} votações mais recentes de {total} votações nominais do Plenário em {ano}. Cheio = sim; contorno = não; hachura = abstenção ou obstrução; ponto pequeno = não votou.",
+      "legenda": [
+        "Sim",
+        "Não",
+        "Abstenção ou obstrução",
+        "Não votou"
+      ],
+      "orientacao": "Orientação das bancadas",
+      "nota": "Fonte: Câmara dos Deputados, Dados Abertos (votações e votos), consultado em {data}. O voto não usa cor de partido nem cor de certo e errado."
+    },
+    "troca": {
+      "titulo": "Troca de partido",
+      "descricao": "Quantos deputados federais mudaram de partido desde o começo do mandato, e quais partidos ganharam e perderam deputados.",
+      "frase": "{n} dos 513 deputados em exercício estão hoje num partido diferente do que tinham ao começar o mandato.",
+      "saldo": {
+        "titulo": "Quem ganhou e quem perdeu",
+        "desc": "Deputados que chegaram menos os que saíram de cada partido.",
+        "aria": "Saldo de trocas por partido"
+      },
+      "caminhos": {
+        "titulo": "Os caminhos mais comuns",
+        "desc": "De que partido para que partido.",
+        "cols": [
+          "De",
+          "Para",
+          "Deputados"
+        ]
+      },
+      "nota": "Fusões e incorporações não contam como troca ({fusoes}). Fonte: Câmara dos Deputados, histórico de cada deputado, consultado em {data}."
+    },
+    "trabalho": {
+      "titulo": "O Congresso trabalhando",
+      "descricao": "Quantos projetos de lei são apresentados na Câmara a cada ano, quantos viraram lei e quantas medidas provisórias o governo editou.",
+      "projetos": {
+        "titulo": "Projetos de lei apresentados e os que viraram lei",
+        "desc": "Pelo ano em que o projeto foi apresentado na Câmara. Os mais recentes ainda podem virar lei.",
+        "series": [
+          "Apresentados",
+          "Viraram lei"
+        ]
+      },
+      "mps": {
+        "titulo": "Medidas provisórias por ano",
+        "desc": "Medidas provisórias editadas pela Presidência que chegaram à Câmara.",
+        "series": [
+          "Medidas provisórias"
+        ]
+      },
+      "nota": "Fonte: Câmara dos Deputados, Dados Abertos (proposições), consultado em {data}."
+    },
+    "emendas": {
+      "titulo": "Emendas parlamentares",
+      "descricao": "Quanto dinheiro do Orçamento da União foi indicado por deputados e senadores (emendas parlamentares) a cada ano, para onde foi e de que tipo.",
+      "anos": {
+        "titulo": "Empenhado e pago a cada ano",
+        "desc": "Empenhado = reservado no Orçamento; pago = pago no ano e nos anos seguintes (restos a pagar). {atual} vai até {mes}.",
+        "series": [
+          "Empenhado",
+          "Pago"
+        ]
+      },
+      "estados": {
+        "titulo": "Por habitante em cada estado",
+        "desc": "Valor pago das emendas de {ano} com destino no estado ÷ população estimada.",
+        "aria": "Emendas pagas por habitante",
+        "ref": "Brasil"
+      },
+      "tipos": {
+        "titulo": "De que tipo",
+        "desc": "Parte de cada tipo no valor empenhado de cada ano.",
+        "aria": "Tipo de emenda por ano",
+        "grupos": {
+          "individual": "Individuais",
+          "bancada": "De bancada",
+          "comissao": "De comissão",
+          "relator": "Do relator"
+        }
+      },
+      "funcoes": {
+        "titulo": "Para que área",
+        "desc": "Valor empenhado em {ano}, por área do governo (função do Orçamento).",
+        "aria": "Emendas por área"
+      },
+      "nota": "Fonte: Portal da Transparência (CGU), arquivo de emendas parlamentares, atualizado em {data}."
+    },
+    "custo": {
+      "titulo": "Quanto custa o Legislativo",
+      "descricao": "Quanto os governos dos estados gastam com a Assembleia Legislativa e o Tribunal de Contas, e quanto as prefeituras gastam com as câmaras de vereadores, por habitante.",
+      "estados": {
+        "titulo": "Assembleia e Tribunal de Contas, por habitante",
+        "desc": "Despesa liquidada do governo do estado na função Legislativa em {ano} ÷ população. A função inclui o Tribunal de Contas.",
+        "aria": "Gasto do Legislativo estadual por habitante",
+        "ref": "Média dos estados"
+      },
+      "municipios": {
+        "titulo": "Câmaras de vereadores, por habitante",
+        "desc": "Soma do que as câmaras municipais de cada estado gastaram em {ano} ÷ população das cidades que entregaram as contas.",
+        "aria": "Gasto das câmaras municipais por habitante",
+        "ref": "Brasil"
+      },
+      "nota": "Fonte: Tesouro Nacional, Siconfi (Declaração de Contas Anuais, Anexo I-E, função 01 Legislativa, despesas liquidadas), consultado em {data}; população: IBGE, estimativa."
+    },
+    "cota": {
+      "titulo": "Cota parlamentar",
+      "descricao": "Quanto os deputados federais e os senadores gastaram da cota para o exercício da atividade parlamentar em 2026, por estado e por tipo de gasto.",
+      "estados": {
+        "titulo": "Média por deputado em cada estado",
+        "desc": "Gasto da cota dos deputados de cada estado em {ano} ÷ deputados do estado. O teto é maior para quem mora longe de Brasília.",
+        "aria": "Cota por deputado em cada estado",
+        "ref": "Média do Brasil"
+      },
+      "tipos": {
+        "titulo": "Em que a cota foi gasta",
+        "desc": "Deputados federais, {ano}, por tipo de despesa.",
+        "aria": "Cota da Câmara por tipo"
+      },
+      "senado": {
+        "titulo": "Os senadores",
+        "desc": "Gasto da cota de cada senador em exercício em {ano} (CEAPS). Lista inteira, só pelo número.",
+        "aria": "Cota de cada senador"
+      },
+      "nota": "Fonte: Câmara dos Deputados (cota parlamentar, até {mes}) e Senado Federal (CEAPS, até {mesSenado}), consultados em {data}."
+    }
+  }
+}

@@ -1,0 +1,93 @@
+---
+// Tema Política (design da rodada 8, design/rodada-8-politica/), no molde da rodada 14: cada aba é uma lista de blocos
+// "pergunta + forma(s) + fonte" montada em src/lib/politica.ts; textos em src/config/temas/politica.json.
+// Sem anúncio nas páginas de eleição (regra do design: nenhum espaço entre placar, mapa, ficha e gráficos).
+import Base from '../../layouts/Base.astro';
+import Abas from '../Abas.astro';
+import FormaBarras from '../formas/FormaBarras.astro';
+import FormaMapa from '../formas/FormaMapa.astro';
+import FormaCartao from '../formas/FormaCartao.astro';
+import Seletor from '../formas/Seletor.astro';
+import Hemiciclo from './Hemiciclo.astro';
+import Formas from './Formas.astro';
+import site from '../../config/site.json';
+import cfg from '../../config/temas/politica.json';
+import { abasDe } from '../../lib/catalogo';
+import { paginaPolitica } from '../../lib/politica';
+import './politica.css';
+
+interface Props { pais: any; aba: string }
+const { pais, aba } = Astro.props;
+const d = paginaPolitica(pais, aba);
+const abas = abasDe('politica-eleicoes', pais);
+const T = cfg.textos;
+const comum = ['barras', 'mapa', 'hemiciclo'];
+---
+<Base titulo={d.titulo} descricao={d.descricao} temaAtual="politica-eleicoes" semAnuncios>
+  <Fragment set:html={`<style>${d.css}</style>`} />
+  <section class="conteudo pagina pol" data-fm-pagina>
+    <p class="trilha">{cfg.trilha} / {pais.nome}</p>
+    <h1>{d.titulo}</h1>
+    <Abas itens={abas} atual={aba} rotulo={cfg.rotuloAbas} emBreve={site.textos.emBreve} />
+
+    {d.blocos.map((b: any, k: number) => (
+      <section class:list={['fm', k === 0 ? 'pol-primeiro' : 'fm-bloco']} data-forma-grupo={b.formas.length > 1 ? '' : undefined}>
+        {b.titulo && (k === 0 ? <h2 class="pergunta">{b.titulo}</h2> : <h2>{b.titulo}</h2>)}
+        {b.desc && <p class="fm-bloco-desc">{b.desc}</p>}
+        {b.selos && <div class="fm-carimbo">{b.selos.map((s: string) => <span class="fm-selo">{s}</span>)}</div>}
+        {b.formas.length > 1 && <Seletor opcoes={b.formas.map((f: any) => ({ id: f.id, rot: f.rot, icone: f.icone }))} atual={b.formas[0].id} rotulo={T.rotuloSeletor} />}
+        <div class:list={['fm-cols', { 'pol-largo': b.largo && !b.lado }]}>
+          <div data-fm-area style={b.formas.length > 1 ? 'margin-top:20px' : undefined}>
+            {b.formas.map((f: any, i: number) => (
+              <div data-forma-painel={b.formas.length > 1 ? f.id : undefined} hidden={i > 0}>
+                {f.tipo === 'barras' && <FormaBarras {...f.p} />}
+                {f.tipo === 'mapa' && <div class="pol-mapa"><FormaMapa {...f.p} /></div>}
+                {f.tipo === 'hemiciclo' && <Hemiciclo {...f.p} />}
+                {!comum.includes(f.tipo) && <Formas tipo={f.tipo} p={f.p} />}
+              </div>
+            ))}
+          </div>
+          {b.lado ? (
+            <>
+              <button type="button" class="fm-fundo" data-fm-fundo aria-label={T.fechar}></button>
+              <aside class="fm-lado" data-fm-lado aria-live="polite">
+                <div class="fm-so-pc" data-fm-vazio>
+                  <FormaCartao {...b.lado.base} textos={{ fechar: T.fechar }}><Fragment slot="default"><ul class="pol-cor">{b.lado.base.linhas.map((l: any) => <li><span><i class="pl-ponto" style={`background:${l.cor}`}></i>{l.nome}</span><b>{l.v}</b><span class="pol-cor-t"><span style={`width:${l.w}%;background:${l.cor}`}></span></span></li>)}</ul></Fragment></FormaCartao>
+                  <p class="dica">{T.vazio}</p>
+                </div>
+                {b.lado.cartoes.map((c: any) => (
+                  <FormaCartao {...c} oculto textos={{ fechar: T.fechar }}><ul class="pol-cor">{c.linhas.map((l: any) => <li><span><i class="pl-ponto" style={`background:${l.cor}`}></i>{l.nome}</span><b>{l.v}</b><span class="pol-cor-t"><span style={`width:${l.w}%;background:${l.cor}`}></span></span></li>)}</ul></FormaCartao>
+                ))}
+              </aside>
+            </>
+          ) : b.lateral ? (
+            <div class="pol-lateral"><div class="fm-kick" style="margin-bottom:6px">{b.comoLer.tit}</div><p class="fm-bloco-desc" style="margin-top:0">{b.comoLer.txt}</p><FormaBarras {...b.lateral.p} /></div>
+          ) : b.comoLer ? (
+            <div class="fm-so-pc fm-como-ler"><div class="fm-kick" style="margin-bottom:8px">{b.comoLer.tit}</div>{b.comoLer.txt}</div>
+          ) : !b.largo ? <div></div> : null}
+        </div>
+        {b.nota && <p class="fm-nota">{b.nota}</p>}
+      </section>
+    ))}
+  </section>
+</Base>
+
+<script>
+  import '../formas/formas-cliente.ts';
+  import './politica-cliente.ts';
+</script>
+
+<style>
+  .pagina { padding-top: 40px; padding-bottom: 80px; }
+  .trilha { margin: 0 0 12px; color: var(--sub); font-size: 17px; }
+  h1 { margin: 0 0 24px; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; }
+  .pol-primeiro { margin-top: 36px; }
+  .pergunta { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -.015em; }
+  .dica { margin: 10px 4px 0; font-size: 13px; color: var(--faint); }
+  @media (max-width: 900px) { .pergunta { font-size: 23px; } }
+  @media (max-width: 640px) {
+    .pagina { padding-top: 16px; }
+    .trilha { font-size: 14px; margin-bottom: 4px; }
+    h1 { font-size: 28px; }
+  }
+</style>

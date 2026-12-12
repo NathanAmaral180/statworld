@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Eleições · ficha do município</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Política" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Política / Brasil / <a href="SaoPaulo.dc.html">São Paulo</a> / {{c.nome}}</nav>
+<h1 class="sw-h1" style="margin: 8px 0 12px">As eleições em {{c.nome}}</h1>
+<p style="margin: 0 0 24px; font-size: 17px; color: var(--sub)">{{c.sobre}}</p>
+<div class="sw-controles"><nav class="sw-seg" aria-label="Eleição"><a href="#" aria-current="page">2026 · geral</a><a href="#">2024 · municipal</a><span style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; color: var(--faint); font-size: 15px">2022 · geral <span class="sw-selo">Em breve</span></span></nav></div>
+
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-nota" style="margin: 32px 0 0"><span>1</span><span><b style="color: var(--ink)">A ficha da cidade.</b> Abre com a eleição mais recente e quem teve mais votos para presidente ali. Ao lado, o cartão com o que não muda entre cargos: eleitores, zonas, seções, comparecimento. {{notaCidade}}</span></p>
+</sc-if>
+<section class="sw-open" style="margin-top: 28px">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span class="sw-kick">Presidente · 2º turno · {{c.nome}}</span><span class="sw-selo">Oficial</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p class="sw-frase" style="margin: 10px 0 16px; max-width: 760px">{{frase}}</p>
+<div class="sw-cand">
+<sc-for list="{{placar}}" as="p" hint-placeholder-count="2">
+<div style="{{p.caixa}}">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span class="sw-ponto" style="{{p.ponto}}; width: 14px; height: 14px"></span><span style="font-size: 20px; font-weight: 600">{{p.nome}}</span><sc-if value="{{p.mais}}" hint-placeholder-val="{{ false }}"><span class="sw-selo">Mais votado aqui</span></sc-if></div>
+<div style="font-size: 15px; color: var(--sub); margin-top: 2px">{{p.partido}}</div>
+<div class="sw-num" style="margin-top: 18px">{{p.grande}}</div>
+<div style="font-size: 15px; color: var(--sub); margin-top: 8px">{{p.pequeno}}</div>
+</div>
+</sc-for>
+</div>
+<p style="margin: 22px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Resultados das Eleições 2026, por município, divulgado em 00 de outubro de 2026.</p>
+</div>
+<article class="sw-card" aria-label="{{ariaCartao}}" style="background: var(--bg); border: 1px solid var(--line2); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="sw-selo">Oficial</span><span style="font-size: 15px; color: var(--sub)">{{c.regiao}} · cidade</span></div>
+<div><h3 style="margin: 0; font-size: 26px; font-weight: 600">{{c.nome}}</h3><div style="display: flex; align-items: baseline; gap: 6px; margin-top: 8px"><span style="font-size: 52px; line-height: 1; font-weight: 700; letter-spacing: -0.02em">{{c.eleitores}}</span><span style="font-size: 18px; color: var(--sub)">eleitores</span></div><div style="font-size: 15px; color: var(--sub); margin-top: 6px">{{c.posicao}}</div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden">
+<sc-for list="{{fatos}}" as="f" hint-placeholder-count="6"><div style="background: var(--surf); padding: 12px 14px"><div style="font-size: 13px; color: var(--sub)">{{f.r}}</div><div style="font-size: 20px; font-weight: 700; margin-top: 2px">{{f.v}}</div></div></sc-for>
+</div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--faint)"><span class="sw-selo sw-selo-ex">Exemplo</span><span>TSE, Eleitorado e Resultados 2026</span></div>
+</article>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">Todos os cargos de 2026 em {{c.nome}}</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub)">Votos dados aqui, para cada cargo. Quem ganhou o cargo é decidido no estado ou no país.</p>
+<div class="sw-3">
+<sc-for list="{{cargos}}" as="k" hint-placeholder-count="6">
+<div style="border-top: 3px solid var(--ink); padding-top: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: baseline"><b style="font-size: 18px">{{k.nome}}</b><span style="font-size: 13px; color: var(--faint)">{{k.sub}}</span></div>
+<sc-for list="{{k.linhas}}" as="l" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 56px; gap: 4px 10px; align-items: center">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 15px; min-width: 0"><span class="sw-ponto" style="{{l.ponto}}"></span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{l.nome}}</span></span>
+<span style="font-size: 15px; font-weight: 600; text-align: right">00,0%</span>
+<span style="grid-column: 1 / -1; display: block; height: 8px; background: var(--track); border-radius: 2px"><span style="{{l.barra}}"></span></span>
+</div>
+</sc-for>
+<span style="font-size: 13px; color: var(--faint)">{{k.nota}}</span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Resultados das Eleições 2026, por município. Ordem pelos votos dados na cidade.</p>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">A eleição anterior, lado a lado</h2><span class="sw-selo">Em breve</span></div>
+<p class="sw-breve" style="margin: 12px 0 0; max-width: 760px"><span class="sw-selo">Em breve</span>Por enquanto, só a eleição de 2026. O desenho abaixo fica guardado para quando 2022 entrar.</p>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub)">Presidente, 2º turno, por partido. Vazio: 2022. Cheio: 2026.</p>
+<div class="sw-cols">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{antes}}" as="h" hint-placeholder-count="3">
+<div class="sw-linha" style="cursor: default">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 15px"><span class="sw-ponto" style="{{h.ponto}}"></span>{{h.nome}}</span>
+<span style="position: relative; display: block; height: 22px"><span style="position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line)"></span><span style="position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px dashed var(--line2)"></span><span style="{{h.haste}}"></span><span style="{{h.vazio}}"></span><span style="{{h.cheio}}"></span></span>
+<span style="font-size: 14px; text-align: right">{{h.dif}}</span>
+</div>
+</sc-for>
+<div class="sw-linha" style="cursor: default; padding-top: 0"><span></span><span style="display: flex; justify-content: space-between; font-size: 12px; color: var(--faint)"><span>0%</span><span>50%</span><span>100%</span></span><span></span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-content: start">
+<sc-for list="{{comparece}}" as="x" hint-placeholder-count="3"><div style="background: var(--surf); border-radius: 10px; padding: 12px 14px"><div style="font-size: 13px; color: var(--sub)">Comparecimento {{x.ano}}</div><div style="font-size: 22px; font-weight: 700; margin-top: 2px">00,0%</div></div></sc-for>
+</div>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Resultados das Eleições 2022 e 2026, por município.</p>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-nota" style="margin: 0 0 20px"><span>2</span><span><b style="color: var(--ink)">Município por zona eleitoral.</b> O TSE dá o resultado por zona e por seção, mas não publica o contorno das zonas: por isso, lista em vez de mapa. O mapa dos locais de votação (pontos) fica como "em breve".</span></p>
+</sc-if>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">Por zona eleitoral</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<sc-if value="{{temZonas}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 10px 0 20px; font-size: 16px; color: var(--sub)">Presidente, 2º turno. {{c.nome}} tem {{nZonas}} zonas eleitorais.</p>
+<div class="sw-cols">
+<div>
+<div class="sw-div" aria-hidden="true" style="cursor: default; background: transparent; font-size: 13px; color: var(--sub)"><span>Zona</span><span>{{nomeA}}</span><span style="text-align: center">← metade →</span><span style="text-align: right">{{nomeB}}</span></div>
+<sc-for list="{{zonas}}" as="z" hint-placeholder-count="6">
+<div class="sw-div" role="img" aria-label="{{z.aria}}" style="cursor: default">
+<span>{{z.nome}}</span><span style="font-weight: 600">00,0</span>
+<span style="position: relative; display: flex; height: 14px; border-radius: 2px; overflow: hidden"><span style="{{z.a}}"></span><span style="{{z.b}}"></span><span style="position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1.5px solid var(--bg)"></span></span>
+<span style="font-weight: 600; text-align: right">00,0</span>
+</div>
+</sc-for>
+</div>
+<div class="sw-hatch" style="border-radius: 12px; border: 1px solid var(--line); min-height: 260px; display: flex; align-items: center; justify-content: center; padding: 24px"><div style="background: var(--bg); padding: 16px 20px; border-radius: 12px; border: 1px solid var(--line2); max-width: 320px; text-align: center"><span class="sw-selo">Em breve</span><div style="font-weight: 600; margin-top: 8px">Mapa dos locais de votação</div><div style="font-size: 14px; color: var(--sub); margin-top: 4px">Um ponto por escola, na cor de quem teve mais votos ali.</div></div></div>
+</div>
+</sc-if>
+<sc-if value="{{semZonas}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 16px; align-items: center; margin-top: 16px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; max-width: 760px"><span class="sw-hatch" style="flex: none; width: 56px; height: 56px; border-radius: 8px"></span><div><span class="sw-selo">Só o número da cidade</span><div style="font-size: 16px; margin-top: 8px">{{c.nome}} vota numa só zona eleitoral, que também atende outras cidades. Dividir por zona não mostra nada além do total da cidade, que está no alto da página.</div></div></div>
+</sc-if>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Resultados das Eleições 2026, por zona e seção eleitoral.</p>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">A prefeitura e a Câmara Municipal</h2><span class="sw-selo">Eleição de 2024</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub)">Mandato de 2025 a 2028. A próxima eleição municipal é em 2028.</p>
+<div class="sw-cols">
+<div>
+<dc-import name="Hemiciclo" partidos="{{vereadores}}" fileiras="{{filVer}}" tema="{{tema}}" foco="{{focoP}}" on-foco="{{mudaFocoP}}" total-rot="{{c.vereadores}}" total-sub="vereadores" rotulo="Câmara Municipal por partido (exemplo)." hint-size="100%,420px"></dc-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="border: 1px solid var(--line2); border-radius: 16px; padding: 20px 24px">
+<div style="display: flex; gap: 8px; align-items: center"><span class="sw-selo">Prefeito eleito</span><span style="font-size: 14px; color: var(--sub)">{{c.turnoPref}}</span></div>
+<div class="sw-pessoa" style="margin-top: 12px"><span class="sw-foto" role="img" aria-label="Foto oficial do prefeito"></span><span style="min-width: 0"><b style="font-size: 20px">Candidato X</b><span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--sub); margin-top: 4px"><span class="sw-logo p" role="img" aria-label="Logo oficial do Partido 3"></span>Partido 3 · 00,0% dos votos válidos</span></span><span></span></div>
+<div style="font-size: 14px; color: var(--sub); margin-top: 10px">O partido do prefeito tem {{c.cadPref}} das {{c.vereadores}} cadeiras da Câmara Municipal.</div>
+</div>
+<div onMouseLeave="{{sairP}}">
+<sc-for list="{{listaVer}}" as="p" hint-placeholder-count="6"><button type="button" class="sw-linha" aria-label="{{p.aria}}" onMouseEnter="{{p.en}}" onFocus="{{p.en}}" style="{{p.fundo}}"><span style="display: flex; align-items: center; gap: 8px; font-size: 15px"><span class="sw-ponto" style="{{p.ponto}}"></span>{{p.nome}}</span><span style="display: block; height: 10px; background: var(--track); border-radius: 2px"><span style="{{p.barra}}"></span></span><span style="font-size: 15px; font-weight: 600; text-align: right">00</span></button></sc-for>
+</div>
+</div>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Resultados das Eleições Municipais 2024.</p>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-nota" style="margin: 0 0 20px"><span>3</span><span><b style="color: var(--ink)">A parte nova: a cidade entre eleições.</b> Quem está na câmara, quanto ela custa, quanto a cidade recebeu de emendas e quantos eleitores são filiados. Cada cartão leva à aba do tema, com a cidade já escolhida.</span></p>
+</sc-if>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">{{c.nome}} entre eleições</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 24px">
+<a href="Cem.dc.html" style="display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line2); border-radius: 16px; padding: 18px 20px; color: var(--ink)">
+<span class="sw-kick">A câmara da cidade</span>
+<span style="font-size: 15px; color: var(--sub)">{{c.vereadores}} lugares · 0 partidos</span>
+<span role="img" aria-label="{{ariaMulheres}}" style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{pessoas}}" as="q" hint-placeholder-count="33"><span style="{{q}}"></span></sc-for></span>
+<span style="font-size: 15px"><b>{{c.mulheresTxt}}</b> <span style="color: var(--sub)">são mulheres</span></span>
+<span style="font-size: 13px; color: var(--faint)">Se a cidade tivesse 100 pessoas: 00 mulheres.</span>
+</a>
+<a href="Custo.dc.html" style="display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line2); border-radius: 16px; padding: 18px 20px; color: var(--ink)">
+<span class="sw-kick">Quanto custa a câmara</span>
+<span style="font-size: 30px; font-weight: 700">R$ 00 <span style="font-size: 15px; font-weight: 400; color: var(--sub)">por habitante, em 2025</span></span>
+<span style="font-size: 15px; color: var(--sub)">000º de 645 cidades. Estado: R$ 00.</span>
+<span style="font-size: 13px; color: var(--faint)">Tesouro Nacional, Siconfi, despesa liquidada do Legislativo municipal.</span>
+</a>
+<a href="Emendas.dc.html" style="display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line2); border-radius: 16px; padding: 18px 20px; color: var(--ink)">
+<span class="sw-kick">Emendas recebidas · 2026</span>
+<span style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><span><span style="display: block; font-size: 13px; color: var(--sub)">Empenhado</span><b style="font-size: 22px">R$ 00</b><span style="display: block; font-size: 13px; color: var(--sub)">por habitante</span></span><span><span style="display: block; font-size: 13px; color: var(--sub)">Pago</span><b style="font-size: 22px">R$ 00</b><span style="display: block; font-size: 13px; color: var(--sub)">por habitante</span></span></span>
+<span style="font-size: 13px; color: var(--faint)">Portal da Transparência. Empenhado e pago nunca somados.</span>
+</a>
+<a href="Governa.dc.html#filiados" style="display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line2); border-radius: 16px; padding: 18px 20px; color: var(--ink)">
+<span class="sw-kick">Filiados a partidos</span>
+<span style="font-size: 30px; font-weight: 700">00 <span style="font-size: 15px; font-weight: 400; color: var(--sub)">de cada mil eleitores</span></span>
+<span style="font-size: 15px; color: var(--sub)">Estado: 00. Partido com mais filiados aqui: Partido 0.</span>
+<span style="font-size: 13px; color: var(--faint)">TSE, Filiação partidária.</span>
+</a>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"cidade":{"editor":"enum","options":["campinas","bora"],"default":"campinas"},"anot":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":3000}}'>
+const ESC={claro:{L:[0.93,0.85,0.76,0.66,0.56,0.46],C:[0.035,0.06,0.09,0.115,0.13,0.125]},escuro:{L:[0.33,0.42,0.52,0.62,0.72,0.82],C:[0.04,0.065,0.09,0.11,0.12,0.10]}};
+function cor(h,p,t){if(h===null||h===undefined)return t==='escuro'?'oklch(0.55 0 0)':'oklch(0.70 0 0)';const e=ESC[t]||ESC.claro;return 'oklch('+e.L[p]+' '+e.C[p]+' '+h+')';}
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+const CANDS=[{nome:'Candidato A',partido:'Partido 1',h:175},{nome:'Candidato B',partido:'Partido 2',h:70}];
+// O que vem da configuração da cidade (no site: dos dados). Números de vereadores pela lei orgânica de cada cidade.
+const CID={
+  campinas:{nome:'Campinas',regiao:'Região de Campinas',sobre:'Cidade de São Paulo · região de Campinas',eleitores:'000 mil',posicao:'0º maior eleitorado do estado',vereadores:33,zonas:6,mulheres:5,cadPref:'00',mulheresTxt:'0 de 33 pessoas (00%)',pa:46.2,turnoPref:'2º turno · 27 out 2024',pequena:false},
+  bora:{nome:'Borá',regiao:'Região de Marília',sobre:'Cidade de São Paulo · região de Marília · a menor do estado em população',eleitores:'0.000',posicao:'0º menor eleitorado do estado',vereadores:9,zonas:0,mulheres:1,cadPref:'0',mulheresTxt:'1 de 9 pessoas (11%)',pa:58.7,turnoPref:'Turno único · 6 out 2024',pequena:true}
+};
+const PARTS=[{id:'p3',nome:'Partido 3',h:335},{id:'p1',nome:'Partido 1',h:175},{id:'p2',nome:'Partido 2',h:70},{id:'p4',nome:'Partido 4',h:125},{id:'p5',nome:'Partido 5',h:15},{id:'p6',nome:'Partido 6',h:285},{id:'p7',nome:'Partido 7',h:205}];
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={fp:null};}
+  renderVals(){
+    const t=this.props.tema??'claro', c=CID[this.props.cidade??'campinas']||CID.campinas, pq=c.pequena;
+    const wa=c.pa, ws=[wa,100-wa];
+    const placar=CANDS.map((k,i)=>({nome:k.nome,partido:k.partido,mais:(i===0)===(wa>=50),ponto:'background:'+cor(k.h,4,t),caixa:'border-top:4px solid '+cor(k.h,4,t)+';padding-top:16px',
+      grande:pq?'000 votos':'00,0%',pequeno:pq?'00,0% dos votos válidos':'00.000 votos'}));
+    const venc=wa>=50?CANDS[0]:CANDS[1], perd=wa>=50?CANDS[1]:CANDS[0];
+    const frase=pq?('Em '+c.nome+', '+venc.nome+' teve 000 votos e '+perd.nome+', 000. Com tão poucos eleitores, cada voto vale 0,0 ponto percentual.'):('Em '+c.nome+', '+venc.nome+' teve 00,0% dos votos válidos, e '+perd.nome+', 00,0%. No estado, o mais votado foi Candidato B.');
+    const fatos=[{r:'Zonas eleitorais',v:pq?'1 (compartilhada)':String(c.zonas)},{r:'Seções',v:pq?'0':'0.000'},{r:'Comparecimento',v:'00,0%'},{r:'Abstenção',v:'00,0%'},{r:'Brancos',v:'0,0%'},{r:'Nulos',v:'0,0%'}];
+    const bar=(h,w)=>'display:block;height:100%;border-radius:2px;width:'+w+'%;background:'+cor(h,4,t);
+    const L=(arr)=>arr.map(x=>({nome:x[0],ponto:'background:'+cor(x[1],4,t),barra:bar(x[1],x[2])}));
+    const cargos=[
+      {nome:'Presidente',sub:'1º turno',linhas:L([['Candidato A',175,40],['Candidato B',70,35],['Candidato C',335,11]]),nota:'Mais 3 candidatos: 00,0%'},
+      {nome:'Presidente',sub:'2º turno',linhas:L([[CANDS[0].nome,175,wa],[CANDS[1].nome,70,100-wa]]),nota:''},
+      {nome:'Governador',sub:'1º turno',linhas:L([['Candidato G',40,44],['Candidato H',205,38],['Candidato I',310,9]]),nota:'Mais 4 candidatos: 00,0%'},
+      {nome:'Governador',sub:'2º turno',linhas:L([['Candidato G',40,53],['Candidato H',205,47]]),nota:''},
+      {nome:'Senado',sub:'2 vagas · cada eleitor votou 2 vezes',linhas:L([['Candidato J',150,30],['Candidato K',95,26],['Candidato L',240,19]]),nota:'Os 2 mais votados no estado foram eleitos.'},
+      {nome:'Deputado federal',sub:'partidos mais votados aqui',linhas:L([['Partido 1',175,18],['Partido 2',70,15],['Partido 3',335,11]]),nota:'00 candidatos tiveram votos na cidade.'}];
+    const anoA=[['Partido 1',175,49.5,wa],['Partido 2',70,50.5,100-wa]];
+    const antes=anoA.map(x=>{const col=cor(x[1],4,t),a=Math.min(x[2],x[3]),b=Math.max(x[2],x[3]),sobe=x[3]>=x[2];
+      return {nome:x[0],ponto:'background:'+col,dif:(sobe?'▲':'▼')+' 0,0 pt',haste:'position:absolute;top:50%;height:3px;margin-top:-1.5px;left:'+a+'%;width:'+(b-a)+'%;background:'+col,
+        vazio:'position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;box-sizing:border-box;background:var(--bg);border:2px solid '+col+';left:'+x[2]+'%',
+        cheio:'position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:'+col+';left:'+x[3]+'%'};});
+    const r=rng(8); const zonas=[];for(let i=0;i<c.zonas;i++){const v=Math.max(25,Math.min(75,wa+(r()-0.5)*22));zonas.push({nome:'000ª Zona',aria:'Zona eleitoral '+(i+1)+': parte de cada candidato (exemplo)',a:'display:block;height:100%;width:'+v+'%;background:'+cor(175,4,t),b:'display:block;height:100%;width:'+(100-v)+'%;background:'+cor(70,4,t)});}
+    const n=c.vereadores, base=[0.24,0.18,0.15,0.12,0.11,0.1,0.1];let seats=base.map(b=>Math.max(1,Math.round(b*n)));let d=n-seats.reduce((a,b)=>a+b,0);let k=0;while(d!==0){const j=k%seats.length;if(d>0){seats[j]++;d--;}else if(seats[j]>1){seats[j]--;d++;}k++;}
+    let vereadores=PARTS.map((p,i)=>Object.assign({},p,{n:seats[i]})).filter(p=>p.n>0);if(pq)vereadores=vereadores.slice(0,4).map((p,i)=>Object.assign(p,{n:[3,2,2,2][i]}));
+    vereadores.sort((a,b)=>b.n-a.n);
+    const fp=this.state.fp, mx=vereadores[0].n;
+    const listaVer=vereadores.map(p=>({nome:p.nome,aria:p.nome+': 00 vereadores (exemplo)',ponto:'background:'+cor(p.h,4,t),fundo:p.id===fp?'background:var(--surf)':'',barra:bar(p.h,p.n/mx*100),en:()=>this.setState({fp:p.id})}));
+    return {
+      tema:t, temaRot:t==='escuro'?'Tema claro':'Tema escuro', anot:this.props.anot??true, c,
+      notaCidade:pq?'Em cidade pequena, o número grande vira o de votos, não o de porcentagem: com poucos eleitores, a porcentagem engana.':'A opção "cidade" troca para Borá, a menor do estado.',
+      frase, placar, fatos, ariaCartao:'Cartão de '+c.nome, cargos, antes, comparece:[{ano:'2018'},{ano:'2022'},{ano:'2026'}],
+      zonas, temZonas:!pq, semZonas:pq, nZonas:String(c.zonas), nomeA:CANDS[0].nome, nomeB:CANDS[1].nome,
+      vereadores, filVer:n>20?5:3, pessoas:Array.from({length:n},(x,i)=>'display:block;width:14px;height:20px;border-radius:7px 7px 3px 3px;'+(i<c.mulheres?'background:var(--r5)':'box-shadow:inset 0 0 0 1.5px var(--line2)')), ariaMulheres:c.mulheres+' mulheres entre '+n+' vereadores (exemplo)', focoP:fp, mudaFocoP:(id,m)=>this.setState({fp:m==='sair'?null:id}), sairP:()=>this.setState({fp:null}), listaVer, pontoPref:'background:'+cor(335,4,t)
+    };
+  }
+}
+</script>
+</body>
+</html>

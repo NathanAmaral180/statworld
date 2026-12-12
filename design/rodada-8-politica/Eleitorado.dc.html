@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Eleições 2026 · Perfil do eleitorado</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Política" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Política / {{trilha}} / Eleições 2026</nav>
+<h1 class="sw-h1" style="margin: 8px 0 24px">Quem vota {{noLugar}}</h1>
+<dc-import name="Abas" grupo="Quem vota" aba="Perfil do eleitorado" hint-size="100%,110px"></dc-import>
+<div class="sw-controles" style="margin-top: 20px">
+<div class="sw-seg" role="group" aria-label="Lugar"><sc-for list="{{lugares}}" as="v" hint-placeholder-count="3"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.rot}}</button></sc-for></div>
+</div>
+
+<section class="sw-open" style="margin-top: 32px">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span class="sw-kick">Eleitorado · julho de 2026</span><span class="sw-selo">Oficial</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p class="sw-frase" style="margin: 10px 0 16px; max-width: 760px">{{frase}}</p>
+<div style="display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap">
+<span class="sw-big">{{grande}}</span>
+<span style="font-size: 16px; line-height: 1.45; color: var(--sub); max-width: 320px; padding-bottom: 6px">eleitores aptos a votar. 00,0% a mais que em 2022.</span>
+</div>
+<p style="margin: 22px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Estatísticas do Eleitorado, fechamento do cadastro de 2026, divulgado em 00 de julho de 2026.</p>
+</div>
+<div style="border: 1px solid var(--line2); border-radius: 16px; padding: 20px 24px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span class="sw-kick">Quem deve votar</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<div role="img" aria-label="De cada 100 eleitores, 00 são obrigados a votar e 00 votam se quiserem (exemplo)." style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; margin-top: 16px">
+<sc-for list="{{cem}}" as="q" hint-placeholder-count="100"><span style="{{q}}"></span></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 18px">
+<div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 16px; height: 16px; border-radius: 2px; margin-top: 4px; background: var(--r5)"></span><div><b style="font-size: 20px">00</b><div style="font-size: 14px; color: var(--sub)">obrigados a votar (18 a 69 anos)</div></div></div>
+<div style="display: flex; gap: 10px; align-items: flex-start"><span class="sw-hatch" style="flex: none; width: 16px; height: 16px; border-radius: 2px; margin-top: 4px; box-shadow: inset 0 0 0 1.5px var(--r5)"></span><div><b style="font-size: 20px">00</b><div style="font-size: 14px; color: var(--sub)">votam se quiserem (16 e 17 anos, 70 ou mais, quem não sabe ler)</div></div></div>
+</div>
+</div>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-nota" style="margin: 0 0 20px"><span>1</span><span><b style="color: var(--ink)">Pirâmide do eleitorado.</b> Mesmas faixas de idade do TSE. As faixas em que o voto não é obrigatório ficam com hachura por cima. Fora do Brasil, o contorno tracejado é o formato do país, para comparar.</span></p>
+</sc-if>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">Idade e sexo</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 20px; font-size: 16px; color: var(--sub)">Parte do eleitorado em cada faixa de idade.</p>
+<div class="sw-cols">
+<div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 70px minmax(0, 1fr); gap: 8px; font-size: 14px; color: var(--sub); margin-bottom: 8px"><span style="text-align: right">Mulheres</span><span></span><span>Homens</span></div>
+<div role="img" aria-label="{{ariaPir}}" style="display: flex; flex-direction: column; gap: 3px">
+<sc-for list="{{piramide}}" as="p" hint-placeholder-count="16">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 70px minmax(0, 1fr); gap: 8px; align-items: center; height: 22px">
+<span style="position: relative; display: flex; justify-content: flex-end; height: 100%"><span style="{{p.m}}"></span><sc-if value="{{p.comp}}" hint-placeholder-val="{{ false }}"><span style="{{p.mBr}}"></span></sc-if></span>
+<span style="font-size: 13px; text-align: center; color: var(--sub)">{{p.faixa}}</span>
+<span style="position: relative; display: flex; height: 100%"><span style="{{p.h}}"></span><sc-if value="{{p.comp}}" hint-placeholder-val="{{ false }}"><span style="{{p.hBr}}"></span></sc-if></span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; color: var(--sub); margin-top: 14px"><span style="display: inline-flex; align-items: center; gap: 6px"><span class="sw-hatch" style="width: 18px; height: 12px; box-shadow: inset 0 0 0 1px var(--line2)"></span>Voto não obrigatório</span><sc-if value="{{comparar}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 18px; height: 12px; border: 1.5px dashed var(--ink)"></span>Brasil</span></sc-if></div>
+</div>
+<div class="sw-desk" style="font-size: 15px; line-height: 1.5; color: var(--sub)"><div class="sw-kick" style="margin-bottom: 8px">Como ler</div>Cada barra é a parte do eleitorado naquela faixa. Mulheres à esquerda, homens à direita, só porque é o costume das pirâmides; as duas cores têm o mesmo peso.</div>
+</div>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">Até onde estudou</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 24px; font-size: 16px; color: var(--sub)">Escolaridade declarada no cadastro eleitoral. {{escNota}}</p>
+<div style="display: flex; flex-direction: column; gap: 4px; max-width: 900px">
+<sc-for list="{{escola}}" as="x" hint-placeholder-count="8">
+<div class="sw-linha" style="cursor: default">
+<span style="font-size: 15px">{{x.nome}}</span>
+<span style="position: relative; display: block; height: 14px; background: var(--track); border-radius: 2px"><span style="{{x.barra}}"></span><sc-if value="{{comparar}}" hint-placeholder-val="{{ false }}"><span style="{{x.br}}"></span></sc-if></span>
+<span style="font-size: 15px; font-weight: 600; text-align: right">00,0%</span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: TSE, Estatísticas do Eleitorado 2026. A escolaridade é a que o eleitor declarou, e pode estar desatualizada.</p>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"anot":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":2700}}'>
+const FAIXAS=['16','17','18 a 20','21 a 24','25 a 29','30 a 34','35 a 39','40 a 44','45 a 49','50 a 54','55 a 59','60 a 64','65 a 69','70 a 74','75 a 79','80 ou +'];
+const FAC=[0,1,13,14,15];
+// FICTÍCIO: formato aproximado, só para desenhar
+const BRF=[0.4,0.8,4.6,6.2,8.4,9.0,9.6,9.8,9.0,8.4,7.8,6.6,5.2,3.8,2.6,2.4];
+const LUG={brasil:{rot:'Brasil',no:'no Brasil',tr:'Brasil',k:[0,0]},sp:{rot:'São Paulo',no:'em São Paulo',tr:'Brasil / São Paulo',k:[-0.5,0.5]},campinas:{rot:'Campinas',no:'em Campinas',tr:'Brasil / São Paulo / Campinas',k:[-0.9,0.9]}};
+const ESC=['Analfabeto','Lê e escreve','Fundamental incompleto','Fundamental completo','Médio incompleto','Médio completo','Superior incompleto','Superior completo'];
+const ESCV=[3.6,7.2,20.5,6.8,13.4,27.1,5.0,16.4];
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={lugar:'brasil'};}
+  renderVals(){
+    const t=this.props.tema??'claro', L=LUG[this.state.lugar], comp=this.state.lugar!=='brasil';
+    const lugares=Object.keys(LUG).map(k=>({rot:LUG[k].rot,on:k===this.state.lugar?'true':'false',pick:()=>this.setState({lugar:k})}));
+    const vals=BRF.map((v,i)=>Math.max(0.2,v+(i<7?L.k[0]:L.k[1])*(i%3===0?1:0.6)));
+    const max=11;
+    const hat='background-image:repeating-linear-gradient(135deg,var(--bg) 0 1.2px,transparent 1.2px 5px);';
+    const piramide=FAIXAS.map((f,i)=>{const fac=FAC.includes(i),m=vals[i]*1.04,h=vals[i]*0.96,bm=BRF[i]*1.04,bh=BRF[i]*0.96;
+      return {faixa:f,comp,
+        m:'display:block;height:100%;border-radius:2px 0 0 2px;width:'+(m/max*100)+'%;background-color:var(--r4);'+(fac?hat:''),
+        h:'display:block;height:100%;border-radius:0 2px 2px 0;width:'+(h/max*100)+'%;background-color:var(--r2);'+(fac?hat:''),
+        mBr:'position:absolute;top:0;bottom:0;right:0;border:1.5px dashed var(--ink);border-right:0;width:'+(bm/max*100)+'%',
+        hBr:'position:absolute;top:0;bottom:0;left:0;border:1.5px dashed var(--ink);border-left:0;width:'+(bh/max*100)+'%'};});
+    const cem=[];for(let i=0;i<100;i++)cem.push('display:block;aspect-ratio:1;border-radius:2px;'+(i<82?'background:var(--r5)':'box-shadow:inset 0 0 0 1.5px var(--r5);background-image:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 5px)'));
+    const escola=ESC.map((n,i)=>{const v=ESCV[i]+(comp?(i>4?1.5:-1)*(this.state.lugar==='campinas'?2:1):0);return {nome:n,barra:'display:block;height:100%;border-radius:2px;width:'+(v/30*100)+'%;background:var(--r4)',br:'position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink);left:'+(ESCV[i]/30*100)+'%'};});
+    return {
+      tema:t, temaRot:t==='escuro'?'Tema claro':'Tema escuro', anot:this.props.anot??true,
+      lugares, noLugar:L.no, trilha:L.tr, comparar:comp,
+      frase:(comp?L.rot+' tem 00,0 milhões de eleitores em 2026, 00,0% do país.':'O Brasil tem 000,0 milhões de eleitores em 2026.')+' 00,0% são mulheres e 0,0% têm 16 ou 17 anos.',
+      grande:comp?(this.state.lugar==='sp'?'00,0 mi':'000 mil'):'000,0 mi',
+      cem, piramide, ariaPir:'Pirâmide do eleitorado '+L.no+' por idade e sexo (exemplo).', escola,
+      escNota:comp?'A linha tracejada é o Brasil.':''
+    };
+  }
+}
+</script>
+</body>
+</html>

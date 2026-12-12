@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Política · Quanto custa o Legislativo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Política" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 17px; color: var(--sub)">Política / Brasil / Dinheiro</nav>
+<h1 class="sw-h1" style="margin: 8px 0 24px">Quanto custa o Legislativo</h1>
+<dc-import name="Abas" grupo="Dinheiro" aba="Quanto custa o Legislativo" hint-size="100%,110px"></dc-import>
+
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-nota" style="margin: 28px 0 0"><span>1</span><span><b style="color: var(--ink)">Por habitante, para comparar.</b> O gasto de cada assembleia e de cada câmara de vereadores dividido pela população, com o que o número não diz logo abaixo. Sem mapa: aqui o lugar não é a história (o mapa fica no seletor).</span></p>
+</sc-if>
+<section style="margin-top: 28px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span class="sw-kick">Assembleias legislativas · 2025</span><span class="sw-selo">Anual</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p class="sw-frase" style="margin: 10px 0 20px; max-width: 860px">Em 2025, o gasto das assembleias foi de R$ 00 a R$ 000 por habitante. A média dos estados foi R$ 00.</p>
+<div class="sw-seg" role="group" aria-label="Forma"><button type="button" aria-pressed="true">Barras em ordem</button><button type="button" aria-pressed="false">Mapa</button></div>
+<div class="sw-cols" style="margin-top: 20px">
+<div>
+<sc-for list="{{assembleias}}" as="b" hint-placeholder-count="27">
+<div class="sw-linha" style="cursor: default"><span style="font-size: 15px">{{b.nome}}</span><span style="position: relative; display: block; height: 14px; background: var(--track); border-radius: 2px"><span style="{{b.barra}}"></span><span style="{{refA}}"></span></span><span style="font-size: 15px; font-weight: 600; text-align: right">R$ 00</span></div>
+</sc-for>
+<p style="margin: 10px 0 0; font-size: 13px; color: var(--sub)">┆ Linha: média dos estados, R$ 00 por habitante.</p>
+</div>
+<div class="sw-breve" style="align-self: start; flex-direction: column; align-items: flex-start"><span class="sw-selo">O que o número não diz</span><span>Estado com pouca gente divide o custo fixo de uma assembleia (prédio, servidores, ao menos 24 deputados) por poucos habitantes. O número inclui o Tribunal de Contas só quando o estado o lança junto: a conta do site separa os dois.</span></div>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: Tesouro Nacional, Siconfi, Declaração de Contas Anuais 2025, despesa liquidada na função Legislativo (01); IBGE, população 2025.</p>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">As câmaras de vereadores de São Paulo</h2><span class="sw-selo">Anual</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 20px; font-size: 16px; color: var(--sub); max-width: 860px">Cada bolinha é uma cidade, pelo gasto da câmara por habitante em 2025. A linha é o estado inteiro. Escala que cresce de 10 em 10 vezes, porque as diferenças são muito grandes.</p>
+<label class="sw-campo" style="max-width: 420px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span class="sw-so-leitor">Buscar cidade</span><input type="search" placeholder="Buscar cidade (ex.: Campinas)"></label>
+<svg role="img" aria-label="Gasto das câmaras de vereadores por habitante nas 645 cidades de São Paulo (exemplo)." viewBox="0 0 1000 170" style="display: block; width: 100%; height: auto; margin-top: 16px">
+<line x1="20" y1="85" x2="980" y2="85" style="stroke: var(--line2)"></line>
+<line x1="{{estX}}" y1="20" x2="{{estX}}" y2="150" style="stroke: var(--ink); stroke-width: 2; stroke-dasharray: 5 4"></line>
+<sc-for list="{{bolas}}" as="p" hint-placeholder-count="100"><circle cx="{{p.x}}" cy="{{p.y}}" r="{{p.r}}" style="{{p.st}}"></circle></sc-for>
+</svg>
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--sub)"><span>R$ 10</span><span>R$ 100</span><span>R$ 1.000 por habitante</span></div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; color: var(--sub); margin-top: 10px"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: var(--accent)"></span>Campinas: R$ 00 · 000º de 645</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; border: 1.5px dashed var(--sub)"></span>Borá e outras com menos de 5 mil habitantes</span><span>┆ Estado de São Paulo: R$ 00</span></div>
+<div class="sw-breve" style="margin-top: 16px; max-width: 860px; align-items: flex-start"><span class="sw-selo" style="flex: none">O que o número não diz</span><span>Toda câmara tem pelo menos 9 vereadores e um custo mínimo; em cidade pequena isso pesa muito por habitante. A Constituição põe um teto no gasto da câmara como parte da receita da cidade.</span></div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: Tesouro Nacional, Siconfi, contas anuais das prefeituras 2025, função Legislativo; IBGE, população 2025. Cidades que não entregaram as contas: "sem dado".</p>
+</section>
+
+<section id="cota" style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<sc-if value="{{anot}}" hint-placeholder-val="{{ true }}">
+<p class="sw-nota" style="margin: 0 0 20px"><span>2</span><span><b style="color: var(--ink)">Cota parlamentar: o teto muda por estado.</b> Ao lado de cada estado, o teto mensal da cota (que vem do custo da passagem até Brasília) e o gasto médio por deputado. Assim a distância não parece exagero.</span></p>
+</sc-if>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">Cota parlamentar dos deputados, por estado</h2><span class="sw-selo">Mensal</span><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 20px; font-size: 16px; color: var(--sub)">Gasto médio por deputado por mês em 2026 (cheio) e o teto do estado (contorno).</p>
+<div class="sw-cols">
+<div>
+<sc-for list="{{cota}}" as="b" hint-placeholder-count="27">
+<div class="sw-linha sw-linha2" style="cursor: default"><span style="font-size: 15px">{{b.nome}}</span><span style="position: relative; display: block; height: 14px"><span style="{{b.teto}}"></span><span style="{{b.gasto}}"></span></span><span style="font-size: 14px; text-align: right"><b>R$ 00 mil</b> <span style="color: var(--sub)">de 00</span></span></div>
+</sc-for>
+</div>
+<div>
+<div class="sw-kick" style="margin-bottom: 10px">Em que se gasta · de cada R$ 100</div>
+<div role="img" aria-label="De cada 100 reais da cota, quanto vai para cada tipo de gasto (exemplo)." style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px"><sc-for list="{{cem}}" as="q" hint-placeholder-count="100"><span style="{{q}}"></span></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 14px"><sc-for list="{{tipos}}" as="x" hint-placeholder-count="6"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px"><span style="{{x.st}}"></span><span style="flex: 1">{{x.nome}}</span><b>R$ 00</b></div></sc-for></div>
+</div>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: var(--faint)">Fonte: Câmara dos Deputados, Dados Abertos, cota para o exercício da atividade parlamentar (CEAP), 2026; Ato da Mesa com o teto de cada estado.</p>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"anot":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":2800}}'>
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+const UF=[['Acre',1.5],['Alagoas',1.2],['Amapá',1.5],['Amazonas',1.5],['Bahia',1.1],['Ceará',1.3],['Distrito Federal',0.3],['Espírito Santo',0.9],['Goiás',0.5],['Maranhão',1.2],['Mato Grosso',0.9],['Mato Grosso do Sul',0.8],['Minas Gerais',0.7],['Pará',1.3],['Paraíba',1.3],['Paraná',1],['Pernambuco',1.2],['Piauí',1.1],['Rio de Janeiro',0.9],['Rio Grande do Norte',1.3],['Rio Grande do Sul',1.2],['Rondônia',1.4],['Roraima',1.6],['Santa Catarina',1.1],['São Paulo',0.9],['Sergipe',1.2],['Tocantins',0.8]];
+const POP={'Roraima':0.7,'Amapá':0.8,'Acre':0.9,'Tocantins':1.6,'Rondônia':1.8,'Sergipe':2.3,'Distrito Federal':2.9,'Mato Grosso do Sul':2.8,'São Paulo':46,'Minas Gerais':21,'Rio de Janeiro':17,'Bahia':14.8};
+class Component extends DCLogic {
+  renderVals(){
+    const t=this.props.tema??'claro', r=rng(23);
+    const A=UF.map(u=>({nome:u[0],v:20+60/Math.sqrt(POP[u[0]]||7)+r()*12})).sort((a,b)=>b.v-a.v);
+    const assembleias=A.map(a=>({nome:a.nome,barra:'display:block;height:100%;border-radius:2px;width:'+Math.min(100,a.v/90*100)+'%;background:var(--bar)'}));
+    const lg=v=>20+(Math.log10(v)-1)/2*960;
+    const rb=rng(5);const bolas=[];for(let i=0;i<645;i++){const v=Math.pow(10,1.4+Math.pow(rb(),0.8)*1.4);const peq=rb()<0.15;bolas.push({x:lg(v*(peq?1.6:1)),y:85+(rb()-0.5)*110,r:3.2,st:peq?'fill:var(--bg);stroke:var(--sub);stroke-width:1;stroke-dasharray:2 2':'fill:var(--bar);opacity:.85'});}
+    bolas.push({x:lg(62),y:85,r:7,st:'fill:var(--accent);stroke:var(--bg);stroke-width:2'});
+    const C=UF.map(u=>({nome:u[0],teto:31+u[1]*14,g:(31+u[1]*14)*(0.6+r()*0.3)})).sort((a,b)=>b.g-a.g);
+    const cota=C.map(c=>({nome:c.nome,teto:'position:absolute;inset:0 auto 0 0;border-radius:2px;box-sizing:border-box;border:1.5px solid var(--r4);width:'+(c.teto/60*100)+'%',gasto:'position:absolute;left:0;top:3px;bottom:3px;border-radius:2px;background:var(--r5);width:'+(c.g/60*100)+'%'}));
+    const T=[['Passagens aéreas',34,'var(--r6)'],['Divulgação do mandato',22,'var(--r5)'],['Escritório no estado',14,'var(--r4)'],['Combustível e veículos',13,'var(--r3)'],['Consultorias',9,'var(--r2)'],['Outros',8,'var(--track)']];
+    const cem=[];T.forEach(x=>{for(let i=0;i<x[1];i++)cem.push('display:block;aspect-ratio:1;border-radius:2px;background:'+x[2]+(x[2]==='var(--track)'?';box-shadow:inset 0 0 0 1px var(--line2)':''));});
+    const tipos=T.map(x=>({nome:x[0],st:'flex:none;width:14px;height:14px;border-radius:2px;background:'+x[2]+(x[2]==='var(--track)'?';box-shadow:inset 0 0 0 1px var(--line2)':'')}));
+    return {tema:t,temaRot:t==='escuro'?'Tema claro':'Tema escuro',anot:this.props.anot??true,
+      assembleias,refA:'position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink);left:'+(42/90*100)+'%',bolas,estX:lg(48),cota,cem,tipos};
+  }
+}
+</script>
+</body>
+</html>

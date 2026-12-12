@@ -1,0 +1,164 @@
+---
+// Formas próprias do tema Política (rodada 8), além das formas comuns de src/componentes/formas/:
+// placar, barras divididas, tabela, colunas por ano, pontos por estado, 100 lugares, lista de parlamentares e votações.
+import Hemiciclo from './Hemiciclo.astro';
+interface Props { tipo: string; p: any }
+const { tipo, p } = Astro.props;
+const nf = new Intl.NumberFormat('pt-BR');
+const fmtCol = (v: number | null) => {
+  if (v == null) return 'sem dado';
+  if (p.fmt === 'reais') return v >= 1e9 ? `R$ ${(v / 1e9).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} bi` : `R$ ${(v / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 0 })} mi`;
+  return nf.format(v);
+};
+const maxCol = tipo === 'colunas' ? Math.max(...p.series.flatMap((s: any) => s.vals.filter((v: any) => v != null))) : 0;
+const maxDiv = tipo === 'dividida' && p.escala === 'max' ? Math.max(...p.linhas.map((l: any) => (l.partes ?? []).reduce((s: number, x: any) => s + x.w, 0))) : 100;
+const cel = (c: any) => (typeof c === 'string' ? { txt: c } : c);
+---
+{tipo === 'placar' && (
+  <div class="pl-placar">
+    <div class="pl-kick"><span class="fm-kick">{p.kick}</span><span class="fm-selo">{p.selo}</span></div>
+    <p class="pl-frase">{p.frase}</p>
+    <div class="pl-cands">
+      {p.cands.map((c: any) => (
+        <div class="pl-cand" style={`border-top-color:${c.cor}`}>
+          <div class="pl-nome"><span class="pl-ponto" style={`background:${c.cor}`}></span>{c.nome}{c.eleito && <span class="fm-selo">{c.eleito}</span>}</div>
+          <div class="pl-partido">{c.partidoNome}</div>
+          <div class="pl-pct">{c.pct}</div>
+          <div class="pl-votos">{c.votos}</div>
+        </div>
+      ))}
+    </div>
+    <div class="pl-barra" role="img" aria-label={p.cands.map((c: any) => `${c.nome} ${c.pct}`).join(', ')}>
+      {p.barra.map((s: any) => <span style={`width:${s.w}%;background:${s.cor}`}></span>)}
+      <i></i>
+    </div>
+    <div class="pl-metade">{p.metade}</div>
+    <dl class="pl-resumo">{p.resumo.map((r: any) => <div><dt>{r.r}</dt><dd>{r.v}</dd></div>)}</dl>
+    <p class="fm-nota">{p.fonte}</p>
+  </div>
+)}
+
+{tipo === 'dividida' && (
+  <div class="dv" role="list" aria-label={p.aria}>
+    {p.legenda && <ul class="pl-leg">{p.legenda.map((l: any) => <li><i style={`background:${l.cor}`}></i>{l.rot}</li>)}</ul>}
+    {p.cab && <div class="dv-cab" aria-hidden="true"><span></span><span>{p.cab[0]}</span><span>{p.cab[1]}</span><span>{p.cab[2]}</span></div>}
+    {p.linhas.map((l: any) => p.tamanho ? (
+      <div class="dv-reg" role="listitem">
+        <div class="dv-reg-top"><b>{l.nome}</b><span>{l.extra}</span></div>
+        <div class="dv-trilho" style={`width:${l.largura}%`}>{l.partes.map((s: any) => <span style={`width:${s.w}%;background:${s.cor}`}></span>)}</div>
+        <div class="dv-reg-rot" style={`width:${Math.max(l.largura, 40)}%`}><span>{l.esq}</span><span>{l.dir}</span></div>
+      </div>
+    ) : (
+      <button type="button" role="listitem" class={`dv-linha${p.cab ? ' dv-dupla' : ''}`} data-foco={l.id} aria-pressed="false" aria-label={`${l.nome}: ${l.esq}${l.dir ? ', ' + l.dir : ''}`}>
+        <span class="dv-nome">{l.nome}</span>
+        {p.cab && <span class="dv-val">{l.esq}</span>}
+        <span class="dv-trilho">
+          {l.partes ? l.partes.map((s: any) => <span style={`width:${(s.w / maxDiv) * 100}%;background:${s.cor}`} title={s.t}></span>) : <span class="fm-hachura" style="width:100%"></span>}
+          {p.metade && <i class="dv-meio"></i>}
+        </span>
+        <span class="dv-val">{p.cab ? l.dir : l.esq}</span>
+      </button>
+    ))}
+  </div>
+)}
+
+{tipo === 'tabela' && (
+  <div class="tb-caixa">
+    <table class="tb">
+      <thead><tr>{p.cols.map((c: string, i: number) => <th class={p.num?.includes(i) ? 'n' : ''} scope="col">{c}</th>)}</tr></thead>
+      <tbody>
+        {p.linhas.map((l: any) => (
+          <tr>{l.cel.map((c: any, i: number) => { const x = cel(c); return <td class={p.num?.includes(i) ? 'n' : ''}>{x.ponto && <i class="pl-ponto" style={`background:${x.ponto}`}></i>}{x.txt}</td>; })}</tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
+
+{tipo === 'colunas' && (
+  <div class="cl">
+    <ul class="pl-leg">{p.series.map((s: any) => <li><i style={`background:${s.cor}`}></i>{s.nome}</li>)}</ul>
+    <div class="cl-grade" role="list">
+      {p.anos.map((a: string, k: number) => (
+        <div class="cl-ano" role="listitem" aria-label={`${a}: ${p.series.map((s: any) => `${s.nome} ${fmtCol(s.vals[k])}`).join(', ')}`}>
+          <div class="cl-barras">
+            {p.series.map((s: any) => (
+              <span class:list={['cl-b', { 'cl-parcial': p.parcial === a }]} style={`height:${s.vals[k] == null ? 0 : (s.vals[k] / maxCol) * 100}%;background:${s.cor}`}><em>{fmtCol(s.vals[k])}</em></span>
+            ))}
+          </div>
+          <div class="cl-rot">{a}{p.parcial === a && '*'}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+)}
+
+{tipo === 'pontosUf' && (
+  <div class="pu" role="list" aria-label={p.aria}>
+    {p.linhas.map((l: any) => (
+      <div class="pu-linha" role="listitem" aria-label={`${l.nome}: ${l.rot}. ${l.dica}`}>
+        <span class="pu-nome">{l.nome}</span>
+        <span class="pu-pontos">{l.n == null ? <span class="pu-pend fm-hachura"></span> : l.pontos.map((x: any) => <i style={`background:${x.cor}`} title={x.t}></i>)}</span>
+        <span class="pu-n">{l.rot}</span>
+      </div>
+    ))}
+  </div>
+)}
+
+{tipo === 'cem' && (
+  <div class="cm">
+    <div class="cm-grade" role="img" aria-label={p.aria}>{p.quad.map((q: any) => <i style={`background:${q.cor}`} title={q.t}></i>)}</div>
+    <ul class="cm-leg">{p.legenda.map((l: any) => <li><i style={`background:${l.cor}`}></i>{l.rot}</li>)}</ul>
+  </div>
+)}
+
+{tipo === 'votacoes' && (
+  <div class="vt">
+    <ul class="vt-leg" aria-hidden="true">
+      <li><i class="vt-sim"></i>{p.legenda[0]}</li><li><i class="vt-nao"></i>{p.legenda[1]}</li><li><i class="vt-abst fm-hachura"></i>{p.legenda[2]}</li><li><i class="vt-aus"></i>{p.legenda[3]}</li>
+    </ul>
+    {p.lista.map((v: any) => (
+      <article class="vt-item">
+        <div class="vt-txt">
+          <p class="vt-data">{v.data}</p>
+          <p class="vt-desc">{v.descricao}</p>
+          <p class="vt-placar"><b>{v.votos.sim}</b> {p.legenda[0].toLowerCase()} · <b>{v.votos.nao}</b> {p.legenda[1].toLowerCase()} · <b>{v.votos.abst}</b> {p.legenda[2].toLowerCase()} · <b>{v.votos.aus}</b> {p.legenda[3].toLowerCase()}</p>
+          {v.orientacoes && <details class="vt-ori"><summary>{p.orientacao}</summary><p>{v.orientacoes}</p></details>}
+        </div>
+        <Hemiciclo votos={v.votos} rotulo={v.descricao} totalRot={String(v.votos.sim)} totalSub={p.legenda[0].toLowerCase()} pequeno />
+      </article>
+    ))}
+  </div>
+)}
+
+{tipo === 'parlamentares' && (
+  <div class="pr" data-pr>
+    <div class="pr-ctrl">
+      <div class="fm-seletor" role="tablist" aria-label="Medida">
+        {p.medidas.map((m: any, i: number) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-pr-medida={m.id}>{m.rot}</button>)}
+      </div>
+      <div class="fm-seletor" role="group" aria-label="Ordem">
+        <button type="button" aria-pressed="true" data-pr-ordem="desc">{p.textos.maiores}</button>
+        <button type="button" aria-pressed="false" data-pr-ordem="asc">{p.textos.menores}</button>
+      </div>
+      <input type="search" class="pr-busca" placeholder={p.textos.buscar} aria-label={p.textos.buscar} data-pr-busca />
+    </div>
+    <ol class="pr-lista" data-pr-lista>
+      {p.linhas.map((l: any) => (
+        <li class="pr-linha" data-busca={`${l.nome} ${l.partido} ${l.ufNome} ${l.uf}`.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()}
+          data-cota={l.vals.cota ?? ''} data-presenca={l.vals.presenca ?? ''} data-propostas={l.vals.propostas ?? ''}>
+          <span class="pr-pos"></span>
+          <img class="pr-foto" src={l.foto} alt="" loading="lazy" width="40" height="52" />
+          <span class="pr-nome"><b>{l.nome}</b><span><i class="pl-ponto" style={`background:${l.cor}`}></i>{l.partido} · {l.ufNome}</span></span>
+          <span class="pr-val" data-v="cota">{l.rots.cota}</span>
+          <span class="pr-val" data-v="presenca" hidden>{l.rots.presenca}{l.poucas && <span class="fm-selo">{p.poucas}</span>}</span>
+          <span class="pr-val" data-v="propostas" hidden>{l.rots.propostas}</span>
+        </li>
+      ))}
+    </ol>
+    <aside class="pr-nao">
+      <div class="fm-kick">{p.naoDiz.titulo}</div>
+      <ul>{p.naoDiz.itens.map((t: string) => <li>{t}</li>)}</ul>
+    </aside>
+  </div>
+)}

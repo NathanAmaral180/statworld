@@ -826,7 +826,7 @@
       "nome": "Política e eleições",
       "nomeCurto": "Política",
       "grupo": "estado-sociedade",
-      "situacao": "em-breve",
+      "situacao": "no-ar",
       "cabecalho": true,
       "subdivisoes": [
         "Resultados",
@@ -843,7 +843,222 @@
       ],
       "nivelMaisFino": "Seção eleitoral / município",
       "numeroDoMundo": "politica",
-      "resumo": "Eleições, representação e gasto público."
+      "resumo": "Eleições, representação e gasto público.",
+      "href": "/politica",
+      "abas": {
+        "grupos": [
+          {
+            "id": "eleicao-2026",
+            "nome": "Eleição 2026",
+            "nomeCurto": "2026"
+          },
+          {
+            "id": "quem-vota",
+            "nome": "Quem vota",
+            "nomeCurto": "Votar"
+          },
+          {
+            "id": "candidaturas",
+            "nome": "Candidaturas",
+            "nomeCurto": "Campanhas"
+          },
+          {
+            "id": "municipal-2024",
+            "nome": "Eleição municipal (2024)",
+            "nomeCurto": "2024"
+          },
+          {
+            "id": "ao-longo",
+            "nome": "Ao longo do tempo",
+            "nomeCurto": "Tempo"
+          },
+          {
+            "id": "quem-governa",
+            "nome": "Quem governa",
+            "nomeCurto": "Governa"
+          },
+          {
+            "id": "congresso",
+            "nome": "Congresso",
+            "nomeCurto": "Congresso"
+          },
+          {
+            "id": "dinheiro",
+            "nome": "Dinheiro",
+            "nomeCurto": "Dinheiro"
+          }
+        ],
+        "itens": [
+          {
+            "id": "presidente",
+            "nome": "Presidente",
+            "grupo": "eleicao-2026",
+            "situacao": "no-ar",
+            "href": "/politica"
+          },
+          {
+            "id": "governador",
+            "nome": "Governador",
+            "grupo": "eleicao-2026",
+            "situacao": "no-ar",
+            "href": "/politica/governador"
+          },
+          {
+            "id": "senado",
+            "nome": "Senado",
+            "grupo": "eleicao-2026",
+            "situacao": "no-ar",
+            "href": "/politica/senado"
+          },
+          {
+            "id": "camara",
+            "nome": "Câmara dos Deputados",
+            "nomeCurto": "Câmara",
+            "grupo": "eleicao-2026",
+            "situacao": "no-ar",
+            "href": "/politica/camara"
+          },
+          {
+            "id": "assembleias",
+            "nome": "Assembleias",
+            "grupo": "eleicao-2026",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "comparecimento",
+            "nome": "Comparecimento e abstenção",
+            "nomeCurto": "Comparecimento",
+            "grupo": "quem-vota",
+            "situacao": "no-ar",
+            "href": "/politica/comparecimento"
+          },
+          {
+            "id": "eleitorado",
+            "nome": "Perfil do eleitorado",
+            "nomeCurto": "Eleitorado",
+            "grupo": "quem-vota",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "gastos",
+            "nome": "Gastos de campanha",
+            "nomeCurto": "Gastos",
+            "grupo": "candidaturas",
+            "situacao": "no-ar",
+            "href": "/politica/gastos-de-campanha"
+          },
+          {
+            "id": "bens",
+            "nome": "Bens declarados",
+            "nomeCurto": "Bens",
+            "grupo": "candidaturas",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "prefeitos",
+            "nome": "Prefeitos",
+            "grupo": "municipal-2024",
+            "situacao": "no-ar",
+            "href": "/politica/prefeitos"
+          },
+          {
+            "id": "vereadores",
+            "nome": "Vereadores",
+            "grupo": "municipal-2024",
+            "situacao": "no-ar",
+            "href": "/politica/vereadores"
+          },
+          {
+            "id": "comparar",
+            "nome": "Comparar eleições",
+            "nomeCurto": "Comparar",
+            "grupo": "ao-longo",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "comparecimento-1998",
+            "nome": "Comparecimento desde 1998",
+            "nomeCurto": "Desde 1998",
+            "grupo": "ao-longo",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "governos",
+            "nome": "Governos dos estados",
+            "nomeCurto": "Estados",
+            "grupo": "quem-governa",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "filiados",
+            "nome": "Filiados",
+            "grupo": "quem-governa",
+            "situacao": "no-ar",
+            "href": "/politica/filiados"
+          },
+          {
+            "id": "congresso",
+            "nome": "Quem está lá",
+            "grupo": "congresso",
+            "situacao": "no-ar",
+            "href": "/politica/congresso"
+          },
+          {
+            "id": "parlamentares",
+            "nome": "Parlamentares",
+            "grupo": "congresso",
+            "situacao": "no-ar",
+            "href": "/politica/parlamentares"
+          },
+          {
+            "id": "votacoes",
+            "nome": "Votações",
+            "grupo": "congresso",
+            "situacao": "no-ar",
+            "href": "/politica/votacoes"
+          },
+          {
+            "id": "troca",
+            "nome": "Troca de partido",
+            "nomeCurto": "Troca",
+            "grupo": "congresso",
+            "situacao": "no-ar",
+            "href": "/politica/troca-de-partido"
+          },
+          {
+            "id": "trabalho",
+            "nome": "O Congresso trabalhando",
+            "nomeCurto": "Trabalhando",
+            "grupo": "congresso",
+            "situacao": "no-ar",
+            "href": "/politica/congresso-trabalhando"
+          },
+          {
+            "id": "emendas",
+            "nome": "Emendas parlamentares",
+            "nomeCurto": "Emendas",
+            "grupo": "dinheiro",
+            "situacao": "no-ar",
+            "href": "/politica/emendas"
+          },
+          {
+            "id": "custo",
+            "nome": "Quanto custa o Legislativo",
+            "nomeCurto": "Custo",
+            "grupo": "dinheiro",
+            "situacao": "no-ar",
+            "href": "/politica/custo-do-legislativo"
+          },
+          {
+            "id": "cota",
+            "nome": "Cota parlamentar",
+            "nomeCurto": "Cota",
+            "grupo": "dinheiro",
+            "situacao": "no-ar",
+            "href": "/politica/cota-parlamentar"
+          }
+        ]
+      }
     },
     {
       "id": "governo-servicos-publicos",

@@ -120,6 +120,20 @@
       ]
     },
     {
+      "id": "politica",
+      "nome": "Política",
+      "detalhe": "Brasil por estado, no molde da rodada 14 com o design da rodada 8",
+      "peso": 15,
+      "pct": 55,
+      "situacao": "No ar: eleição de 2026 (presidente com mapa de duas cores, governador, Senado, Câmara com hemiciclo), comparecimento, gastos de campanha, prefeitos e vereadores de 2024, filiados, Congresso hoje, parlamentares, votações, troca de partido, Congresso trabalhando, emendas, custo do Legislativo e cota parlamentar, com dados do TSE, da Câmara, do Senado, do Portal da Transparência e do Tesouro",
+      "falta": [
+        "Fotos oficiais dos candidatos e logos dos partidos (licença)",
+        "São Paulo por município e a ficha da cidade (Campinas, Borá)",
+        "Perfil do eleitorado, Assembleias, bens declarados, comparar eleições",
+        "Presença e votações do Senado; teto da cota por estado"
+      ]
+    },
+    {
       "id": "seletor-pais",
       "nome": "Seletor de país",
       "peso": 5,
@@ -157,6 +171,60 @@
     }
   ],
   "historico": [
+    {
+      "data": "2026-12-11",
+      "titulo": "Páginas de Política no ar (no computador)",
+      "de": 72.5,
+      "para": 70.9,
+      "itens": [
+        "Todos os dados de Política baixados e conferidos: prefeitos e vereadores de 2024, Câmara e Senado, votações, emendas, custo do Legislativo, filiados e gastos de campanha",
+        "17 abas de Política construídas com números reais: eleição de 2026, quem vota, campanhas, eleição municipal, Congresso e dinheiro",
+        "O tema Política entrou no painel (peso 15, 55% feito): por isso o total desceu um pouco"
+      ]
+    },
+    {
+      "data": "2026-12-10",
+      "titulo": "Complemento do design de Política recebido",
+      "de": 72.5,
+      "para": 72.5,
+      "itens": [
+        "Telas novas de Política entre eleições (quem governa, Câmara em 100 lugares, parlamentares, votações, emendas, custo do Legislativo, gastos de campanha), fotos e logos, Amapá pendente; parecer: aprovado"
+      ]
+    },
+    {
+      "data": "2026-12-10",
+      "titulo": "Dados da eleição de 2026",
+      "de": 72.5,
+      "para": 72.5,
+      "itens": [
+        "Resultado oficial da eleição de 2026 baixado do TSE: presidente, governador e senador (1º e 2º turno) por Brasil, estado, cidade e zona de São Paulo, com comparecimento, brancos e nulos; deputados eleitos, bancadas e votos por partido; perfil dos candidatos",
+        "Conferido com a divulgação do TSE: os totais batem exatamente",
+        "Deputados do Amapá ainda sem resultado final nos dados do TSE: marcados como pendentes, nunca zero"
+      ]
+    },
+    {
+      "data": "2026-12-10",
+      "titulo": "Design de Política recebido",
+      "de": 72.5,
+      "para": 72.5,
+      "itens": [
+        "Design da eleição de 2026 recebido do Claude Design (rodada 8): mapa com a cor de cada candidato e o tom pela força (2º turno, 1º turno, um candidato só), Câmara e Senado em hemiciclo, ficha do município, comparecimento, perfil do eleitorado e uma folha de regras de cor e neutralidade",
+        "Parecer dado: faltou a parte de política entre eleições (quem governa, emendas, custo do Legislativo, ranking de parlamentares) e as fotos e logos; o topo tem número grande demais",
+        "Pedido do complemento pronto para colar na mesma conversa do Claude Design"
+      ]
+    },
+    {
+      "data": "2026-12-10",
+      "titulo": "Pedido do tema Política revisado",
+      "de": 72.5,
+      "para": 72.5,
+      "itens": [
+        "Pedido de Política ao Claude Design reescrito: a eleição de 2026 (mapa com a cor de cada candidato e o tom pela força, 1º e 2º turno, placar, nova Câmara, comparecimento, perfil do eleitorado, gasto de campanha; eleições anteriores em breve), quem governa cada cidade, quem nos representa (se a Câmara tivesse 100 lugares), bancadas e votações, emendas parlamentares por habitante, quanto custa o Legislativo e filiados",
+        "Entraram as lições de Saúde, Educação e das formas: barras primeiro e mapa como opção, sem número grande no topo, mapas reais, cartão do lugar, não inventar anos",
+        "Regras de neutralidade: o site não classifica partidos; ranking de parlamentares (cota, presença, propostas, emendas) com foto oficial e logo do partido, sempre a lista inteira, ordem só pelo número e sem rótulos; fotos e logos do mesmo tamanho para todos",
+        "O % geral não muda: Política entra no painel como etapa quando o design chegar"
+      ]
+    },
     {
       "data": "2026-12-06",
       "titulo": "Causas de morte",

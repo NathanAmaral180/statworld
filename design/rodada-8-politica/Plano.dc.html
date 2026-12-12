@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Política · as abas e os níveis</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}
+.sw-plano td{color:var(--sub);line-height:1.45}
+.sw-plano td .sw-selo{white-space:normal}
+</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<main class="sw-wrap" style="padding-top: 48px; padding-bottom: 80px">
+<div class="sw-kick">Plano do tema · Política e eleições</div>
+<h1 class="sw-h1" style="margin: 8px 0 16px">As abas e o que cada uma mostra em cada nível</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: var(--sub); max-width: 860px">Oito grupos de abas em duas famílias: <b style="color: var(--ink)">Eleições</b> (cinco grupos) e <b style="color: var(--ink)">Entre eleições</b> (Quem governa, Congresso, Dinheiro), no mesmo esquema de dois níveis da Economia. Por enquanto, só a eleição de 2026. Quando um dado não existe num nível, a célula diz qual das situações da rodada 5 vale ali.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px"><span class="sw-selo">Só o número do estado</span><span class="sw-selo">Sem dado neste nível</span><span class="sw-selo">Em breve</span><span class="sw-selo">Resultado pendente no TSE</span></div>
+<h2 class="sw-h2" style="margin: 56px 0 4px">Eleições</h2>
+<h3 style="margin: 32px 0 12px; font-size: 22px; font-weight: 600">Eleição 2026</h3>
+<div style="overflow-x: auto"><table class="sw-tab sw-plano" style="width: 100%; min-width: 860px">
+<thead><tr><th scope="col" style="width: 19%">Aba</th><th scope="col" style="width: 27%">Brasil por estado</th><th scope="col" style="width: 27%">Estado por município</th><th scope="col" style="width: 27%">Município</th></tr></thead><tbody>
+<tr><th scope="row" style="font-weight: 600">Presidente</th><td>Placar no tamanho da ficha, mapa de duas cores (ou do mais votado no 1º turno), barras divididas, votos por região, um mapa por candidato. Fotos e logos.</td><td>Mapa das 645 cidades com busca e região, lista inteira, bolinhas do tamanho do eleitorado.</td><td>Lista das zonas. Mapa dos locais de votação: !Em breve</td></tr>
+<tr><th scope="row" style="font-weight: 600">Governador</th><td>Mapa com o partido de cada governador eleito; placar de cada estado ao tocar nele.</td><td>Igual ao Presidente, com os candidatos do estado.</td><td>Lista das zonas.</td></tr>
+<tr><th scope="row" style="font-weight: 600">Senado</th><td>Hemiciclo (54 eleitos e 27 que continuam), os 2 eleitos de cada estado, foto ao passar o mouse.</td><td>Os 2 eleitos do estado; mais votado em cada cidade.</td><td>Lista das zonas.</td></tr>
+<tr><th scope="row" style="font-weight: 600">Câmara dos Deputados</th><td>Hemiciclo, bancadas, a Câmara por estado em pontos, votos × cadeiras. Estado sem resultado: "pendente no TSE" e "505 de 513 cadeiras definidas".</td><td>A bancada do estado em pontos; os mais votados com foto.</td><td>Os mais votados na zona.</td></tr>
+<tr><th scope="row" style="font-weight: 600">Assembleias</th><td><span class="sw-selo">Só o número do estado (abre a página do estado).</span></td><td>Hemiciclo da Assembleia e bancadas.</td><td>Os mais votados na zona.</td></tr>
+</tbody></table></div>
+<h3 style="margin: 32px 0 12px; font-size: 22px; font-weight: 600">Quem vota</h3>
+<div style="overflow-x: auto"><table class="sw-tab sw-plano" style="width: 100%; min-width: 860px">
+<thead><tr><th scope="col" style="width: 19%">Aba</th><th scope="col" style="width: 27%">Brasil por estado</th><th scope="col" style="width: 27%">Estado por município</th><th scope="col" style="width: 27%">Município</th></tr></thead><tbody>
+<tr><th scope="row" style="font-weight: 600">Comparecimento e abstenção</th><td>Barras (mapa na escala azul no seletor), de cada 100 eleitores, brancos e nulos por cargo.</td><td>Igual, por cidade, com busca.</td><td>Lista das zonas.</td></tr>
+<tr><th scope="row" style="font-weight: 600">Perfil do eleitorado</th><td>Pirâmide de idade e sexo, escolaridade, quem deve votar.</td><td>Igual, com o Brasil tracejado.</td><td>Igual (o TSE publica por zona).</td></tr>
+</tbody></table></div>
+<h3 style="margin: 32px 0 12px; font-size: 22px; font-weight: 600">Candidaturas</h3>
+<div style="overflow-x: auto"><table class="sw-tab sw-plano" style="width: 100%; min-width: 860px">
+<thead><tr><th scope="col" style="width: 19%">Aba</th><th scope="col" style="width: 27%">Brasil por estado</th><th scope="col" style="width: 27%">Estado por município</th><th scope="col" style="width: 27%">Município</th></tr></thead><tbody>
+<tr><th scope="row" style="font-weight: 600">Gastos de campanha</th><td>Gasto por voto de cada candidatura, na ordem dos votos; de onde veio o dinheiro; por partido.</td><td>Candidaturas do estado (governador, senado, deputados).</td><td><span class="sw-selo">Só o número da cidade (as contas são da candidatura, não do lugar).</span></td></tr>
+<tr><th scope="row" style="font-weight: 600">Bens declarados</th><td><span class="sw-selo">Em breve</span></td><td><span class="sw-selo">Em breve</span></td><td><span class="sw-selo">Sem dado neste nível</span></td></tr>
+</tbody></table></div>
+<h3 style="margin: 32px 0 12px; font-size: 22px; font-weight: 600">Eleição municipal (2024)</h3>
+<div style="overflow-x: auto"><table class="sw-tab sw-plano" style="width: 100%; min-width: 860px">
+<thead><tr><th scope="col" style="width: 19%">Aba</th><th scope="col" style="width: 27%">Brasil por estado</th><th scope="col" style="width: 27%">Estado por município</th><th scope="col" style="width: 27%">Município</th></tr></thead><tbody>
+<tr><th scope="row" style="font-weight: 600">Prefeitos</th><td>Leva a "Quem governa": prefeituras por partido.</td><td>Mapa das cidades na cor do partido do prefeito.</td><td>Ficha da cidade: prefeito eleito e votos por zona.</td></tr>
+<tr><th scope="row" style="font-weight: 600">Vereadores</th><td>Leva a "Quem está lá": as câmaras somadas.</td><td>Vereadores por partido, somados no estado.</td><td>A câmara da cidade, pessoa por pessoa.</td></tr>
+</tbody></table></div>
+<h3 style="margin: 32px 0 12px; font-size: 22px; font-weight: 600">Ao longo do tempo</h3>
+<div style="overflow-x: auto"><table class="sw-tab sw-plano" style="width: 100%; min-width: 860px">
+<thead><tr><th scope="col" style="width: 19%">Aba</th><th scope="col" style="width: 27%">Brasil por estado</th><th scope="col" style="width: 27%">Estado por município</th><th scope="col" style="width: 27%">Município</th></tr></thead><tbody>
+<tr><th scope="row" style="font-weight: 600">Comparar eleições</th><td><span class="sw-selo">Em breve (o desenho do mapa de setas fica guardado)</span></td><td><span class="sw-selo">Em breve</span></td><td><span class="sw-selo">Sem dado neste nível</span></td></tr>
+<tr><th scope="row" style="font-weight: 600">Comparecimento desde 1998</th><td><span class="sw-selo">Em breve</span></td><td><span class="sw-selo">Em breve</span></td><td><span class="sw-selo">Em breve</span></td></tr>
+</tbody></table></div>
+<h2 class="sw-h2" style="margin: 56px 0 4px">Entre eleições</h2>
+<h3 style="margin: 32px 0 12px; font-size: 22px; font-weight: 600">Quem governa</h3>
+<div style="overflow-x: auto"><table class="sw-tab sw-plano" style="width: 100%; min-width: 860px">
+<thead><tr><th scope="col" style="width: 19%">Aba</th><th scope="col" style="width: 27%">Brasil por estado</th><th scope="col" style="width: 27%">Estado por município</th><th scope="col" style="width: 27%">Município</th></tr></thead><tbody>
+<tr><th scope="row" style="font-weight: 600">Prefeituras</th><td>Partido com mais prefeituras em cada estado; quantas prefeituras e quanta população cada partido governa.</td><td>Cada cidade na cor do partido do prefeito; o tom diz quantas cadeiras o partido tem na câmara.</td><td>Ficha da cidade: prefeito, partido, câmara.</td></tr>
+<tr><th scope="row" style="font-weight: 600">Governos dos estados</th><td><span class="sw-selo">Em breve</span></td><td><span class="sw-selo">Só o número do estado</span></td><td><span class="sw-selo">Sem dado neste nível</span></td></tr>
+<tr><th scope="row" style="font-weight: 600">Filiados</th><td>De cada mil eleitores, quantos são filiados (barras; mapa azul no seletor).</td><td>Igual, por cidade, 10 mais e 10 menos e busca.</td><td>O número da cidade na ficha.</td></tr>
+</tbody></table></div>
+<h3 style="margin: 32px 0 12px; font-size: 22px; font-weight: 600">Congresso</h3>
+<div style="overflow-x: auto"><table class="sw-tab sw-plano" style="width: 100%; min-width: 860px">
+<thead><tr><th scope="col" style="width: 19%">Aba</th><th scope="col" style="width: 27%">Brasil por estado</th><th scope="col" style="width: 27%">Estado por município</th><th scope="col" style="width: 27%">Município</th></tr></thead><tbody>
+<tr><th scope="row" style="font-weight: 600">Quem está lá</th><td>Se a Câmara e o Senado tivessem 100 lugares: mulheres, idade, cor ou raça, ocupação, ao lado de "se o Brasil tivesse 100 pessoas".</td><td>A bancada do estado e a Assembleia.</td><td>A câmara de vereadores pessoa por pessoa, com o número junto (9 lugares, 1 mulher = 11%).</td></tr>
+<tr><th scope="row" style="font-weight: 600">Parlamentares</th><td>Lista inteira (513 e 81) com foto, nome, logo e estado: cota, presença, propostas, emendas indicadas; busca e "Maiores | Menores"; ficha com posição e médias.</td><td>Os parlamentares eleitos pelo estado.</td><td><span class="sw-selo">Sem dado neste nível</span></td></tr>
+<tr><th scope="row" style="font-weight: 600">Votações</th><td>Hemiciclo pelo voto (sim cheio, não contorno, abstenção hachura, ausente ponto) e a orientação de cada bancada.</td><td>A bancada do estado em cada votação.</td><td><span class="sw-selo">Sem dado neste nível</span></td></tr>
+<tr><th scope="row" style="font-weight: 600">Troca de partido</th><td>Bancadas na posse e hoje (antes e agora).</td><td>A bancada do estado na posse e hoje.</td><td><span class="sw-selo">Sem dado neste nível</span></td></tr>
+<tr><th scope="row" style="font-weight: 600">O Congresso trabalhando</th><td>Leis e medidas provisórias por ano (ano atual parcial), presença, de cada 100 propostas quantas viram lei.</td><td><span class="sw-selo">Só o número do país</span></td><td><span class="sw-selo">Sem dado neste nível</span></td></tr>
+</tbody></table></div>
+<h3 style="margin: 32px 0 12px; font-size: 22px; font-weight: 600">Dinheiro</h3>
+<div style="overflow-x: auto"><table class="sw-tab sw-plano" style="width: 100%; min-width: 860px">
+<thead><tr><th scope="col" style="width: 19%">Aba</th><th scope="col" style="width: 27%">Brasil por estado</th><th scope="col" style="width: 27%">Estado por município</th><th scope="col" style="width: 27%">Município</th></tr></thead><tbody>
+<tr><th scope="row" style="font-weight: 600">Emendas parlamentares</th><td>Por habitante, empenhado e pago separados; de que partido e estado; para que área; o ano crescendo mês a mês.</td><td>Igual, por cidade (10 mais, 10 menos, busca; mapa no seletor).</td><td>Na ficha da cidade: empenhado, pago e quem indicou.</td></tr>
+<tr><th scope="row" style="font-weight: 600">Quanto custa o Legislativo</th><td>Assembleias por habitante (barras).</td><td>Câmaras de vereadores por habitante (bolinhas das 645 cidades).</td><td>Na ficha da cidade: custo da câmara por habitante.</td></tr>
+<tr><th scope="row" style="font-weight: 600">Cota parlamentar</th><td>Gasto médio por deputado e teto de cada estado; em que se gasta, de cada R$ 100.</td><td>Os deputados do estado (leva a Parlamentares).</td><td><span class="sw-selo">Sem dado neste nível</span></td></tr>
+</tbody></table></div>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">Nada exclusivo do Brasil: tudo vem da configuração</h2>
+<p style="margin: 10px 0 20px; font-size: 16px; color: var(--sub); max-width: 860px">Os nomes dos níveis, os cargos, os turnos, as regras do voto e os partidos com as cores oficiais ficam num arquivo por país. As telas só leem esse arquivo. Exemplo do formato (valores de exemplo):</p>
+<pre style="margin: 0; padding: 20px 24px; background: var(--surf); border-radius: 12px; overflow-x: auto; font-size: 14px; line-height: 1.55; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink)">{{config}}</pre>
+</section>
+
+<section style="margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)">
+<h2 class="sw-h2">As telas desta rodada</h2>
+<div class="sw-3" style="margin-top: 20px">
+<a href="Main.dc.html" style="border-top: 3px solid var(--ink); padding-top: 12px; color: var(--ink)"><b>1 · Visão geral, 2º turno</b><div style="font-size: 15px; color: var(--sub); margin-top: 4px">Brasil por estado; versão em apuração ao lado.</div></a>
+<a href="SaoPaulo.dc.html" style="border-top: 3px solid var(--ink); padding-top: 12px; color: var(--ink)"><b>2 · São Paulo por cidade</b><div style="font-size: 15px; color: var(--sub); margin-top: 4px">Busca, regiões, lista longa, bolinhas.</div></a>
+<a href="PrimeiroTurno.dc.html" style="border-top: 3px solid var(--ink); padding-top: 12px; color: var(--ink)"><b>3 · 1º turno</b><div style="font-size: 15px; color: var(--sub); margin-top: 4px">Vários candidatos e um mapa para cada.</div></a>
+<a href="Candidato.dc.html" style="border-top: 3px solid var(--ink); padding-top: 12px; color: var(--ink)"><b>4 · Um candidato só</b><div style="font-size: 15px; color: var(--sub); margin-top: 4px">Por estado ou por cidade.</div></a>
+<a href="Congresso.dc.html" style="border-top: 3px solid var(--ink); padding-top: 12px; color: var(--ink)"><b>5 · Câmara e Senado</b><div style="font-size: 15px; color: var(--sub); margin-top: 4px">Hemiciclos, bancadas, estados.</div></a>
+<a href="Municipio.dc.html" style="border-top: 3px solid var(--ink); padding-top: 12px; color: var(--ink)"><b>6 · Ficha do município</b><div style="font-size: 15px; color: var(--sub); margin-top: 4px">Campinas; opção Borá.</div></a>
+<a href="Comparecimento.dc.html" style="border-top: 3px solid var(--ink); padding-top: 12px; color: var(--ink)"><b>7 · Comparecimento</b><div style="font-size: 15px; color: var(--sub); margin-top: 4px">E brancos e nulos.</div></a>
+<a href="Eleitorado.dc.html" style="border-top: 3px solid var(--ink); padding-top: 12px; color: var(--ink)"><b>7 · Perfil do eleitorado</b><div style="font-size: 15px; color: var(--sub); margin-top: 4px">Pirâmide e escolaridade.</div></a>
+<a href="Comparar.dc.html" style="border-top: 3px solid var(--ink); padding-top: 12px; color: var(--ink)"><b>7 · Comparar eleições (em breve)</b><div style="font-size: 15px; color: var(--sub); margin-top: 4px">Mapa de setas.</div></a>
+<a href="Governa.dc.html" style="border-top: 3px solid var(--ink); padding-top: 12px; color: var(--ink)"><b>10 · Quem governa</b><div style="font-size: 15px; color: var(--sub); margin-top: 4px">Prefeituras por partido e filiados.</div></a>
+<a href="Cem.dc.html" style="border-top: 3px solid var(--ink); padding-top: 12px; color: var(--ink)"><b>11 · Se a Câmara tivesse 100 lugares</b><div style="font-size: 15px; color: var(--sub); margin-top: 4px">Câmara, Senado e a câmara da cidade.</div></a>
+<a href="Parlamentares.dc.html" style="border-top: 3px solid var(--ink); padding-top: 12px; color: var(--ink)"><b>12 · Parlamentares</b><div style="font-size: 15px; color: var(--sub); margin-top: 4px">Ranking inteiro e ficha.</div></a>
+<a href="Trabalho.dc.html" style="border-top: 3px solid var(--ink); padding-top: 12px; color: var(--ink)"><b>13 · O Congresso trabalhando</b><div style="font-size: 15px; color: var(--sub); margin-top: 4px">Votações, troca de partido, leis.</div></a>
+<a href="Emendas.dc.html" style="border-top: 3px solid var(--ink); padding-top: 12px; color: var(--ink)"><b>14 · Emendas</b><div style="font-size: 15px; color: var(--sub); margin-top: 4px">Empenhado e pago, por estado e por cidade.</div></a>
+<a href="Custo.dc.html" style="border-top: 3px solid var(--ink); padding-top: 12px; color: var(--ink)"><b>15 · Quanto custa o Legislativo</b><div style="font-size: 15px; color: var(--sub); margin-top: 4px">Assembleias, câmaras, cota.</div></a>
+<a href="Gastos.dc.html" style="border-top: 3px solid var(--ink); padding-top: 12px; color: var(--ink)"><b>16 · Gastos de campanha</b><div style="font-size: 15px; color: var(--sub); margin-top: 4px">Por voto, por partido, de onde veio.</div></a>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":2600}}'>
+const CONFIG={
+  pais:'BR', niveis:['pais','estado','municipio','zona'],
+  nomesNiveis:{estado:'estado',municipio:'cidade',zona:'zona eleitoral'},
+  eleicoes:[{ano:2026,tipo:'geral',turnos:['2026-10-04','2026-10-25']},{ano:2024,tipo:'municipal'},{ano:2022,tipo:'geral'},{ano:2018,tipo:'geral'}],
+  cargos:{geral:['presidente','governador','senador','deputado_federal','deputado_estadual'],municipal:['prefeito','vereador']},
+  voto:{obrigatorio:'18 a 69 anos',facultativo:['16 e 17 anos','70 anos ou mais','analfabetos']},
+  partidos:[{sigla:'P1',nome:'Partido 1',corOficial:'#000000',logo:'logos/p1.svg'},{sigla:'P2',nome:'Partido 2',corOficial:'#000000',logo:null}],
+  fotos:{fonte:'TSE, DivulgaCandContas; Câmara e Senado, Dados Abertos',corte:'círculo',semFoto:'quadro vazio'},
+  casas:{camara:{cadeiras:513},senado:{cadeiras:81},assembleia:'por estado',camaraMunicipal:'por cidade'},
+  emendas:{fonte:'Portal da Transparência',separar:['empenhado','pago']},
+  pendentes:[{nivel:'estado',lugar:'AP',cargo:'deputado_federal',texto:'resultado pendente no TSE'}],
+  cores:{regra:'matiz da cor oficial; L e C fixos por degrau',separacaoMinima:25,maxPartidos:10},
+  fontes:{resultados:'TSE, dados abertos',bancadas:['Câmara dos Deputados, Dados Abertos','Senado Federal, Dados Abertos']}
+};
+class Component extends DCLogic {
+  renderVals(){ return { tema: this.props.tema ?? 'claro', config: JSON.stringify(CONFIG, null, 2) }; }
+}
+</script>
+</body>
+</html>

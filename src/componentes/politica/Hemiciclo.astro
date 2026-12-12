@@ -1,0 +1,68 @@
+---
+// Hemiciclo (rodada 8: Hemiciclo.dc.html), desenhado no servidor.
+// Partidos da esquerda para a direita na ORDEM DO NÚMERO DE CADEIRAS (nunca por ideologia).
+// "pendente" = cadeiras ainda sem resultado no TSE (hachura, nunca zero).
+// "votos" {sim, nao, abst, aus} = hemiciclo de uma votação, SEM cor de partido:
+// sim = cheia na cor de texto; não = só contorno grosso; abstenção = hachura; ausente = ponto pequeno.
+interface Partido { id: string; nome: string; n: number; cor: string; pendente?: boolean }
+interface Props {
+  partidos?: Partido[];
+  votos?: { sim: number; nao: number; abst: number; aus: number };
+  fileiras?: number;
+  rotulo: string;
+  totalRot: string;
+  totalSub: string;
+  legendaLista?: boolean;
+  pequeno?: boolean;
+}
+const { partidos = [], votos, rotulo, totalRot, totalSub, legendaLista = false, pequeno = false } = Astro.props;
+const total = votos ? votos.sim + votos.nao + votos.abst + votos.aus : partidos.reduce((s, p) => s + p.n, 0);
+const F = Astro.props.fileiras ?? (total > 200 ? 12 : total > 60 ? 6 : 4);
+const CX = 500, CY = 460, R0 = 150, R1 = 400;
+function posicoes(n: number, f: number) {
+  const rs: number[] = [];
+  for (let i = 0; i < f; i++) rs.push(R0 + (R1 - R0) * (f === 1 ? 0 : i / (f - 1)));
+  const soma = rs.reduce((a, b) => a + b, 0);
+  const ns = rs.map((r) => Math.max(1, Math.round((n * r) / soma)));
+  let d = n - ns.reduce((a, b) => a + b, 0), k = f - 1;
+  while (d !== 0) { ns[k] += d > 0 ? 1 : -1; d += d > 0 ? -1 : 1; k = (k - 1 + f) % f; }
+  const pts: { a: number; x: number; y: number }[] = [];
+  rs.forEach((r, i) => { const m = ns[i]; for (let j = 0; j < m; j++) { const a = m === 1 ? Math.PI / 2 : Math.PI - (j * Math.PI) / (m - 1); pts.push({ a, x: CX + r * Math.cos(a), y: CY - r * Math.sin(a) }); } });
+  return pts.sort((p, q) => q.a - p.a);
+}
+const pts = posicoes(total, F);
+const raio = Math.min(16, ((R1 - R0) / (F - 1 || 1)) * 0.42);
+const pid = 'hh' + Math.random().toString(36).slice(2, 8);
+const cadeiras: { x: number; y: number; r: number; cls: string; st: string; foco?: string; t: string }[] = [];
+let i = 0;
+if (votos) {
+  const seq = ([['sim', votos.sim], ['nao', votos.nao], ['abst', votos.abst], ['aus', votos.aus]] as [string, number][]).flatMap(([k, n]) => Array(n).fill(k));
+  for (const k of seq) { const q = pts[i++]; if (!q) break; cadeiras.push({ x: q.x, y: q.y, r: k === 'aus' ? raio * 0.5 : raio, cls: 'hm-' + k, st: '', t: '' }); }
+} else {
+  for (const p of partidos) for (let j = 0; j < p.n; j++) {
+    const q = pts[i++]; if (!q) break;
+    cadeiras.push({ x: q.x, y: q.y, r: raio, cls: p.pendente ? 'hm-pend' : '', st: p.pendente ? '' : `fill:${p.cor}`, foco: p.pendente ? undefined : 'p-' + p.id, t: p.nome });
+  }
+}
+---
+<figure class={`hm${pequeno ? ' hm-peq' : ''}`}>
+  <svg viewBox="80 40 840 440" role="img" aria-label={rotulo}>
+    <defs>
+      <pattern id={pid} patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+        <rect width="6" height="6" class="hm-hb" /><line x1="0" y1="0" x2="0" y2="6" class="hm-hl" />
+      </pattern>
+    </defs>
+    {cadeiras.map((c) => (
+      <circle cx={c.x.toFixed(1)} cy={c.y.toFixed(1)} r={c.r.toFixed(1)} class={c.cls} style={c.st + ((c.cls === 'hm-pend' || c.cls === 'hm-abst') ? `;fill:url(#${pid})` : '')} data-foco-p={c.foco}>{c.t && <title>{c.t}</title>}</circle>
+    ))}
+    <text x="500" y="420" text-anchor="middle" class="hm-tot">{totalRot}</text>
+    <text x="500" y="452" text-anchor="middle" class="hm-sub">{totalSub}</text>
+  </svg>
+  {legendaLista && (
+    <ul class="hm-leg">
+      {partidos.map((p) => (
+        <li data-foco-p={p.pendente ? undefined : 'p-' + p.id}><i class={p.pendente ? 'hm-i-pend' : ''} style={p.pendente ? '' : `background:${p.cor}`}></i><span>{p.nome}</span><b>{p.n}</b></li>
+      ))}
+    </ul>
+  )}
+</figure>
