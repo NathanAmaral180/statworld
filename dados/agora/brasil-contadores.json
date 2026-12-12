@@ -1,7 +1,7 @@
 {
  "_explicacao": "Séries mensais de onde partem os contadores \"ao vivo\" e os números \"ano até agora\" da página Brasil agora. Gerado por scripts/agora-contadores/baixar.mjs. Não edite à mão. A conta do contador está em src/lib/agora.ts.",
  "pais": "BR",
- "baixadoEm": "2026-12-06",
+ "baixadoEm": "2026-12-12",
  "series": {
   "exportacoes": {
    "nome": "Exportações do Brasil",
@@ -243,7 +243,7 @@
      "nome": "Receita Federal",
      "publicacao": "Arrecadação federal por estado, mês a mês (dados abertos)",
      "url": "https://www.gov.br/receitafederal/dados/arrecadacao-estado.csv",
-     "dataConsulta": "2026-12-06"
+     "dataConsulta": "2026-12-12"
     }
    ],
    "calculo": "Soma de todas as colunas de impostos e contribuições dos 27 estados em cada mês, em reais da época.",
@@ -473,7 +473,7 @@
      "nome": "Banco Central do Brasil",
      "publicacao": "Dívida bruta do governo geral, R$ milhões (série 13761 do SGS)",
      "url": "https://www3.bcb.gov.br/sgspub/consultarvalores/telaCvsSelecionarSeries.paint",
-     "dataConsulta": "2026-12-06"
+     "dataConsulta": "2026-12-12"
     }
    ],
    "meses": [
@@ -704,7 +704,7 @@
      "nome": "Ministério do Trabalho e Emprego",
      "publicacao": "Novo Caged, estoque de empregos com carteira (série 28763 do SGS do Banco Central)",
      "url": "https://www3.bcb.gov.br/sgspub/consultarvalores/telaCvsSelecionarSeries.paint",
-     "dataConsulta": "2026-12-06"
+     "dataConsulta": "2026-12-12"
     }
    ],
    "calculo": "Empregos criados no ano = estoque do último mês publicado menos o estoque de dezembro do ano anterior (é o saldo de admissões menos desligamentos).",
@@ -936,11 +936,10 @@
      "nome": "IBGE",
      "publicacao": "IPCA, variação acumulada no ano (tabela 1737 do Sidra)",
      "url": "https://sidra.ibge.gov.br/tabela/1737",
-     "dataConsulta": "2026-12-06"
+     "dataConsulta": "2026-12-12"
     }
    ],
    "meses": [
-    "2024-11",
     "2024-12",
     "2025-01",
     "2025-02",
@@ -963,10 +962,10 @@
     "2026-07",
     "2026-08",
     "2026-09",
-    "2026-10"
+    "2026-10",
+    "2026-11"
    ],
    "valores": [
-    4.29,
     4.83,
     0.16,
     1.47,
@@ -989,7 +988,8 @@
     3.44,
     3.11,
     3.95,
-    4.1
+    4.1,
+    4.47
    ]
   }
  }

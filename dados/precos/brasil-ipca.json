@@ -1,10 +1,10 @@
 {
   "_explicacao": "Inflação em 12 meses (IPCA) com a meta de cada mês. Gerado por scripts/precos/baixar.mjs. Não edite à mão.",
   "pais": "BR",
-  "baixadoEm": "2026-11-23",
-  "periodo": "outubro de 2026",
+  "baixadoEm": "2026-12-12",
+  "periodo": "novembro de 2026",
   "ultimo": {
-    "valor": 4.63,
+    "valor": 4.82,
     "meta": 3,
     "min": 1.5,
     "max": 4.5
@@ -16,9 +16,9 @@
     "fontes": [
       {
         "nome": "IBGE",
-        "publicacao": "IPCA, outubro de 2026 (tabela 1737 do Sidra)",
+        "publicacao": "IPCA, novembro de 2026 (tabela 1737 do Sidra)",
         "url": "https://sidra.ibge.gov.br/tabela/1737",
-        "dataDivulgacao": "2026-11-12"
+        "dataDivulgacao": "2026-12-11"
       },
       {
         "nome": "Banco Central do Brasil",
@@ -775,6 +775,14 @@
         "periodo": "202610",
         "nome": "outubro 2026",
         "valor": 4.63,
+        "meta": 3,
+        "min": 1.5,
+        "max": 4.5
+      },
+      {
+        "periodo": "202611",
+        "nome": "novembro 2026",
+        "valor": 4.82,
         "meta": 3,
         "min": 1.5,
         "max": 4.5
