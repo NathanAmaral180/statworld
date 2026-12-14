@@ -228,6 +228,11 @@
       "nome": "Segurança · Crimes registrados"
     },
     {
+      "id": "seguranca-prisoes",
+      "caminho": "/seguranca/prisoes",
+      "nome": "Segurança · Prisões"
+    },
+    {
       "id": "sp-seguranca",
       "caminho": "/sp/seguranca",
       "nome": "São Paulo · Segurança por município"

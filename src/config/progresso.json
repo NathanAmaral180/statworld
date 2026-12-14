@@ -139,15 +139,15 @@
       "nome": "Segurança",
       "detalhe": "Brasil por estado e São Paulo por município, com o design da rodada 20",
       "peso": 15,
-      "pct": 65,
-      "situacao": "No ar: Visão geral, O que mais mata, Homicídios, Quem morre, Como e onde, Contra a mulher (com feminicídio do Sinesp), Crimes registrados e São Paulo por município (mortes e crimes registrados), com o SIM/DATASUS (2014–2025), o Sinesp (2015–2026, polícias dos estados) e a SSP-SP (645 cidades, 2022–2026)",
+      "pct": 78,
+      "situacao": "No ar: Visão geral, O que mais mata, Homicídios, Quem morre, Como e onde, Contra a mulher (com feminicídio do Sinesp), Crimes registrados, Prisões e São Paulo por município (mortes e crimes registrados), com o SIM/DATASUS (2014–2025), o Sinesp (2015–2026, polícias dos estados) a SSP-SP (645 cidades, 2022–2026) e o SISDEPEN (presos e vagas por estado, 2016–2025, por semestre)",
       "falta": [
-        "Prisões: Senappen/SISDEPEN (conferir a regra de vagas)",
         "Tempo da Justiça: CNJ, Justiça em Números",
         "Quem agrediu: SINAN (violência interpessoal)",
         "Ficha da cidade (Campinas, Borá)",
         "Produtividade policial de SP (dados já baixados, sem página)",
-        "Sinesp e SSP-SP no robô diário"
+        "Sinesp e SSP-SP no robô diário",
+        "Prisões por município de SP e bloco de vagas na Visão geral"
       ]
     },
     {
@@ -188,6 +188,16 @@
     }
   ],
   "historico": [
+    {
+      "data": "2026-12-14",
+      "titulo": "Segurança: prisões",
+      "de": 70.4,
+      "para": 71.5,
+      "itens": [
+        "SISDEPEN (Senappen) por estado e semestre, 2016–2025, só celas físicas, com LEIA-ME e conferência",
+        "Aba Prisões: caixa das 100 vagas, presos por 100 mil, provisórios, presos × vagas × prisão domiciliar no tempo, trabalho e estudo"
+      ]
+    },
     {
       "data": "2026-12-14",
       "titulo": "Segurança: crimes registrados",

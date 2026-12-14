@@ -115,7 +115,8 @@
       "ocorrencias": "brasil-ocorrencias",
       "ocorrenciasMunicipios": {
         "SP": "brasil-sp-ocorrencias"
-      }
+      },
+      "prisoes": "brasil-prisoes"
     }
   },
   "mapa": {
@@ -211,7 +212,8 @@
       "quem",
       "como",
       "mulher",
-      "ocorrencias"
+      "ocorrencias",
+      "prisoes"
     ]
   },
   "slug": "brasil",

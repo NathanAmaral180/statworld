@@ -22,7 +22,8 @@
     "ondeEstava": "Onde estava em {ano}",
     "posicoes": "{n} posições",
     "cvv": "Cada número é uma pessoa. Se você está passando por um momento difícil, o CVV conversa pelo telefone 188, de graça, a qualquer hora.",
-    "mensal": "Mensal"
+    "mensal": "Mensal",
+    "semestral": "Semestral"
   },
   "causas": {
     "homicidio": {
@@ -62,7 +63,8 @@
     "simPerfil": "Fonte: Ministério da Saúde, SIM, {ano} (consultado em {data}); população: IBGE, Censo 2022.",
     "simMun": "Fonte: Ministério da Saúde, SIM, média de {a1} a {a2} (consultado em {data}); população: IBGE, Censo 2022 e Estimativas 2025.",
     "sinesp": "Fonte: Ministério da Justiça e Segurança Pública, Sinesp (ocorrências registradas pelas polícias civis e militares de cada estado, pelo lugar onde o crime aconteceu), base atualizada em {data}; população: IBGE, Projeções da População (revisão 2024).",
-    "ssp": "Fonte: Secretaria da Segurança Pública de São Paulo, estatística oficial por município, {ano} (consultada em {data}); população: IBGE, Estimativas da População."
+    "ssp": "Fonte: Secretaria da Segurança Pública de São Paulo, estatística oficial por município, {ano} (consultada em {data}); população: IBGE, Estimativas da População.",
+    "sisdepen": "Fonte: Secretaria Nacional de Políticas Penais (Senappen), SISDEPEN, {sem}, estabelecimentos com celas (consultado em {data}); população: IBGE, Projeções da População (revisão 2024)."
   },
   "abas": {
     "visao": {
@@ -442,6 +444,56 @@
       },
       "voltar": "Ver as mortes violentas por cidade",
       "aviso": "Registro não é o mesmo que crime. A SSP publica a estatística oficial todo mês; o mês corrente pode mudar depois, e o site mostra só anos completos."
+    },
+    "prisoes": {
+      "titulo": "Prisões",
+      "descricao": "Quantas pessoas estão presas em cada estado do Brasil, quantas vagas existem, quantos ainda esperam julgamento e quantos trabalham ou estudam na prisão.",
+      "semestre": "{sem}º semestre de {ano}",
+      "fora": "{lista} sem dado neste semestre: fora do total do Brasil.",
+      "vagas": {
+        "titulo": "Nas prisões de cada estado, quantos cabem e quantos estão?",
+        "desc": "A caixa são 100 vagas. Os quadradinhos são as pessoas presas para cada 100 vagas; o que passa da caixa, riscado, é gente sem vaga.",
+        "nota": "Conta só quem dorme na prisão (celas físicas), como faz a Senappen. Prisão domiciliar, com ou sem tornozeleira, fica fora da conta de vagas. As penitenciárias federais entram no estado onde ficam.",
+        "caixa": "100 vagas · {lugar}",
+        "sobra": "vagas sobrando",
+        "falta": "sem vaga",
+        "cab": [
+          "Estado",
+          "Presos para cada 100 vagas"
+        ],
+        "aria": "Pessoas presas para cada 100 vagas"
+      },
+      "taxa": {
+        "titulo": "Quantas pessoas presas para cada 100 mil moradores?",
+        "desc": "Presos em celas no {sem}, para cada 100 mil habitantes do estado.",
+        "nota": "Quem cumpre pena num estado nem sempre nasceu ou morava nele.",
+        "aria": "Pessoas presas por 100 mil habitantes, por estado"
+      },
+      "provisorios": {
+        "titulo": "De cada 100 presos, quantos ainda não foram julgados?",
+        "desc": "Presos provisórios: estão presos esperando o julgamento, sem condenação.",
+        "nota": "Provisório não quer dizer inocente nem culpado: quer dizer que a Justiça ainda não decidiu.",
+        "aria": "Presos sem condenação, em % dos presos, por estado"
+      },
+      "tempo": {
+        "titulo": "Presos, vagas e prisão em casa desde {a0}",
+        "desc": "Total do Brasil no fim de cada semestre: pessoas presas em celas, vagas e pessoas em prisão domiciliar (com ou sem tornozeleira).",
+        "nota": "A prisão domiciliar cresceu muito a partir de 2020, na pandemia, quando a Justiça mandou para casa parte dos presos de grupos de risco; parte do aumento também vem de estados que passaram a informar esses casos.",
+        "presos": "Presos em celas",
+        "vagas": "Vagas",
+        "domiciliar": "Em prisão domiciliar",
+        "unidade": "pessoas",
+        "aria": "Presos em celas, vagas e prisão domiciliar no Brasil, por semestre"
+      },
+      "atividades": {
+        "titulo": "Quem trabalha e quem estuda na prisão?",
+        "desc": "De cada 100 pessoas presas, quantas têm trabalho e quantas estão matriculadas em algum estudo. Escolha.",
+        "nota": "Trabalho: todas as vagas de trabalho, dentro ou fora da prisão. Estudo: alfabetização, ensino fundamental, médio e superior, curso técnico e capacitação profissional; é contagem de matrículas, e a mesma pessoa pode estar em mais de um curso.",
+        "trabalham": "Trabalham",
+        "estudam": "Estudam",
+        "aria": "Pessoas presas que trabalham ou estudam, em %"
+      },
+      "aviso": "Em breve: quanto tempo um processo leva na Justiça, por tribunal (Conselho Nacional de Justiça, Justiça em Números)."
     }
   }
 }

@@ -414,6 +414,57 @@ function spCrimes(pais: any, uf: string): Omit<Pagina, 'aba'> {
   };
 }
 
+// ---------- Prisões (Senappen, SISDEPEN; só estabelecimentos com celas físicas) ----------
+function prisoes(pais: any): Omit<Pagina, 'aba'> {
+  const A = cfg.abas.prisoes, b = base(pais);
+  const d = carregarDados<any>('seguranca', pais.arquivos.seguranca.prisoes);
+  const series = carregarDados<any>('demografia', pais.arquivos.demografia.series);
+  const s = d.semestres.at(-1) as string; const [ano, sem] = s.split('-').map(Number);
+  const rotSem = (x: string) => { const [a, k] = x.split('-'); return P(A.semestre, { sem: k, ano: a }); };
+  const fonte = P(cfg.fonte.sisdepen, { sem: rotSem(s), data: dataLonga(d.baixadoEm) });
+  const v = (u: string) => d.valores[u]?.[s] ?? null;
+  const ufs = b.ufs.map((u) => u.sigla);
+  // Brasil = soma dos estados com dado; se algum faltar, o total diz quais ficaram fora.
+  const somaBR = (k: string, x = s) => { let t = 0; const fora: string[] = []; for (const u of ufs) { const y = d.valores[u]?.[x]?.[k]; if (y == null) fora.push(u); else t += y; } return { t, fora }; };
+  const pop = (u: string) => series.projecao.valores[u]?.[String(ano)]?.pop ?? null;
+  const popBR = ufs.reduce((t, u) => t + (pop(u) ?? 0), 0);
+  const presosBR = somaBR('presos'), vagasBR = somaBR('vagas');
+  const lot = (u: string) => { const x = v(u); return x && x.vagas ? (x.presos / x.vagas) * 100 : null; };
+  const lotBR = vagasBR.t ? (presosBR.t / vagasBR.t) * 100 : null;
+  const linhasLot = b.ufs.map((u) => ({ id: u.sigla, nome: u.nome, v: lot(u.sigla), rot: lot(u.sigla) == null ? T.semDado : int(Math.round(lot(u.sigla)!)) })).sort((x, y) => (y.v ?? -1) - (x.v ?? -1));
+  const parte = (k: string) => (u: string) => { const x = v(u); return x && x.presos && x[k] != null ? (x[k] / x.presos) * 100 : null; };
+  const barrasParte = (k: string, id: string, rot: string, aria: string) => {
+    const f = parte(k); const t = somaBR(k).t;
+    return barras(b.ufs.map((u) => { const y = r1(f(u.sigla)); return { id: u.sigla, nome: u.nome, v: y, rot: pct(y) }; }), aria, { id, rot, eixo: (x: number) => `${nf(0).format(x)}%`, ref: presosBR.t ? { nome: pais.nome, v: (t / presosBR.t) * 100, rot: pct((t / presosBR.t) * 100) } : undefined });
+  };
+  const taxa = (u: string) => { const x = v(u); const p = pop(u); return x && p ? (x.presos / p) * 1e5 : null; };
+  // Linha do tempo do Brasil: presos em celas, vagas e prisão domiciliar.
+  const sems = d.semestres as string[];
+  const dom = (x: string) => ufs.reduce((t, u) => { const y = d.domiciliar[u]?.[x]; return y ? t + y.comTornozeleira + y.semTornozeleira : t; }, 0);
+  const tempo = [
+    { nome: A.tempo.presos, cor: 'var(--ink)', vals: sems.map((x) => somaBR('presos', x).t || null) },
+    { nome: A.tempo.vagas, cor: 'var(--rampa-4)', vals: sems.map((x) => somaBR('vagas', x).t || null) },
+    { nome: A.tempo.domiciliar, cor: 'var(--sg-ind)', vals: sems.map((x) => dom(x) || null) },
+  ];
+  const notaFora = presosBR.fora.length ? ' ' + P(A.fora, { lista: siglasNomes(b, presosBR.fora) }) : '';
+  return {
+    titulo: A.titulo, descricao: A.descricao,
+    blocos: [
+      { id: 'vagas', titulo: A.vagas.titulo, desc: A.vagas.desc, nota: `${A.vagas.nota}${notaFora} ${fonte}`, selos: [T.semestral], largo: true,
+        formas: [{ id: 'lotacao', tipo: 'lotacao', p: { lugar: pais.nome, n: lotBR == null ? null : Math.round(lotBR), linhas: linhasLot, textos: { caixa: A.vagas.caixa, sobra: A.vagas.sobra, falta: A.vagas.falta, cab: A.vagas.cab, semDado: T.semDado }, aria: A.vagas.aria } }] },
+      { id: 'taxa', titulo: A.taxa.titulo, desc: P(A.taxa.desc, { sem: rotSem(s) }), nota: `${A.taxa.nota} ${fonte}`, selos: [T.semestral],
+        formas: [barras(b.ufs.map((u) => { const y = r1(taxa(u.sigla)); return { id: u.sigla, nome: u.nome, v: y, rot: num(y, 0) }; }), A.taxa.aria, { ref: popBR ? { nome: pais.nome, v: (presosBR.t / popBR) * 1e5, rot: num((presosBR.t / popBR) * 1e5, 0) } : undefined })] },
+      { id: 'provisorios', titulo: A.provisorios.titulo, desc: A.provisorios.desc, nota: `${A.provisorios.nota} ${fonte}`, selos: [T.semestral],
+        formas: [barrasParte('provisorios', 'provisorios', A.provisorios.titulo, A.provisorios.aria)] },
+      { id: 'tempo', titulo: P(A.tempo.titulo, { a0: sems[0].slice(0, 4) }), desc: A.tempo.desc, nota: `${A.tempo.nota} ${fonte}`, selos: [T.semestral], largo: true,
+        formas: [{ id: 'linhas', tipo: 'linhas', p: { faixas: sems.map(rotSem), rotX: sems.map((x, i) => (x.endsWith('-1') || i === 0 ? x.slice(0, 4) : '')), series: tempo, unidade: A.tempo.unidade, aria: A.tempo.aria } }] },
+      { id: 'atividades', titulo: A.atividades.titulo, desc: A.atividades.desc, nota: `${A.atividades.nota} ${fonte}`, selos: [T.semestral],
+        formas: [barrasParte('trabalham', 'trabalham', A.atividades.trabalham, `${A.atividades.aria}: ${A.atividades.trabalham}`), barrasParte('estudam', 'estudam', A.atividades.estudam, `${A.atividades.aria}: ${A.atividades.estudam}`)] },
+    ],
+    aviso: A.aviso,
+  };
+}
+
 // ---------- São Paulo por município ----------
 function sp(pais: any, uf: string): Omit<Pagina, 'aba'> {
   const A = cfg.abas.sp, b = base(pais);
@@ -456,7 +507,7 @@ function sp(pais: any, uf: string): Omit<Pagina, 'aba'> {
 }
 
 const MONTADORES: Record<string, (pais: any, uf?: string) => Omit<Pagina, 'aba'>> = {
-  visao, causa, homicidios, quem, como, mulher, ocorrencias, 'sp-visao': (p, uf) => sp(p, uf ?? 'SP'), 'sp-crimes': (p, uf) => spCrimes(p, uf ?? 'SP'),
+  visao, causa, homicidios, quem, como, mulher, ocorrencias, prisoes, 'sp-visao': (p, uf) => sp(p, uf ?? 'SP'), 'sp-crimes': (p, uf) => spCrimes(p, uf ?? 'SP'),
 };
 export function paginaSeguranca(pais: any, aba: string, uf?: string): Pagina {
   const m = MONTADORES[aba];

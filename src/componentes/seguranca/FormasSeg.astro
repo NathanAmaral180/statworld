@@ -20,9 +20,11 @@ const mudOrd = tipo === 'mudanca' ? [...p.itens].sort((a: any, b: any) => (a.v ?
 // Pirâmide: maior parte de qualquer lado, para a mesma escala nas duas.
 const maxPir = tipo === 'piramide' ? Math.max(...p.esq.h, ...p.esq.m, ...p.dir.h, ...p.dir.m) : 1;
 // Linhas por idade.
-const LW = 640, LH = 260, LM = { l: 44, r: 16, t: 12, b: 30 };
+const LW = 640, LH = 260, LM = { l: 56, r: 16, t: 12, b: 30 };
 const maxLin = tipo === 'linhas' ? Math.max(...p.series.flatMap((s: any) => s.vals.filter((v: any) => v != null))) : 1;
-const marcasLin = tipo === 'linhas' ? (() => { const passo = maxLin > 60 ? 20 : maxLin > 30 ? 10 : 5; const m = []; for (let v = 0; v <= maxLin; v += passo) m.push(v); return m; })() : [];
+const marcasLin = tipo === 'linhas' ? (() => { const bruto = maxLin / 4; const e = Math.pow(10, Math.floor(Math.log10(bruto))); const passo = maxLin <= 100 ? (maxLin > 60 ? 20 : maxLin > 30 ? 10 : 5) : ([1, 2, 2.5, 5, 10].map((k) => k * e).find((k) => k >= bruto) ?? e * 10); const m = []; for (let v = 0; v <= maxLin; v += passo) m.push(v); return m; })() : [];
+const grandeLin = maxLin > 1e4;
+const fmtLin = (v: number) => (grandeLin ? nf0.format(v) : nf1.format(v));
 const lx = (i: number) => LM.l + (i / ((p.faixas?.length ?? 2) - 1)) * (LW - LM.l - LM.r);
 const ly = (v: number) => LH - LM.b - (v / maxLin) * (LH - LM.t - LM.b);
 // Matriz: o lado do quadrado é proporcional à raiz da parte (área = parte).
@@ -116,13 +118,13 @@ const maxParCid = tipo === 'par' ? Math.max(1, ...p.linhas.filter((l: any) => !l
 {tipo === 'linhas' && (
   <figure class="sg-lin">
     <ul class="sg-leg" aria-hidden="true">{p.series.map((s: any) => <li><i style={`background:${s.cor}`}></i>{s.nome}</li>)}</ul>
-    <svg viewBox={`0 0 ${LW} ${LH}`} role="img" aria-label={`${p.aria}. ` + p.series.map((s: any) => `${s.nome}: ` + p.faixas.map((f: string, i: number) => `${f} ${s.vals[i] == null ? '—' : nf1.format(s.vals[i])}`).join(', ')).join('. ')}>
-      {marcasLin.map((v) => <g class="sg-lin-grade"><line x1={LM.l} x2={LW - LM.r} y1={ly(v)} y2={ly(v)}></line><text x={LM.l - 6} y={ly(v) + 4}>{nf0.format(v)}</text></g>)}
-      {p.faixas.map((f: string, i: number) => <text class="sg-lin-x" x={lx(i)} y={LH - 8}>{f}</text>)}
+    <svg viewBox={`0 0 ${LW} ${LH}`} role="img" aria-label={`${p.aria}. ` + p.series.map((s: any) => `${s.nome}: ` + p.faixas.map((f: string, i: number) => `${f} ${s.vals[i] == null ? "—" : fmtLin(s.vals[i])}`).join(', ')).join('. ')}>
+      {marcasLin.map((v) => <g class="sg-lin-grade"><line x1={LM.l} x2={LW - LM.r} y1={ly(v)} y2={ly(v)}></line><text x={LM.l - 6} y={ly(v) + 4}>{grandeLin ? compacto(v) : nf0.format(v)}</text></g>)}
+      {p.faixas.map((f: string, i: number) => (p.rotX ? p.rotX[i] : f) && <text class="sg-lin-x" x={lx(i)} y={LH - 8}>{p.rotX ? p.rotX[i] : f}</text>)}
       {p.series.map((s: any) => (
         <g>
           <path class="sg-lin-l" style={`stroke:${s.cor}`} d={s.vals.map((v: any, i: number) => (v == null ? '' : `${i === 0 || s.vals[i - 1] == null ? 'M' : 'L'}${lx(i).toFixed(1)},${ly(v).toFixed(1)}`)).join('')}></path>
-          {s.vals.map((v: any, i: number) => v != null && <circle cx={lx(i)} cy={ly(v)} r="3.2" style={`fill:${s.cor}`}><title>{`${s.nome}, ${p.faixas[i]}: ${nf1.format(v)} ${p.unidade}`}</title></circle>)}
+          {s.vals.map((v: any, i: number) => v != null && <circle cx={lx(i)} cy={ly(v)} r="3.2" style={`fill:${s.cor}`}><title>{`${s.nome}, ${p.faixas[i]}: ${fmtLin(v)} ${p.unidade}`}</title></circle>)}
         </g>
       ))}
     </svg>
@@ -185,3 +187,37 @@ const maxParCid = tipo === 'par' ? Math.max(1, ...p.linhas.filter((l: any) => !l
     })}
   </div>
 )}
+
+{tipo === 'lotacao' && (() => {
+  const n = p.n ?? 0, ex = Math.max(0, n - 100);
+  const maxL = Math.max(100, ...p.linhas.map((l: any) => l.v ?? 0));
+  const cx = (x: number) => `${((x / maxL) * 100).toFixed(2)}%`;
+  return (
+    <div class="sg-lot">
+      {p.n != null && (
+        <figure class="sg-lot-caixa" aria-label={`${p.aria}: ${p.lugar}, ${nf0.format(n)}`} role="img">
+          <div class="sg-lot-quads">
+            <div class="sg-lot-dentro">{Array.from({ length: 100 }, (_, i) => <i class:list={[{ cheio: i < n }]}></i>)}</div>
+            {ex > 0 && <div class="sg-lot-fora">{Array.from({ length: ex }, () => <i></i>)}</div>}
+          </div>
+          <figcaption><b>{p.textos.caixa.replace('{lugar}', p.lugar)}</b> · <span>{nf0.format(n)}</span> {ex > 0 ? <>· <span class="sg-lot-ex">+{nf0.format(ex)} {p.textos.falta}</span></> : <>· {nf0.format(100 - n)} {p.textos.sobra}</>}</figcaption>
+        </figure>
+      )}
+      <div class="sg-lot-lista" role="table" aria-label={p.aria}>
+        <div class="sg-lot-linha sg-lot-cab" role="row"><span role="columnheader">{p.textos.cab[0]}</span><span role="columnheader">{p.textos.cab[1]}</span><span role="columnheader"></span></div>
+        {p.linhas.map((l: any) => (
+          <div class="sg-lot-linha" role="row" data-foco={l.id}>
+            <span class="sg-lot-nome" role="rowheader">{l.nome}</span>
+            <span class="sg-lot-trilho" role="cell">
+              <i class="sg-lot-box" style={`width:${cx(100)}`}></i>
+              {l.v != null && <i class="sg-lot-bar" style={`width:${cx(Math.min(l.v, 100))}`}></i>}
+              {l.v != null && l.v > 100 && <i class="sg-lot-exc" style={`left:${cx(100)};width:${cx(l.v - 100)}`}></i>}
+              {l.v == null && <i class="sg-lot-sem"></i>}
+            </span>
+            <b class="sg-lot-val" role="cell">{l.rot}</b>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+})()}
