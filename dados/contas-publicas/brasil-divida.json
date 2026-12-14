@@ -1,7 +1,7 @@
 {
   "_explicacao": "Dívida bruta do governo geral, % do PIB, mês a mês. Gerado por scripts/contas-publicas/baixar.mjs. Não edite à mão.",
   "pais": "BR",
-  "baixadoEm": "2026-11-30",
+  "baixadoEm": "2026-12-14",
   "periodo": "out 2026",
   "serie": {
     "nome": "Dívida bruta do governo geral, % do PIB",
@@ -12,7 +12,7 @@
         "nome": "Banco Central do Brasil",
         "publicacao": "Dívida bruta do governo geral (% PIB), metodologia a partir de 2008 (série 13762 do SGS)",
         "url": "https://dadosabertos.bcb.gov.br/dataset/13762",
-        "dataConsulta": "2026-11-30"
+        "dataConsulta": "2026-12-14"
       }
     ],
     "pontos": [
@@ -534,7 +534,7 @@
       {
         "periodo": "2016-08",
         "nome": "ago 2016",
-        "valor": 69.34
+        "valor": 69.33
       },
       {
         "periodo": "2016-09",
@@ -1014,7 +1014,7 @@
       {
         "periodo": "2024-08",
         "nome": "ago 2024",
-        "valor": 77.36
+        "valor": 77.35
       },
       {
         "periodo": "2024-09",
@@ -1024,12 +1024,12 @@
       {
         "periodo": "2024-10",
         "nome": "out 2024",
-        "valor": 77.38
+        "valor": 77.39
       },
       {
         "periodo": "2024-11",
         "nome": "nov 2024",
-        "valor": 77.5
+        "valor": 77.51
       },
       {
         "periodo": "2024-12",
@@ -1039,112 +1039,112 @@
       {
         "periodo": "2025-01",
         "nome": "jan 2025",
-        "valor": 75.48
+        "valor": 75.43
       },
       {
         "periodo": "2025-02",
         "nome": "fev 2025",
-        "valor": 75.78
+        "valor": 75.68
       },
       {
         "periodo": "2025-03",
         "nome": "mar 2025",
-        "valor": 75.55
+        "valor": 75.4
       },
       {
         "periodo": "2025-04",
         "nome": "abr 2025",
-        "valor": 75.62
+        "valor": 75.46
       },
       {
         "periodo": "2025-05",
         "nome": "mai 2025",
-        "valor": 75.75
+        "valor": 75.57
       },
       {
         "periodo": "2025-06",
         "nome": "jun 2025",
-        "valor": 76.3
+        "valor": 76.11
       },
       {
         "periodo": "2025-07",
         "nome": "jul 2025",
-        "valor": 77.17
+        "valor": 76.94
       },
       {
         "periodo": "2025-08",
         "nome": "ago 2025",
-        "valor": 77.31
+        "valor": 77.03
       },
       {
         "periodo": "2025-09",
         "nome": "set 2025",
-        "valor": 77.84
+        "valor": 77.49
       },
       {
         "periodo": "2025-10",
         "nome": "out 2025",
-        "valor": 78.29
+        "valor": 77.89
       },
       {
         "periodo": "2025-11",
         "nome": "nov 2025",
-        "valor": 78.95
+        "valor": 78.5
       },
       {
         "periodo": "2025-12",
         "nome": "dez 2025",
-        "valor": 78.64
+        "valor": 78.16
       },
       {
         "periodo": "2026-01",
         "nome": "jan 2026",
-        "valor": 78.69
+        "valor": 78.2
       },
       {
         "periodo": "2026-02",
         "nome": "fev 2026",
-        "valor": 79.12
+        "valor": 78.62
       },
       {
         "periodo": "2026-03",
         "nome": "mar 2026",
-        "valor": 79.88
+        "valor": 79.36
       },
       {
         "periodo": "2026-04",
         "nome": "abr 2026",
-        "valor": 80.1
+        "valor": 79.56
       },
       {
         "periodo": "2026-05",
         "nome": "mai 2026",
-        "valor": 81.04
+        "valor": 80.49
       },
       {
         "periodo": "2026-06",
         "nome": "jun 2026",
-        "valor": 81.95
+        "valor": 81.38
       },
       {
         "periodo": "2026-07",
         "nome": "jul 2026",
-        "valor": 82.55
+        "valor": 81.97
       },
       {
         "periodo": "2026-08",
         "nome": "ago 2026",
-        "valor": 82.93
+        "valor": 82.39
       },
       {
         "periodo": "2026-09",
         "nome": "set 2026",
-        "valor": 82.95
+        "valor": 82.46
       },
       {
         "periodo": "2026-10",
         "nome": "out 2026",
-        "valor": 83.7
+        "valor": 83.28
       }
     ]
   }
