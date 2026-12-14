@@ -223,9 +223,19 @@
       "nome": "Segurança · Contra a mulher"
     },
     {
+      "id": "seguranca-crimes",
+      "caminho": "/seguranca/crimes-registrados",
+      "nome": "Segurança · Crimes registrados"
+    },
+    {
       "id": "sp-seguranca",
       "caminho": "/sp/seguranca",
       "nome": "São Paulo · Segurança por município"
+    },
+    {
+      "id": "sp-seguranca-crimes",
+      "caminho": "/sp/seguranca/crimes-registrados",
+      "nome": "SP · Segurança · Crimes registrados"
     }
   ],
   "escuro": [

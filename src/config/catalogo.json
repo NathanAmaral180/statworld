@@ -1173,7 +1173,8 @@
             "nome": "Ocorrências registradas",
             "nomeCurto": "Ocorrências",
             "grupo": "crimes",
-            "situacao": "em-breve"
+            "situacao": "no-ar",
+            "href": "/seguranca/crimes-registrados"
           },
           {
             "id": "prisoes",

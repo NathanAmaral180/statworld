@@ -96,3 +96,34 @@
   .sg-cem-frase b { font-size: 18px; }
   .sg-pir { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
+
+/* Ano se desenhando: faixa dos anos anteriores, média tracejada, ano atual por cima (último mês em apuração). */
+.sg-ac { margin: 0; max-width: 820px; }
+.sg-ac svg { width: 100%; height: auto; display: block; }
+.sg-ac-faixa { fill: var(--track); stroke: none; }
+.sg-ac-media { fill: none; stroke: var(--faint); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.sg-ac-atual { fill: none; stroke: var(--sg-hom); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.sg-ac-apur { stroke-dasharray: 3 5; }
+.sg-ac-ponto { fill: var(--sg-hom); }
+.sg-ac-rot { font-size: 13px; font-weight: 700; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.sg-leg i.sg-ac-legfaixa { width: 18px; height: 10px; background: var(--track); }
+.sg-leg i.sg-ac-legmedia { width: 18px; height: 0; border-top: 2px dashed var(--faint); border-radius: 0; }
+.sg-leg i.sg-ac-legapur { width: 18px; height: 0; border-top: 3px dotted var(--sg-hom); border-radius: 0; }
+.sg-ac-fora { margin-top: 8px; font-size: 13px; color: var(--sub); }
+
+/* Saúde × polícia: duas barras por linha; as cidades na mesma escala, o estado na escala própria. */
+.sg-par { display: grid; gap: 2px; max-width: 900px; }
+.sg-par-linha { display: grid; grid-template-columns: 180px minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: center; padding: 4px 6px; }
+.sg-par-cab { font-size: 13px; color: var(--sub); }
+.sg-par-cab b { color: var(--ink); }
+.sg-par-ref { font-weight: 700; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 4px; }
+.sg-par-nome { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sg-par-cel { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.sg-par-cel i { display: block; height: 14px; border-radius: 2px; flex: none; max-width: calc(100% - 60px); }
+.sg-par-cel b { font-size: 14px; font-variant-numeric: tabular-nums; }
+.sg-par-a { background: var(--sg-hom); }
+.sg-par-b { background: var(--rampa-5); }
+@media (max-width: 640px) {
+  .sg-par-linha { grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .sg-par-cab small { display: none; }
+}

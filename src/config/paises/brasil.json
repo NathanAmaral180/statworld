@@ -111,6 +111,10 @@
       "estados": "brasil-mortes-violentas",
       "municipios": {
         "SP": "brasil-sp-mortes-violentas"
+      },
+      "ocorrencias": "brasil-ocorrencias",
+      "ocorrenciasMunicipios": {
+        "SP": "brasil-sp-ocorrencias"
       }
     }
   },
@@ -206,7 +210,8 @@
       "homicidios",
       "quem",
       "como",
-      "mulher"
+      "mulher",
+      "ocorrencias"
     ]
   },
   "slug": "brasil",

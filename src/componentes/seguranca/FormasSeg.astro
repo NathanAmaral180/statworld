@@ -28,6 +28,18 @@ const ly = (v: number) => LH - LM.b - (v / maxLin) * (LH - LM.t - LM.b);
 // Matriz: o lado do quadrado é proporcional à raiz da parte (área = parte).
 const maxCel = tipo === 'matriz' ? Math.max(...p.cel.flat()) : 1;
 const lado = (v: number) => (v <= 0 ? 0 : Math.max(3, Math.sqrt(v / maxCel) * 100));
+// Acumulado: soma desde janeiro do ano atual por cima da faixa (menor a maior) dos anos anteriores.
+const AW = 680, AH = 300, AM = { l: 56, r: 16, t: 14, b: 30 };
+const maxAc = tipo === 'acumulado' ? Math.max(...p.max, ...p.atual) * 1.05 : 1;
+const passoAc = (() => { if (tipo !== 'acumulado') return 1; const bruto = maxAc / 4; const e = Math.pow(10, Math.floor(Math.log10(bruto))); return [1, 2, 2.5, 5, 10].map((k) => k * e).find((k) => k >= bruto) ?? e * 10; })();
+const marcasAc = tipo === 'acumulado' ? Array.from({ length: Math.floor(maxAc / passoAc) + 1 }, (_, i) => i * passoAc) : [];
+const ax = (i: number) => AM.l + (i / 11) * (AW - AM.l - AM.r);
+const ay = (v: number) => AH - AM.b - (v / maxAc) * (AH - AM.t - AM.b);
+const compacto = (v: number) => (v >= 1e6 ? nf1.format(v / 1e6) + ' mi' : v >= 1e4 ? nf0.format(v / 1e3) + ' mil' : nf0.format(v));
+const caminhoAc = (vals: number[]) => vals.map((v, i) => `${i ? 'L' : 'M'}${ax(i).toFixed(1)},${ay(v).toFixed(1)}`).join('');
+const faixaAc = tipo === 'acumulado' ? caminhoAc(p.max) + [...p.min.keys()].reverse().map((i: number) => `L${ax(i).toFixed(1)},${ay(p.min[i]).toFixed(1)}`).join('') + 'Z' : '';
+// Par: duas barras por linha (Saúde e polícia); as cidades na mesma escala, o estado na escala própria.
+const maxParCid = tipo === 'par' ? Math.max(1, ...p.linhas.filter((l: any) => !l.ref).flatMap((l: any) => [l.a ?? 0, l.b ?? 0])) : 1;
 ---
 {tipo === 'quadrinhos' && (
   <div class="sg-quad" role="list" aria-label={p.aria}>
@@ -133,5 +145,43 @@ const lado = (v: number) => (v <= 0 ? 0 : Math.max(3, Math.sqrt(v / maxCel) * 10
       </div>
     ))}
     <div class="sg-mat-linha sg-mat-rod" role="row"><span role="rowheader">{p.total}</span>{p.colTot.map((v: number) => <span role="cell">{nf0.format(v)}</span>)}<span role="cell">100</span></div>
+  </div>
+)}
+
+{tipo === 'acumulado' && (
+  <figure class="sg-ac">
+    <ul class="sg-leg" aria-hidden="true">
+      <li><i style="background:var(--sg-hom);height:4px"></i>{p.ano}</li>
+      <li><i class="sg-ac-legfaixa"></i>{p.rotFaixa}</li>
+      <li><i class="sg-ac-legmedia"></i>{p.rotMedia}</li>
+      {p.parcial && <li><i class="sg-ac-legapur"></i>{p.rotApuracao}</li>}
+    </ul>
+    <svg viewBox={`0 0 ${AW} ${AH}`} role="img" aria-label={`${p.aria}. ${p.ano}: ` + p.atual.map((v: number, i: number) => `${p.meses[i]} ${nf0.format(v)}`).join(', ') + `. ${p.rotMedia}: ` + p.media.map((v: number, i: number) => `${p.meses[i]} ${nf0.format(v)}`).join(', ')}>
+      {marcasAc.map((v) => <g class="sg-lin-grade"><line x1={AM.l} x2={AW - AM.r} y1={ay(v)} y2={ay(v)}></line><text x={AM.l - 6} y={ay(v) + 4}>{compacto(v)}</text></g>)}
+      {p.meses.map((m: string, i: number) => <text class="sg-lin-x" x={ax(i)} y={AH - 8}>{m}</text>)}
+      <path class="sg-ac-faixa" d={faixaAc}></path>
+      <path class="sg-ac-media" d={caminhoAc(p.media)}></path>
+      <path class="sg-ac-atual" d={caminhoAc(p.parcial ? p.atual.slice(0, -1) : p.atual)}></path>
+      {p.parcial && p.atual.length > 1 && <path class="sg-ac-atual sg-ac-apur" d={`M${ax(p.atual.length - 2).toFixed(1)},${ay(p.atual.at(-2)).toFixed(1)}L${ax(p.atual.length - 1).toFixed(1)},${ay(p.atual.at(-1)).toFixed(1)}`}></path>}
+      <circle cx={ax(p.atual.length - 1)} cy={ay(p.atual.at(-1))} r="4" class="sg-ac-ponto"></circle>
+      <text class="sg-ac-rot" x={ax(p.atual.length - 1) + 8} y={ay(p.atual.at(-1)) - 8}>{nf0.format(p.atual.at(-1))}</text>
+    </svg>
+    {p.fora && <figcaption class="sg-ac-fora">{p.fora}</figcaption>}
+  </figure>
+)}
+
+{tipo === 'par' && (
+  <div class="sg-par" role="table" aria-label={p.aria}>
+    <div class="sg-par-linha sg-par-cab" role="row"><span role="columnheader"></span><span role="columnheader"><b>{p.rotA}</b> <small>{p.subA}</small></span><span role="columnheader"><b>{p.rotB}</b> <small>{p.subB}</small></span></div>
+    {p.linhas.map((l: any) => {
+      const mx = l.ref ? Math.max(l.a ?? 0, l.b ?? 0, 1) : maxParCid;
+      return (
+        <div class:list={['sg-par-linha', { 'sg-par-ref': l.ref }]} role="row">
+          <span class="sg-par-nome" role="rowheader">{l.nome}</span>
+          <span class="sg-par-cel" role="cell"><i class="sg-par-a" style={`width:${((l.a ?? 0) / mx) * 100}%`}></i><b>{l.rotA}</b></span>
+          <span class="sg-par-cel" role="cell"><i class="sg-par-b" style={`width:${((l.b ?? 0) / mx) * 100}%`}></i><b>{l.rotB}</b></span>
+        </div>
+      );
+    })}
   </div>
 )}

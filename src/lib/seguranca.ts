@@ -276,9 +276,141 @@ function mulher(pais: any): Omit<Pagina, 'aba'> {
     titulo: A.titulo, descricao: A.descricao,
     blocos: [
       { id: 'taxa', titulo: A.taxa.titulo, desc: P(A.taxa.desc, { ano: b.ano }), nota: `${A.taxa.nota} ${b.fontePerfil}`, selos: [T.anual], formas: [{ id: 'taxa', tipo: 'dividida', p: { linhas: [ref, ...ufs.sort((x, y) => y.o - x.o)], escala: 'max', legenda: [{ cor: C.homicidio.cor, rot: A.taxa.casa }, { cor: tom(C.homicidio.cor, 0), rot: A.taxa.fora }], aria: A.taxa.aria } }] },
+      ...[blocoFeminicidio(pais)].filter((x): x is Bloco => !!x),
       { id: 'homens', titulo: A.homens.titulo, desc: P(A.homens.desc, { ano: b.ano }), nota: b.fontePerfil, formas: [{ id: 'homens', tipo: 'dividida', p: { linhas: [refH, ...ufH.sort((x, y) => y.o - x.o)], escala: 'max', cab: A.homens.cab, aria: A.homens.aria } }] },
     ],
     aviso: A.breve,
+  };
+}
+
+// ---------- Crimes registrados (Sinesp, polícias dos estados; SSP-SP por município) ----------
+// Registro não é o mesmo que crime: os textos dizem isso, e a base da polícia nunca é somada à da Saúde (SIM).
+const MESES_CURTOS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+function baseOc(pais: any) {
+  const b = base(pais);
+  const o = carregarDados<any>('seguranca', pais.arquivos.seguranca.ocorrencias);
+  const series = carregarDados<any>('demografia', pais.arquivos.demografia.series);
+  const pir = carregarDados<any>('demografia', pais.arquivos.demografia.estado).piramides.valores;
+  const popUF = (l: string, a: number): number | null => series.projecao.valores[l]?.[String(a)]?.pop ?? null;
+  // Parte de mulheres na população (Censo 2022), para taxas "por 100 mil mulheres".
+  const parteMulheres = (l: string) => { const p = pir[l]; if (!p) return null; const m = p.mulheres.reduce((s: number, x: number) => s + x, 0); return m / (m + p.homens.reduce((s: number, x: number) => s + x, 0)); };
+  const ult = o.ultimoMes as { ano: number; mes: number };
+  const anoC = ult.mes === 12 ? ult.ano : ult.ano - 1; // último ano completo
+  // Meses de um crime (combinações somadas; um mês sem dado em qualquer parte = sem dado).
+  const meses = (id: string, l: string, a: number): (number | null)[] | null => {
+    const ids = (cfg.abas.ocorrencias.combinados as Record<string, string[]>)[id] ?? [id];
+    const arrs = ids.map((k) => o.valores[k]?.[l]?.[a] as (number | null)[] | undefined);
+    if (arrs.some((x) => !x)) return null;
+    return Array.from({ length: 12 }, (_, m) => (arrs.some((x) => x![m] == null) ? null : arrs.reduce((s, x) => s + (x![m] as number), 0)));
+  };
+  const noAno = (id: string, l: string, a: number) => { const x = meses(id, l, a); return x && x.every((v) => v != null) ? x.reduce<number>((s, v) => s + (v as number), 0) : null; };
+  // Brasil = soma dos estados que informaram o ano todo; a taxa usa só a população deles.
+  const brasil = (id: string, a: number, mulheres = false) => {
+    let n = 0, p = 0; const fora: string[] = [];
+    for (const u of b.ufs) { const v = noAno(id, u.sigla, a); const pp = popUF(u.sigla, a); if (v == null || pp == null) { fora.push(u.sigla); continue; } n += v; p += mulheres ? pp * (parteMulheres(u.sigla) ?? 0) : pp; }
+    return { n, taxa: p ? (n / p) * 1e5 : null, fora };
+  };
+  const taxaUF = (id: string, l: string, a: number, mulheres = false) => { const v = noAno(id, l, a); const pp = popUF(l, a); const pm = mulheres ? parteMulheres(l) : 1; return v == null || pp == null || pm == null ? null : (v / (pp * pm)) * 1e5; };
+  const nomeCrime = (id: string) => (cfg.abas.ocorrencias.crimes as Record<string, string>)[id] ?? o.eventos[id]?.nome ?? id;
+  const fonte = P(cfg.fonte.sinesp, { data: dataLonga(o.fonte.atualizadoEm ?? o.baixadoEm) });
+  return { b, o, popUF, ult, anoC, meses, noAno, brasil, taxaUF, nomeCrime, fonte };
+}
+const siglasNomes = (b: Base, lista: string[]) => lista.map((s) => b.nomeUf(s)).join(' e ').replace(/ e (?=.* e )/g, ', ');
+
+// Soma desde janeiro, ano atual por cima da faixa dos 5 anos anteriores (só estados que informaram todos esses meses).
+function acumulado(B: ReturnType<typeof baseOc>, id: string, aria: string): Forma | null {
+  const A = cfg.abas.ocorrencias.ano;
+  const Y = B.ult.ano, M = B.ult.mes, ant = [1, 2, 3, 4, 5].map((k) => Y - k).filter((a) => B.o.anos.includes(a));
+  if (ant.length < 3) return null;
+  const ufs = B.b.ufs.map((u) => u.sigla).filter((u) => ant.every((a) => B.meses(id, u, a)?.every((v) => v != null)) && B.meses(id, u, Y)?.slice(0, M).every((v) => v != null));
+  const cum = (a: number, n: number) => { const r: number[] = []; let s = 0; for (let m = 0; m < n; m++) { s += ufs.reduce((t, u) => t + (B.meses(id, u, a)![m] as number), 0); r.push(s); } return r; };
+  const linhas = ant.map((a) => cum(a, 12));
+  const min = MESES_CURTOS.map((_, m) => Math.min(...linhas.map((l) => l[m]))), max = MESES_CURTOS.map((_, m) => Math.max(...linhas.map((l) => l[m])));
+  const media = MESES_CURTOS.map((_, m) => linhas.reduce((s, l) => s + l[m], 0) / linhas.length);
+  const fora = B.b.ufs.map((u) => u.sigla).filter((u) => !ufs.includes(u));
+  return { id, rot: B.nomeCrime(id), tipo: 'acumulado', p: {
+    meses: MESES_CURTOS, ano: Y, atual: cum(Y, M), min, max, media, aria: `${aria}: ${B.nomeCrime(id)}`,
+    rotFaixa: P(A.faixa, { a0: ant.at(-1)!, a1: ant[0] }), rotMedia: P(A.media, { a0: ant.at(-1)!, a1: ant[0] }), rotApuracao: A.apuracao,
+    fora: fora.length ? P(A.fora, { lista: siglasNomes(B.b, fora) }) : '', parcial: M < 12,
+  } };
+}
+
+function ocorrencias(pais: any): Omit<Pagina, 'aba'> {
+  const A = cfg.abas.ocorrencias, B = baseOc(pais), b = B.b, a = B.anoC;
+  const forasDe = (id: string) => B.brasil(id, a).fora;
+  const barrasCrime = (id: string, mulheres = false) => {
+    const itens = b.ufs.map((u) => { const v = r1(B.taxaUF(id, u.sigla, a, mulheres)); return { id: u.sigla, nome: u.nome, v, rot: num(v) }; });
+    const br = B.brasil(id, a, mulheres);
+    return barras(itens, `${A.taxa.aria}: ${B.nomeCrime(id)}`, { id, rot: B.nomeCrime(id), ref: br.taxa != null ? { nome: br.fora.length ? P(A.taxa.refSem, { pais: pais.nome, lista: br.fora.join(' e ') }) : pais.nome, v: br.taxa, rot: num(br.taxa) } : undefined });
+  };
+  const fora = forasDe(A.taxa.lista[0]);
+  const notaFora = fora.length ? ' ' + P(A.taxa.faltam, { lista: siglasNomes(b, fora), ano: a }) : '';
+  const formasAno = (A.ano.lista as string[]).map((id) => acumulado(B, id, A.ano.aria)).filter((f): f is Forma => !!f);
+  // Saúde × polícia: mortes violentas intencionais da polícia (homicídio doloso + latrocínio + lesão seguida de morte + morte por intervenção) × homicídios do SIM, no mesmo ano.
+  const aS = b.ano;
+  const mvi = (l: string) => { const ids = A.saude.soma as string[]; const vs = ids.map((k) => B.noAno(k, l, aS)); const pp = B.popUF(l, aS); return vs.some((v) => v == null) || pp == null ? null : (vs.reduce<number>((s, v) => s + (v as number), 0) / pp) * 1e5; };
+  const pontos = b.ufs.map((u) => { const x = taxa(b, u.sigla, 'homicidio'), y = r1(mvi(u.sigla)); return { id: u.sigla, nome: u.sigla, x, y, rotX: num(x), rotY: num(y) }; });
+  return {
+    titulo: A.titulo, descricao: A.descricao,
+    blocos: [
+      { id: 'taxa', titulo: A.taxa.titulo, desc: P(A.taxa.desc, { ano: a }), nota: `${A.taxa.nota}${notaFora} ${B.fonte}`, selos: [T.anual], formas: (A.taxa.lista as string[]).map((id) => barrasCrime(id)), largo: true },
+      ...(formasAno.length ? [{ id: 'ano', titulo: P(A.ano.titulo, { ano: B.ult.ano }), desc: P(A.ano.desc, { mes: MESES[B.ult.mes - 1], ano: B.ult.ano }), nota: `${A.ano.nota} ${B.fonte}`, selos: [T.mensal], formas: formasAno, largo: true }] : []),
+      { id: 'saude', titulo: A.saude.titulo, desc: P(A.saude.desc, { ano: aS }), nota: `${A.saude.nota} ${B.fonte} ${b.fonte}`, formas: [{ id: 'pontos', tipo: 'pontos', p: { itens: pontos, referencia: (() => { const ids = A.saude.soma as string[]; let n = 0, pp = 0; for (const u of b.ufs) { const vs = ids.map((k) => B.noAno(k, u.sigla, aS)); const p0 = B.popUF(u.sigla, aS); if (vs.some((v) => v == null) || p0 == null) return undefined; n += vs.reduce<number>((t, v) => t + (v as number), 0); pp += p0; } return { nome: pais.nome, x: taxa(b, 'BR', 'homicidio'), y: r1((n / pp) * 1e5) }; })(), eixoX: A.saude.eixoX, eixoY: A.saude.eixoY, marcaX: (v: number) => nf(0).format(v), marcaY: (v: number) => nf(0).format(v), aria: A.saude.aria, textos: { semDado: T.semDado, de: T.de } } }] },
+    ],
+    aviso: A.aviso,
+  };
+}
+
+// Feminicídio por estado (Sinesp), para a aba Contra a mulher.
+function blocoFeminicidio(pais: any): Bloco | null {
+  const A = cfg.abas.mulher.feminicidio, B = baseOc(pais), b = B.b, a = B.anoC;
+  const itens = b.ufs.map((u) => { const v = B.taxaUF('feminicidio', u.sigla, a, true); return { id: u.sigla, nome: u.nome, v: v == null ? null : Math.round(v * 100) / 100, rot: num(v, 2) }; });
+  if (itens.every((i) => i.v == null)) return null;
+  const br = B.brasil('feminicidio', a, true);
+  const fora = br.fora.length ? ' ' + P(cfg.abas.ocorrencias.taxa.faltam, { lista: siglasNomes(b, br.fora), ano: a }) : '';
+  return { id: 'feminicidio', titulo: A.titulo, desc: P(A.desc, { ano: a }), nota: `${A.nota}${fora} ${B.fonte}`, selos: [T.anual],
+    formas: [barras(itens, A.aria, { ref: br.taxa != null ? { nome: br.fora.length ? P(cfg.abas.ocorrencias.taxa.refSem, { pais: pais.nome, lista: br.fora.join(' e ') }) : pais.nome, v: br.taxa, rot: num(br.taxa, 2) } : undefined })] };
+}
+
+// São Paulo: crimes registrados por município (SSP-SP).
+function spCrimes(pais: any, uf: string): Omit<Pagina, 'aba'> {
+  const A = cfg.abas.spCrimes, b = base(pais), MIN = cfg.minimos;
+  const o = carregarDados<any>('seguranca', pais.arquivos.seguranca.ocorrenciasMunicipios[uf]);
+  const geo = carregarDados<any>('geo', pais.arquivos.geo.municipios?.[uf] ?? `brasil-${uf.toLowerCase()}-municipios`);
+  const popI = carregarDados<any>('demografia', pais.estados.comPagina[uf].arquivos.demografia).indicadores;
+  const a = o.publicado[o.ultimoAno] === 12 ? o.ultimoAno : o.ultimoAno - 1;
+  const popDe = (c: string): number | null => { for (const k of ['estimativa-anterior', 'estimativa']) if (popI[k]?.periodo === a && popI[k].valores[c] != null) return popI[k].valores[c]; return popI.populacao?.valores[c] ?? null; };
+  const noAno = (arr: (number | null)[] | null | undefined) => (arr && arr.every((v) => v != null) ? arr.reduce<number>((s, v) => s + (v as number), 0) : null);
+  const fonte = P(cfg.fonte.ssp, { ano: a, data: dataLonga(o.baixadoEm) });
+  const cid = geo.unidades.map((u: any) => ({ id: u.codigo as string, nome: u.nome as string, pop: popDe(u.codigo) }));
+  const poucos = (c: any) => c.pop == null || c.pop < MIN.poucosCasos;
+  const taxaC = (c: any, k: string) => { const n = noAno(o.valores[c.id]?.[a]?.[k]); return n == null || !c.pop ? null : r1((n / c.pop) * 1e5); };
+  const popE = cid.reduce((s: number, c: any) => s + (c.pop ?? 0), 0);
+  const taxaE = (k: string) => { const n = noAno(o.estado[a]?.[k]); return n == null ? null : r1((n / popE) * 1e5); };
+  const nome = (k: string) => (A.crimes as Record<string, string>)[k] ?? o.delitos[k]?.nome ?? k;
+  const faixas = (A.lista as string[]).map((k) => {
+    const ref = taxaE(k);
+    return { id: k, rot: nome(k), tipo: 'faixa', p: { itens: cid.map((c: any) => { const v = taxaC(c, k); return { id: c.id, nome: c.nome, v, rot: poucos(c) ? T.poucos : num(v), poucos: poucos(c) }; }), referencia: ref != null ? { nome: A.faixa.ref, v: ref, rot: num(ref) } : undefined, eixo: A.faixa.eixo, log: true, aria: `${A.faixa.aria}: ${nome(k)}`, textos: { buscar: A.faixa.buscar, cidades: A.faixa.cidades, posicao: A.faixa.posicao, poucos: T.poucos, semDado: T.semDado, nenhuma: A.faixa.nenhuma } } } as Forma;
+  });
+  const kDez = A.dez.crime as string;
+  const grandes = cid.filter((c: any) => c.pop != null && c.pop >= MIN.ranking).map((c: any) => ({ id: c.id, nome: c.nome, v: taxaC(c, kDez), rot: num(taxaC(c, kDez)) })).filter((x: any) => x.v != null).sort((x: any, y: any) => y.v - x.v);
+  const refE = taxaE(kDez); const ref = refE != null ? { nome: A.faixa.ref, v: refE, rot: num(refE) } : undefined;
+  // Saúde × polícia: o mesmo ano nas duas bases, em números (não taxas), para o estado e as maiores cidades.
+  const sm = carregarDados<any>('seguranca', pais.arquivos.seguranca.municipios[uf]);
+  const aS = b.ano;
+  const simC = (c: string) => sm.valores?.[String(aS)]?.[c]?.homicidio ?? (sm.valores?.[String(aS)] ? 0 : null);
+  const sspC = (c: string) => noAno(o.valores[c]?.[aS]?.homicidio);
+  const maiores = [...cid].filter((c: any) => c.pop != null).sort((x: any, y: any) => y.pop - x.pop).slice(0, A.saude.quantas);
+  const simE = b.d.valores[String(aS)]?.[uf]?.obitos?.homicidio ?? null, sspE = noAno(o.estado[aS]?.homicidio);
+  const linhasPar = [{ id: 'e', nome: b.nomeUf(uf), a: simE, b: sspE, ref: true }, ...maiores.map((c: any) => ({ id: c.id, nome: c.nome, a: simC(c.id), b: sspC(c.id) }))].map((l: any) => ({ ...l, rotA: int(l.a), rotB: int(l.b) }));
+  return {
+    titulo: A.titulo, descricao: A.descricao,
+    blocos: [
+      { id: 'faixa', titulo: A.faixa.titulo, desc: P(A.faixa.desc, { ano: a, min: int(MIN.poucosCasos) }), nota: `${A.faixa.nota} ${fonte}`, selos: [T.anual], formas: faixas, largo: true, link: { href: `${pais.caminho}/${uf.toLowerCase()}/seguranca`, rot: A.voltar } },
+      { id: 'dez', titulo: P(A.dez.titulo, { crime: nome(kDez).toLowerCase() }), desc: P(A.dez.desc, { min: int(MIN.ranking), ano: a }), nota: fonte, formas: [barras(grandes.slice(0, 10), `${A.dez.aria}: ${A.dez.maior}`, { id: 'maior', rot: A.dez.maior, ref }), barras(grandes.slice(-10).reverse(), `${A.dez.aria}: ${A.dez.menor}`, { id: 'menor', rot: A.dez.menor, ref })] },
+      { id: 'saude', titulo: A.saude.titulo, desc: P(A.saude.desc, { ano: aS }), nota: `${A.saude.nota} ${P(cfg.fonte.ssp, { ano: aS, data: dataLonga(o.baixadoEm) })} ${P(cfg.fonte.simMun, { a1: aS, a2: aS, data: dataLonga(sm.baixadoEm) })}`, formas: [{ id: 'par', tipo: 'par', p: { linhas: linhasPar, rotA: A.saude.rotA, rotB: A.saude.rotB, subA: A.saude.subA, subB: A.saude.subB, aria: A.saude.aria } }], largo: true },
+    ],
+    aviso: A.aviso,
   };
 }
 
@@ -314,7 +446,7 @@ function sp(pais: any, uf: string): Omit<Pagina, 'aba'> {
   return {
     titulo: A.titulo, descricao: A.descricao,
     blocos: [
-      { id: 'faixa', titulo: A.faixa.titulo, desc: P(A.faixa.desc, { a1, a2, min: int(MIN.poucosCasos) }), nota: fonte, selos: [T.anual], formas: [faixa, mapa], largo: true },
+      { id: 'faixa', titulo: A.faixa.titulo, desc: P(A.faixa.desc, { a1, a2, min: int(MIN.poucosCasos) }), nota: fonte, selos: [T.anual], formas: [faixa, mapa], largo: true, link: { href: `${pais.caminho}/${uf.toLowerCase()}/seguranca/crimes-registrados`, rot: A.linkCrimes } },
       { id: 'dez', titulo: A.dez.titulo, desc: P(A.dez.desc, { min: int(MIN.ranking) }), nota: fonte, formas: [maior, menor] },
       { id: 'causa', titulo: A.causa.titulo, desc: P(A.causa.desc, { a1, a2 }), nota: fonte, formas: [{ id: 'causa', tipo: 'dividida', p: { linhas: CAUSAS3.map((k) => ({ id: 'q' + k, nome: C[k].nome, esq: `${int(conta[k])} de ${int(nComp)}`, partes: [{ w: (conta[k] / (nComp || 1)) * 100, cor: C[k].cor, t: C[k].nome }] })), escala: 'max', aria: A.causa.aria } }] },
       { id: 'nuvem', titulo: A.nuvem.titulo, desc: P(A.nuvem.desc, { a1, a2 }), nota: fonte, formas: [{ id: 'pontos', tipo: 'pontos', p: { itens: pts, referencia: { nome: A.faixa.ref, x: tE('transito'), y: refH }, eixoX: A.nuvem.eixoX, eixoY: A.nuvem.eixoY, marcaX: (v: number) => nf(0).format(v), marcaY: (v: number) => nf(0).format(v), aria: A.nuvem.aria, textos: { semDado: T.semDado, de: T.de } } }] },
@@ -324,7 +456,7 @@ function sp(pais: any, uf: string): Omit<Pagina, 'aba'> {
 }
 
 const MONTADORES: Record<string, (pais: any, uf?: string) => Omit<Pagina, 'aba'>> = {
-  visao, causa, homicidios, quem, como, mulher, 'sp-visao': (p, uf) => sp(p, uf ?? 'SP'),
+  visao, causa, homicidios, quem, como, mulher, ocorrencias, 'sp-visao': (p, uf) => sp(p, uf ?? 'SP'), 'sp-crimes': (p, uf) => spCrimes(p, uf ?? 'SP'),
 };
 export function paginaSeguranca(pais: any, aba: string, uf?: string): Pagina {
   const m = MONTADORES[aba];

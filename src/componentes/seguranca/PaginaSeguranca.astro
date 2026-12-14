@@ -28,7 +28,7 @@ const { pais, aba, uf, trilha } = Astro.props;
 const d = paginaSeguranca(pais, aba, uf);
 const abas = uf ? [] : abasDe('seguranca-justica', pais);
 const T = cfg.textos;
-const proprias = ['quadrinhos', 'mudanca', 'cem', 'piramide', 'linhas', 'matriz'];
+const proprias = ['quadrinhos', 'mudanca', 'cem', 'piramide', 'linhas', 'matriz', 'acumulado', 'par'];
 ---
 <Base titulo={d.titulo} descricao={d.descricao} temaAtual="seguranca-justica" semAnuncios>
   <section class="conteudo pagina pol sg" data-fm-pagina>

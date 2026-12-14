@@ -21,7 +21,8 @@
     "ano": "Ano",
     "ondeEstava": "Onde estava em {ano}",
     "posicoes": "{n} posições",
-    "cvv": "Cada número é uma pessoa. Se você está passando por um momento difícil, o CVV conversa pelo telefone 188, de graça, a qualquer hora."
+    "cvv": "Cada número é uma pessoa. Se você está passando por um momento difícil, o CVV conversa pelo telefone 188, de graça, a qualquer hora.",
+    "mensal": "Mensal"
   },
   "causas": {
     "homicidio": {
@@ -59,7 +60,9 @@
   "fonte": {
     "sim": "Fonte: Ministério da Saúde, SIM (óbitos por causas externas, pelo lugar onde a pessoa morava), consultado em {data}; população: IBGE, Projeções da População (revisão 2024). Homicídio = agressões + intervenções legais, como no Atlas da Violência do Ipea.",
     "simPerfil": "Fonte: Ministério da Saúde, SIM, {ano} (consultado em {data}); população: IBGE, Censo 2022.",
-    "simMun": "Fonte: Ministério da Saúde, SIM, média de {a1} a {a2} (consultado em {data}); população: IBGE, Censo 2022 e Estimativas 2025."
+    "simMun": "Fonte: Ministério da Saúde, SIM, média de {a1} a {a2} (consultado em {data}); população: IBGE, Censo 2022 e Estimativas 2025.",
+    "sinesp": "Fonte: Ministério da Justiça e Segurança Pública, Sinesp (ocorrências registradas pelas polícias civis e militares de cada estado, pelo lugar onde o crime aconteceu), base atualizada em {data}; população: IBGE, Projeções da População (revisão 2024).",
+    "ssp": "Fonte: Secretaria da Segurança Pública de São Paulo, estatística oficial por município, {ano} (consultada em {data}); população: IBGE, Estimativas da População."
   },
   "abas": {
     "visao": {
@@ -270,7 +273,13 @@
           "Homens"
         ]
       },
-      "breve": "Em breve: quem agrediu (atendimentos da saúde, SINAN) e o feminicídio nos registros da polícia, se o Sinesp publicar por estado."
+      "breve": "Em breve: quem agrediu, pelas notificações de violência dos serviços de saúde (SINAN).",
+      "feminicidio": {
+        "titulo": "Feminicídios registrados pela polícia",
+        "desc": "Vítimas de feminicídio (mulheres mortas por serem mulheres, como diz a lei) para cada 100 mil mulheres em {ano}, pelo estado onde o crime aconteceu.",
+        "nota": "O feminicídio depende de a polícia classificar o crime assim, e cada estado classifica do seu jeito: diferença entre estados pode ser de registro, não só de violência. Taxa: conta do StatWorld com a parte de mulheres da população no Censo 2022.",
+        "aria": "Feminicídios por 100 mil mulheres, por estado"
+      }
     },
     "sp": {
       "titulo": "Segurança em São Paulo",
@@ -307,7 +316,132 @@
         "titulo": "O que mais mata de forma violenta nas cidades de São Paulo?",
         "desc": "Em quantas cidades cada causa é a primeira (por 100 mil, média de {a1} a {a2}), entre as que têm casos suficientes.",
         "aria": "Número de cidades em que cada causa é a primeira"
-      }
+      },
+      "linkCrimes": "Ver os crimes registrados em cada cidade"
+    },
+    "ocorrencias": {
+      "titulo": "Crimes registrados",
+      "descricao": "Roubos, furtos, estupros, tráfico e outros crimes registrados pelas polícias de cada estado do Brasil, por 100 mil habitantes, e o ano atual mês a mês.",
+      "combinados": {
+        "estuproTodos": [
+          "estupro",
+          "estuproVulneravel"
+        ]
+      },
+      "crimes": {
+        "estuproTodos": "Estupro (com vulnerável)",
+        "rouboVeiculo": "Roubo de veículo",
+        "furtoVeiculo": "Furto de veículo",
+        "rouboCarga": "Roubo de carga",
+        "trafico": "Tráfico de drogas",
+        "armasApreendidas": "Armas apreendidas",
+        "homicidio": "Homicídio doloso",
+        "feminicidio": "Feminicídio"
+      },
+      "taxa": {
+        "titulo": "Quantos crimes a polícia de cada estado registrou?",
+        "desc": "Registros para cada 100 mil habitantes em {ano}, pelo estado onde o crime aconteceu. Escolha o crime.",
+        "nota": "Registro não é o mesmo que crime: só entra o que alguém foi registrar, e cada estado classifica do seu jeito. Estupro conta vítimas; os outros, ocorrências.",
+        "aria": "Crimes registrados por 100 mil habitantes, por estado",
+        "lista": [
+          "rouboVeiculo",
+          "furtoVeiculo",
+          "rouboCarga",
+          "estuproTodos",
+          "trafico",
+          "armasApreendidas"
+        ],
+        "faltam": "{lista} não informaram o ano de {ano} inteiro: ficam sem dado e fora do total do Brasil.",
+        "refSem": "{pais} (sem {lista})"
+      },
+      "ano": {
+        "titulo": "O ano de {ano} se desenhando",
+        "desc": "Registros no Brasil somados desde janeiro, até {mes} de {ano}. A faixa vai do menor ao maior dos 5 anos anteriores no mesmo ponto do ano; a linha tracejada é a média deles. O último mês ainda pode subir.",
+        "nota": "Somando desde janeiro, a curva só sobe e fica fácil ver se o ano está acima ou abaixo dos anteriores no mesmo mês. Só entram os estados que informaram todos esses meses, em todos os anos.",
+        "aria": "Crimes registrados somados desde janeiro",
+        "lista": [
+          "homicidio",
+          "rouboVeiculo",
+          "furtoVeiculo",
+          "estuproTodos",
+          "feminicidio"
+        ],
+        "faixa": "{a0} a {a1}",
+        "media": "média de {a0} a {a1}",
+        "apuracao": "em apuração",
+        "fora": "Fora da conta: {lista}, que não informaram algum desses meses."
+      },
+      "saude": {
+        "titulo": "Mortes na polícia e na Saúde não batem, e não devem ser somadas",
+        "desc": "Cada ponto é um estado em {ano}. Para a direita, homicídios pelo SIM (Saúde: pela casa da vítima, pela declaração de óbito); para cima, mortes violentas intencionais registradas pela polícia (pelo lugar do crime). Se as duas contas batessem, os pontos ficariam numa linha reta.",
+        "nota": "Mortes violentas intencionais da polícia = homicídio doloso + latrocínio + lesão corporal seguida de morte + morte por intervenção de agente do Estado, como no Fórum Brasileiro de Segurança Pública. A Saúde soma agressões e intervenções legais.",
+        "soma": [
+          "homicidio",
+          "latrocinio",
+          "lesaoMorte",
+          "mortePorPolicia"
+        ],
+        "eixoX": "Homicídios por 100 mil (Saúde, SIM)",
+        "eixoY": "Mortes violentas intencionais por 100 mil (polícia, Sinesp)",
+        "aria": "Homicídios na Saúde e mortes violentas intencionais na polícia, por estado"
+      },
+      "aviso": "Registro não é o mesmo que crime. Muita gente não vai à delegacia, sobretudo em furtos pequenos e em violência sexual; um estado com mais registros pode ter mais crime ou mais gente registrando. Para comparar mortes entre estados, use a aba Homicídios, que vem da Saúde e conta igual em todo o país."
+    },
+    "spCrimes": {
+      "titulo": "Crimes registrados em São Paulo",
+      "descricao": "Roubos, furtos, roubo e furto de veículos, estupros e homicídios registrados em cada um dos 645 municípios de São Paulo, por 100 mil habitantes, pela estatística oficial da SSP.",
+      "crimes": {
+        "roubo": "Roubo",
+        "furto": "Furto",
+        "rouboVeiculo": "Roubo de veículo",
+        "furtoVeiculo": "Furto de veículo",
+        "estupro": "Estupro",
+        "homicidio": "Homicídio doloso"
+      },
+      "lista": [
+        "roubo",
+        "furto",
+        "rouboVeiculo",
+        "furtoVeiculo",
+        "estupro",
+        "homicidio"
+      ],
+      "faixa": {
+        "titulo": "Quantos crimes cada cidade registrou?",
+        "desc": "Registros para cada 100 mil habitantes em {ano}, pela cidade onde o crime aconteceu. Escolha o crime. Abaixo de {min} habitantes a cidade fica de fora, com \"poucos casos\".",
+        "nota": "Só conta o que foi registrado: muita gente não vai à delegacia, sobretudo em furtos pequenos. Cidade com mais registros pode ter mais crime ou mais gente registrando; cidades turísticas e de passagem registram crimes de quem não mora lá. É a contagem oficial da SSP, não o número de boletins. Homicídio conta vítimas.",
+        "aria": "Crimes registrados por 100 mil habitantes em cada município de São Paulo",
+        "eixo": [
+          "menos registros",
+          "mais registros"
+        ],
+        "buscar": "Buscar município",
+        "cidades": "cidades",
+        "posicao": "{p}º de {n}",
+        "nenhuma": "Nenhuma cidade encontrada",
+        "ref": "São Paulo"
+      },
+      "dez": {
+        "crime": "roubo",
+        "titulo": "As 10 cidades com mais e menos {crime} registrado",
+        "desc": "Por 100 mil habitantes, em {ano}. Só entram as cidades com pelo menos {min} habitantes.",
+        "maior": "Mais registros",
+        "menor": "Menos registros",
+        "aria": "Cidades com mais e menos roubos registrados"
+      },
+      "saude": {
+        "titulo": "Mortes na polícia e na Saúde não batem, e não devem ser somadas",
+        "desc": "Mortes por agressão em {ano}, em números, no estado e nas maiores cidades. As duas contas falam de coisas diferentes.",
+        "nota": "Saúde: agressões e intervenções legais na declaração de óbito, pela cidade onde a vítima morava. Polícia: vítimas de homicídio doloso registradas, pela cidade onde o crime aconteceu (sem latrocínio e sem morte por intervenção policial).",
+        "quantas": 15,
+        "rotA": "Saúde",
+        "subA": "quem morava na cidade",
+        "rotB": "Polícia",
+        "subB": "crime na cidade",
+        "aria": "Mortes por agressão na Saúde e vítimas de homicídio doloso na polícia"
+      },
+      "voltar": "Ver as mortes violentas por cidade",
+      "aviso": "Registro não é o mesmo que crime. A SSP publica a estatística oficial todo mês; o mês corrente pode mudar depois, e o site mostra só anos completos."
     }
   }
 }

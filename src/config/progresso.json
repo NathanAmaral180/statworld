@@ -139,14 +139,15 @@
       "nome": "Segurança",
       "detalhe": "Brasil por estado e São Paulo por município, com o design da rodada 20",
       "peso": 15,
-      "pct": 50,
-      "situacao": "No ar: Visão geral, O que mais mata, Homicídios, Quem morre, Como e onde, Contra a mulher e São Paulo por município, com as mortes violentas do SIM/DATASUS (2014–2025, último ano preliminar) e as formas novas (quadrinhos por estado, mudança para os dois lados, 100 ao lado de 100, pirâmides lado a lado, linhas por idade, matriz meio × lugar)",
+      "pct": 65,
+      "situacao": "No ar: Visão geral, O que mais mata, Homicídios, Quem morre, Como e onde, Contra a mulher (com feminicídio do Sinesp), Crimes registrados e São Paulo por município (mortes e crimes registrados), com o SIM/DATASUS (2014–2025), o Sinesp (2015–2026, polícias dos estados) e a SSP-SP (645 cidades, 2022–2026)",
       "falta": [
-        "Crimes registrados: Sinesp por estado (MG e RJ sem 2025) e SSP-SP por município",
         "Prisões: Senappen/SISDEPEN (conferir a regra de vagas)",
         "Tempo da Justiça: CNJ, Justiça em Números",
-        "Quem agrediu: SINAN (violência interpessoal); feminicídio se o Sinesp publicar por estado",
-        "Ficha da cidade (Campinas, Borá) e aba de crimes de SP"
+        "Quem agrediu: SINAN (violência interpessoal)",
+        "Ficha da cidade (Campinas, Borá)",
+        "Produtividade policial de SP (dados já baixados, sem página)",
+        "Sinesp e SSP-SP no robô diário"
       ]
     },
     {
@@ -187,6 +188,17 @@
     }
   ],
   "historico": [
+    {
+      "data": "2026-12-14",
+      "titulo": "Segurança: crimes registrados",
+      "de": 69.1,
+      "para": 70.4,
+      "itens": [
+        "Sinesp por estado (2015–2026) e SSP-SP por município (645 cidades, 2022–2026), com LEIA-ME",
+        "Aba Crimes registrados: barras por crime, o ano de 2026 se desenhando, Saúde × polícia",
+        "Feminicídio por estado em Contra a mulher; crimes por cidade em São Paulo"
+      ]
+    },
     {
       "data": "2026-12-12",
       "titulo": "Segurança no ar (mortes violentas)",
