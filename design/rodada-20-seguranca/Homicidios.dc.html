@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Segurança · Homicídios</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}
+.sg-hal{display:grid;grid-template-columns:168px minmax(0,1fr) 120px;gap:12px;align-items:center}
+.sg-and{display:grid;grid-template-columns:30px 168px minmax(0,1fr) 64px 44px;gap:12px;align-items:center}
+.sg-dif{display:grid;grid-template-columns:168px minmax(0,1fr) 64px;gap:12px;align-items:center}
+@media (max-width:900px){.sg-hal{grid-template-columns:86px minmax(0,1fr) 78px;gap:8px;font-size:13px}.sg-and{grid-template-columns:22px 86px minmax(0,1fr) 44px 30px;gap:6px;font-size:13px}.sg-dif{grid-template-columns:86px minmax(0,1fr) 46px;gap:8px;font-size:13px}}
+</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Segurança" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 36px; padding-bottom: 80px">
+<dc-import name="Topo" nivel="br" grupo="Mortes violentas" aba="Homicídios" hint-size="100%,250px"></dc-import>
+
+<section style="margin-top: 36px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">Como cada estado mudou em dez anos?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 0; font-size: 16px; color: var(--sub); max-width: 820px">Homicídios por 100 mil habitantes. O círculo vazio é 2014, o cheio é 2024. A seta mostra para onde o estado foi.</p>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>Ministério da Saúde, SIM 2014 a 2024 (2024 preliminar) · IBGE, população</span></div>
+<div style="display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 24px">
+<div class="sg-seg sw-scroll" role="group" aria-label="Forma"><sc-for list="{{formas}}" as="f" hint-placeholder-count="3"><button type="button" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.rot}}</button></sc-for></div>
+<sc-if value="{{fAnda}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<button type="button" onClick="{{tocar}}" style="min-height: 44px; padding: 0 16px 0 12px; border-radius: 22px; border: 1px solid var(--line2); background: var(--bg); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 15px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="{{iconeTocar}}" fill="currentColor"></path></svg>{{tocarRot}}</button>
+<input type="range" min="2014" max="2024" step="1" value="{{ano}}" onChange="{{arrasta}}" aria-label="Ano" style="width: 200px; accent-color: var(--accent)">
+<b style="font-size: 22px">{{ano}}</b>
+</div>
+</sc-if>
+</div>
+
+<div class="sg-cols" style="margin-top: 24px">
+<div onMouseLeave="{{sair}}">
+<sc-if value="{{fHal}}" hint-placeholder-val="{{ true }}">
+<div class="sg-hal" style="padding: 0 8px 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sub)"><span>Estado</span><span style="display: flex; justify-content: space-between"><span>0</span><span>00</span></span><span style="text-align: right">2014 → 2024</span></div>
+<sc-for list="{{hal}}" as="h" hint-placeholder-count="28">
+<button type="button" class="sg-hal" onMouseEnter="{{h.entra}}" onClick="{{h.clica}}" style="{{h.estilo}}">
+<span style="{{h.nomeEstilo}}">{{h.nome}}</span>
+<span style="position: relative; height: 20px"><span style="position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line)"></span><span style="{{h.haste}}"></span><span style="{{h.a}}"></span><span style="{{h.b}}"></span></span>
+<span style="text-align: right; font-size: 14px"><span style="color: var(--sub)">00,0 → </span><b>00,0</b></span>
+</button>
+</sc-for>
+<div class="sg-leg" style="margin-top: 14px"><span><i style="width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--sub)"></i>2014</span><span><i style="width: 12px; height: 12px; border-radius: 50%; background: var(--c-hom)"></i>2024</span><span><i style="width: 18px; border-top: 1.5px dashed var(--ink)"></i>Brasil em 2024</span></div>
+</sc-if>
+<sc-if value="{{fAnda}}" hint-placeholder-val="{{ false }}">
+<div class="sg-and" style="padding: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sub)"><span>#</span><span>Estado</span><span></span><span style="text-align: right">Taxa</span><span style="text-align: right">Desde 2014</span></div>
+<div style="{{altAnda}}">
+<sc-for list="{{anda}}" as="a" hint-placeholder-count="27">
+<button type="button" class="sg-and sw-mov" onMouseEnter="{{a.entra}}" onClick="{{a.clica}}" style="{{a.estilo}}">
+<span style="color: var(--faint); font-size: 13px">{{a.pos}}</span><span style="{{a.nomeEstilo}}">{{a.nome}}</span>
+<span style="position: relative; height: 14px; background: var(--track); border-radius: 2px"><span class="sw-mov" style="{{a.barra}}"></span><span style="{{a.tracinho}}"></span></span>
+<span style="text-align: right">00,0</span><span style="{{a.setaEstilo}}">{{a.seta}}</span>
+</button>
+</sc-for>
+</div>
+<p class="sg-nota" style="margin: 10px 0 0">O tracinho mostra onde o estado estava em 2014. ▲▼ dizem quantas posições subiu ou desceu.</p>
+</sc-if>
+<sc-if value="{{fMapa}}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 640px"><dc-import name="MapaBR" cores="{{coresMapa}}" foco="{{foco}}" on-foco="{{mudaFoco}}" aria="Mapa da mudança dos homicídios de 2014 a 2024. Exemplo." hint-size="100%,620px"></dc-import></div>
+<div class="sg-leg" style="margin-top: 14px"><span><i class="sg-ponto" style="background: color-mix(in oklch, var(--down) 80%, var(--bg))"></i>caiu mais de 00%</span><span><i class="sg-ponto" style="background: color-mix(in oklch, var(--down) 40%, var(--bg))"></i>caiu até 00%</span><span><i class="sg-ponto" style="background: color-mix(in oklch, var(--up) 40%, var(--bg))"></i>subiu até 00%</span><span><i class="sg-ponto" style="background: color-mix(in oklch, var(--up) 80%, var(--bg))"></i>subiu mais de 00%</span></div>
+<p class="sg-nota" style="margin: 8px 0 0">Verde e vermelho aqui dizem só a direção (subiu ou caiu), sem julgamento.</p>
+</sc-if>
+</div>
+<aside class="sw-lado"><dc-import name="Cartao" dados="{{cartao}}" hint-size="100%,720px"></dc-import></aside>
+</div>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Quanto cada estado subiu ou desceu?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 20px; font-size: 16px; color: var(--sub); max-width: 820px">Mudança da taxa de homicídios entre 2014 e 2024, em %. Para a esquerda, caiu; para a direita, subiu.</p>
+<div style="max-width: 900px" onMouseLeave="{{sair}}">
+<sc-for list="{{difs}}" as="d" hint-placeholder-count="27">
+<button type="button" class="sg-dif" onMouseEnter="{{d.entra}}" onClick="{{d.clica}}" style="{{d.estilo}}">
+<span style="{{d.nomeEstilo}}">{{d.nome}}</span>
+<span style="position: relative; height: 14px"><span style="position: absolute; left: 50%; top: -5px; bottom: -5px; border-left: 1px solid var(--line2)"></span><span style="{{d.barra}}"></span></span>
+<span style="{{d.valEstilo}}">{{d.rot}}</span>
+</button>
+</sc-for>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>Ministério da Saúde, SIM 2014 e 2024 (preliminar)</span></div>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Os estados com mais homicídios têm algo em comum?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 16px; font-size: 16px; color: var(--sub); max-width: 820px">Cada ponto é um estado. Pontos juntos numa direção mostram que duas medidas andam juntas. Isso não diz que uma causa a outra.</p>
+<div class="sg-seg sg-seg-sm sw-scroll" role="group" aria-label="Comparar com" style="margin-bottom: 18px"><sc-for list="{{eixos}}" as="e" hint-placeholder-count="3"><button type="button" aria-pressed="{{e.on}}" onClick="{{e.pick}}">{{e.rot}}</button></sc-for></div>
+<div class="sg-cols">
+<div style="display: flex; gap: 10px">
+<div aria-hidden="true" style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 13px; color: var(--sub); text-align: center">Homicídios por 100 mil</div>
+<div style="flex: 1; min-width: 0">
+<div role="img" aria-label="{{ariaPontos}}" class="sw-plot" style="position: relative; border-left: 1px solid var(--line2); border-bottom: 1px solid var(--line2)">
+<span style="position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed var(--line)"></span><span style="position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed var(--line)"></span>
+<sc-for list="{{pontos}}" as="p" hint-placeholder-count="27"><button type="button" aria-label="{{p.nome}}" onMouseEnter="{{p.entra}}" onClick="{{p.clica}}" class="sw-mov" style="{{p.estilo}}"><span style="{{p.rotEstilo}}">{{p.id}}</span></button></sc-for>
+</div>
+<div style="text-align: center; font-size: 13px; color: var(--sub); margin-top: 8px">{{eixoRot}}</div>
+</div>
+</div>
+<div class="sw-desk" style="font-size: 15px; line-height: 1.55; color: var(--sub)"><div class="sw-kick" style="margin-bottom: 8px">Como ler</div>As linhas tracejadas são o Brasil. Acima da linha do meio, mais homicídios que o país; à direita, {{eixoDir}}. Passe o mouse num ponto para ver o estado no cartão.</div>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>Ministério da Saúde, SIM 2024 · {{eixoFonte}}</span></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":3300}}'>
+const UFS=[['AC','Acre','Norte'],['AM','Amazonas','Norte'],['AP','Amapá','Norte'],['PA','Pará','Norte'],['RO','Rondônia','Norte'],['RR','Roraima','Norte'],['TO','Tocantins','Norte'],['AL','Alagoas','Nordeste'],['BA','Bahia','Nordeste'],['CE','Ceará','Nordeste'],['MA','Maranhão','Nordeste'],['PB','Paraíba','Nordeste'],['PE','Pernambuco','Nordeste'],['PI','Piauí','Nordeste'],['RN','Rio Grande do Norte','Nordeste'],['SE','Sergipe','Nordeste'],['DF','Distrito Federal','Centro-Oeste'],['GO','Goiás','Centro-Oeste'],['MS','Mato Grosso do Sul','Centro-Oeste'],['MT','Mato Grosso','Centro-Oeste'],['ES','Espírito Santo','Sudeste'],['MG','Minas Gerais','Sudeste'],['RJ','Rio de Janeiro','Sudeste'],['SP','São Paulo','Sudeste'],['PR','Paraná','Sul'],['RS','Rio Grande do Sul','Sul'],['SC','Santa Catarina','Sul']];
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+const R=rng(17);const SER={};UFS.forEach(u=>{let v=10+R()*45;const d=(R()-.55)*0.08;SER[u[0]]=Array.from({length:11},()=>{v=Math.max(4,v*(1+d+(R()-.5)*0.06));return v;});});
+const BR=[29,30,30,32,30,27,26,25,24,23,22];
+const EIXOS=[{id:'renda',rot:'Renda por pessoa',dir:'renda maior',fonte:'IBGE, PNAD Contínua 2024'},{id:'jovens',rot:'Jovens de 15 a 29 anos',dir:'mais jovens na população',fonte:'IBGE, Censo 2022'},{id:'esc',rot:'Anos de estudo',dir:'mais anos de estudo',fonte:'IBGE, PNAD Contínua 2024'}];
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={forma:'hal',ano:2024,toca:false,eixo:'renda',fixo:null,previa:null};this.t=null;}
+  componentWillUnmount(){clearInterval(this.t);}
+  tocar(){ if(this.state.toca){clearInterval(this.t);this.setState({toca:false});return;}
+    this.setState({toca:true,ano:this.state.ano>=2024?2014:this.state.ano});
+    this.t=setInterval(()=>{ if(this.state.ano>=2024){clearInterval(this.t);this.setState({toca:false});} else this.setState({ano:this.state.ano+1}); },850); }
+  renderVals(){
+    const tema=this.props.tema ?? 'claro';
+    const foco=this.state.previa ?? this.state.fixo;
+    const mudaFoco=(id,m)=>{ if(m==='previa') this.setState({previa:id}); else if(m==='fixar') this.setState(s=>({fixo:s.fixo===id?null:id,previa:null})); else this.setState({previa:null}); };
+    const ev=(id)=>({entra:()=>mudaFoco(id,'previa'),clica:()=>mudaFoco(id,'fixar')});
+    const linha=(on,extra)=>'width:100%;border:0;margin:0;padding:4px 8px;border-radius:8px;text-align:left;cursor:pointer;font-size:15px;color:var(--ink);background:'+(on?'var(--surf)':'transparent')+';box-shadow:'+(on?'inset 3px 0 0 var(--accent)':'none')+(extra||'');
+    const nomeE=(on,b)=>'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'+(on||b?'font-weight:700':'');
+    const MX=70;
+    const lista=UFS.map(u=>({id:u[0],nome:u[1],a:SER[u[0]][0],b:SER[u[0]][10]})).sort((x,y)=>y.b-x.b);
+    const hal=lista.map(l=>{const on=l.id===foco;const xa=l.a/MX*100,xb=l.b/MX*100;const lo=Math.min(xa,xb),hi=Math.max(xa,xb);
+      return Object.assign({nome:l.nome,estilo:linha(on),nomeEstilo:nomeE(on),
+        haste:'position:absolute;top:50%;height:2px;margin-top:-1px;left:'+lo+'%;width:'+(hi-lo)+'%;background:var(--sub);opacity:.55',
+        a:'position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--sub);left:'+xa+'%',
+        b:'position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--c-hom);left:'+xb+'%'},ev(l.id));});
+    hal.push({nome:'Brasil',estilo:linha(false,';border-top:1px solid var(--line2);margin-top:8px;border-radius:0;padding-top:10px'),nomeEstilo:nomeE(false,true),entra:()=>{},clica:()=>{},
+      haste:'position:absolute;top:50%;height:2px;margin-top:-1px;left:'+(22/MX*100)+'%;width:'+(7/MX*100)+'%;background:var(--sub);opacity:.55',
+      a:'position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--sub);left:'+(29/MX*100)+'%',
+      b:'position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ink);left:'+(22/MX*100)+'%'});
+    const i=this.state.ano-2014;
+    const rk=UFS.map(u=>({id:u[0],nome:u[1],v:SER[u[0]][i]})).sort((x,y)=>y.v-x.v);
+    const rk0=UFS.map(u=>({id:u[0],v:SER[u[0]][0]})).sort((x,y)=>y.v-x.v).map(x=>x.id);
+    const H=30;
+    const anda=rk.map((l,k)=>{const on=l.id===foco;const d=rk0.indexOf(l.id)-k;const x0=SER[l.id][0]/MX*100;
+      return Object.assign({pos:k+1,nome:l.nome,nomeEstilo:nomeE(on),seta:d>0?'▲'+d:d<0?'▼'+(-d):'·',setaEstilo:'text-align:right;font-size:13px;color:'+(d>0?'var(--up)':d<0?'var(--down)':'var(--faint)'),
+        estilo:'position:absolute;left:0;right:0;top:0;height:'+H+'px;transform:translateY('+(k*H)+'px);border:0;border-radius:8px;padding:0 8px;cursor:pointer;font-size:15px;color:var(--ink);text-align:left;background:'+(on?'var(--surf)':'transparent')+';box-shadow:'+(on?'inset 3px 0 0 var(--accent)':'none'),
+        barra:'position:absolute;left:0;top:0;bottom:0;border-radius:2px;width:'+(l.v/MX*100).toFixed(1)+'%;background:'+(on?'var(--accent)':'var(--bar)'),
+        tracinho:'position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);left:'+x0.toFixed(1)+'%'},ev(l.id));});
+    const coresMapa={};UFS.forEach(u=>{const c=(SER[u[0]][10]-SER[u[0]][0])/SER[u[0]][0];coresMapa[u[0]]='color-mix(in oklch, var(--'+(c<0?'down':'up')+') '+(Math.abs(c)>.25?80:40)+'%, var(--bg))';});
+    const dl=UFS.map(u=>({id:u[0],nome:u[1],c:(SER[u[0]][10]-SER[u[0]][0])/SER[u[0]][0]})).sort((x,y)=>x.c-y.c);
+    const difs=dl.map(l=>{const on=l.id===foco;const w=Math.min(50,Math.abs(l.c)*60);
+      return Object.assign({nome:l.nome,estilo:linha(on),nomeEstilo:nomeE(on),rot:(l.c<0?'▼ ':'▲ ')+'00%',valEstilo:'text-align:right;font-size:14px;color:'+(l.c<0?'var(--down)':'var(--up)'),
+        barra:'position:absolute;top:0;bottom:0;border-radius:2px;background:'+(on?'var(--accent)':'var(--bar)')+';'+(l.c<0?'right:50%;':'left:50%;')+'width:'+w.toFixed(1)+'%'},ev(l.id));});
+    const ex=EIXOS.find(e=>e.id===this.state.eixo);const rx=rng(ex.id.length*13);
+    const pontos=UFS.map(u=>{const on=u[0]===foco;const x=8+rx()*84,y=Math.min(94,SER[u[0]][10]/MX*100);
+      return Object.assign({id:u[0],nome:u[1],estilo:'position:absolute;width:'+(on?18:12)+'px;height:'+(on?18:12)+'px;margin:-'+(on?9:6)+'px 0 0 -'+(on?9:6)+'px;padding:0;border-radius:50%;border:'+(on?'2px solid var(--ink)':'0')+';cursor:pointer;left:'+x.toFixed(1)+'%;top:'+(100-y).toFixed(1)+'%;background:'+(on?'var(--accent)':'var(--c-hom)')+';opacity:'+(foco&&!on?.45:.9),
+        rotEstilo:'position:absolute;left:16px;top:-3px;font-size:12px;font-weight:600;color:var(--ink);pointer-events:none'},ev(u[0]));});
+    const uf=UFS.find(u=>u[0]===foco);
+    const pos=foco?lista.findIndex(l=>l.id===foco)+1:0;
+    const cartao=uf?{sobre:uf[2]+' · '+pos+'º de 27',lugar:uf[1],curto:uf[0],serie:SER[uf[0]],serieBr:BR,fatos:[{r:'Posição em 2024',v:pos+'º de 27'},{r:'Em 2014',v:'00,0 por 100 mil'},{r:'Mudança',v:'00%'}],link:'Abrir '+uf[1]+' por município'}
+      :{serie:BR,serieBr:BR,fatos:[{r:'Em 2014',v:'00,0 por 100 mil'},{r:'Estados que caíram',v:'00 de 27'},{r:'Estados que subiram',v:'00 de 27'}],link:''};
+    const f=this.state.forma;
+    return { tema, temaRot: tema==='escuro'?'Tema claro':'Tema escuro', foco, mudaFoco, sair:()=>this.setState({previa:null}),
+      formas:[['hal','Antes e agora'],['anda','Ranking que anda'],['mapa','Mapa']].map(x=>({rot:x[1],on:f===x[0]?'true':'false',pick:()=>this.setState({forma:x[0]})})),
+      fHal:f==='hal', fAnda:f==='anda', fMapa:f==='mapa', hal, anda, altAnda:'position:relative;height:'+(27*H)+'px', coresMapa, difs,
+      ano:this.state.ano, tocar:()=>this.tocar(), tocarRot:this.state.toca?'Pausar':'Ver de 2014 a 2024', iconeTocar:this.state.toca?'M3 2h3v10H3zM8 2h3v10H8z':'M3 1.5v11l9-5.5z',
+      arrasta:e=>{clearInterval(this.t);this.setState({toca:false,ano:+e.target.value});},
+      eixos:EIXOS.map(e=>({rot:e.rot,on:e.id===ex.id?'true':'false',pick:()=>this.setState({eixo:e.id})})), eixoRot:ex.rot+' →', eixoDir:ex.dir, eixoFonte:ex.fonte, pontos,
+      ariaPontos:'Exemplo: homicídios por 100 mil contra '+ex.rot.toLowerCase()+', um ponto por estado', cartao };
+  }
+}
+</script>
+</body>
+</html>

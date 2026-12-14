@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cartão do lugar · Segurança</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<article class="sw" aria-label="{{aria}}" style="background: var(--bg); border: 1px solid var(--line2); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+<span class="sw-selo">{{d.selo}}</span>
+<span style="font-size: 15px; color: var(--sub)">{{d.sobre}}</span>
+<sc-if value="{{d.exemplo}}" hint-placeholder-val="{{ true }}"><span class="sw-selo sw-selo-ex" style="margin-left: auto">Exemplo</span></sc-if>
+</div>
+<div>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em">{{d.lugar}}</h3>
+<sc-if value="{{temNumero}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-top: 8px"><span style="font-size: 52px; line-height: 1; font-weight: 700; letter-spacing: -0.02em">{{d.numero}}</span><span style="font-size: 18px; color: var(--sub)">{{d.unidade}}</span></div>
+</sc-if>
+<sc-if value="{{d.poucos}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 12px"><span aria-hidden="true" style="width: 34px; height: 18px; background-image: radial-gradient(var(--sub) 1px, transparent 1.3px); background-size: 5px 5px"></span><span style="font-size: 28px; font-weight: 700; letter-spacing: -0.01em">poucos casos</span></div>
+</sc-if>
+<div style="font-size: 15px; color: var(--sub); margin-top: 6px">{{d.rotulo}}</div>
+</div>
+
+<div style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; min-height: 260px; display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{normal}}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sub)">Mortes violentas, de cada 100</span>
+<div role="img" aria-label="{{ariaCem}}" style="display: flex; height: 30px; gap: 2px">
+<sc-for list="{{cem}}" as="c" hint-placeholder-count="4"><span style="{{c.estilo}}"></span></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px">
+<sc-for list="{{cem}}" as="c" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--sub)"><span style="{{c.ponto}}"></span><span style="flex: 1">{{c.r}}</span><b style="color: var(--ink)">{{c.v}}</b></div></sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 13px; color: var(--sub)"><span>Homicídios por 100 mil, {{d.anos}}</span><span style="display: inline-flex; gap: 12px"><span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 14px; height: 3px; border-radius: 2px; background: var(--c-hom)"></span>{{d.curto}}</span><span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 14px; border-top: 1.5px dashed var(--sub)"></span>Brasil</span></span></div>
+<div style="position: relative; height: 92px; border-bottom: 1px solid var(--line2)">
+<svg role="img" aria-label="{{ariaLinha}}" width="100%" height="92" viewBox="0 0 300 92" preserveAspectRatio="none" style="position: absolute; inset: 0; display: block; overflow: visible">
+<polyline points="{{linhaBr}}" fill="none" vector-effect="non-scaling-stroke" style="stroke: var(--sub); stroke-width: 1.5; stroke-dasharray: 4 4"></polyline>
+<polyline points="{{linhaLugar}}" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round" style="stroke: var(--c-hom); stroke-width: 2.6"></polyline>
+</svg>
+</div>
+</sc-if>
+<sc-if value="{{d.poucos}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sub)">Mortes violentas em 10 anos</span>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--sub)">Em cidades com menos de <b style="color: var(--ink)">00 mil</b> habitantes, uma morte a mais ou a menos muda muito a taxa. Por isso aqui não há taxa por ano: só o total de <b style="color: var(--ink)">0000 a 0000</b>, sem nomes nem casos.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{poucosLista}}" as="p" hint-placeholder-count="3"><div style="border: 1px dashed var(--line2); border-radius: 10px; padding: 10px 12px"><div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--sub)"><span style="{{p.ponto}}"></span>{{p.r}}</div><div style="font-size: 24px; font-weight: 700; margin-top: 4px">{{p.v}}</div></div></sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; color: var(--faint)">Compare com a região: {{d.regiao}}.</p>
+</sc-if>
+</div>
+
+<div style="background: var(--surf); border-radius: 10px; padding: 6px 14px">
+<sc-for list="{{fatos}}" as="f" hint-placeholder-count="3"><div style="{{f.estilo}}"><span style="color: var(--sub); font-size: 15px">{{f.r}}</span><span style="display: inline-flex; gap: 8px; align-items: center"><sc-if value="{{f.selo}}" hint-placeholder-val="{{ false }}"><span class="sw-selo">{{f.selo}}</span></sc-if><b style="font-size: 15px">{{f.v}}</b></span></div></sc-for>
+</div>
+<div class="sg-fonte" style="margin-top: 0"><span class="sw-selo">Anual</span><span>{{d.fonte}}</span></div>
+<sc-if value="{{d.link}}" hint-placeholder-val="{{ true }}"><a href="#" style="font-size: 15px; font-weight: 600">{{d.link}} →</a></sc-if>
+</article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dados":{"editor":null,"default":null},"$preview":{"width":440,"height":720}}'>
+const COR = { hom: 'var(--c-hom)', tra: 'var(--c-tra)', sui: 'var(--c-sui)', ind: 'var(--c-ind)' };
+const PADRAO = { selo: 'Oficial', sobre: 'País · 27 estados', lugar: 'Brasil', curto: 'Brasil', numero: '00,0', unidade: 'por 100 mil', rotulo: 'Homicídios por 100 mil habitantes em 2024', anos: '2014 a 2024',
+  cem: [{ k: 'hom', r: 'Homicídio', w: 52 }, { k: 'tra', r: 'Trânsito', w: 28 }, { k: 'sui', r: 'Suicídio', w: 12 }, { k: 'ind', r: 'Intenção não sabida', w: 8 }],
+  serie: [30, 31, 31, 33, 31, 27, 26, 25, 24, 23, 22], serieBr: [30, 31, 31, 33, 31, 27, 26, 25, 24, 23, 22],
+  fatos: [{ r: 'Posição', v: '—' }, { r: 'Mortes por agressão em 2024', v: '00.000' }, { r: 'Mudança desde 2014', v: '−00%' }],
+  fonte: 'Ministério da Saúde, SIM 2024 · preliminar', exemplo: true, link: 'Ver todos os estados' };
+function pts(s, mx) { const n = s.length - 1; return s.map((v, i) => (i / n * 300).toFixed(1) + ',' + (92 - v / mx * 84).toFixed(1)).join(' '); }
+class Component extends DCLogic {
+  renderVals() {
+    const d = Object.assign({}, PADRAO, this.props.dados || {});
+    const poucos = !!d.poucos;
+    const cem = (d.cem || []).map(c => ({ r: c.r, v: c.v || '00', estilo: (c.k === 'ind' ? 'background:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 5px);box-shadow:inset 0 0 0 1px var(--line2);' : 'background:' + COR[c.k] + ';') + 'flex:' + c.w + ' 1 0;border-radius:2px',
+      ponto: (c.k === 'ind' ? 'background:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 0 1px var(--line2);' : 'background:' + COR[c.k] + ';') + 'width:12px;height:12px;border-radius:3px;flex:none' }));
+    const mx = Math.max.apply(null, (d.serie || [1]).concat(d.serieBr || [1])) * 1.08;
+    const fatos = (d.fatos || []).map((f, i, a) => ({ r: f.r, v: f.v, selo: f.selo || '', estilo: 'display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 0;' + (i < a.length - 1 ? 'border-bottom:1px solid var(--line)' : '') }));
+    const poucosLista = [{ k: 'hom', r: 'Agressão' }, { k: 'tra', r: 'Trânsito' }, { k: 'sui', r: 'Suicídio' }].map(p => ({ r: p.r, v: '00', ponto: 'width:10px;height:10px;border-radius:3px;background:' + COR[p.k] }));
+    return { d, normal: !poucos, temNumero: !poucos, cem, fatos, poucosLista,
+      linhaLugar: pts(d.serie || [], mx), linhaBr: pts(d.serieBr || [], mx),
+      aria: 'Cartão de ' + d.lugar, ariaCem: 'De cada 100 mortes violentas em ' + d.lugar + ', quantas por causa. Valores de exemplo.', ariaLinha: 'Homicídios por 100 mil em ' + d.lugar + ' e no Brasil, ' + d.anos };
+  }
+}
+</script>
+</body>
+</html>

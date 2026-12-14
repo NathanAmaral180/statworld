@@ -191,6 +191,41 @@
       "id": "politica-custo",
       "caminho": "/politica/custo-do-legislativo",
       "nome": "Política · Quanto custa o Legislativo"
+    },
+    {
+      "id": "seguranca",
+      "caminho": "/seguranca",
+      "nome": "Segurança · Visão geral (homicídios por estado, causa que mais mata, quadrinhos, 100 ao lado de 100)"
+    },
+    {
+      "id": "seguranca-causa",
+      "caminho": "/seguranca/o-que-mais-mata",
+      "nome": "Segurança · O que mais mata"
+    },
+    {
+      "id": "seguranca-homicidios",
+      "caminho": "/seguranca/homicidios",
+      "nome": "Segurança · Homicídios (antes e agora, mudança, intenção não sabida)"
+    },
+    {
+      "id": "seguranca-quem",
+      "caminho": "/seguranca/quem-morre",
+      "nome": "Segurança · Quem morre (pirâmides lado a lado, idade, cor ou raça)"
+    },
+    {
+      "id": "seguranca-como",
+      "caminho": "/seguranca/como-e-onde",
+      "nome": "Segurança · Como e onde (matriz meio × lugar)"
+    },
+    {
+      "id": "seguranca-mulher",
+      "caminho": "/seguranca/contra-a-mulher",
+      "nome": "Segurança · Contra a mulher"
+    },
+    {
+      "id": "sp-seguranca",
+      "caminho": "/sp/seguranca",
+      "nome": "São Paulo · Segurança por município"
     }
   ],
   "escuro": [

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Barras em ordem com a linha do país</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}
+.sg-br{display:grid;grid-template-columns:30px 168px minmax(0,1fr) 76px;gap:12px;align-items:center}
+@media (max-width:900px){.sg-br{grid-template-columns:22px 96px minmax(0,1fr) 54px;gap:8px;font-size:13px}}
+</style></helmet>
+<div class="sw" style="width: 100%" onMouseLeave="{{sair}}">
+<div class="sg-br" style="padding: 0 8px 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sub)"><span></span><span>{{cab1}}</span><span style="position: relative; height: 18px"><span style="{{refRotEstilo}}">{{refRot}}</span></span><span style="text-align: right">{{cab2}}</span></div>
+<div style="position: relative">
+<sc-for list="{{linhas}}" as="l" hint-placeholder-count="27">
+<button type="button" class="sg-br" aria-pressed="{{l.on}}" onMouseEnter="{{l.entra}}" onFocus="{{l.entra}}" onClick="{{l.clica}}" style="{{l.estilo}}">
+<span style="color: var(--faint); font-size: 13px">{{l.pos}}</span>
+<span style="{{l.nomeEstilo}}">{{l.nome}}</span>
+<span style="position: relative; height: 14px; background: var(--track); border-radius: 2px"><span style="{{l.barra}}"></span><span aria-hidden="true" style="{{l.refSeg}}"></span></span>
+<span style="{{l.valEstilo}}">{{l.rot}}</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{temMais}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{verTodos}}" style="margin: 12px 8px 0; min-height: 44px; padding: 0 16px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); font-size: 15px; cursor: pointer">{{verRot}}</button></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"itens":{"editor":null,"default":[]},"referencia":{"editor":null,"default":null},"foco":{"editor":null,"default":null},"onFoco":{"editor":null},"limite":{"editor":"int","default":0},"cab1":{"editor":null,"default":"Estado"},"cab2":{"editor":null,"default":"Por 100 mil"},"cor":{"editor":null,"default":""},"$preview":{"width":860,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { todos: false }; }
+  renderVals() {
+    const itens = (this.props.itens || []).slice();
+    const com = itens.filter(i => !i.semDado).sort((a, b) => b.v - a.v);
+    const sem = itens.filter(i => i.semDado);
+    const foco = this.props.foco || null;
+    const ref = this.props.referencia;
+    const mx = Math.max.apply(null, com.map(i => i.v).concat(ref ? [ref.v] : []).concat([1])) * 1.04;
+    const lim = this.props.limite || 0;
+    let lista = com.map((i, k) => Object.assign({ pos: k + 1 }, i)).concat(sem.map(i => Object.assign({ pos: '—' }, i)));
+    const temMais = lim > 0 && lista.length > lim && !this.state.todos;
+    if (temMais) { const f = lista.find(l => l.id === foco); lista = lista.slice(0, lim); if (f && lista.indexOf(f) < 0) lista.push(f); }
+    const avisa = (id, m) => { if (this.props.onFoco) this.props.onFoco(id, m); };
+    const cor = this.props.cor || 'var(--bar)';
+    const rx = ref ? (ref.v / mx * 100).toFixed(1) : 0;
+    const linhas = lista.map(l => {
+      const on = l.id === foco;
+      return { pos: l.pos, nome: l.nome, on: on ? 'true' : 'false', rot: l.semDado ? 'sem dado' : l.rot,
+        estilo: 'width:100%;border:0;margin:0;padding:5px 8px;border-radius:8px;text-align:left;cursor:pointer;font-size:15px;color:var(--ink);background:' + (on ? 'var(--surf)' : 'transparent') + ';box-shadow:' + (on ? 'inset 3px 0 0 var(--accent)' : 'none'),
+        nomeEstilo: 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;' + (on ? 'font-weight:600' : ''),
+        valEstilo: 'text-align:right;' + (l.semDado ? 'color:var(--faint);font-size:13px' : (on ? 'font-weight:700' : '')),
+        barra: l.semDado ? 'position:absolute;inset:0;border-radius:2px;background:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 6px)' : 'position:absolute;left:0;top:0;bottom:0;border-radius:2px;width:' + (l.v / mx * 100).toFixed(1) + '%;background:' + (on ? 'var(--accent)' : cor),
+        refSeg: ref ? 'position:absolute;top:-6px;bottom:-6px;left:' + rx + '%;border-left:1.5px dashed var(--ink);pointer-events:none' : 'display:none',
+        entra: () => avisa(l.id, 'previa'), clica: () => avisa(l.id, 'fixar') };
+    });
+    return { linhas, temMais, verTodos: () => this.setState({ todos: true }), verRot: 'Ver todos os ' + itens.length,
+      cab1: this.props.cab1 ?? 'Estado', cab2: this.props.cab2 ?? 'Por 100 mil',
+      refRot: ref ? ref.nome + ' ' + ref.rot : '',
+      refRotEstilo: ref ? 'position:absolute;bottom:0;left:' + rx + '%;transform:translateX(-50%);white-space:nowrap;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink)' : 'display:none',
+      sair: () => avisa(null, 'sair') };
+  }
+}
+</script>
+</body>
+</html>

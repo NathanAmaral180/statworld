@@ -1,0 +1,98 @@
+/* Tema Segurança (rodada 20). Cores das causas vindas do design (design/rodada-20-seguranca/codigo/sw.css: --c-hom, --c-tra,
+   --c-sui, --c-ind), no claro e no escuro. O tom (baixa, média, alta) é a cor misturada com o fundo (42%, 70%, 100%). */
+:root { --sg-hom: oklch(0.46 0.10 330); --sg-tra: oklch(0.72 0.12 75); --sg-sui: oklch(0.58 0.07 205); --sg-ind: oklch(0.74 0 0); }
+:root[data-theme="dark"] { --sg-hom: oklch(0.66 0.11 330); --sg-tra: oklch(0.80 0.11 75); --sg-sui: oklch(0.72 0.07 205); --sg-ind: oklch(0.50 0 0); }
+
+.sg-link { margin: 14px 0 0; font-size: 15px; }
+.sg-link a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.sg-link a:hover { text-decoration: underline; }
+.sg-aviso { margin: 48px 0 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 8px; color: var(--sub); font-size: 15px; max-width: 760px; }
+.sg-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 10px; padding: 0; list-style: none; font-size: 13px; color: var(--sub); }
+.sg-leg li { display: inline-flex; align-items: center; gap: 6px; }
+.sg-leg i { width: 14px; height: 4px; border-radius: 2px; }
+
+/* Quadrinhos: um gráfico pequeno por estado, com a linha do país tracejada. */
+.sg-quad { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 14px 16px; margin-top: 8px; }
+.sg-q { margin: 0; padding: 8px 8px 6px; border: 1px solid var(--line); border-radius: 6px; cursor: default; }
+.sg-q figcaption { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; margin-bottom: 2px; }
+.sg-q figcaption span { color: var(--sub); font-variant-numeric: tabular-nums; }
+.sg-q svg { display: block; width: 100%; height: 56px; overflow: visible; }
+.sg-q-br { fill: none; stroke: var(--faint); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.sg-q-linha { fill: none; stroke: var(--sg-hom); stroke-width: 2; stroke-linejoin: round; }
+.sg-q-prelim { stroke-dasharray: 2 2; }
+.sg-q-ponto { fill: var(--sg-hom); }
+.sg-q-anos { display: flex; justify-content: space-between; font-size: 11px; color: var(--faint); margin-top: 2px; }
+.sg-q.fm-aceso, .sg-q[aria-pressed="true"] { border-color: var(--ink); }
+
+/* Mudança para os dois lados: tons neutros (as cores dizem só a direção, sem julgar). */
+.sg-mud { display: grid; gap: 2px; }
+.sg-mud-cab, .sg-mud-linha { display: grid; grid-template-columns: 150px minmax(0, 1fr) 64px; gap: 10px; align-items: center; }
+.sg-mud-cab { grid-template-columns: 150px 1fr 1fr 64px; font-size: 13px; color: var(--sub); padding: 0 6px 6px; }
+.sg-mud-cab span:nth-child(2) { text-align: right; padding-right: 8px; }
+.sg-mud-cab span:nth-child(3) { padding-left: 8px; }
+.sg-mud-linha { width: 100%; padding: 5px 6px; border: 0; background: none; color: inherit; font: inherit; text-align: left; border-radius: 4px; cursor: pointer; }
+.sg-mud-linha:hover, .sg-mud-linha[aria-pressed="true"] { background: var(--surf); }
+.sg-mud-ref { font-weight: 700; border-bottom: 1px solid var(--line); border-radius: 0; margin-bottom: 4px; padding-bottom: 8px; }
+.sg-mud-nome { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sg-mud-trilho { position: relative; height: 16px; background: linear-gradient(var(--line2), var(--line2)) 50% 0 / 1px 100% no-repeat; }
+.sg-mud-trilho i { position: absolute; top: 2px; bottom: 2px; border-radius: 2px; }
+.sg-caiu { background: var(--rampa-3); }
+.sg-subiu { background: var(--rampa-6); }
+.sg-mud-val { text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; }
+
+/* 100 ao lado de 100. */
+.sg-cem { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: 40px; }
+.sg-cem-lado { margin: 0; }
+.sg-cem-lado figcaption { font-size: 14px; color: var(--sub); margin-bottom: 8px; }
+.sg-cem-grade { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+.sg-cem-grade i { aspect-ratio: 1; border-radius: 2px; background: var(--track); }
+.sg-cem-grade i.sg-cheio { background: var(--sg-hom); }
+.sg-cem-grade i.sg-cheio-pop { background: var(--rampa-5); }
+.sg-cem-frase { margin: 10px 0 0; font-size: 15px; }
+.sg-cem-frase b { font-size: 22px; font-variant-numeric: tabular-nums; }
+
+/* Duas pirâmides lado a lado, na mesma escala. */
+.sg-pir { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.sg-pir-lado { margin: 0; }
+.sg-pir-lado figcaption { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+.sg-pir-cab, .sg-pir-linha { display: grid; grid-template-columns: 1fr 52px 1fr; align-items: center; gap: 6px; }
+.sg-pir-cab { font-size: 12px; color: var(--sub); }
+.sg-pir-cab span:first-child { text-align: right; }
+.sg-pir-linha { height: 20px; }
+.sg-pir-f { text-align: center; font-size: 12px; color: var(--sub); font-variant-numeric: tabular-nums; }
+.sg-pir-h, .sg-pir-m { display: flex; height: 14px; }
+.sg-pir-h { justify-content: flex-end; }
+.sg-pir-h i, .sg-pir-m i { display: block; height: 100%; border-radius: 2px; }
+.sg-vit { background: var(--sg-hom); }
+.sg-pop { background: var(--rampa-4); }
+
+/* Linhas por idade. */
+.sg-lin { margin: 0; max-width: 760px; }
+.sg-lin svg { width: 100%; height: auto; display: block; }
+.sg-lin-grade line { stroke: var(--line); }
+.sg-lin-grade text, .sg-lin-x { font-size: 12px; fill: var(--sub); }
+.sg-lin-grade text { text-anchor: end; }
+.sg-lin-x { text-anchor: middle; }
+.sg-lin-l { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+
+/* Matriz "meio × lugar": quadrados com área proporcional à parte; tudo soma 100. */
+.sg-mat { display: grid; gap: 4px; max-width: 900px; overflow-x: auto; }
+.sg-mat-linha { display: grid; grid-template-columns: 170px repeat(6, minmax(64px, 1fr)) 56px; gap: 4px; align-items: center; min-width: 640px; }
+.sg-mat-cab span, .sg-mat-rod span { font-size: 13px; color: var(--sub); text-align: center; }
+.sg-mat-rod span:first-child, .sg-mat-meio { text-align: left; font-size: 14px; }
+.sg-mat-rod { border-top: 1px solid var(--line); padding-top: 6px; margin-top: 2px; }
+.sg-mat-cel { position: relative; aspect-ratio: 2.2; display: flex; align-items: center; justify-content: center; background: var(--surf); border-radius: 4px; }
+.sg-mat-cel i { display: block; border-radius: 2px; max-width: 100%; max-height: 100%; }
+.sg-mat-cel b { position: absolute; right: 5px; bottom: 3px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); text-shadow: 0 0 3px var(--bg); }
+.sg-mat-tot { text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 640px) {
+  .sg-quad { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .sg-q { padding: 6px; }
+  .sg-q svg { height: 40px; }
+  .sg-mud-cab, .sg-mud-linha { grid-template-columns: 96px minmax(0, 1fr) 52px; }
+  .sg-mud-cab { grid-template-columns: 96px 1fr 1fr 52px; }
+  .sg-cem { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .sg-cem-frase b { font-size: 18px; }
+  .sg-pir { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}

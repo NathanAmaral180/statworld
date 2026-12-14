@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Segurança · Contra a mulher</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}
+.sg-st{display:grid;grid-template-columns:30px 168px minmax(0,1fr) 64px;gap:12px;align-items:center}
+.sg-quem{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}
+@media (max-width:900px){.sg-st{grid-template-columns:22px 92px minmax(0,1fr) 44px;gap:6px;font-size:13px}.sg-quem{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Segurança" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 36px; padding-bottom: 80px">
+<dc-import name="Topo" nivel="br" grupo="Contra a mulher" aba="Mortes de mulheres" hint-size="100%,250px"></dc-import>
+
+<section style="margin-top: 36px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">Onde mais mulheres são mortas por agressão, e onde?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 0; font-size: 16px; color: var(--sub); max-width: 820px">Mortes de mulheres por agressão para cada 100 mil mulheres. A parte escura da barra é quem morreu em casa; a clara, quem morreu fora.</p>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>Ministério da Saúde, SIM 2024 (preliminar) · IBGE, população feminina</span></div>
+<div class="sg-leg" style="margin-top: 18px"><span><i class="sg-ponto" style="background: var(--c-hom)"></i>Em casa</span><span><i class="sg-ponto" style="background: color-mix(in oklch, var(--c-hom) 38%, var(--bg))"></i>Fora de casa</span><span><i style="width: 18px; border-top: 1.5px dashed var(--ink)"></i>Brasil</span></div>
+
+<div class="sg-cols" style="margin-top: 18px">
+<div onMouseLeave="{{sair}}">
+<div class="sg-st" style="padding: 0 8px 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sub)"><span></span><span>Estado</span><span style="position: relative; height: 18px"><span style="{{refRot}}">Brasil 00,0</span></span><span style="text-align: right">Por 100 mil</span></div>
+<sc-for list="{{linhas}}" as="l" hint-placeholder-count="27">
+<button type="button" class="sg-st" onMouseEnter="{{l.entra}}" onClick="{{l.clica}}" style="{{l.estilo}}">
+<span style="color: var(--faint); font-size: 13px">{{l.pos}}</span><span style="{{l.nomeEstilo}}">{{l.nome}}</span>
+<span style="position: relative; height: 16px; background: var(--track); border-radius: 2px; display: flex"><span style="{{l.casa}}"></span><span style="{{l.fora}}"></span><span style="{{l.ref}}"></span></span>
+<span style="text-align: right">00,0</span>
+</button>
+</sc-for>
+</div>
+<aside class="sw-lado" style="display: flex; flex-direction: column; gap: 18px">
+<div style="border: 1px solid var(--line2); border-radius: 16px; padding: 20px 24px">
+<div style="display: flex; gap: 8px; align-items: center"><span class="sw-selo">Oficial</span><span style="font-size: 15px; color: var(--sub)">{{lugarSobre}}</span><span class="sw-selo sw-selo-ex" style="margin-left: auto">Exemplo</span></div>
+<h3 style="margin: 12px 0 0; font-size: 26px; font-weight: 600">{{lugar}}</h3>
+<div style="display: flex; align-items: baseline; gap: 6px; margin-top: 8px"><span style="font-size: 52px; line-height: 1; font-weight: 700">00,0</span><span style="font-size: 18px; color: var(--sub)">por 100 mil mulheres</span></div>
+<div style="margin-top: 20px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sub)">De cada 10 mulheres mortas por agressão</div>
+<div role="img" aria-label="Exemplo: de cada 10 mulheres mortas, quantas em casa" style="display: flex; gap: 6px; margin-top: 12px"><sc-for list="{{dez}}" as="d" hint-placeholder-count="10"><span style="{{d}}"></span></sc-for></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; color: var(--sub); margin-top: 10px"><span><b style="color: var(--ink)">0</b> em casa</span><span><b style="color: var(--ink)">0</b> fora de casa</span></div>
+<div style="background: var(--surf); border-radius: 10px; padding: 4px 14px; margin-top: 18px; font-size: 15px">
+<div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--line)"><span style="color: var(--sub)">Mulheres mortas em 2024</span><b>000</b></div>
+<div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--line)"><span style="color: var(--sub)">Por arma de fogo</span><b>00%</b></div>
+<div style="display: flex; justify-content: space-between; padding: 9px 0"><span style="color: var(--sub)">Homens mortos em casa</span><b>00%</b></div>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>Ministério da Saúde, SIM 2024 · preliminar</span></div>
+</div>
+<p class="sg-nota" style="margin: 0">Morrer em casa não quer dizer que quem matou foi um parceiro: o SIM não diz quem agrediu. Quem agrediu aparece nos atendimentos da saúde, logo abaixo.</p>
+</aside>
+</div>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Quando uma mulher é atendida por violência, quem agrediu?</h2><span class="sw-selo sw-selo-ex">Exemplo</span><span class="sw-selo">A conferir</span></div>
+<p style="margin: 8px 0 20px; font-size: 16px; color: var(--sub); max-width: 820px">Casos atendidos na rede de saúde e notificados, por tipo de violência. Cada barra soma 100. Conta só quem chegou ao atendimento: a maior parte da violência não chega.</p>
+<div class="sg-seg sg-seg-sm" role="group" aria-label="Idade da vítima" style="margin-bottom: 18px"><sc-for list="{{idades}}" as="i" hint-placeholder-count="3"><button type="button" aria-pressed="{{i.on}}" onClick="{{i.pick}}">{{i.rot}}</button></sc-for></div>
+<div style="max-width: 1000px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{tipos}}" as="t" hint-placeholder-count="3">
+<div class="sg-quem"><b style="font-size: 16px">{{t.nome}}</b><span style="display: flex; height: 36px; gap: 2px"><sc-for list="{{t.partes}}" as="p" hint-placeholder-count="5"><span style="{{p.estilo}}">{{p.rot}}</span></sc-for></span></div>
+</sc-for>
+</div>
+<div class="sg-leg" style="margin-top: 14px"><sc-for list="{{legQuem}}" as="l" hint-placeholder-count="5"><span><i class="sg-ponto" style="{{l.cor}}"></i>{{l.nome}}</span></sc-for></div>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>Ministério da Saúde, SINAN, violência interpessoal e autoprovocada, 2024 · a conferir: município de residência ou de notificação</span></div>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Feminicídio nos registros da polícia</h2><span class="sw-selo">A conferir</span></div>
+<div class="sg-2" style="margin-top: 18px">
+<div class="sw-hatch" style="border-radius: 12px; border: 1px solid var(--line); min-height: 220px; display: flex; align-items: center; justify-content: center; padding: 24px"><div style="background: var(--bg); border: 1px solid var(--line2); border-radius: 12px; padding: 16px 20px; max-width: 380px; font-size: 15px; color: var(--sub)"><b style="color: var(--ink)">Entra se o Sinesp tiver</b><br>Se a lista de ocorrências do Sinesp trouxer feminicídio por estado e mês, este bloco mostra a taxa por 100 mil mulheres, com a mesma forma de barras acima.</div></div>
+<div style="font-size: 15px; line-height: 1.55; color: var(--sub)"><div class="sw-kick" style="margin-bottom: 8px">Por que separado</div>Feminicídio é como a polícia classifica o crime (morte de mulher por ser mulher). O SIM não tem essa classificação. Por isso os dois números ficam em blocos separados e nunca são somados.</div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":2500}}'>
+const UFS=[['AC','Acre','Norte'],['AM','Amazonas','Norte'],['AP','Amapá','Norte'],['PA','Pará','Norte'],['RO','Rondônia','Norte'],['RR','Roraima','Norte'],['TO','Tocantins','Norte'],['AL','Alagoas','Nordeste'],['BA','Bahia','Nordeste'],['CE','Ceará','Nordeste'],['MA','Maranhão','Nordeste'],['PB','Paraíba','Nordeste'],['PE','Pernambuco','Nordeste'],['PI','Piauí','Nordeste'],['RN','Rio Grande do Norte','Nordeste'],['SE','Sergipe','Nordeste'],['DF','Distrito Federal','Centro-Oeste'],['GO','Goiás','Centro-Oeste'],['MS','Mato Grosso do Sul','Centro-Oeste'],['MT','Mato Grosso','Centro-Oeste'],['ES','Espírito Santo','Sudeste'],['MG','Minas Gerais','Sudeste'],['RJ','Rio de Janeiro','Sudeste'],['SP','São Paulo','Sudeste'],['PR','Paraná','Sul'],['RS','Rio Grande do Sul','Sul'],['SC','Santa Catarina','Sul']];
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+const QUEM=['Parceiro ou ex','Familiar','Conhecido','Desconhecido','Não informado'];
+const QC=['var(--c-hom)','color-mix(in oklch, var(--c-hom) 62%, var(--bg))','color-mix(in oklch, var(--c-hom) 34%, var(--bg))','var(--c-pop)','HATCH'];
+const TIPOS={adulta:[['Física',[45,15,15,15,10]],['Sexual',[20,20,25,25,10]],['Psicológica',[60,15,10,5,10]]],jovem:[['Física',[30,25,20,15,10]],['Sexual',[15,35,30,12,8]],['Psicológica',[35,35,15,5,10]]],idosa:[['Física',[25,45,12,8,10]],['Sexual',[15,30,25,20,10]],['Psicológica',[20,55,10,5,10]]]};
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={idade:'adulta',fixo:null,previa:null};}
+  renderVals(){
+    const tema=this.props.tema ?? 'claro';
+    const foco=this.state.previa ?? this.state.fixo;
+    const mudaFoco=(id,m)=>{ if(m==='previa') this.setState({previa:id}); else if(m==='fixar') this.setState(s=>({fixo:s.fixo===id?null:id,previa:null})); else this.setState({previa:null}); };
+    const r=rng(61);const MX=10;const BR=4;
+    const d=UFS.map(u=>{const t=1.5+r()*7;const c=.3+r()*.35;return {u,t,c};}).sort((a,b)=>b.t-a.t);
+    const linhas=d.map((x,k)=>{const on=x.u[0]===foco;const w=x.t/MX*100;
+      return {pos:k+1,nome:x.u[1],nomeEstilo:'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'+(on?'font-weight:700':''),
+        estilo:'width:100%;border:0;margin:0;padding:5px 8px;border-radius:8px;text-align:left;cursor:pointer;font-size:15px;color:var(--ink);background:'+(on?'var(--surf)':'transparent')+';box-shadow:'+(on?'inset 3px 0 0 var(--accent)':'none'),
+        casa:'display:block;height:100%;border-radius:2px 0 0 2px;width:'+(w*x.c).toFixed(1)+'%;background:'+(on?'var(--accent)':'var(--c-hom)'),
+        fora:'display:block;height:100%;border-radius:0 2px 2px 0;width:'+(w*(1-x.c)).toFixed(1)+'%;background:'+(on?'color-mix(in oklch, var(--accent) 40%, var(--bg))':'color-mix(in oklch, var(--c-hom) 38%, var(--bg))'),
+        ref:'position:absolute;top:-6px;bottom:-6px;left:'+(BR/MX*100)+'%;border-left:1.5px dashed var(--ink)',
+        entra:()=>mudaFoco(x.u[0],'previa'),clica:()=>mudaFoco(x.u[0],'fixar')};});
+    const uf=UFS.find(u=>u[0]===foco);
+    const casa=uf?Math.round(d.find(x=>x.u[0]===foco).c*10):4;
+    const dez=Array.from({length:10},(_,i)=>'flex:1;aspect-ratio:1/1.6;border-radius:3px;'+(i<casa?'background:var(--c-hom)':'background:color-mix(in oklch, var(--c-hom) 38%, var(--bg))'));
+    const T=TIPOS[this.state.idade];
+    const hatch='repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 4px)';
+    const tipos=T.map(t=>({nome:t[0],partes:t[1].map((v,i)=>({rot:v>=12?'00':'',estilo:'flex:'+v+' 1 0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;border-radius:2px;'+(QC[i]==='HATCH'?'background:'+hatch+';box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink)':'background:'+QC[i]+';color:'+(i===0?'var(--bg)':'var(--ink)'))}))}));
+    return { tema, temaRot: tema==='escuro'?'Tema claro':'Tema escuro', linhas, sair:()=>this.setState({previa:null}),
+      refRot:'position:absolute;bottom:0;left:'+(BR/MX*100)+'%;transform:translateX(-50%);white-space:nowrap;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink)',
+      lugar:uf?uf[1]:'Brasil', lugarSobre:uf?uf[2]+' · '+(d.findIndex(x=>x.u[0]===foco)+1)+'º de 27':'País · 27 estados', dez,
+      idades:[['jovem','Até 19 anos'],['adulta','20 a 59 anos'],['idosa','60 anos ou mais']].map(x=>({rot:x[1],on:x[0]===this.state.idade?'true':'false',pick:()=>this.setState({idade:x[0]})})),
+      tipos, legQuem:QUEM.map((n,i)=>({nome:n,cor:QC[i]==='HATCH'?'background:'+hatch+';box-shadow:inset 0 0 0 1px var(--line2)':'background:'+QC[i]})) };
+  }
+}
+</script>
+</body>
+</html>

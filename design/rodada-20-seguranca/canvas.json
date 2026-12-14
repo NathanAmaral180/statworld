@@ -1,0 +1,815 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-12T17:20:00Z"
+ },
+ "title": "StatWorld · Rodada 20 · Segurança",
+ "launch": {
+  "view": "canvas",
+  "page": "visao"
+ },
+ "pages": [
+  {
+   "id": "visao",
+   "name": "1 · Visão geral"
+  },
+  {
+   "id": "causa",
+   "name": "2 · O que mais mata"
+  },
+  {
+   "id": "homicidios",
+   "name": "3 · Homicídios"
+  },
+  {
+   "id": "quem",
+   "name": "4 · Quem morre"
+  },
+  {
+   "id": "como",
+   "name": "5 · Como e onde"
+  },
+  {
+   "id": "mulher",
+   "name": "5 · Contra a mulher"
+  },
+  {
+   "id": "ocorr",
+   "name": "5 · Crimes registrados e \"sem dado\""
+  },
+  {
+   "id": "prisoes",
+   "name": "5 · Prisões e Justiça"
+  },
+  {
+   "id": "sp",
+   "name": "6 · São Paulo por município"
+  },
+  {
+   "id": "spcrimes",
+   "name": "6 · SP · Crimes registrados"
+  },
+  {
+   "id": "ficha",
+   "name": "7 · Campinas e Borá"
+  },
+  {
+   "id": "menu",
+   "name": "9 · Menu do tema"
+  },
+  {
+   "id": "comp",
+   "name": "Componentes"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 4000,
+   "page": "visao",
+   "title": "Segurança · Visão geral · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MainEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 4000,
+   "page": "visao",
+   "title": "Segurança · Visão geral · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MainCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 5800,
+   "page": "visao",
+   "title": "Segurança · Visão geral · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MainCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 5800,
+   "page": "visao",
+   "title": "Segurança · Visão geral · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Causa.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3300,
+   "page": "causa",
+   "title": "Mortes violentas · O que mais mata · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CausaEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3300,
+   "page": "causa",
+   "title": "Mortes violentas · O que mais mata · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CausaCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 5400,
+   "page": "causa",
+   "title": "Mortes violentas · O que mais mata · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CausaCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 5400,
+   "page": "causa",
+   "title": "Mortes violentas · O que mais mata · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Homicidios.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3300,
+   "page": "homicidios",
+   "title": "Mortes violentas · Homicídios · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HomicidiosEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3300,
+   "page": "homicidios",
+   "title": "Mortes violentas · Homicídios · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HomicidiosCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 5600,
+   "page": "homicidios",
+   "title": "Mortes violentas · Homicídios · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HomicidiosCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 5600,
+   "page": "homicidios",
+   "title": "Mortes violentas · Homicídios · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "QuemMorre.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2600,
+   "page": "quem",
+   "title": "Mortes violentas · Quem morre · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "QuemMorreEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2600,
+   "page": "quem",
+   "title": "Mortes violentas · Quem morre · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "QuemMorreCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 4200,
+   "page": "quem",
+   "title": "Mortes violentas · Quem morre · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "QuemMorreCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 4200,
+   "page": "quem",
+   "title": "Mortes violentas · Quem morre · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ComoOnde.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2300,
+   "page": "como",
+   "title": "Mortes violentas · Como e onde · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ComoOndeEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2300,
+   "page": "como",
+   "title": "Mortes violentas · Como e onde · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ComoOndeCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3200,
+   "page": "como",
+   "title": "Mortes violentas · Como e onde · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ComoOndeCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3200,
+   "page": "como",
+   "title": "Mortes violentas · Como e onde · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Mulheres.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2500,
+   "page": "mulher",
+   "title": "Contra a mulher · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MulheresEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2500,
+   "page": "mulher",
+   "title": "Contra a mulher · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MulheresCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 4000,
+   "page": "mulher",
+   "title": "Contra a mulher · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MulheresCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 4000,
+   "page": "mulher",
+   "title": "Contra a mulher · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Ocorrencias.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2400,
+   "page": "ocorr",
+   "title": "Crimes registrados · Ocorrências, 2025 (MG e RJ sem dado) · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "OcorrenciasEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2400,
+   "page": "ocorr",
+   "title": "Crimes registrados · Ocorrências, 2025 (MG e RJ sem dado) · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "OcorrenciasCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3800,
+   "page": "ocorr",
+   "title": "Crimes registrados · Ocorrências, 2025 (MG e RJ sem dado) · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "OcorrenciasCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3800,
+   "page": "ocorr",
+   "title": "Crimes registrados · Ocorrências, 2025 (MG e RJ sem dado) · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Prisoes.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3300,
+   "page": "prisoes",
+   "title": "Prisões e Justiça · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PrisoesEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3300,
+   "page": "prisoes",
+   "title": "Prisões e Justiça · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PrisoesCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 5200,
+   "page": "prisoes",
+   "title": "Prisões e Justiça · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PrisoesCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 5200,
+   "page": "prisoes",
+   "title": "Prisões e Justiça · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaoPaulo.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2700,
+   "page": "sp",
+   "title": "São Paulo por município · Visão geral · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaoPauloEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2700,
+   "page": "sp",
+   "title": "São Paulo por município · Visão geral · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaoPauloCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 4200,
+   "page": "sp",
+   "title": "São Paulo por município · Visão geral · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaoPauloCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 4200,
+   "page": "sp",
+   "title": "São Paulo por município · Visão geral · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SPCrimes.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2200,
+   "page": "spcrimes",
+   "title": "São Paulo por município · Crimes registrados · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SPCrimesEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2200,
+   "page": "spcrimes",
+   "title": "São Paulo por município · Crimes registrados · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SPCrimesCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3800,
+   "page": "spcrimes",
+   "title": "São Paulo por município · Crimes registrados · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SPCrimesCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3800,
+   "page": "spcrimes",
+   "title": "São Paulo por município · Crimes registrados · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Ficha.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2400,
+   "page": "ficha",
+   "title": "Ficha de Campinas · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FichaEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2400,
+   "page": "ficha",
+   "title": "Ficha de Campinas · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FichaCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3200,
+   "page": "ficha",
+   "title": "Ficha de Campinas · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FichaCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3200,
+   "page": "ficha",
+   "title": "Ficha de Campinas · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FichaBora.dc.html": {
+   "x": 0,
+   "y": 3440,
+   "w": 1440,
+   "h": 2400,
+   "page": "ficha",
+   "title": "Ficha de Borá · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FichaBoraEscuro.dc.html": {
+   "x": 1520,
+   "y": 3440,
+   "w": 1440,
+   "h": 2400,
+   "page": "ficha",
+   "title": "Ficha de Borá · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FichaBoraCel.dc.html": {
+   "x": 3040,
+   "y": 3440,
+   "w": 375,
+   "h": 3200,
+   "page": "ficha",
+   "title": "Ficha de Borá · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FichaBoraCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 3440,
+   "w": 375,
+   "h": 3200,
+   "page": "ficha",
+   "title": "Ficha de Borá · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Menu.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2000,
+   "page": "menu",
+   "title": "Menu do tema · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MenuEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2000,
+   "page": "menu",
+   "title": "Menu do tema · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MenuCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 2400,
+   "page": "menu",
+   "title": "Menu do tema · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MenuCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 2400,
+   "page": "menu",
+   "title": "Menu do tema · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Cabecalho.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 84,
+   "page": "comp",
+   "title": "Componente · Cabecalho"
+  },
+  "Topo.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 300,
+   "page": "comp",
+   "title": "Componente · Topo"
+  },
+  "Cartao.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 440,
+   "h": 760,
+   "page": "comp",
+   "title": "Componente · Cartao"
+  },
+  "Barras.dc.html": {
+   "x": 3560,
+   "y": 0,
+   "w": 860,
+   "h": 900,
+   "page": "comp",
+   "title": "Componente · Barras"
+  },
+  "MapaBR.dc.html": {
+   "x": 4500,
+   "y": 0,
+   "w": 640,
+   "h": 640,
+   "page": "comp",
+   "title": "Componente · MapaBR"
+  },
+  "Vagas.dc.html": {
+   "x": 5220,
+   "y": 0,
+   "w": 760,
+   "h": 170,
+   "page": "comp",
+   "title": "Componente · Vagas"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "MainEscuro.dc.html",
+  "MainCel.dc.html",
+  "MainCelEscuro.dc.html",
+  "Causa.dc.html",
+  "CausaEscuro.dc.html",
+  "CausaCel.dc.html",
+  "CausaCelEscuro.dc.html",
+  "Homicidios.dc.html",
+  "HomicidiosEscuro.dc.html",
+  "HomicidiosCel.dc.html",
+  "HomicidiosCelEscuro.dc.html",
+  "QuemMorre.dc.html",
+  "QuemMorreEscuro.dc.html",
+  "QuemMorreCel.dc.html",
+  "QuemMorreCelEscuro.dc.html",
+  "ComoOnde.dc.html",
+  "ComoOndeEscuro.dc.html",
+  "ComoOndeCel.dc.html",
+  "ComoOndeCelEscuro.dc.html",
+  "Mulheres.dc.html",
+  "MulheresEscuro.dc.html",
+  "MulheresCel.dc.html",
+  "MulheresCelEscuro.dc.html",
+  "Ocorrencias.dc.html",
+  "OcorrenciasEscuro.dc.html",
+  "OcorrenciasCel.dc.html",
+  "OcorrenciasCelEscuro.dc.html",
+  "Prisoes.dc.html",
+  "PrisoesEscuro.dc.html",
+  "PrisoesCel.dc.html",
+  "PrisoesCelEscuro.dc.html",
+  "SaoPaulo.dc.html",
+  "SaoPauloEscuro.dc.html",
+  "SaoPauloCel.dc.html",
+  "SaoPauloCelEscuro.dc.html",
+  "SPCrimes.dc.html",
+  "SPCrimesEscuro.dc.html",
+  "SPCrimesCel.dc.html",
+  "SPCrimesCelEscuro.dc.html",
+  "Ficha.dc.html",
+  "FichaEscuro.dc.html",
+  "FichaCel.dc.html",
+  "FichaCelEscuro.dc.html",
+  "FichaBora.dc.html",
+  "FichaBoraEscuro.dc.html",
+  "FichaBoraCel.dc.html",
+  "FichaBoraCelEscuro.dc.html",
+  "Menu.dc.html",
+  "MenuEscuro.dc.html",
+  "MenuCel.dc.html",
+  "MenuCelEscuro.dc.html",
+  "Cabecalho.dc.html",
+  "Topo.dc.html",
+  "Cartao.dc.html",
+  "Barras.dc.html",
+  "MapaBR.dc.html",
+  "Vagas.dc.html"
+ ],
+ "notes": {
+  "n-visao": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "Visão geral. Abre direto na pergunta e na forma (barras em ordem, com o mapa no seletor), como as outras abas do site. Ao lado, o cartão com o coração de Segurança: de cada 100 mortes violentas, quantas por causa, e a linha dos homicídios contra o Brasil. Embaixo, um bloco por grupo. Todos os números são \"00,0\" com selo Exemplo.",
+   "page": "visao",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-causa": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "A forma para compartilhar: cada estado com a cor da causa que mais mata (homicídio, trânsito ou suicídio) e o tom pela taxa. Mapa real dos estados. ▶ anda de 2014 a 2024. Opção \"Lista por causa\". Cores de exemplo, sorteadas. Em SP, o mapa dos municípios fica marcado \"mapa do site\", com uma marca por cidade ao lado.",
+   "page": "causa",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-homicidios": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "Três formas no seletor: antes e agora (2014 vazio, 2024 cheio), ranking que anda com ▶ e mapa da mudança (verde e vermelho só para a direção). Embaixo: quanto subiu ou desceu, e homicídio × renda, jovens ou estudo, sem sugerir causa.",
+   "page": "homicidios",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-quem": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "100 mortos ao lado de 100 moradores, por sexo, idade, cor ou raça e escolaridade, com \"não informada\" à vista. Depois as duas pirâmides lado a lado e a idade em que cada causa mais mata.",
+   "page": "quem",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-como": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "Proposta nova: meio × lugar em quadrados que somam 100. Trocar Homens por Mulheres muda o tamanho dos quadrados sem mudar o lugar. A intenção não sabida tem bloco próprio.",
+   "page": "como",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-mulher": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "Barras divididas em casa e fora de casa, por 100 mil mulheres. Quem agrediu vem do SINAN (a conferir: residência ou notificação). Feminicídio fica em bloco separado até conferir a lista do Sinesp.",
+   "page": "mulher",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-ocorr": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "Tela do \"sem dado\": em 2025, MG e RJ ficam com hachura no fim da lista e no mapa, e o total do Brasil avisa \"sem Minas Gerais e Rio de Janeiro\" com a faixa de 25 de 27 estados. Passe o mouse em MG para ver o cartão \"sem dado\". Embaixo, 2026 se desenhando mês a mês.",
+   "page": "ocorr",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-prisoes": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "\"Cabem 100, estão tantos\": a caixa são as vagas; o que passa dela, riscado, é gente sem vaga. Uma linha por estado com a mesma ideia. Justiça fica \"em breve\", com a forma proposta (régua do tempo).",
+   "page": "prisoes",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-sp": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "São Paulo por município: uma marca por cidade na faixa, Campinas acesa; cidades pequenas fora da faixa (\"poucos casos\"). Digite \"Borá\" na busca para ver o cartão de cidade pequena. Nomes das listas são de exemplo.",
+   "page": "sp",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-spcrimes": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "Crimes registrados em SP (SSP-SP): barras por cidade, calendário mês a mês da cidade escolhida (mês em apuração riscado), o bloco \"mortes ≠ ocorrências\" e a polícia trabalhando.",
+   "page": "spcrimes",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-ficha": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "A ficha de Campinas (em cima) e a de Borá (embaixo). Em Borá, \"poucos casos\" toma o lugar das taxas e o bloco \"quem morre\" some para não identificar pessoas. Prisões: \"só o número do estado\".",
+   "page": "ficha",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-menu": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "O menu do tema: 5 grupos e 12 abas, e o que cada aba mostra em cada nível (Brasil por estado, SP por município, ficha da cidade).",
+   "page": "menu",
+   "fill": "blue",
+   "size": "m"
+  }
+ },
+ "designSystems": [
+  {
+   "title": "StatWorld",
+   "namespace": "statworld",
+   "artifact": "https://claude.ai/code/artifact/fdf03d0c-66ac-4cfd-ad91-68afd12a17fc",
+   "version": "1797087001-da61",
+   "copiedAt": "2026-12-12T17:20:00Z"
+  }
+ ]
+}

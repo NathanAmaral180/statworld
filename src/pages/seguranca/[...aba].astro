@@ -1,0 +1,14 @@
+---
+// Segurança do Brasil (design da rodada 20): as abas e os endereços vêm do cadastro (src/config/catalogo.json,
+// tema "seguranca-justica"); cada aba é montada em src/lib/seguranca.ts. Abas sem endereço aparecem "em breve".
+import PaginaSeguranca from '../../componentes/seguranca/PaginaSeguranca.astro';
+import pais from '../../config/paises/brasil.json';
+import catalogo from '../../config/catalogo.json';
+
+export function getStaticPaths() {
+  const tema = catalogo.temas.find((t: any) => t.id === 'seguranca-justica') as any;
+  return tema.abas.itens.filter((a: any) => a.href).map((a: any) => ({ params: { aba: a.href.replace(/^\/seguranca\/?/, '') || undefined }, props: { aba: a.id } }));
+}
+const { aba } = Astro.props;
+---
+<PaginaSeguranca pais={pais} aba={aba} />

@@ -1085,7 +1085,7 @@
       "numero": 14,
       "nome": "Segurança e justiça",
       "grupo": "estado-sociedade",
-      "situacao": "em-breve",
+      "situacao": "no-ar",
       "subdivisoes": [
         "Homicídios",
         "Roubos",
@@ -1094,12 +1094,103 @@
         "Processos e tempo da Justiça"
       ],
       "fontesCandidatas": [
-        "Fórum Brasileiro de Segurança Pública",
-        "Sinesp",
-        "CNJ",
-        "Senappen"
+        "Ministério da Saúde (SIM)",
+        "Sinesp (MJSP)",
+        "SSP-SP",
+        "Senappen (SISDEPEN)",
+        "CNJ"
       ],
-      "nivelMaisFino": "Município"
+      "nivelMaisFino": "Município",
+      "nomeCurto": "Segurança",
+      "cabecalho": true,
+      "resumo": "Homicídios, trânsito e suicídio: quem morre, como e onde.",
+      "href": "/seguranca",
+      "abas": {
+        "grupos": [
+          {
+            "id": "mortes",
+            "nome": "Mortes violentas",
+            "nomeCurto": "Mortes"
+          },
+          {
+            "id": "crimes",
+            "nome": "Crimes registrados",
+            "nomeCurto": "Crimes"
+          },
+          {
+            "id": "prisoes",
+            "nome": "Prisões e Justiça",
+            "nomeCurto": "Prisões"
+          }
+        ],
+        "itens": [
+          {
+            "id": "visao",
+            "nome": "Visão geral",
+            "grupo": "mortes",
+            "situacao": "no-ar",
+            "href": "/seguranca"
+          },
+          {
+            "id": "causa",
+            "nome": "O que mais mata",
+            "nomeCurto": "O que mata",
+            "grupo": "mortes",
+            "situacao": "no-ar",
+            "href": "/seguranca/o-que-mais-mata"
+          },
+          {
+            "id": "homicidios",
+            "nome": "Homicídios",
+            "grupo": "mortes",
+            "situacao": "no-ar",
+            "href": "/seguranca/homicidios"
+          },
+          {
+            "id": "quem",
+            "nome": "Quem morre",
+            "grupo": "mortes",
+            "situacao": "no-ar",
+            "href": "/seguranca/quem-morre"
+          },
+          {
+            "id": "como",
+            "nome": "Como e onde",
+            "grupo": "mortes",
+            "situacao": "no-ar",
+            "href": "/seguranca/como-e-onde"
+          },
+          {
+            "id": "mulher",
+            "nome": "Contra a mulher",
+            "nomeCurto": "Mulher",
+            "grupo": "mortes",
+            "situacao": "no-ar",
+            "href": "/seguranca/contra-a-mulher"
+          },
+          {
+            "id": "ocorrencias",
+            "nome": "Ocorrências registradas",
+            "nomeCurto": "Ocorrências",
+            "grupo": "crimes",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "prisoes",
+            "nome": "Prisões",
+            "grupo": "prisoes",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "justica",
+            "nome": "Tempo da Justiça",
+            "nomeCurto": "Justiça",
+            "grupo": "prisoes",
+            "situacao": "em-breve"
+          }
+        ]
+      },
+      "numeroDoMundo": "seguranca"
     },
     {
       "id": "relacoes-internacionais-defesa",

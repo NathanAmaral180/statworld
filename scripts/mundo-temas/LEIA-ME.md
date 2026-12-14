@@ -9,6 +9,7 @@ Baixa do Banco Mundial o número mais recente **do mundo** para cada cartão de 
 | Saúde | Expectativa de vida ao nascer (SP.DYN.LE00.IN) | ONU, World Population Prospects |
 | Política | Cadeiras de parlamentos ocupadas por mulheres (SG.GEN.PARL.ZS) | União Interparlamentar |
 | Educação | Adultos que sabem ler e escrever (SE.ADT.LITR.ZS) | UNESCO, Instituto de Estatística |
+| Segurança | Homicídios por 100 mil habitantes (VC.IHR.PSRC.P5) | UNODC (ONU, Escritório sobre Drogas e Crime) |
 | Demografia | População mundial (SP.POP.TOTL) | ONU, World Population Prospects |
 
 ## De onde vêm os dados

@@ -127,10 +127,26 @@
       "pct": 55,
       "situacao": "No ar: eleição de 2026 (presidente com mapa de duas cores, governador, Senado, Câmara com hemiciclo), comparecimento, gastos de campanha, prefeitos e vereadores de 2024, filiados, Congresso hoje, parlamentares, votações, troca de partido, Congresso trabalhando, emendas, custo do Legislativo e cota parlamentar, com dados do TSE, da Câmara, do Senado, do Portal da Transparência e do Tesouro",
       "falta": [
+        "Rever as formas das 17 abas: ficou quase tudo em barras; escolher a melhor forma para cada dado (pedido do dono, 12 dez 2026)",
         "Fotos oficiais dos candidatos e logos dos partidos (licença)",
         "São Paulo por município e a ficha da cidade (Campinas, Borá)",
         "Perfil do eleitorado, Assembleias, bens declarados, comparar eleições",
         "Presença e votações do Senado; teto da cota por estado"
+      ]
+    },
+    {
+      "id": "seguranca",
+      "nome": "Segurança",
+      "detalhe": "Brasil por estado e São Paulo por município, com o design da rodada 20",
+      "peso": 15,
+      "pct": 50,
+      "situacao": "No ar: Visão geral, O que mais mata, Homicídios, Quem morre, Como e onde, Contra a mulher e São Paulo por município, com as mortes violentas do SIM/DATASUS (2014–2025, último ano preliminar) e as formas novas (quadrinhos por estado, mudança para os dois lados, 100 ao lado de 100, pirâmides lado a lado, linhas por idade, matriz meio × lugar)",
+      "falta": [
+        "Crimes registrados: Sinesp por estado (MG e RJ sem 2025) e SSP-SP por município",
+        "Prisões: Senappen/SISDEPEN (conferir a regra de vagas)",
+        "Tempo da Justiça: CNJ, Justiça em Números",
+        "Quem agrediu: SINAN (violência interpessoal); feminicídio se o Sinesp publicar por estado",
+        "Ficha da cidade (Campinas, Borá) e aba de crimes de SP"
       ]
     },
     {
@@ -171,6 +187,17 @@
     }
   ],
   "historico": [
+    {
+      "data": "2026-12-12",
+      "titulo": "Segurança no ar (mortes violentas)",
+      "de": 70.9,
+      "para": 69.1,
+      "itens": [
+        "Tema Segurança entrou no painel (peso 15, 50% feito): por isso o total desceu um pouco",
+        "7 páginas novas com dados do SIM/DATASUS: /seguranca, 5 abas e /sp/seguranca",
+        "Cartão de Segurança na página inicial (homicídios no mundo, UNODC pelo Banco Mundial)"
+      ]
+    },
     {
       "data": "2026-12-11",
       "titulo": "Páginas de Política no ar (no computador)",

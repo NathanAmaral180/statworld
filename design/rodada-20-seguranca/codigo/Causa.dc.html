@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Segurança · O que mais mata</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}
+.sg-pilha{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:12px;align-items:center}
+@media (max-width:900px){.sg-pilha{grid-template-columns:84px minmax(0,1fr) 40px;gap:8px;font-size:13px}}
+</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Segurança" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 36px; padding-bottom: 80px">
+<dc-import name="Topo" nivel="br" grupo="Mortes violentas" aba="O que mais mata" hint-size="100%,250px"></dc-import>
+
+<section style="margin-top: 36px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">O que mais mata de forma violenta em cada estado?</h2><span class="sw-selo sw-selo-ex">Exemplo · cores sorteadas</span></div>
+<p style="margin: 10px 0 0; font-size: 16px; color: var(--sub); max-width: 820px">A cor é a causa com mais mortes por 100 mil habitantes no estado: homicídio, trânsito ou suicídio. O tom diz se a taxa dessa causa é baixa, média ou alta.</p>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>Ministério da Saúde, SIM, {{ano}}{{prelim}} · IBGE, população</span></div>
+
+<div style="display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 24px">
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<button type="button" onClick="{{tocar}}" style="min-height: 44px; padding: 0 16px 0 12px; border-radius: 22px; border: 1px solid var(--line2); background: var(--bg); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 15px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="{{iconeTocar}}" fill="currentColor"></path></svg>{{tocarRot}}</button>
+<input type="range" min="2014" max="2024" step="1" value="{{ano}}" onChange="{{arrasta}}" aria-label="Ano" style="width: 220px; accent-color: var(--accent)">
+<b style="font-size: 22px; letter-spacing: -0.01em">{{ano}}</b><sc-if value="{{ehPrelim}}" hint-placeholder-val="{{ true }}"><span class="sw-selo">Preliminar</span></sc-if>
+</div>
+<div class="sg-seg" role="group" aria-label="Forma"><button type="button" aria-pressed="{{fMapa}}" onClick="{{verMapa}}">Mapa</button><button type="button" aria-pressed="{{fLista}}" onClick="{{verLista}}">Lista por causa</button></div>
+</div>
+
+<div class="sg-cols" style="margin-top: 24px">
+<div>
+<sc-if value="{{fMapaB}}" hint-placeholder-val="{{ true }}">
+<div style="max-width: 720px"><dc-import name="MapaBR" cores="{{cores}}" foco="{{foco}}" on-foco="{{mudaFoco}}" aria="Mapa: a causa de morte violenta que mais mata em cada estado. Exemplo." hint-size="100%,700px"></dc-import></div>
+</sc-if>
+<sc-if value="{{fListaB}}" hint-placeholder-val="{{ false }}">
+<div class="sg-3">
+<sc-for list="{{listas}}" as="c" hint-placeholder-count="3">
+<div>
+<div style="display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 2px solid var(--ink)"><i style="{{c.ponto}}"></i><b style="font-size: 17px">{{c.nome}}</b><span style="margin-left: auto; color: var(--sub); font-size: 14px">{{c.n}} estados</span></div>
+<sc-for list="{{c.itens}}" as="u" hint-placeholder-count="9"><button type="button" onMouseEnter="{{u.entra}}" onClick="{{u.clica}}" style="{{u.estilo}}"><span>{{u.nome}}</span><span style="display: inline-flex; gap: 2px"><i style="{{u.t}}"></i></span></button></sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<aside class="sw-lado" style="display: flex; flex-direction: column; gap: 20px">
+<div>
+<div class="sw-kick" style="margin-bottom: 12px">Como ler as cores</div>
+<div style="display: grid; grid-template-columns: 110px repeat(3, minmax(0, 1fr)); gap: 4px; align-items: center; font-size: 14px">
+<span></span><span style="color: var(--sub); font-size: 13px; text-align: center">baixa</span><span style="color: var(--sub); font-size: 13px; text-align: center">média</span><span style="color: var(--sub); font-size: 13px; text-align: center">alta</span>
+<sc-for list="{{leg}}" as="c" hint-placeholder-count="3"><span>{{c.nome}}</span><i style="{{c.t1}}"></i><i style="{{c.t2}}"></i><i style="{{c.t3}}"></i></sc-for>
+<span>Sem dado</span><i class="sw-hatch" style="height: 26px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--line2)"></i><span></span><span></span>
+</div>
+<p class="sg-nota" style="margin: 10px 0 0">Baixa, média e alta: abaixo de 00, de 00 a 00, e 00 ou mais por 100 mil. Os cortes são os mesmos para as três causas.</p>
+</div>
+<dc-import name="Cartao" dados="{{cartao}}" hint-size="100%,720px"></dc-import>
+</aside>
+</div>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Quanto cada causa pesa em cada estado?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 20px; font-size: 16px; color: var(--sub); max-width: 820px">De cada 100 mortes violentas, quantas por cada causa. Estados em ordem do peso do homicídio. A parte riscada é a morte de intenção não sabida: onde ela é grande, o homicídio pode estar abaixo do real.</p>
+<div class="sg-leg" style="margin-bottom: 14px"><span><i class="sg-ponto" style="background: var(--c-hom)"></i>Homicídio</span><span><i class="sg-ponto" style="background: var(--c-tra)"></i>Trânsito</span><span><i class="sg-ponto" style="background: var(--c-sui)"></i>Suicídio</span><span><i class="sg-ponto" style="background: repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 4px); box-shadow: inset 0 0 0 1px var(--line2)"></i>Intenção não sabida</span></div>
+<div style="max-width: 980px">
+<sc-for list="{{pilhas}}" as="p" hint-placeholder-count="28">
+<button type="button" class="sg-pilha" onMouseEnter="{{p.entra}}" onClick="{{p.clica}}" style="{{p.estilo}}">
+<span style="{{p.nomeEstilo}}">{{p.nome}}</span>
+<span style="display: flex; height: 16px; gap: 1px"><sc-for list="{{p.partes}}" as="q" hint-placeholder-count="4"><span style="{{q}}"></span></sc-for></span>
+<span style="text-align: right; font-size: 13px; color: var(--sub)">00%</span>
+</button>
+</sc-for>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>Ministério da Saúde, SIM {{ano}}</span></div>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">E nas 645 cidades de São Paulo?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 20px; font-size: 16px; color: var(--sub); max-width: 820px">A mesma ideia, cidade por cidade. Em cidades pequenas, média de 3 anos; com poucos casos, a cidade fica de fora da cor.</p>
+<div class="sg-2">
+<div class="sw-hatch" style="aspect-ratio: 16 / 10; border-radius: 4px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; padding: 24px"><div style="background: var(--bg); border: 1px solid var(--line2); border-radius: 12px; padding: 14px 18px; max-width: 340px; font-size: 14px; color: var(--sub)"><b style="color: var(--ink); font-size: 15px">Mapa do site</b><br>Os 645 municípios de São Paulo, como já estão no site, pintados com as mesmas cores e tons do mapa dos estados.</div></div>
+<div>
+<div style="font-size: 15px; font-weight: 600; margin-bottom: 10px">Uma marca por cidade, juntas pela causa</div>
+<div role="img" aria-label="645 cidades de São Paulo agrupadas pela causa que mais mata. Exemplo." style="display: grid; grid-template-columns: repeat(43, minmax(0, 1fr)); gap: 2px"><sc-for list="{{cidades}}" as="q" hint-placeholder-count="645"><span style="{{q}}"></span></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin-top: 14px">
+<sc-for list="{{contaSp}}" as="c" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--sub)"><i style="{{c.ponto}}"></i><span style="flex: 1">{{c.nome}}</span><b style="color: var(--ink)">000</b></div></sc-for>
+</div>
+<a href="#" style="display: inline-block; margin-top: 16px; font-size: 15px; font-weight: 600">Abrir São Paulo por município →</a>
+</div>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>Ministério da Saúde, SIM {{ano}} · IBGE, população</span></div>
+</section>
+
+<p class="sg-aviso" style="margin-top: 48px; max-width: 820px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" style="flex: none; margin-top: 1px"><circle cx="10" cy="10" r="8.2"></circle><path d="M10 9v5M10 6.2v.1" stroke-linecap="round"></path></svg><span><b>Cada número é uma pessoa.</b> Se você está passando por um momento difícil, o CVV conversa pelo telefone 188, de graça, a qualquer hora.</span></p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":3300}}'>
+const UFS=[['AC','Acre','Norte'],['AM','Amazonas','Norte'],['AP','Amapá','Norte'],['PA','Pará','Norte'],['RO','Rondônia','Norte'],['RR','Roraima','Norte'],['TO','Tocantins','Norte'],['AL','Alagoas','Nordeste'],['BA','Bahia','Nordeste'],['CE','Ceará','Nordeste'],['MA','Maranhão','Nordeste'],['PB','Paraíba','Nordeste'],['PE','Pernambuco','Nordeste'],['PI','Piauí','Nordeste'],['RN','Rio Grande do Norte','Nordeste'],['SE','Sergipe','Nordeste'],['DF','Distrito Federal','Centro-Oeste'],['GO','Goiás','Centro-Oeste'],['MS','Mato Grosso do Sul','Centro-Oeste'],['MT','Mato Grosso','Centro-Oeste'],['ES','Espírito Santo','Sudeste'],['MG','Minas Gerais','Sudeste'],['RJ','Rio de Janeiro','Sudeste'],['SP','São Paulo','Sudeste'],['PR','Paraná','Sul'],['RS','Rio Grande do Sul','Sul'],['SC','Santa Catarina','Sul']];
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+const NOME={hom:'Homicídio',tra:'Trânsito',sui:'Suicídio'};
+const TOM=[42,70,100];
+const mix=(k,t)=>'color-mix(in oklch, var(--c-'+k+') '+TOM[t]+'%, var(--bg))';
+const hatch='repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 4px)';
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={ano:2024,toca:false,forma:'mapa',fixo:null,previa:null};this.t=null;}
+  componentWillUnmount(){clearInterval(this.t);}
+  tocar(){ if(this.state.toca){clearInterval(this.t);this.setState({toca:false});return;}
+    this.setState({toca:true,ano:this.state.ano>=2024?2014:this.state.ano});
+    this.t=setInterval(()=>{ if(this.state.ano>=2024){clearInterval(this.t);this.setState({toca:false});} else this.setState({ano:this.state.ano+1}); },900); }
+  renderVals(){
+    const tema=this.props.tema ?? 'claro';
+    const ano=this.state.ano;
+    const r=rng(ano*7+3);
+    const K=['hom','hom','hom','hom','tra','tra','sui'];
+    const dados={};UFS.forEach(u=>{dados[u[0]]={k:K[Math.floor(r()*K.length)],t:Math.floor(r()*3)};});
+    const cores={};UFS.forEach(u=>{const d=dados[u[0]];cores[u[0]]=mix(d.k,d.t);});
+    const foco=this.state.previa ?? this.state.fixo;
+    const mudaFoco=(id,m)=>{ if(m==='previa') this.setState({previa:id}); else if(m==='fixar') this.setState(s=>({fixo:s.fixo===id?null:id,previa:null})); else this.setState({previa:null}); };
+    const sq=(k,t)=>'display:block;height:26px;border-radius:3px;background:'+mix(k,t);
+    const leg=['hom','tra','sui'].map(k=>({nome:NOME[k],t1:sq(k,0),t2:sq(k,1),t3:sq(k,2)}));
+    const listas=['hom','tra','sui'].map(k=>{const it=UFS.filter(u=>dados[u[0]].k===k).sort((a,b)=>dados[b[0]].t-dados[a[0]].t);
+      return {nome:NOME[k],n:it.length,ponto:'display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--c-'+k+')',
+        itens:it.map(u=>{const on=u[0]===foco;return {nome:u[1],t:'display:block;width:22px;height:14px;border-radius:2px;background:'+mix(k,dados[u[0]].t),entra:()=>mudaFoco(u[0],'previa'),clica:()=>mudaFoco(u[0],'fixar'),
+          estilo:'display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);padding:9px 6px;font-size:15px;cursor:pointer;text-align:left;color:var(--ink);background:'+(on?'var(--surf)':'transparent')+';box-shadow:'+(on?'inset 3px 0 0 var(--accent)':'none')+(on?';font-weight:600':'')};})};});
+    const rp=rng(ano+50);
+    const linhasP=UFS.map(u=>{const h=30+rp()*45,t=10+rp()*25,s=5+rp()*12,i=Math.max(2,100-h-t-s);const tot=h+t+s+i;return {u,w:[h/tot*100,t/tot*100,s/tot*100,i/tot*100]};}).sort((a,b)=>b.w[0]-a.w[0]);
+    linhasP.push({u:['BR','Brasil',''],w:[50,28,12,10],br:true});
+    const pilhas=linhasP.map(x=>{const on=x.u[0]===foco;const cs=['background:var(--c-hom)','background:var(--c-tra)','background:var(--c-sui)','background:'+hatch+';box-shadow:inset 0 0 0 1px var(--line2)'];
+      return {nome:x.u[1],partes:x.w.map((w,i)=>cs[i]+';flex:'+w.toFixed(1)+' 1 0;border-radius:1px'),entra:()=>x.br?null:mudaFoco(x.u[0],'previa'),clica:()=>x.br?null:mudaFoco(x.u[0],'fixar'),
+        nomeEstilo:'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'+(x.br||on?'font-weight:700':''),
+        estilo:'width:100%;border:0;margin:0;padding:4px 6px;border-radius:6px;text-align:left;cursor:pointer;font-size:15px;color:var(--ink);background:'+(on?'var(--surf)':'transparent')+';'+(x.br?'border-top:1px solid var(--line2);margin-top:8px;padding-top:10px;border-radius:0':'')};});
+    const rs=rng(77);const cidades=[];const nSp={hom:0,tra:0,sui:0,pou:0};
+    for(let i=0;i<645;i++){const x=rs();const k=x<.36?'hom':x<.68?'tra':x<.80?'sui':'pou';nSp[k]++;}
+    ['hom','tra','sui','pou'].forEach(k=>{for(let i=0;i<nSp[k];i++)cidades.push('aspect-ratio:1;border-radius:1px;'+(k==='pou'?'background-image:radial-gradient(var(--sub) .8px,transparent 1px);background-size:3px 3px;box-shadow:inset 0 0 0 1px var(--line2)':'background:'+mix(k,1+(i%2))));});
+    const contaSp=[{k:'hom',nome:'Homicídio'},{k:'tra',nome:'Trânsito'},{k:'sui',nome:'Suicídio'},{k:'pou',nome:'Poucos casos'}].map(c=>({nome:c.nome,ponto:'display:inline-block;width:12px;height:12px;border-radius:3px;'+(c.k==='pou'?'background-image:radial-gradient(var(--sub) .8px,transparent 1px);background-size:3px 3px;box-shadow:inset 0 0 0 1px var(--line2)':'background:var(--c-'+c.k+')')}));
+    const uf=UFS.find(u=>u[0]===foco);
+    const r2=rng(ano+9);const serieBr=[29,30,30,32,30,27,26,25,24,23,22];
+    const cartao=uf?{sobre:uf[2]+' · a 1ª causa é '+NOME[dados[uf[0]].k].toLowerCase(),lugar:uf[1],curto:uf[0],rotulo:'Mortes violentas por 100 mil habitantes em '+ano,serie:serieBr.map(v=>v*(0.6+r2()*0.9)),serieBr,
+      fatos:[{r:'Causa que mais mata',v:NOME[dados[uf[0]].k]},{r:'Mortes violentas em '+ano,v:'0.000'},{r:'Intenção não sabida',v:'00%'}],link:'Abrir '+uf[1]+' por município'}
+      :{rotulo:'Mortes violentas por 100 mil habitantes em '+ano,fatos:[{r:'Estados onde o homicídio é a 1ª causa',v:listas[0].n+' de 27'},{r:'Mortes violentas em '+ano,v:'000.000'},{r:'Intenção não sabida',v:'00%'}],link:''};
+    return { tema, temaRot: tema==='escuro'?'Tema claro':'Tema escuro', ano, ehPrelim:ano===2024, prelim:ano===2024?' (preliminar)':'',
+      tocar:()=>this.tocar(), tocarRot:this.state.toca?'Pausar':'Ver de 2014 a 2024', iconeTocar:this.state.toca?'M3 2h3v10H3zM8 2h3v10H8z':'M3 1.5v11l9-5.5z',
+      arrasta:e=>{clearInterval(this.t);this.setState({toca:false,ano:+e.target.value});},
+      fMapa:this.state.forma==='mapa'?'true':'false', fLista:this.state.forma==='lista'?'true':'false', fMapaB:this.state.forma==='mapa', fListaB:this.state.forma==='lista',
+      verMapa:()=>this.setState({forma:'mapa'}), verLista:()=>this.setState({forma:'lista'}),
+      cores, foco, mudaFoco, leg, listas, pilhas, cidades, contaSp, cartao };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Segurança · Ficha do município</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}
+.sg-fi{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:16px}
+.sg-fi th,.sg-fi td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:middle;text-align:right}
+.sg-fi th[scope=row]{text-align:left;font-weight:400;padding-left:0}
+.sg-fi thead th{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);padding-top:0}
+.sg-fi thead th:first-child{text-align:left;padding-left:0}
+@media (max-width:900px){.sg-fi{font-size:14px;min-width:720px}.sg-fi th,.sg-fi td{padding:12px 6px}}
+</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Segurança" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 36px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 15px; color: var(--sub)">Segurança / Brasil / São Paulo / {{c.nome}}</nav>
+<div class="sg-cols" style="margin-top: 12px">
+<div>
+<h1 class="sw-h1">{{c.nome}}</h1>
+<div style="display: flex; gap: 8px 22px; flex-wrap: wrap; font-size: 16px; color: var(--sub); margin-top: 20px"><span>{{c.regiao}}</span><span>São Paulo</span><span><b style="color: var(--ink)">{{c.hab}}</b> habitantes</span></div>
+<div class="sg-fonte" style="margin-top: 8px"><span class="sw-selo">Anual</span><span class="sw-selo">Estimativa</span><span>IBGE, Estimativas de população 2026</span></div>
+<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.5; max-width: 620px">Os números de segurança de {{c.nome}} ao lado dos de São Paulo e do Brasil. Taxas por 100 mil habitantes, para comparar lugares de tamanhos diferentes. Sem nomes de vítimas nem casos.</p>
+<div class="sg-leg" style="margin-top: 16px; font-size: 13px"><span><i style="width: 10px; height: 10px; border-radius: 50%; background: var(--accent)"></i>{{c.nome}}</span><span><i style="width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--ink)"></i>São Paulo</span><span><i style="width: 2px; height: 12px; background: var(--ink)"></i>Brasil</span><span><i style="width: 20px; height: 10px; background-image: radial-gradient(var(--sub) 1px, transparent 1.3px); background-size: 4px 4px"></i>Poucos casos para comparar</span><span><i style="width: 20px; height: 10px; background: var(--r2)"></i>Só o número do estado</span></div>
+<nav aria-label="Grupos da ficha" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px"><sc-for list="{{pilulas}}" as="p" hint-placeholder-count="4"><a href="#" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid var(--line2); border-radius: 20px; font-size: 15px; color: var(--ink)">{{p}}</a></sc-for></nav>
+</div>
+<aside class="sw-lado"><dc-import name="Cartao" dados="{{cartao}}" hint-size="100%,720px"></dc-import></aside>
+</div>
+
+<section style="margin-top: 56px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Mortes violentas</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<div class="sg-x" style="margin-top: 16px">
+<table class="sg-fi">
+<thead><tr><th scope="col" style="width: 40%">Indicador</th><th scope="col" style="width: 14%">{{c.nome}}</th><th scope="col" style="width: 12%">São Paulo</th><th scope="col" style="width: 12%">Brasil</th><th scope="col" class="sg-pos" style="width: 22%">Entre as 645 cidades</th></tr></thead>
+<tbody>
+<tr><th scope="row"><b>Homicídios por 100 mil habitantes</b><br><span style="font-size: 13px; color: var(--faint)">Agressão e intervenção legal · SIM {{c.anos}}</span></th><td><sc-if value="{{c.poucos}}" hint-placeholder-val="{{ false }}"><span style="{{pouco}}"><i style="{{pontos}}"></i>poucos casos</span></sc-if><sc-if value="{{c.temTaxa}}" hint-placeholder-val="{{ true }}"><b>00,0</b></sc-if></td><td>00,0</td><td>00,0</td><td class="sg-pos"><span style="{{faixa}}"><span style="{{marca1}}"></span><span style="{{marcaSp}}"></span><span style="{{marcaBr}}"></span></span><div style="font-size: 13px; color: var(--sub); margin-top: 4px">{{c.pos}}</div></td></tr>
+<tr><th scope="row"><b>Mortes no trânsito por 100 mil</b><br><span style="font-size: 13px; color: var(--faint)">Acidentes de transporte terrestre · SIM {{c.anos}}</span></th><td><sc-if value="{{c.poucos}}" hint-placeholder-val="{{ false }}"><span style="{{pouco}}"><i style="{{pontos}}"></i>poucos casos</span></sc-if><sc-if value="{{c.temTaxa}}" hint-placeholder-val="{{ true }}"><b>00,0</b></sc-if></td><td>00,0</td><td>00,0</td><td class="sg-pos"><span style="{{faixa}}"><span style="{{marca2}}"></span><span style="{{marcaSp}}"></span><span style="{{marcaBr}}"></span></span><div style="font-size: 13px; color: var(--sub); margin-top: 4px">{{c.pos}}</div></td></tr>
+<tr><th scope="row"><b>Suicídios por 100 mil</b><br><span style="font-size: 13px; color: var(--faint)">Lesão autoprovocada · SIM {{c.anos}}</span></th><td><sc-if value="{{c.poucos}}" hint-placeholder-val="{{ false }}"><span style="{{pouco}}"><i style="{{pontos}}"></i>poucos casos</span></sc-if><sc-if value="{{c.temTaxa}}" hint-placeholder-val="{{ true }}"><b>00,0</b></sc-if></td><td>00,0</td><td>00,0</td><td class="sg-pos"><span style="{{faixa}}"><span style="{{marca3}}"></span><span style="{{marcaSp}}"></span><span style="{{marcaBr}}"></span></span><div style="font-size: 13px; color: var(--sub); margin-top: 4px">{{c.pos}}</div></td></tr>
+<tr><th scope="row"><b>Mortes violentas de intenção não sabida</b><br><span style="font-size: 13px; color: var(--faint)">De cada 100 mortes violentas · SIM {{c.anos}}</span></th><td><sc-if value="{{c.poucos}}" hint-placeholder-val="{{ false }}"><span style="{{pouco}}"><i style="{{pontos}}"></i>poucos casos</span></sc-if><sc-if value="{{c.temTaxa}}" hint-placeholder-val="{{ true }}"><b>00</b></sc-if></td><td>00</td><td>00</td><td class="sg-pos"><span style="color: var(--faint); font-size: 13px">—</span></td></tr>
+<tr><th scope="row"><b>Mortes violentas no total</b><br><span style="font-size: 13px; color: var(--faint)">Número de pessoas, não taxa · SIM {{c.anos}}</span></th><td><b>{{c.total}}</b></td><td>00.000</td><td>000.000</td><td class="sg-pos"><span style="color: var(--faint); font-size: 13px">—</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section style="margin-top: 48px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Quem morre por agressão</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<sc-if value="{{c.temTaxa}}" hint-placeholder-val="{{ true }}">
+<div class="sg-2" style="margin-top: 16px; max-width: 900px">
+<sc-for list="{{grades}}" as="g" hint-placeholder-count="2"><figure style="margin: 0"><figcaption style="font-size: 15px; font-weight: 600; margin-bottom: 10px">{{g.t}}</figcaption><div role="img" aria-label="{{g.t}}. Exemplo." style="display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; max-width: 400px"><sc-for list="{{g.q}}" as="q" hint-placeholder-count="100"><span style="{{q}}"></span></sc-for></div><div style="font-size: 14px; color: var(--sub); margin-top: 8px"><b style="color: var(--ink)">00</b> de 100 são homens de 15 a 29 anos</div></figure></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{c.poucos}}" hint-placeholder-val="{{ false }}">
+<p style="display: flex; gap: 12px; align-items: center; margin: 16px 0 0; font-size: 16px; color: var(--sub); max-width: 760px"><i style="flex: none; width: 34px; height: 18px; background-image: radial-gradient(var(--sub) 1px, transparent 1.3px); background-size: 5px 5px"></i><span>Com tão poucos casos, separar por idade, sexo ou cor poderia identificar pessoas. Por isso este bloco não aparece em {{c.nome}}. Veja <a href="#">a região intermediária de Marília</a>.</span></p>
+</sc-if>
+</section>
+
+<section style="margin-top: 48px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Crimes registrados e atendimentos</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<div class="sg-x" style="margin-top: 16px">
+<table class="sg-fi">
+<thead><tr><th scope="col" style="width: 40%">Indicador</th><th scope="col" style="width: 14%">{{c.nome}}</th><th scope="col" style="width: 12%">São Paulo</th><th scope="col" style="width: 12%">Brasil</th><th scope="col" class="sg-pos" style="width: 22%">Entre as 645 cidades</th></tr></thead>
+<tbody>
+<tr><th scope="row"><b>Roubos registrados por 100 mil</b><br><span style="font-size: 13px; color: var(--faint)"><span class="sw-selo">Mensal</span> SSP-SP 2025 · só o que foi registrado</span></th><td><b>{{c.roubo}}</b></td><td>000</td><td><span style="color: var(--faint); font-size: 14px">sem dado neste nível</span></td><td class="sg-pos" style="font-size: 13px; color: var(--sub)">{{c.posR}}</td></tr>
+<tr><th scope="row"><b>Furtos registrados por 100 mil</b><br><span style="font-size: 13px; color: var(--faint)"><span class="sw-selo">Mensal</span> SSP-SP 2025 · só o que foi registrado</span></th><td><b>{{c.furto}}</b></td><td>000</td><td><span style="color: var(--faint); font-size: 14px">sem dado neste nível</span></td><td class="sg-pos" style="font-size: 13px; color: var(--sub)">{{c.posR}}</td></tr>
+<tr><th scope="row"><b>Atendimentos por violência por 100 mil</b><br><span style="font-size: 13px; color: var(--faint)"><span class="sw-selo">Anual</span> SINAN 2024 · a conferir: residência ou notificação</span></th><td><sc-if value="{{c.poucos}}" hint-placeholder-val="{{ false }}"><span style="{{pouco}}"><i style="{{pontos}}"></i>poucos casos</span></sc-if><sc-if value="{{c.temTaxa}}" hint-placeholder-val="{{ true }}"><b>000</b></sc-if></td><td>000</td><td>000</td><td class="sg-pos" style="font-size: 13px; color: var(--sub)">{{c.pos}}</td></tr>
+<tr><th scope="row"><b>Presos por 100 mil habitantes</b><br><span style="font-size: 13px; color: var(--faint)"><span class="sw-selo">Semestral</span> SISDEPEN 1º sem. 2026</span></th><td><span style="display: inline-block; padding: 3px 8px; border-radius: 4px; background: var(--r2); color: var(--ink); font-size: 13px">só o número do estado</span></td><td>000</td><td>000</td><td class="sg-pos" style="font-size: 13px; color: var(--faint)">—</td></tr>
+</tbody>
+</table>
+</div>
+<p class="sg-nota" style="margin: 12px 0 0">Ocorrências policiais por cidade existem só em São Paulo (SSP-SP). Nos outros estados, esta linha mostra "sem dado neste nível".</p>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"cidade":{"editor":"enum","options":["campinas","bora"],"default":"campinas"},"$preview":{"width":1440,"height":2400}}'>
+const CID={
+  campinas:{nome:'Campinas',regiao:'Região intermediária de Campinas',hab:'0.000.000',poucos:false,temTaxa:true,anos:'2024',pos:'000º de 645',posR:'000º de 645',total:'000',roubo:'000',furto:'000'},
+  bora:{nome:'Borá',regiao:'Região intermediária de Marília',hab:'935',poucos:true,temTaxa:false,anos:'2022 a 2024',pos:'fora da comparação',posR:'000º de 645',total:'0',roubo:'00',furto:'00'}};
+class Component extends DCLogic {
+  renderVals(){
+    const tema=this.props.tema ?? 'claro';
+    const c=CID[this.props.cidade ?? 'campinas'];
+    const m=(x)=>'position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--accent);left:'+x+'%';
+    const cartao=c.poucos?{selo:'Oficial',sobre:'Região intermediária de Marília · 935 habitantes',lugar:'Borá',poucos:true,rotulo:'Mortes violentas de moradores',regiao:'00,0 por 100 mil',fatos:[{r:'Posição',v:'fora da comparação'},{r:'São Paulo, homicídios',v:'00,0 por 100 mil'},{r:'Ocorrências registradas em 2025',v:'00'}],fonte:'Ministério da Saúde, SIM 2022 a 2024',link:''}
+      :{selo:'Oficial',sobre:'Região intermediária de Campinas · 000º de 645',lugar:'Campinas',curto:'Campinas',rotulo:'Homicídios por 100 mil habitantes em 2024',fatos:[{r:'Posição',v:'000º de 645'},{r:'São Paulo',v:'00,0'},{r:'Brasil',v:'00,0'}],fonte:'Ministério da Saúde, SIM 2024 · preliminar',link:''};
+    const sq=(on,cor)=>'aspect-ratio:1;border-radius:1.5px;'+(on?'background:'+cor:'box-shadow:inset 0 0 0 1px var(--line2)');
+    const grades=[{t:'Se 100 pessoas fossem mortas por agressão',q:Array.from({length:100},(_,i)=>sq(i<48,'var(--c-hom)'))},{t:'Se a cidade tivesse 100 pessoas',q:Array.from({length:100},(_,i)=>sq(i<12,'var(--sub)'))}];
+    return { tema, temaRot: tema==='escuro'?'Tema claro':'Tema escuro', c, cartao, grades,
+      pilulas:['Mortes violentas','Quem morre','Crimes registrados','Prisões'],
+      pouco:'display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);white-space:nowrap',
+      pontos:'display:inline-block;width:22px;height:12px;background-image:radial-gradient(var(--sub) 1px,transparent 1.3px);background-size:4px 4px',
+      faixa:'position:relative;display:block;height:12px;border-radius:6px;background:var(--track)',
+      marca1:c.poucos?'display:none':m(38), marca2:c.poucos?'display:none':m(55), marca3:c.poucos?'display:none':m(31),
+      marcaSp:'position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink);background:var(--bg);left:46%',
+      marcaBr:'position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);left:58%' };
+  }
+}
+</script>
+</body>
+</html>

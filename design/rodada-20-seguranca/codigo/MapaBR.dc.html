@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mapa do Brasil por estado</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw" style="position: relative; width: 100%">
+<sc-if value="{{carregando}}" hint-placeholder-val="{{ false }}">
+<div class="sw-hatch" style="aspect-ratio: 640 / 639; border-radius: 4px; display: flex; align-items: center; justify-content: center"><span style="background: var(--bg); padding: 6px 10px; border-radius: 8px; font-size: 14px; color: var(--sub)">Mapa do site · carregando</span></div>
+</sc-if>
+<sc-if value="{{pronto}}" hint-placeholder-val="{{ true }}">
+<svg role="img" aria-label="{{aria}}" viewBox="0 0 640 639" width="100%" style="display: block; height: auto; overflow: visible" onMouseLeave="{{sair}}">
+<defs><pattern id="sg-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill: var(--bg)"></rect><line x1="1" y1="0" x2="1" y2="6" style="stroke: var(--hatch)" stroke-width="1.3"></line></pattern></defs>
+<sc-for list="{{ufs}}" as="u" hint-placeholder-count="27"><path d="{{u.d}}" style="{{u.estilo}}" onMouseEnter="{{u.entra}}" onClick="{{u.clica}}"></path></sc-for>
+<sc-for list="{{linhas}}" as="l" hint-placeholder-count="6"><line x1="{{l.x1}}" y1="{{l.y1}}" x2="{{l.x2}}" y2="{{l.y2}}" style="stroke: var(--sub)" stroke-width="0.8"></line></sc-for>
+<sc-for list="{{rots}}" as="r" hint-placeholder-count="27"><text x="{{r.x}}" y="{{r.y}}" text-anchor="middle" dominant-baseline="central" style="{{r.estilo}}">{{r.id}}</text></sc-for>
+</svg>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cores":{"editor":null,"default":{}},"foco":{"editor":null,"default":null},"onFoco":{"editor":null},"rotulos":{"editor":"boolean","default":true},"aria":{"editor":null,"default":"Mapa do Brasil por estado"},"$preview":{"width":640,"height":640}}'>
+const URL_GEO = '/_blob/122540f3c7d96358748717675a1e4604';
+let GEO = null, PROM = null;
+function carregar() { if (!PROM) PROM = fetch(URL_GEO).then(r => r.json()).then(j => { GEO = j; return j; }); return PROM; }
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ok: !!GEO }; }
+  componentDidMount() { if (!GEO) carregar().then(() => this.setState({ ok: true })).catch(() => {}); }
+  renderVals() {
+    const cores = this.props.cores || {};
+    const foco = this.props.foco || null;
+    const avisa = (id, modo) => { if (this.props.onFoco) this.props.onFoco(id, modo); };
+    if (!GEO || !this.state.ok) return { carregando: true, pronto: false, ufs: [], rots: [], linhas: [], aria: '', sair: () => {} };
+    const ids = Object.keys(GEO.uf).sort((a, b) => (a === foco) - (b === foco));
+    const ufs = ids.map(id => {
+      const c = cores[id] || 'var(--track)';
+      const fill = c === 'semdado' ? 'url(#sg-hatch)' : c;
+      const on = id === foco;
+      return { d: GEO.uf[id].d, estilo: 'fill:' + fill + ';stroke:' + (on ? 'var(--ink)' : 'var(--bg)') + ';stroke-width:' + (on ? 2.6 : 0.9) + ';stroke-linejoin:round;cursor:pointer',
+        entra: () => avisa(id, 'previa'), clica: () => avisa(id, 'fixar') };
+    });
+    const pq = GEO.pequenos || [];
+    const mostra = this.props.rotulos ?? true;
+    const rots = mostra ? Object.keys(GEO.uf).map(id => {
+      const u = GEO.uf[id], fora = pq.indexOf(id) >= 0;
+      return { id, x: fora ? u.lx : u.x, y: fora ? u.ly : u.y,
+        estilo: 'font-size:' + (id === 'DF' ? 9 : 12) + 'px;font-weight:' + (id === foco ? 700 : 600) + ';fill:var(--ink);stroke:var(--bg);stroke-width:3px;paint-order:stroke;pointer-events:none' };
+    }) : [];
+    const linhas = mostra ? pq.map(id => { const u = GEO.uf[id]; const dx = u.lx - u.x, dy = u.ly - u.y, n = Math.hypot(dx, dy) || 1, k = Math.max(0, n - 10) / n; return { x1: u.x, y1: u.y, x2: u.x + dx * k, y2: u.y + dy * k }; }) : [];
+    return { carregando: false, pronto: true, ufs, rots, linhas, aria: this.props.aria ?? 'Mapa do Brasil por estado', sair: () => avisa(null, 'sair') };
+  }
+}
+</script>
+</body>
+</html>

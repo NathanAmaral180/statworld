@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Segurança · Quem morre</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}
+.sg-pir{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);gap:6px;align-items:center}
+</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Segurança" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 36px; padding-bottom: 80px">
+<dc-import name="Topo" nivel="br" grupo="Mortes violentas" aba="Quem morre" hint-size="100%,250px"></dc-import>
+
+<section style="margin-top: 36px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">Quem morre por agressão, e quem vive no lugar?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 0; font-size: 16px; color: var(--sub); max-width: 820px">À esquerda, 100 pessoas mortas por agressão. À direita, 100 pessoas que moram no mesmo lugar. Quando um grupo ocupa muito mais quadrados à esquerda, ele morre mais do que o seu tamanho na população.</p>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>Ministério da Saúde, SIM 2024 (preliminar) · IBGE, Censo 2022</span></div>
+<div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 24px">
+<div class="sg-seg sw-scroll" role="group" aria-label="Separar por"><sc-for list="{{cortes}}" as="c" hint-placeholder-count="4"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.rot}}</button></sc-for></div>
+<label style="display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: var(--sub)">Lugar <select style="min-height: 44px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); color: var(--ink); font-size: 16px"><option>Brasil</option><option>São Paulo</option><option>Bahia</option></select></label>
+</div>
+
+<div class="sg-2" style="margin-top: 28px; max-width: 1080px">
+<sc-for list="{{grades}}" as="g" hint-placeholder-count="2">
+<figure style="margin: 0">
+<figcaption style="font-size: 17px; font-weight: 600; margin-bottom: 14px">{{g.titulo}}</figcaption>
+<div role="img" aria-label="{{g.aria}}" style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; max-width: 420px"><sc-for list="{{g.q}}" as="q" hint-placeholder-count="100"><span style="{{q}}"></span></sc-for></div>
+</figure>
+</sc-for>
+</div>
+<div style="margin-top: 22px; max-width: 1080px">
+<sc-for list="{{leg}}" as="l" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 18px minmax(0, 1fr) 90px 90px; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px"><i style="{{l.ponto}}"></i><span>{{l.nome}}</span><span style="text-align: right"><b>00</b> <span style="color: var(--sub); font-size: 13px">mortos</span></span><span style="text-align: right"><b>00</b> <span style="color: var(--sub); font-size: 13px">moram</span></span></div>
+</sc-for>
+</div>
+<p class="sg-nota" style="margin: 12px 0 0; max-width: 820px">{{notaCorte}}</p>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">A pirâmide das vítimas ao lado da pirâmide da população</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 22px; font-size: 16px; color: var(--sub); max-width: 820px">Cada barra é a parte de cada idade e sexo no total: das mortes por agressão (à esquerda) e das pessoas que moram no lugar (à direita).</p>
+<div class="sg-2" style="max-width: 1180px">
+<sc-for list="{{piramides}}" as="p" hint-placeholder-count="2">
+<figure style="margin: 0">
+<figcaption style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; margin-bottom: 10px"><span>{{p.titulo}}</span></figcaption>
+<div class="sg-pir" style="font-size: 12px; color: var(--sub); margin-bottom: 6px"><span style="text-align: right">Homens</span><span></span><span>Mulheres</span></div>
+<div role="img" aria-label="{{p.aria}}">
+<sc-for list="{{p.faixas}}" as="f" hint-placeholder-count="9">
+<div class="sg-pir" style="height: 24px"><span style="display: flex; justify-content: flex-end; height: 18px"><span style="{{f.h}}"></span></span><span style="text-align: center; font-size: 12px; color: var(--sub)">{{f.rot}}</span><span style="display: flex; height: 18px"><span style="{{f.m}}"></span></span></div>
+</sc-for>
+</div>
+</figure>
+</sc-for>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>Ministério da Saúde, SIM 2024 (preliminar) · IBGE, Censo 2022</span></div>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Em que idade cada causa mais mata?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 22px; font-size: 16px; color: var(--sub); max-width: 820px">Mortes por 100 mil pessoas de cada idade, no Brasil.</p>
+<div style="max-width: 900px">
+<div style="position: relative; height: 280px; border-left: 1px solid var(--line2); border-bottom: 1px solid var(--line2)">
+<span style="position: absolute; left: 0; right: 0; top: 33%; border-top: 1px solid var(--line)"></span><span style="position: absolute; left: 0; right: 0; top: 66%; border-top: 1px solid var(--line)"></span>
+<svg role="img" aria-label="Exemplo: taxa de homicídio, trânsito e suicídio por idade" width="100%" height="280" viewBox="0 0 900 280" preserveAspectRatio="none" style="position: absolute; inset: 0; overflow: visible">
+<sc-for list="{{curvas}}" as="c" hint-placeholder-count="3"><polyline points="{{c.p}}" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round" style="{{c.estilo}}"></polyline></sc-for>
+</svg>
+</div>
+<div style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); font-size: 12px; color: var(--sub); margin-top: 6px"><sc-for list="{{idades}}" as="i" hint-placeholder-count="9"><span>{{i}}</span></sc-for></div>
+<div class="sg-leg" style="margin-top: 14px"><span><i style="width: 18px; height: 3px; border-radius: 2px; background: var(--c-hom)"></i>Homicídio</span><span><i style="width: 18px; height: 3px; border-radius: 2px; background: var(--c-tra)"></i>Trânsito</span><span><i style="width: 18px; height: 3px; border-radius: 2px; background: var(--c-sui)"></i>Suicídio</span></div>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>Ministério da Saúde, SIM 2024 (preliminar) · IBGE, Censo 2022</span></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":2600}}'>
+const CORTES={
+  sexo:{rot:'Sexo',cats:['Homens','Mulheres'],v:[91,9],p:[49,51],nota:'Sexo como está na declaração de óbito e no Censo.'},
+  idade:{rot:'Idade',cats:['Até 14 anos','15 a 29 anos','30 a 49 anos','50 anos ou mais'],v:[4,50,34,12],p:[20,22,30,28],nota:'Idade na data da morte. A idade não informada fica de fora da conta.'},
+  cor:{rot:'Cor ou raça',cats:['Preta ou parda','Branca','Amarela ou indígena','Não informada'],v:[76,21,1,2],p:[55,43,1,1],nota:'Cor ou raça como está na declaração de óbito (preenchida pela família ou pelo serviço) e no Censo (respondida pela própria pessoa). As duas podem não bater.'},
+  esc:{rot:'Escolaridade',cats:['Até o fundamental','Médio','Superior','Não informada'],v:[55,25,4,16],p:[45,35,20,0],nota:'Escolaridade de quem tinha 15 anos ou mais. Na declaração de óbito ela falta muito; a parte "não informada" aparece sem esconder.'}};
+const ORD=['var(--r6)','var(--r4)','var(--r3)','var(--r2)'];
+function cor(i,n,nm){ if(nm==='Não informada') return 'background:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 0 1px var(--line2)'; return 'background:'+ORD[i]; }
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={corte:'idade'};}
+  renderVals(){
+    const tema=this.props.tema ?? 'claro';
+    const c=CORTES[this.state.corte];
+    const n=c.cats.length;
+    const cel=(arr)=>{const q=[];arr.forEach((v,i)=>{for(let k=0;k<v;k++)q.push('aspect-ratio:1;border-radius:2px;'+(n===2?(i===0?'background:var(--r5)':'background:var(--r2)'):cor(i,n,c.cats[i])));});while(q.length<100)q.push('aspect-ratio:1;border-radius:2px;box-shadow:inset 0 0 0 1px var(--line2)');return q.slice(0,100);};
+    const grades=[{titulo:'Se 100 pessoas fossem mortas por agressão',aria:'Exemplo: 100 mortes por agressão separadas por '+c.rot.toLowerCase(),q:cel(c.v)},{titulo:'Se o Brasil tivesse 100 pessoas',aria:'Exemplo: 100 moradores separados por '+c.rot.toLowerCase(),q:cel(c.p)}];
+    const leg=c.cats.map((nm,i)=>({nome:nm,ponto:'display:block;width:16px;height:16px;border-radius:3px;'+(n===2?(i===0?'background:var(--r5)':'background:var(--r2)'):cor(i,n,nm))}));
+    const F=['0–9','10–19','20–29','30–39','40–49','50–59','60–69','70–79','80+'];
+    const vit=[[1,1],[10,1.5],[34,3],[22,2],[12,1.2],[6,.7],[3,.4],[1.5,.3],[.6,.2]];
+    const pop=[[6.5,6.3],[7.4,7.2],[8,8],[7.8,8.1],[7,7.4],[5.8,6.3],[4.2,4.8],[2.2,2.8],[.9,1.4]];
+    const pir=(d,cor,mx)=>F.map((r,i)=>({rot:r,h:'display:block;height:18px;border-radius:2px 0 0 2px;background:'+cor+';width:'+(d[i][0]/mx*100).toFixed(1)+'%',m:'display:block;height:18px;border-radius:0 2px 2px 0;background:'+cor+';opacity:.62;width:'+(d[i][1]/mx*100).toFixed(1)+'%'})).reverse();
+    const piramides=[{titulo:'Mortes por agressão',aria:'Exemplo: pirâmide das vítimas de agressão por idade e sexo',faixas:pir(vit,'var(--c-hom)',36)},{titulo:'População',aria:'Exemplo: pirâmide da população por idade e sexo',faixas:pir(pop,'var(--c-pop)',36)}];
+    const fx=(arr)=>arr.map((v,i)=>(i*112.5).toFixed(0)+','+(280-v/90*270).toFixed(1)).join(' ');
+    const curvas=[{p:fx([1,8,70,45,28,16,10,8,7]),estilo:'stroke:var(--c-hom);stroke-width:3'},{p:fx([3,8,30,26,24,24,26,30,36]),estilo:'stroke:var(--c-tra);stroke-width:3'},{p:fx([0,4,10,11,11,11,10,12,15]),estilo:'stroke:var(--c-sui);stroke-width:3'}];
+    return { tema, temaRot: tema==='escuro'?'Tema claro':'Tema escuro',
+      cortes:Object.keys(CORTES).map(k=>({rot:CORTES[k].rot,on:k===this.state.corte?'true':'false',pick:()=>this.setState({corte:k})})),
+      grades, leg, notaCorte:c.nota, piramides, curvas, idades:F };
+  }
+}
+</script>
+</body>
+</html>

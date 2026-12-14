@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Topo do tema Segurança</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw" style="background: var(--bg)">
+<nav aria-label="Trilha" style="font-size: 15px; color: var(--sub); display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{trilha}}" as="t" hint-placeholder-count="3"><span>{{t.sep}}</span><a href="#" style="{{t.estilo}}">{{t.nome}}</a></sc-for>
+</nav>
+<h1 class="sw-h1" style="margin: 12px 0 14px">{{titulo}}</h1>
+<div style="display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; font-size: 16px; color: var(--sub)">
+<a href="#" style="{{nivBr}}">Brasil por estado</a><span aria-hidden="true">·</span><a href="#" style="{{nivSp}}">São Paulo por município</a><span aria-hidden="true">·</span><span>outros estados por município</span><span class="sw-selo" style="font-style: italic">Em breve</span>
+</div>
+<nav class="sw-scroll" aria-label="Grupos do tema" style="display: flex; gap: 32px; margin-top: 30px; border-bottom: 1px solid var(--line); font-size: 17px; white-space: nowrap">
+<sc-for list="{{grupos}}" as="g" hint-placeholder-count="5"><a href="#" aria-current="{{g.atual}}" onClick="{{g.pick}}" style="{{g.estilo}}">{{g.nome}}</a></sc-for>
+</nav>
+<nav class="sw-abas2 sw-scroll" aria-label="Abas do grupo">
+<sc-for list="{{subs}}" as="t" hint-placeholder-count="10">
+<sc-if value="{{t.rotulo}}" hint-placeholder-val="{{ false }}"><span class="sw-grupo">{{t.nome}}</span></sc-if>
+<sc-if value="{{t.link}}" hint-placeholder-val="{{ true }}"><a href="#" aria-current="{{t.atual}}" style="display: inline-flex; gap: 6px; align-items: center">{{t.nome}}<sc-if value="{{t.selo}}" hint-placeholder-val="{{ false }}"><span class="sw-selo" style="font-weight: 400">{{t.selo}}</span></sc-if></a></sc-if>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nivel":{"editor":"enum","options":["br","sp","cidade"],"default":"br"},"grupo":{"editor":"enum","options":["Visão geral","Mortes violentas","Contra a mulher","Crimes registrados","Prisões e Justiça"],"default":"Visão geral"},"aba":{"editor":"text","default":""},"titulo":{"editor":null,"default":""},"lugar":{"editor":null,"default":""},"$preview":{"width":1440,"height":300}}'>
+const GR = {
+  'Mortes violentas': ['O que mais mata','Homicídios','Quem morre','Como e onde'],
+  'Contra a mulher': ['Mortes de mulheres','Atendimentos na saúde'],
+  'Crimes registrados': ['Ocorrências','O ano até agora','A polícia trabalhando'],
+  'Prisões e Justiça': ['Prisões','Justiça']
+};
+const SELO = {
+  br: { 'A polícia trabalhando': 'Só SP', 'Justiça': 'Em breve' },
+  sp: { 'Prisões': 'Só o estado', 'Justiça': 'Em breve' },
+  cidade: { 'Prisões': 'Só o estado', 'Justiça': 'Em breve' }
+};
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { grupo: null }; }
+  renderVals() {
+    const nivel = this.props.nivel ?? 'br';
+    const g0 = this.state.grupo ?? (this.props.grupo ?? 'Visão geral');
+    const aba = this.props.aba ?? '';
+    const titulo = this.props.titulo || (nivel === 'br' ? 'A segurança do Brasil' : 'A segurança de São Paulo');
+    const tn = ['Segurança', 'Brasil'];
+    if (nivel !== 'br') tn.push('São Paulo');
+    if (this.props.lugar) tn.push(this.props.lugar);
+    const trilha = tn.map((n, i) => ({ nome: n, sep: i ? '/' : '', estilo: 'color:var(--sub)' }));
+    const pick = (n) => (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ grupo: n }); };
+    const grupos = ['Visão geral'].concat(Object.keys(GR)).map(n => ({
+      nome: n, atual: n === g0 ? 'page' : 'false', pick: pick(n),
+      estilo: 'padding:0 0 12px;margin-bottom:-1px;border-bottom:2px solid ' + (n === g0 ? 'var(--ink)' : 'transparent') + ';color:' + (n === g0 ? 'var(--ink);font-weight:600' : 'var(--sub)')
+    }));
+    const selos = SELO[nivel] || {};
+    const subs = [];
+    if (g0 === 'Visão geral') {
+      Object.keys(GR).forEach(k => { subs.push({ nome: k, rotulo: true, link: false, atual: 'false', selo: '' }); GR[k].forEach(x => subs.push({ nome: x, rotulo: false, link: true, atual: 'false', selo: selos[x] || '' })); });
+    } else {
+      (GR[g0] || []).forEach(x => subs.push({ nome: x, rotulo: false, link: true, atual: x === aba ? 'page' : 'false', selo: selos[x] || '' }));
+    }
+    const on = 'color:var(--ink);font-weight:600', off = 'color:var(--accent)';
+    return { trilha, titulo, grupos, subs, nivBr: nivel === 'br' ? on : off, nivSp: nivel === 'br' ? off : on };
+  }
+}
+</script>
+</body>
+</html>

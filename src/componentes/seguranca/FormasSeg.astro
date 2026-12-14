@@ -1,0 +1,137 @@
+---
+// Formas novas do tema Segurança (rodada 20), além das formas comuns de src/componentes/formas/:
+// quadrinhos (um gráfico pequeno por estado com a linha do país), mudança para os dois lados, 100 ao lado de 100,
+// duas pirâmides lado a lado, linhas por idade e a matriz "meio × lugar". Tudo desenhado no servidor (sem script).
+interface Props { tipo: string; p: any }
+const { tipo, p } = Astro.props;
+const nf0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+const nf1 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+// Quadrinhos: caminho de uma série num quadro W×H (null quebra a linha).
+const W = 120, H = 56;
+const caminho = (s: (number | null)[], max: number) => {
+  const n = s.length; let d = '', ab = false;
+  s.forEach((v, i) => { if (v == null) { ab = false; return; } const x = (i / (n - 1)) * W, y = H - (v / max) * H; d += `${ab ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`; ab = true; });
+  return d;
+};
+// Mudança: escala simétrica em torno do zero.
+const maxMud = tipo === 'mudanca' ? Math.max(...p.itens.map((i: any) => Math.abs(i.v ?? 0)), Math.abs(p.ref?.v ?? 0)) || 1 : 1;
+const mudOrd = tipo === 'mudanca' ? [...p.itens].sort((a: any, b: any) => (a.v ?? Infinity) - (b.v ?? Infinity)) : [];
+// Pirâmide: maior parte de qualquer lado, para a mesma escala nas duas.
+const maxPir = tipo === 'piramide' ? Math.max(...p.esq.h, ...p.esq.m, ...p.dir.h, ...p.dir.m) : 1;
+// Linhas por idade.
+const LW = 640, LH = 260, LM = { l: 44, r: 16, t: 12, b: 30 };
+const maxLin = tipo === 'linhas' ? Math.max(...p.series.flatMap((s: any) => s.vals.filter((v: any) => v != null))) : 1;
+const marcasLin = tipo === 'linhas' ? (() => { const passo = maxLin > 60 ? 20 : maxLin > 30 ? 10 : 5; const m = []; for (let v = 0; v <= maxLin; v += passo) m.push(v); return m; })() : [];
+const lx = (i: number) => LM.l + (i / ((p.faixas?.length ?? 2) - 1)) * (LW - LM.l - LM.r);
+const ly = (v: number) => LH - LM.b - (v / maxLin) * (LH - LM.t - LM.b);
+// Matriz: o lado do quadrado é proporcional à raiz da parte (área = parte).
+const maxCel = tipo === 'matriz' ? Math.max(...p.cel.flat()) : 1;
+const lado = (v: number) => (v <= 0 ? 0 : Math.max(3, Math.sqrt(v / maxCel) * 100));
+---
+{tipo === 'quadrinhos' && (
+  <div class="sg-quad" role="list" aria-label={p.aria}>
+    {p.itens.map((it: any, k: number) => {
+      const ult = it.serie.at(-1), pri = it.serie[0];
+      return (
+        <figure class="sg-q" role="listitem" data-foco={it.id} aria-label={`${it.nome}: ${p.anos[0]} ${p.fmt[k][0]}, ${p.anos.at(-1)} ${p.fmt[k].at(-1)}`}>
+          <figcaption><b>{it.sigla}</b><span>{p.fmt[k].at(-1)}</span></figcaption>
+          <svg viewBox={`-2 -4 ${W + 4} ${H + 8}`} preserveAspectRatio="none" aria-hidden="true">
+            <path d={caminho(p.br, p.max)} class="sg-q-br" vector-effect="non-scaling-stroke"></path>
+            <path d={caminho(it.serie.slice(0, -1), p.max)} class="sg-q-linha" vector-effect="non-scaling-stroke"></path>
+            <path d={caminho(it.serie.map((v: any, i: number) => (i >= it.serie.length - 2 ? v : null)), p.max)} class="sg-q-linha sg-q-prelim" vector-effect="non-scaling-stroke"></path>
+            {ult != null && <circle cx={W} cy={H - (ult / p.max) * H} r="2.6" class="sg-q-ponto"></circle>}
+          </svg>
+          <div class="sg-q-anos" aria-hidden="true"><span>{p.anos[0]}</span><span>{p.anos.at(-1)}</span></div>
+        </figure>
+      );
+    })}
+  </div>
+)}
+
+{tipo === 'mudanca' && (
+  <div class="sg-mud" role="list" aria-label={p.aria}>
+    <div class="sg-mud-cab" aria-hidden="true"><span></span><span>← {p.caiu}</span><span>{p.subiu} →</span><span></span></div>
+    {p.ref && (
+      <div class="sg-mud-linha sg-mud-ref" role="listitem" aria-label={`${p.ref.nome}: ${p.ref.rot}`}>
+        <span class="sg-mud-nome">{p.ref.nome}</span>
+        <span class="sg-mud-trilho"><i class={p.ref.v < 0 ? 'sg-caiu' : 'sg-subiu'} style={p.ref.v < 0 ? `right:50%;width:${(Math.abs(p.ref.v) / maxMud) * 50}%` : `left:50%;width:${(p.ref.v / maxMud) * 50}%`}></i></span>
+        <span class="sg-mud-val">{p.ref.rot}</span>
+      </div>
+    )}
+    {mudOrd.map((i: any) => (
+      <button type="button" role="listitem" class="sg-mud-linha" data-foco={i.id} aria-pressed="false" aria-label={`${i.nome}: ${i.rot}`}>
+        <span class="sg-mud-nome">{i.nome}</span>
+        <span class="sg-mud-trilho">{i.v == null ? <span class="fm-hachura" style="width:100%"></span> : <i class={i.v < 0 ? 'sg-caiu' : 'sg-subiu'} style={i.v < 0 ? `right:50%;width:${(Math.abs(i.v) / maxMud) * 50}%` : `left:50%;width:${(i.v / maxMud) * 50}%`}></i>}</span>
+        <span class="sg-mud-val">{i.rot}</span>
+      </button>
+    ))}
+  </div>
+)}
+
+{tipo === 'cem' && (
+  <div class="sg-cem">
+    {[p.esq, p.dir].map((lado2: any, k: number) => (
+      <figure class="sg-cem-lado" aria-label={`${lado2.rot}: ${p.grupo}, ${lado2.frase}`}>
+        <figcaption>{lado2.rot}</figcaption>
+        <div class="sg-cem-grade" aria-hidden="true">
+          {Array.from({ length: 100 }, (_, i) => <i class={lado2.n != null && i < lado2.n ? (k === 0 ? 'sg-cheio' : 'sg-cheio-pop') : ''}></i>)}
+        </div>
+        <p class="sg-cem-frase"><b>{lado2.frase}</b> {p.grupo.toLowerCase()}</p>
+      </figure>
+    ))}
+  </div>
+)}
+
+{tipo === 'piramide' && (
+  <div class="sg-pir" role="img" aria-label={p.aria}>
+    {[p.esq, p.dir].map((lado2: any, k: number) => (
+      <figure class="sg-pir-lado">
+        <figcaption>{lado2.rot}</figcaption>
+        <div class="sg-pir-cab" aria-hidden="true"><span>{p.homens}</span><span></span><span>{p.mulheres}</span></div>
+        {[...p.faixas].map((_: string, i: number) => p.faixas.length - 1 - i).map((i: number) => (
+          <div class="sg-pir-linha">
+            <span class="sg-pir-h"><i class={k === 0 ? 'sg-vit' : 'sg-pop'} style={`width:${(lado2.h[i] / maxPir) * 100}%`} title={`${nf1.format(lado2.h[i])}%`}></i></span>
+            <span class="sg-pir-f">{p.faixas[i]}</span>
+            <span class="sg-pir-m"><i class={k === 0 ? 'sg-vit' : 'sg-pop'} style={`width:${(lado2.m[i] / maxPir) * 100}%`} title={`${nf1.format(lado2.m[i])}%`}></i></span>
+          </div>
+        ))}
+      </figure>
+    ))}
+  </div>
+)}
+
+{tipo === 'linhas' && (
+  <figure class="sg-lin">
+    <ul class="sg-leg" aria-hidden="true">{p.series.map((s: any) => <li><i style={`background:${s.cor}`}></i>{s.nome}</li>)}</ul>
+    <svg viewBox={`0 0 ${LW} ${LH}`} role="img" aria-label={`${p.aria}. ` + p.series.map((s: any) => `${s.nome}: ` + p.faixas.map((f: string, i: number) => `${f} ${s.vals[i] == null ? '—' : nf1.format(s.vals[i])}`).join(', ')).join('. ')}>
+      {marcasLin.map((v) => <g class="sg-lin-grade"><line x1={LM.l} x2={LW - LM.r} y1={ly(v)} y2={ly(v)}></line><text x={LM.l - 6} y={ly(v) + 4}>{nf0.format(v)}</text></g>)}
+      {p.faixas.map((f: string, i: number) => <text class="sg-lin-x" x={lx(i)} y={LH - 8}>{f}</text>)}
+      {p.series.map((s: any) => (
+        <g>
+          <path class="sg-lin-l" style={`stroke:${s.cor}`} d={s.vals.map((v: any, i: number) => (v == null ? '' : `${i === 0 || s.vals[i - 1] == null ? 'M' : 'L'}${lx(i).toFixed(1)},${ly(v).toFixed(1)}`)).join('')}></path>
+          {s.vals.map((v: any, i: number) => v != null && <circle cx={lx(i)} cy={ly(v)} r="3.2" style={`fill:${s.cor}`}><title>{`${s.nome}, ${p.faixas[i]}: ${nf1.format(v)} ${p.unidade}`}</title></circle>)}
+        </g>
+      ))}
+    </svg>
+  </figure>
+)}
+
+{tipo === 'matriz' && (
+  <div class="sg-mat" role="table" aria-label={p.aria}>
+    <div class="sg-mat-linha sg-mat-cab" role="row"><span role="columnheader"></span>{p.locais.map((l: string) => <span role="columnheader">{l}</span>)}<span role="columnheader">{p.total}</span></div>
+    {p.meios.map((m: string, i: number) => (
+      <div class="sg-mat-linha" role="row">
+        <span class="sg-mat-meio" role="rowheader">{m}</span>
+        {p.cel[i].map((v: number) => (
+          <span class="sg-mat-cel" role="cell" aria-label={`${nf0.format(v)} de 100`} title={`${nf1.format(v)} de 100`}>
+            <i style={`width:${lado(v)}%;height:${lado(v)}%;background:${p.cor}`}></i>
+            {v >= 0.5 && <b>{nf0.format(v)}</b>}
+          </span>
+        ))}
+        <span class="sg-mat-tot" role="cell">{nf0.format(p.linhaTot[i])}</span>
+      </div>
+    ))}
+    <div class="sg-mat-linha sg-mat-rod" role="row"><span role="rowheader">{p.total}</span>{p.colTot.map((v: number) => <span role="cell">{nf0.format(v)}</span>)}<span role="cell">100</span></div>
+  </div>
+)}

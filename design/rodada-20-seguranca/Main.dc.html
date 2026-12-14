@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Segurança · Visão geral · Brasil</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Segurança" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 36px; padding-bottom: 80px">
+<dc-import name="Topo" nivel="br" grupo="Visão geral" hint-size="100%,250px"></dc-import>
+
+<div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 28px">
+<div class="sg-seg sw-scroll" role="group" aria-label="Medida">
+<sc-for list="{{medidas}}" as="m" hint-placeholder-count="4"><button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}">{{m.rot}}</button></sc-for>
+</div>
+<div class="sg-seg" role="group" aria-label="Forma">
+<button type="button" aria-pressed="{{fBarras}}" onClick="{{verBarras}}">Barras em ordem</button><button type="button" aria-pressed="{{fMapa}}" onClick="{{verMapa}}">Mapa</button>
+</div>
+</div>
+
+<section class="sg-cols" style="margin-top: 32px">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">{{med.titulo}}</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 6px 0 0; font-size: 16px; color: var(--sub)">{{med.sub}}</p>
+<div class="sg-fonte" style="margin-top: 10px"><span class="sw-selo">Anual</span><span>Ministério da Saúde, SIM 2024 (preliminar) · IBGE, população · consultado em 00 dez 2026</span></div>
+<p style="display: flex; gap: 10px; margin: 16px 0 22px; font-size: 15px; line-height: 1.5; color: var(--sub); max-width: 720px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" style="flex: none; margin-top: 1px"><circle cx="10" cy="10" r="8.2"></circle><path d="M10 9v5M10 6.2v.1" stroke-linecap="round"></path></svg><span>{{med.como}}</span></p>
+<sc-if value="{{fBarrasB}}" hint-placeholder-val="{{ true }}">
+<dc-import name="Barras" itens="{{valores}}" referencia="{{refBr}}" foco="{{foco}}" on-foco="{{mudaFoco}}" hint-size="100%,860px"></dc-import>
+</sc-if>
+<sc-if value="{{fMapaB}}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 640px"><dc-import name="MapaBR" cores="{{coresTaxa}}" foco="{{foco}}" on-foco="{{mudaFoco}}" aria="Mapa dos estados pintados pela taxa" hint-size="100%,620px"></dc-import></div>
+<div class="sg-leg" style="margin-top: 14px"><sc-for list="{{faixas}}" as="f" hint-placeholder-count="6"><span><i class="sg-ponto" style="{{f.cor}}"></i>{{f.rot}}</span></sc-for><span><i class="sg-ponto sw-hatch" style="box-shadow: inset 0 0 0 1px var(--line2)"></i>sem dado</span></div>
+</sc-if>
+</div>
+<aside class="sw-lado" aria-live="polite">
+<dc-import name="Cartao" dados="{{cartao}}" hint-size="100%,720px"></dc-import>
+<sc-if value="{{temFoco}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{soltar}}" style="margin-top: 10px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); font-size: 14px; cursor: pointer">Voltar para o Brasil</button></sc-if>
+</aside>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">O que mais mata de forma violenta em cada estado?</h2><span class="sw-selo sw-selo-ex">Exemplo · cores sorteadas</span></div>
+<p style="margin: 8px 0 24px; font-size: 16px; color: var(--sub); max-width: 760px">Cada estado tem a cor da causa com mais mortes por 100 mil habitantes. Quanto mais forte o tom, maior a taxa.</p>
+<div class="sg-2">
+<div style="max-width: 560px"><dc-import name="MapaBR" cores="{{coresCausa}}" foco="{{foco}}" on-foco="{{mudaFoco}}" aria="Mapa da causa de morte violenta que mais mata em cada estado" hint-size="100%,560px"></dc-import></div>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<sc-for list="{{causas}}" as="c" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--line)">
+<span style="display: flex; gap: 2px"><i style="{{c.t1}}"></i><i style="{{c.t2}}"></i><i style="{{c.t3}}"></i></span>
+<div><div style="font-size: 17px; font-weight: 600">{{c.nome}}</div><div style="font-size: 14px; color: var(--sub)">É a primeira em <b style="color: var(--ink)">{{c.n}}</b> estados</div></div>
+</div>
+</sc-for>
+<p class="sg-nota" style="margin: 0">Do tom claro ao forte: taxa da causa abaixo de 00, de 00 a 00 e acima de 00 por 100 mil. Mortes de intenção não sabida ficam fora da cor e aparecem na aba Como e onde.</p>
+<a href="#" style="font-size: 15px; font-weight: 600">Abrir O que mais mata →</a>
+</div>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>Ministério da Saúde, SIM 2024 (preliminar)</span></div>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Quem morre por agressão?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 24px; font-size: 16px; color: var(--sub); max-width: 760px">À esquerda, 100 pessoas mortas por agressão no Brasil. À direita, 100 pessoas que moram no Brasil. Os quadrados cheios são homens de 15 a 29 anos.</p>
+<div class="sg-2" style="max-width: 920px">
+<sc-for list="{{grades}}" as="g" hint-placeholder-count="2">
+<figure style="margin: 0">
+<figcaption style="font-size: 15px; font-weight: 600; margin-bottom: 12px">{{g.titulo}}</figcaption>
+<div role="img" aria-label="{{g.aria}}" style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; max-width: 340px"><sc-for list="{{g.q}}" as="q" hint-placeholder-count="100"><span style="{{q}}"></span></sc-for></div>
+<div style="margin-top: 12px; font-size: 15px; color: var(--sub)"><b style="font-size: 22px; color: var(--ink)">00</b> de 100 são homens de 15 a 29 anos</div>
+</figure>
+</sc-for>
+</div>
+<a href="#" style="display: inline-block; margin-top: 18px; font-size: 15px; font-weight: 600">Abrir Quem morre: idade, sexo, cor ou raça e escolaridade →</a>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>Ministério da Saúde, SIM 2024 (preliminar) · IBGE, Censo 2022</span></div>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Como cada estado mudou desde 2014?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 24px; font-size: 16px; color: var(--sub); max-width: 760px">Homicídios por 100 mil, de 2014 a 2024. A linha tracejada é o Brasil, igual em todos os quadros. Estados na ordem das regiões.</p>
+<div class="sg-mini">
+<sc-for list="{{minis}}" as="m" hint-placeholder-count="27">
+<button type="button" onMouseEnter="{{m.entra}}" onClick="{{m.clica}}" style="{{m.estilo}}">
+<div style="display: flex; justify-content: space-between; gap: 4px; font-size: 13px"><b>{{m.id}}</b><span style="color: var(--sub)">{{m.var}}</span></div>
+<svg aria-hidden="true" width="100%" height="44" viewBox="0 0 100 44" preserveAspectRatio="none" style="display: block; margin-top: 6px; overflow: visible"><polyline points="{{m.br}}" fill="none" vector-effect="non-scaling-stroke" style="stroke: var(--faint); stroke-width: 1; stroke-dasharray: 3 3"></polyline><polyline points="{{m.l}}" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round" style="stroke: var(--c-hom); stroke-width: 2"></polyline></svg>
+</button>
+</sc-for>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>Ministério da Saúde, SIM 2014 a 2024 (2024 preliminar) · IBGE, estimativas de população</span></div>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Nas prisões, quantos cabem e quantos estão?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 24px; font-size: 16px; color: var(--sub); max-width: 760px">Para cada 100 vagas, o número de pessoas presas. O que passa da caixa é gente sem vaga.</p>
+<dc-import name="Vagas" lugar="Brasil" presos="{{ 140 }}" hint-size="100%,170px"></dc-import>
+<a href="#" style="display: inline-block; margin-top: 18px; font-size: 15px; font-weight: 600">Abrir Prisões →</a>
+<div class="sg-fonte"><span class="sw-selo">Semestral</span><span>Senappen, SISDEPEN, 1º semestre de 2026 · a conferir</span></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":4000}}'>
+const UFS=[['AC','Acre','Norte'],['AM','Amazonas','Norte'],['AP','Amapá','Norte'],['PA','Pará','Norte'],['RO','Rondônia','Norte'],['RR','Roraima','Norte'],['TO','Tocantins','Norte'],['AL','Alagoas','Nordeste'],['BA','Bahia','Nordeste'],['CE','Ceará','Nordeste'],['MA','Maranhão','Nordeste'],['PB','Paraíba','Nordeste'],['PE','Pernambuco','Nordeste'],['PI','Piauí','Nordeste'],['RN','Rio Grande do Norte','Nordeste'],['SE','Sergipe','Nordeste'],['DF','Distrito Federal','Centro-Oeste'],['GO','Goiás','Centro-Oeste'],['MS','Mato Grosso do Sul','Centro-Oeste'],['MT','Mato Grosso','Centro-Oeste'],['ES','Espírito Santo','Sudeste'],['MG','Minas Gerais','Sudeste'],['RJ','Rio de Janeiro','Sudeste'],['SP','São Paulo','Sudeste'],['PR','Paraná','Sul'],['RS','Rio Grande do Sul','Sul'],['SC','Santa Catarina','Sul']];
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+const CEL=()=>{try{return window.matchMedia('(max-width: 900px)').matches;}catch(e){return false;}};
+const MEDIDAS=[
+  {id:'hom',rot:'Homicídios',titulo:'Homicídios por 100 mil habitantes em 2024',sub:'Mortes por agressão e por intervenção legal, por estado onde a pessoa morava.',como:'Homicídio aqui é a soma das mortes por agressão com as mortes causadas pela polícia em serviço (intervenção legal), como faz o Atlas da Violência. Conta onde a pessoa morava, não onde morreu.',seed:3},
+  {id:'tra',rot:'Trânsito',titulo:'Mortes no trânsito por 100 mil habitantes em 2024',sub:'Pedestres, motoristas, motociclistas e passageiros, por estado onde a pessoa morava.',como:'Toda morte por acidente de transporte terrestre registrada na declaração de óbito.',seed:9},
+  {id:'sui',rot:'Suicídios',titulo:'Suicídios por 100 mil habitantes em 2024',sub:'Mortes por lesão autoprovocada, por estado onde a pessoa morava.',como:'Falar de suicídio com cuidado ajuda a prevenir. Se você precisa conversar, o CVV atende pelo 188, de graça, a qualquer hora.',seed:5},
+  {id:'tod',rot:'Todas as mortes violentas',titulo:'Mortes violentas por 100 mil habitantes em 2024',sub:'Homicídio, trânsito, suicídio e intenção não sabida, somados.',como:'As causas externas que entram aqui não incluem quedas, afogamentos e outros acidentes.',seed:13}];
+class Component extends DCLogic {
+  constructor(props){super(props);this.state={med:'hom',forma:'barras',fixo:null,previa:null};}
+  renderVals(){
+    const tema=this.props.tema ?? 'claro';
+    const med=MEDIDAS.find(m=>m.id===this.state.med);
+    const r=rng(med.seed);
+    const valores=UFS.map(u=>({id:u[0],nome:u[1],v:6+r()*40,rot:'00,0'}));
+    const ord=valores.slice().sort((a,b)=>a.v-b.v);
+    const coresTaxa={};ord.forEach((v,i)=>{coresTaxa[v.id]='var(--r'+(1+Math.floor(i/27*6))+')';});
+    const foco=this.state.previa ?? this.state.fixo;
+    const mudaFoco=(id,m)=>{ if(m==='previa') this.setState({previa:id}); else if(m==='fixar') this.setState(s=>({fixo:s.fixo===id?null:id,previa:null})); else this.setState({previa:null}); };
+    const uf=UFS.find(u=>u[0]===foco);
+    const pos=foco?valores.slice().sort((a,b)=>b.v-a.v).findIndex(v=>v.id===foco)+1:0;
+    const r2=rng(21);
+    const serieBr=[29,30,30,32,30,27,26,25,24,23,22];
+    const cartao=uf?{sobre:uf[2]+' · '+pos+'º de 27',lugar:uf[1],curto:uf[0],rotulo:med.titulo,serie:serieBr.map(v=>v*(0.6+r2()*0.9)),serieBr,fatos:[{r:'Posição',v:pos+'º de 27'},{r:'Mortes por agressão em 2024',v:'0.000'},{r:'Mudança desde 2014',v:'−00%'}],fonte:'Ministério da Saúde, SIM 2024 · preliminar',link:'Abrir '+uf[1]+' por município'}
+      :{rotulo:med.titulo,serieBr,serie:serieBr,fatos:[{r:'Mortes violentas em 2024',v:'000.000'},{r:'Mortes por agressão',v:'00.000'},{r:'Mudança desde 2014',v:'−00%'}],link:''};
+    if(!uf) cartao.link='';
+    const rc=rng(31);const K=['hom','hom','hom','tra','tra','sui'];
+    const coresCausa={};const cont={hom:0,tra:0,sui:0};
+    UFS.forEach(u=>{const k=K[Math.floor(rc()*K.length)];const t=1+Math.floor(rc()*3);cont[k]++;coresCausa[u[0]]='color-mix(in oklch, var(--c-'+k+') '+(t===1?42:t===2?70:100)+'%, var(--bg))';});
+    const sw=(k,p)=>'display:block;width:18px;height:18px;border-radius:3px;background:color-mix(in oklch, var(--c-'+k+') '+p+'%, var(--bg))';
+    const causas=[['hom','Homicídio'],['tra','Trânsito'],['sui','Suicídio']].map(c=>({nome:c[1],n:cont[c[0]],t1:sw(c[0],42),t2:sw(c[0],70),t3:sw(c[0],100)}));
+    const sq=(on)=>'aspect-ratio:1;border-radius:2px;'+(on?'background:var(--c-hom)':'box-shadow:inset 0 0 0 1.2px var(--line2)');
+    const sqP=(on)=>'aspect-ratio:1;border-radius:2px;'+(on?'background:var(--sub)':'box-shadow:inset 0 0 0 1.2px var(--line2)');
+    const grades=[{titulo:'Se 100 pessoas fossem mortas por agressão',aria:'Exemplo: dos 100 mortos por agressão, a maior parte são homens de 15 a 29 anos',q:Array.from({length:100},(_,i)=>sq(i<50))},
+      {titulo:'Se o Brasil tivesse 100 pessoas',aria:'Exemplo: das 100 pessoas que moram no Brasil, poucas são homens de 15 a 29 anos',q:Array.from({length:100},(_,i)=>sqP(i<12))}];
+    const rm=rng(41);
+    const p=(s,mx)=>s.map((v,i)=>(i*10).toFixed(0)+','+(44-v/mx*40).toFixed(1)).join(' ');
+    const minis=UFS.map(u=>{const s=serieBr.map((v,i)=>Math.max(4,v*(0.5+rm()*1.0)+(rm()-.5)*6*i/10));const mx=60;const on=u[0]===foco;
+      return {id:u[0],var:(s[10]<s[0]?'−':'+')+'00%',l:p(s,mx),br:p(serieBr,mx),entra:()=>mudaFoco(u[0],'previa'),clica:()=>mudaFoco(u[0],'fixar'),
+        estilo:'border:1px solid '+(on?'var(--ink)':'var(--line)')+';border-radius:8px;padding:8px 10px 10px;background:'+(on?'var(--surf)':'var(--bg)')+';cursor:pointer;text-align:left;color:var(--ink)'};});
+    const faixas=[1,2,3,4,5,6].map(i=>({cor:'background:var(--r'+i+')',rot:i===1?'até 00':i===6?'00 ou mais':'00 a 00'}));
+    return {
+      tema, temaRot: tema==='escuro'?'Tema claro':'Tema escuro',
+      medidas:MEDIDAS.map(m=>({rot:m.rot,on:m.id===med.id?'true':'false',pick:()=>this.setState({med:m.id})})), med,
+      fBarras:this.state.forma==='barras'?'true':'false', fMapa:this.state.forma==='mapa'?'true':'false', fBarrasB:this.state.forma==='barras', fMapaB:this.state.forma==='mapa',
+      verBarras:()=>this.setState({forma:'barras'}), verMapa:()=>this.setState({forma:'mapa'}),
+      valores, refBr:{nome:'Brasil',v:22,rot:'00,0'}, coresTaxa, faixas, foco, mudaFoco, cartao, temFoco:!!uf, soltar:()=>this.setState({fixo:null,previa:null}),
+      coresCausa, causas, grades, minis
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
   "_explicacao": "Um número do mundo por tema, para a página inicial. Gerado por scripts/mundo-temas/baixar.mjs. Não edite à mão. null = sem dado.",
-  "baixadoEm": "2026-12-06",
+  "baixadoEm": "2026-12-12",
   "temas": [
     {
       "tema": "economia",
@@ -66,6 +66,23 @@
           "nome": "Banco Mundial",
           "publicacao": "Indicadores de Desenvolvimento Mundial (SE.ADT.LITR.ZS); dado original: UNESCO, Instituto de Estatística",
           "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS",
+          "dataAtualizacao": "2026-11-11"
+        }
+      ]
+    },
+    {
+      "tema": "seguranca",
+      "indicador": "VC.IHR.PSRC.P5",
+      "rotulo": "Homicídios por 100 mil habitantes no mundo",
+      "unidade": "por 100 mil",
+      "origem": "UNODC (ONU, Escritório sobre Drogas e Crime)",
+      "valor": 5.2,
+      "periodo": "2023",
+      "fontes": [
+        {
+          "nome": "Banco Mundial",
+          "publicacao": "Indicadores de Desenvolvimento Mundial (VC.IHR.PSRC.P5); dado original: UNODC (ONU, Escritório sobre Drogas e Crime)",
+          "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
           "dataAtualizacao": "2026-11-11"
         }
       ]

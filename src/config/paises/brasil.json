@@ -106,6 +106,12 @@
       "indicadores": "brasil-indicadores",
       "gasto": "brasil-gasto",
       "geracoes": "brasil-geracoes"
+    },
+    "seguranca": {
+      "estados": "brasil-mortes-violentas",
+      "municipios": {
+        "SP": "brasil-sp-mortes-violentas"
+      }
     }
   },
   "mapa": {
@@ -193,6 +199,14 @@
       "emendas",
       "custo",
       "cota"
+    ],
+    "seguranca-justica": [
+      "visao",
+      "causa",
+      "homicidios",
+      "quem",
+      "como",
+      "mulher"
     ]
   },
   "slug": "brasil",

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Segurança · Crimes registrados · Ocorrências</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Segurança" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 36px; padding-bottom: 80px">
+<dc-import name="Topo" nivel="br" grupo="Crimes registrados" aba="Ocorrências" hint-size="100%,250px"></dc-import>
+
+<section style="margin-top: 36px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sw-h2">Quantos crimes a polícia de cada estado registrou?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 10px 0 0; font-size: 16px; color: var(--sub); max-width: 820px">Ocorrências registradas pelas polícias para cada 100 mil habitantes, contadas pelo lugar onde o crime aconteceu.</p>
+<div class="sg-fonte"><span class="sw-selo">Mensal</span><span>Ministério da Justiça e Segurança Pública, Sinesp, Ocorrências criminais, {{ano}} · lista de crimes a conferir</span></div>
+<div class="sg-aviso" style="margin-top: 18px; max-width: 920px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" style="flex: none; margin-top: 1px"><circle cx="10" cy="10" r="8.2"></circle><path d="M10 9v5M10 6.2v.1" stroke-linecap="round"></path></svg><span><b>Registro não é o mesmo que crime.</b> Só entra o que alguém foi registrar, e cada estado classifica do seu jeito. Para comparar mortes entre estados, use a aba <a href="#">Homicídios</a>, que vem da Saúde e vale igual para todos.</span></div>
+
+<div style="display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 24px">
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<div class="sg-seg sw-scroll" role="group" aria-label="Crime"><sc-for list="{{crimes}}" as="c" hint-placeholder-count="4"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.rot}}</button></sc-for></div>
+<div class="sg-seg" role="group" aria-label="Ano"><sc-for list="{{anos}}" as="a" hint-placeholder-count="3"><button type="button" aria-pressed="{{a.on}}" onClick="{{a.pick}}">{{a.rot}}</button></sc-for></div>
+</div>
+<div class="sg-seg" role="group" aria-label="Forma"><button type="button" aria-pressed="{{fBarras}}" onClick="{{verBarras}}">Barras em ordem</button><button type="button" aria-pressed="{{fMapa}}" onClick="{{verMapa}}">Mapa</button></div>
+</div>
+
+<div class="sg-cols" style="margin-top: 24px">
+<div>
+<sc-if value="{{fBarrasB}}" hint-placeholder-val="{{ true }}"><dc-import name="Barras" itens="{{valores}}" referencia="{{refBr}}" foco="{{foco}}" on-foco="{{mudaFoco}}" hint-size="100%,860px"></dc-import></sc-if>
+<sc-if value="{{fMapaB}}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 640px"><dc-import name="MapaBR" cores="{{cores}}" foco="{{foco}}" on-foco="{{mudaFoco}}" aria="Mapa das ocorrências registradas por estado. Exemplo." hint-size="100%,620px"></dc-import></div>
+<div class="sg-leg" style="margin-top: 14px"><sc-for list="{{faixas}}" as="f" hint-placeholder-count="6"><span><i class="sg-ponto" style="{{f.cor}}"></i>{{f.rot}}</span></sc-for><span><i class="sg-ponto sw-hatch" style="box-shadow: inset 0 0 0 1px var(--line2)"></i>sem dado</span></div>
+</sc-if>
+</div>
+<aside class="sw-lado" style="display: flex; flex-direction: column; gap: 18px">
+<article style="border: 1px solid var(--line2); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="sw-selo">Oficial</span><span style="font-size: 15px; color: var(--sub)">{{sobre}}</span><span class="sw-selo sw-selo-ex" style="margin-left: auto">Exemplo</span></div>
+<div>
+<h3 style="margin: 0; font-size: 26px; font-weight: 600">{{lugar}}</h3>
+<sc-if value="{{temNum}}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: baseline; gap: 6px; margin-top: 8px"><span style="font-size: 52px; line-height: 1; font-weight: 700">00,0</span><span style="font-size: 18px; color: var(--sub)">por 100 mil</span></div></sc-if>
+<sc-if value="{{semNum}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 12px; margin-top: 10px"><span class="sw-hatch" style="width: 44px; height: 30px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line2)"></span><span style="font-size: 32px; font-weight: 700; color: var(--sub)">sem dado</span></div></sc-if>
+<div style="font-size: 15px; color: var(--sub); margin-top: 6px">{{rotulo}}</div>
+</div>
+<sc-if value="{{ehTotal}}" hint-placeholder-val="{{ true }}">
+<div style="border-top: 1px solid var(--line); padding-top: 14px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sub)"><span>Estados na conta</span><span>{{naConta}}</span></div>
+<div role="img" aria-label="{{ariaConta}}" style="display: grid; grid-template-columns: repeat(27, minmax(0, 1fr)); gap: 2px; margin-top: 10px"><sc-for list="{{conta}}" as="c" hint-placeholder-count="27"><span style="{{c}}"></span></sc-for></div>
+<sc-if value="{{faltam}}" hint-placeholder-val="{{ true }}"><p style="margin: 12px 0 0; font-size: 15px; line-height: 1.5"><b>Total sem Minas Gerais e Rio de Janeiro.</b> <span style="color: var(--sub)">Os dois estados não mandaram os dados de 2025 ao Sinesp. O total do Brasil fica menor que o real e não deve ser comparado com 2024.</span></p></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{semNum}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--sub)">{{lugar}} não mandou os dados de {{ano}} ao Sinesp. O estado fica com hachura no mapa, no fim da lista e fora do total do Brasil. Nunca aparece como zero.</p></sc-if>
+<div style="background: var(--surf); border-radius: 10px; padding: 4px 14px; font-size: 15px">
+<div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--line)"><span style="color: var(--sub)">Ocorrências em {{ano}}</span><b>{{fato1}}</b></div>
+<div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--line)"><span style="color: var(--sub)">Vítimas</span><b>{{fato2}}</b></div>
+<div style="display: flex; justify-content: space-between; padding: 9px 0"><span style="color: var(--sub)">Último mês com dado</span><b>{{fato3}}</b></div>
+</div>
+<div class="sg-fonte" style="margin-top: 0"><span class="sw-selo">Mensal</span><span>Sinesp, Ocorrências criminais {{ano}}</span></div>
+</article>
+<sc-if value="{{temFoco}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{soltar}}" style="min-height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); font-size: 14px; cursor: pointer; align-self: flex-start">Voltar para o Brasil</button></sc-if>
+</aside>
+</div>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">O ano de 2026 se desenhando</h2><span class="sw-selo" style="border-color: var(--ink); color: var(--ink)">Parcial · até 00 de 2026</span><span class="sw-selo sw-selo-ex">Exemplo · curvas ilustrativas</span></div>
+<p style="margin: 8px 0 20px; font-size: 16px; color: var(--sub); max-width: 820px">{{crime.rot}} registrados no Brasil, mês a mês, somando desde janeiro. A faixa é o espaço entre o menor e o maior dos 5 anos anteriores; a linha tracejada, a média deles. O último trecho de 2026 ainda está em apuração: pode subir.</p>
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px"><button type="button" onClick="{{tocar}}" style="min-height: 44px; padding: 0 16px 0 12px; border-radius: 22px; border: 1px solid var(--line2); background: var(--bg); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 15px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"></path></svg>Desenhar 2026 mês a mês</button></div>
+<div class="sg-cols">
+<div style="display: flex; gap: 10px">
+<div aria-hidden="true" style="display: flex; flex-direction: column; justify-content: space-between; font-size: 12px; color: var(--faint); text-align: right; padding-bottom: 22px; width: 44px"><span>00 mil</span><span>00 mil</span><span>0</span></div>
+<div style="flex: 1; min-width: 0">
+<div style="position: relative; height: 300px; border-bottom: 1px solid var(--line2)">
+<span style="position: absolute; left: 0; right: 0; top: 0; border-top: 1px solid var(--line)"></span><span style="position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line)"></span>
+<svg role="img" aria-label="Exemplo: ocorrências de 2026 somadas mês a mês sobre a faixa dos 5 anos anteriores" width="100%" height="300" viewBox="0 0 1100 300" preserveAspectRatio="none" style="position: absolute; inset: 0; overflow: visible">
+<polygon points="{{faixa}}" style="fill: var(--r2); opacity: .6"></polygon>
+<polyline points="{{media}}" fill="none" vector-effect="non-scaling-stroke" style="stroke: var(--sub); stroke-width: 1.4; stroke-dasharray: 5 4"></polyline>
+<polyline points="{{atual}}" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" style="stroke: var(--r5); stroke-width: 3"></polyline>
+<polyline points="{{apura}}" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round" style="stroke: var(--r5); stroke-width: 3; stroke-dasharray: 2 6"></polyline>
+</svg>
+</div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); font-size: 12px; color: var(--faint); margin-top: 6px"><sc-for list="{{meses}}" as="m" hint-placeholder-count="12"><span>{{m}}</span></sc-for></div>
+<div class="sg-leg" style="margin-top: 12px; font-size: 13px"><span><i style="width: 18px; height: 3px; border-radius: 2px; background: var(--r5)"></i>2026</span><span><i style="width: 18px; border-top: 3px dotted var(--r5)"></i>em apuração</span><span><i style="width: 18px; height: 10px; background: var(--r2)"></i>2021 a 2025</span><span><i style="width: 18px; border-top: 1.5px dashed var(--sub)"></i>média 2021 a 2025</span></div>
+</div>
+</div>
+<div class="sw-desk" style="font-size: 15px; line-height: 1.55; color: var(--sub)"><div class="sw-kick" style="margin-bottom: 8px">Por que somar</div>Somando desde janeiro, a curva só sobe e fica fácil ver se 2026 está acima ou abaixo dos anos anteriores no mesmo ponto do ano. Os estados que não mandaram dados ficam fora de todos os anos, para a comparação ser justa.</div>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Mensal</span><span>Sinesp, Ocorrências criminais, 2021 a 2026 · 2026 parcial</span></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":2400}}'>
+const UFS=[['AC','Acre','Norte'],['AM','Amazonas','Norte'],['AP','Amapá','Norte'],['PA','Pará','Norte'],['RO','Rondônia','Norte'],['RR','Roraima','Norte'],['TO','Tocantins','Norte'],['AL','Alagoas','Nordeste'],['BA','Bahia','Nordeste'],['CE','Ceará','Nordeste'],['MA','Maranhão','Nordeste'],['PB','Paraíba','Nordeste'],['PE','Pernambuco','Nordeste'],['PI','Piauí','Nordeste'],['RN','Rio Grande do Norte','Nordeste'],['SE','Sergipe','Nordeste'],['DF','Distrito Federal','Centro-Oeste'],['GO','Goiás','Centro-Oeste'],['MS','Mato Grosso do Sul','Centro-Oeste'],['MT','Mato Grosso','Centro-Oeste'],['ES','Espírito Santo','Sudeste'],['MG','Minas Gerais','Sudeste'],['RJ','Rio de Janeiro','Sudeste'],['SP','São Paulo','Sudeste'],['PR','Paraná','Sul'],['RS','Rio Grande do Sul','Sul'],['SC','Santa Catarina','Sul']];
+function rng(s){let x=s>>>0||1;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+const CRIMES=[{id:'hd',rot:'Homicídios dolosos'},{id:'lat',rot:'Latrocínios'},{id:'rob',rot:'Roubos'},{id:'out',rot:'Outros crimes'}];
+const SEM={2025:['MG','RJ']};
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={crime:'hd',ano:2025,forma:'barras',fixo:null,previa:null,ate:10};this.t=null;}
+  componentWillUnmount(){clearInterval(this.t);}
+  tocar(){clearInterval(this.t);this.setState({ate:1});this.t=setInterval(()=>{if(this.state.ate>=10){clearInterval(this.t);}else this.setState({ate:this.state.ate+1});},450);}
+  renderVals(){
+    const tema=this.props.tema ?? 'claro';
+    const ano=this.state.ano;const sem=SEM[ano]||[];
+    const cr=CRIMES.find(c=>c.id===this.state.crime);
+    const r=rng(ano+cr.id.length*31);
+    const valores=UFS.map(u=>({id:u[0],nome:u[1],v:5+r()*40,rot:'00,0',semDado:sem.indexOf(u[0])>=0}));
+    const ord=valores.filter(v=>!v.semDado).sort((a,b)=>a.v-b.v);
+    const cores={};ord.forEach((v,i)=>{cores[v.id]='var(--r'+(1+Math.floor(i/ord.length*6))+')';});sem.forEach(s=>{cores[s]='semdado';});
+    const foco=this.state.previa ?? this.state.fixo;
+    const mudaFoco=(id,m)=>{ if(m==='previa') this.setState({previa:id}); else if(m==='fixar') this.setState(s=>({fixo:s.fixo===id?null:id,previa:null})); else this.setState({previa:null}); };
+    const uf=UFS.find(u=>u[0]===foco);const semUf=uf&&sem.indexOf(uf[0])>=0;
+    const pos=uf&&!semUf?ord.slice().reverse().findIndex(v=>v.id===foco)+1:0;
+    const conta=UFS.map(u=>'height:14px;border-radius:2px;'+(sem.indexOf(u[0])>=0?'background:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 0 1px var(--line2)':'background:var(--ink)'));
+    const X=i=>(i*100).toFixed(0);
+    const base=[8,16,25,33,42,50,58,67,75,83,92,100];
+    const lo=base.map(v=>v*0.88),hi=base.map(v=>v*1.1),md=base.map(v=>v*0.99);
+    const Y=v=>(300-v/115*290).toFixed(1);
+    const faixa=hi.map((v,i)=>X(i)+','+Y(v)).concat(lo.map((v,i)=>X(i)+','+Y(v)).reverse()).join(' ');
+    const at=base.map((v,i)=>v*(0.93+Math.sin(i)*0.02));
+    const ate=this.state.ate;
+    const atual=at.slice(0,Math.max(1,ate-1)).map((v,i)=>X(i)+','+Y(v)).join(' ');
+    const apura=at.slice(Math.max(0,ate-2),ate).map((v,i)=>X(i+Math.max(0,ate-2))+','+Y(v)).join(' ');
+    return { tema, temaRot: tema==='escuro'?'Tema claro':'Tema escuro', ano, crime:cr,
+      crimes:CRIMES.map(c=>({rot:c.rot,on:c.id===cr.id?'true':'false',pick:()=>this.setState({crime:c.id})})),
+      anos:[2023,2024,2025].map(a=>({rot:String(a),on:a===ano?'true':'false',pick:()=>this.setState({ano:a})})),
+      fBarras:this.state.forma==='barras'?'true':'false', fMapa:this.state.forma==='mapa'?'true':'false', fBarrasB:this.state.forma==='barras', fMapaB:this.state.forma==='mapa',
+      verBarras:()=>this.setState({forma:'barras'}), verMapa:()=>this.setState({forma:'mapa'}),
+      valores, refBr:{nome:sem.length?'Brasil (sem MG e RJ)':'Brasil',v:20,rot:'00,0'}, cores, foco, mudaFoco,
+      faixas:[1,2,3,4,5,6].map(i=>({cor:'background:var(--r'+i+')',rot:i===1?'até 00':i===6?'00 ou mais':'00 a 00'})),
+      lugar:uf?uf[1]:'Brasil', sobre:uf?(semUf?uf[2]+' · sem posição':uf[2]+' · '+pos+'º de '+ord.length):(sem.length?'País · 25 de 27 estados':'País · 27 estados'),
+      temNum:!semUf, semNum:!!semUf, ehTotal:!uf, faltam:sem.length>0, naConta:(27-sem.length)+' de 27',
+      ariaConta:(27-sem.length)+' de 27 estados mandaram dados em '+ano, conta,
+      rotulo:cr.rot+' registrados por 100 mil habitantes em '+ano, fato1:semUf?'sem dado':'00.000', fato2:semUf?'sem dado':'00.000', fato3:semUf?'—':'dez '+ano,
+      temFoco:!!uf, soltar:()=>this.setState({fixo:null,previa:null}),
+      faixa, media:md.map((v,i)=>X(i)+','+Y(v)).join(' '), atual, apura, meses:MESES, tocar:()=>this.tocar() };
+  }
+}
+</script>
+</body>
+</html>

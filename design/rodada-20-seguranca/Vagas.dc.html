@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cabem 100, estão tantos</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<figure class="sw" role="img" aria-label="{{aria}}" style="margin: 0; width: 100%; max-width: 760px">
+<div style="display: flex; gap: 10px; align-items: flex-end">
+<div style="{{caixaEstilo}}">
+<div style="display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px"><sc-for list="{{dentro}}" as="q" hint-placeholder-count="100"><span style="{{q}}"></span></sc-for></div>
+</div>
+<sc-if value="{{temFora}}" hint-placeholder-val="{{ true }}">
+<div style="{{foraEstilo}}">
+<div style="{{foraGrade}}"><sc-for list="{{fora}}" as="q" hint-placeholder-count="40"><span style="{{q}}"></span></sc-for></div>
+</div>
+</sc-if>
+</div>
+<div style="display: flex; gap: 10px; margin-top: 10px; font-size: 14px; color: var(--sub)">
+<div style="{{rotCaixa}}"><b style="color: var(--ink)">100 vagas</b> · {{lugar}}</div>
+<sc-if value="{{temFora}}" hint-placeholder-val="{{ true }}"><div style="{{rotFora}}"><b style="color: var(--ink)">+{{excesso}}</b> sem vaga</div></sc-if>
+</div>
+</figure>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lugar":{"editor":"text","default":"Brasil"},"presos":{"editor":"int","default":140,"min":40,"max":260},"$preview":{"width":760,"height":170}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const n = Math.round(this.props.presos ?? 140);
+    const cheio = 'aspect-ratio:1;border-radius:2px;background:var(--ink)';
+    const vazio = 'aspect-ratio:1;border-radius:2px;box-shadow:inset 0 0 0 1.2px var(--line2)';
+    const fora = 'aspect-ratio:1;border-radius:2px;background:repeating-linear-gradient(135deg,var(--ink) 0 1.4px,transparent 1.4px 4px);box-shadow:inset 0 0 0 1.2px var(--ink)';
+    const dentro = Array.from({ length: 100 }, (_, i) => i < n ? cheio : vazio);
+    const ex = Math.max(0, n - 100);
+    const cols = Math.ceil(ex / 5);
+    return {
+      lugar: this.props.lugar ?? 'Brasil', excesso: ex === 0 ? '0' : '00', temFora: ex > 0,
+      dentro, fora: Array.from({ length: ex }, () => fora),
+      caixaEstilo: 'flex:20 1 0;min-width:0;border:2px solid var(--ink);border-radius:4px;padding:6px',
+      foraEstilo: 'flex:' + cols + ' 1 0;min-width:0;padding:8px 0',
+      foraGrade: 'display:grid;grid-template-columns:repeat(' + cols + ',minmax(0,1fr));gap:3px',
+      rotCaixa: 'flex:20 1 0;min-width:0', rotFora: 'flex:' + cols + ' 1 0;min-width:0;white-space:nowrap',
+      aria: 'Exemplo: para cada 100 vagas em ' + (this.props.lugar ?? 'Brasil') + ', ' + n + ' pessoas presas.'
+    };
+  }
+}
+</script>
+</body>
+</html>

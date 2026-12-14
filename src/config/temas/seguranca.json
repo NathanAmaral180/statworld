@@ -1,0 +1,313 @@
+{
+  "_explicacao": "Textos do tema Segurança (design da rodada 20, design/rodada-20-seguranca/). Números NUNCA aqui: vêm de dados/seguranca/. {chaves} são trocadas pelos valores. Cores das causas em src/componentes/seguranca/seguranca.css (do design).",
+  "trilha": "Segurança",
+  "rotuloAbas": "Abas de Segurança",
+  "textos": {
+    "semDado": "sem dado",
+    "verTodos": "Ver todos",
+    "mostrarMenos": "Mostrar só os primeiros",
+    "fechar": "Fechar",
+    "vazio": "Toque ou passe o mouse num estado para ver o cartão dele.",
+    "vazioCidade": "Busque uma cidade ou toque numa bolinha.",
+    "rotuloSeletor": "Forma de mostrar",
+    "porMil": "por 100 mil",
+    "poucos": "poucos casos",
+    "preliminar": "preliminar",
+    "anual": "Anual",
+    "de": "de",
+    "para": "para",
+    "tocar": "Ver os anos passarem",
+    "pausar": "Pausar",
+    "ano": "Ano",
+    "ondeEstava": "Onde estava em {ano}",
+    "posicoes": "{n} posições",
+    "cvv": "Cada número é uma pessoa. Se você está passando por um momento difícil, o CVV conversa pelo telefone 188, de graça, a qualquer hora."
+  },
+  "causas": {
+    "homicidio": {
+      "nome": "Homicídio",
+      "curto": "Homicídio",
+      "cor": "var(--sg-hom)"
+    },
+    "transito": {
+      "nome": "Trânsito",
+      "curto": "Trânsito",
+      "cor": "var(--sg-tra)"
+    },
+    "suicidio": {
+      "nome": "Suicídio",
+      "curto": "Suicídio",
+      "cor": "var(--sg-sui)"
+    },
+    "indeterminada": {
+      "nome": "Intenção não sabida",
+      "curto": "Não sabida",
+      "cor": "var(--sg-ind)"
+    }
+  },
+  "niveis": [
+    "baixa",
+    "média",
+    "alta"
+  ],
+  "minimos": {
+    "_explicacao": "Cidades: abaixo de 'poucosCasos' habitantes a taxa não é comparada (poucos casos); só entram nos rankings de maiores e menores as cidades com pelo menos 'ranking' habitantes; o perfil de quem morre só aparece com pelo menos 'perfil' homicídios nos 3 anos (para não identificar pessoas).",
+    "poucosCasos": 5000,
+    "ranking": 50000,
+    "perfil": 100
+  },
+  "fonte": {
+    "sim": "Fonte: Ministério da Saúde, SIM (óbitos por causas externas, pelo lugar onde a pessoa morava), consultado em {data}; população: IBGE, Projeções da População (revisão 2024). Homicídio = agressões + intervenções legais, como no Atlas da Violência do Ipea.",
+    "simPerfil": "Fonte: Ministério da Saúde, SIM, {ano} (consultado em {data}); população: IBGE, Censo 2022.",
+    "simMun": "Fonte: Ministério da Saúde, SIM, média de {a1} a {a2} (consultado em {data}); população: IBGE, Censo 2022 e Estimativas 2025."
+  },
+  "abas": {
+    "visao": {
+      "titulo": "Segurança no Brasil",
+      "descricao": "Homicídios, mortes no trânsito e suicídios em cada estado do Brasil, com fonte e data: quem morre, como e onde, e o que mudou desde {a0}.",
+      "taxa": {
+        "titulo": "Quantas pessoas são mortas por homicídio em cada estado?",
+        "desc": "Homicídios por 100 mil habitantes em {ano}, pelo estado onde a pessoa morava. A linha é o Brasil.",
+        "aria": "Homicídios por 100 mil habitantes, por estado",
+        "ref": "Brasil",
+        "linkSP": "Ver as 645 cidades de São Paulo"
+      },
+      "cartao": {
+        "selo": "Anual",
+        "sobre": "Estado",
+        "sobreBR": "País",
+        "rotulo": "homicídios por 100 mil habitantes em {ano}",
+        "titCoracao": "De cada 100 mortes violentas",
+        "fatos": [
+          "Posição entre os 27",
+          "Brasil",
+          "Em {a0}"
+        ]
+      },
+      "causa": {
+        "titulo": "O que mais mata de forma violenta em cada estado?",
+        "desc": "A cor é a causa com mais mortes por 100 mil habitantes: homicídio, trânsito ou suicídio. O tom diz se a taxa dessa causa é baixa, média ou alta.",
+        "link": "Ver O que mais mata"
+      },
+      "quadrinhos": {
+        "titulo": "Como cada estado mudou desde {a0}?",
+        "desc": "Homicídios por 100 mil, de {a0} a {a1}. A linha tracejada é o Brasil, igual em todos os quadros. Estados na ordem das regiões; o último ano é preliminar.",
+        "aria": "Homicídios por 100 mil em cada estado, ano a ano"
+      },
+      "cem": {
+        "titulo": "Quem morre por agressão?",
+        "desc": "À esquerda, 100 pessoas mortas por homicídio no Brasil em {ano}. À direita, 100 pessoas que moram no Brasil. Os quadrados cheios são homens de 15 a 29 anos.",
+        "link": "Ver Quem morre"
+      }
+    },
+    "causa": {
+      "titulo": "O que mais mata de forma violenta",
+      "descricao": "Em cada estado do Brasil, a causa com mais mortes violentas por 100 mil habitantes: homicídio, trânsito ou suicídio, e o peso de cada uma.",
+      "mapa": {
+        "titulo": "O que mais mata de forma violenta em cada estado?",
+        "desc": "A cor é a causa com mais mortes por 100 mil habitantes no estado. O tom diz se a taxa dessa causa é baixa, média ou alta. Os cortes são os mesmos para as três causas: baixa até {c1}, média até {c2}, alta acima disso, por 100 mil.",
+        "aria": "Causa que mais mata em cada estado",
+        "rotMapa": "Mapa",
+        "rotLista": "Lista por causa",
+        "comoLer": "Como ler as cores"
+      },
+      "peso": {
+        "titulo": "Quanto cada causa pesa em cada estado?",
+        "desc": "De cada 100 mortes violentas, quantas por cada causa. Estados em ordem do peso do homicídio. A parte cinza é a morte de intenção não sabida: onde ela é grande, o homicídio pode estar abaixo do real.",
+        "aria": "Peso de cada causa nas mortes violentas, por estado",
+        "ref": "Brasil"
+      },
+      "taxas": {
+        "titulo": "As três causas lado a lado",
+        "desc": "Mortes por 100 mil habitantes em {ano}. Escolha a causa.",
+        "aria": "Mortes por 100 mil habitantes, por estado"
+      }
+    },
+    "homicidios": {
+      "titulo": "Homicídios",
+      "descricao": "Homicídios por 100 mil habitantes em cada estado do Brasil, de {a0} a {a1}: quem subiu, quem caiu e o que muda com a morte de intenção não sabida.",
+      "antes": {
+        "titulo": "Como cada estado mudou em {n} anos?",
+        "desc": "Homicídios por 100 mil habitantes. O círculo vazio é {a0}; o cheio, {a1}.",
+        "aria": "Homicídios por 100 mil, {a0} e {a1}",
+        "rotAntes": "Antes e agora",
+        "rotAnda": "Ano a ano",
+        "rotMapa": "Mapa"
+      },
+      "mudanca": {
+        "titulo": "Quanto cada estado subiu ou desceu?",
+        "desc": "Mudança da taxa de homicídios entre {a0} e {a1}, em %. Para a esquerda, caiu; para a direita, subiu. As cores dizem só a direção.",
+        "aria": "Mudança da taxa de homicídios, por estado",
+        "caiu": "caiu",
+        "subiu": "subiu"
+      },
+      "quadrinhos": {
+        "titulo": "Ano a ano, estado por estado",
+        "desc": "Homicídios por 100 mil, de {a0} a {a1}. A linha tracejada é o Brasil. O último ano é preliminar.",
+        "aria": "Homicídios por 100 mil em cada estado, ano a ano"
+      },
+      "pontos": {
+        "titulo": "Onde não se sabe se foi homicídio, o número pode estar abaixo do real",
+        "desc": "Cada ponto é um estado. Para a direita, mais mortes de intenção não sabida (de cada 100 mortes violentas); para cima, mais homicídios por 100 mil. Isso não diz que uma coisa causa a outra.",
+        "eixoX": "Intenção não sabida, de cada 100 mortes violentas",
+        "eixoY": "Homicídios por 100 mil",
+        "aria": "Homicídios e mortes de intenção não sabida, por estado"
+      }
+    },
+    "quem": {
+      "titulo": "Quem morre",
+      "descricao": "Quem morre por homicídio no Brasil: sexo, idade e cor ou raça das vítimas, ao lado de quem mora no país, com fonte e data.",
+      "cem": {
+        "titulo": "Quem morre por agressão, e quem vive no lugar?",
+        "desc": "À esquerda, 100 pessoas mortas por homicídio no Brasil em {ano}. À direita, 100 pessoas que moram no Brasil. Quando um grupo ocupa muito mais quadrados à esquerda, ele morre mais do que o seu tamanho na população.",
+        "esq": "100 mortos",
+        "dir": "100 moradores",
+        "grupos": {
+          "jovens": "Homens de 15 a 29 anos",
+          "negros": "Pretos e pardos",
+          "mulheres": "Mulheres"
+        },
+        "frase": "{n} de 100"
+      },
+      "piramide": {
+        "titulo": "A pirâmide das vítimas ao lado da pirâmide da população",
+        "desc": "Cada barra é a parte de cada idade e sexo no total: das mortes por homicídio em {ano} (à esquerda) e das pessoas que moram no Brasil no Censo 2022 (à direita).",
+        "vitimas": "Vítimas de homicídio",
+        "populacao": "População",
+        "homens": "Homens",
+        "mulheres": "Mulheres",
+        "aria": "Pirâmide das vítimas de homicídio e da população"
+      },
+      "idade": {
+        "titulo": "Em que idade cada causa mais mata?",
+        "desc": "Mortes por 100 mil pessoas de cada idade no Brasil, em {ano} (população do Censo 2022).",
+        "aria": "Mortes por 100 mil, por idade e causa"
+      },
+      "cor": {
+        "titulo": "Cor ou raça das vítimas em cada estado",
+        "desc": "De cada 100 pessoas mortas por homicídio em {ano}, quantas de cada cor ou raça, como declarado na certidão de óbito.",
+        "aria": "Cor ou raça das vítimas de homicídio, por estado",
+        "grupos": [
+          "Preta",
+          "Parda",
+          "Branca",
+          "Amarela",
+          "Indígena",
+          "Ignorado"
+        ]
+      }
+    },
+    "como": {
+      "titulo": "Como e onde",
+      "descricao": "Com o quê e onde as pessoas são mortas por agressão no Brasil, e onde não se sabe se a morte foi homicídio.",
+      "matriz": {
+        "titulo": "De cada 100 homicídios, com o quê e onde?",
+        "desc": "Cada quadrado cruza o meio da agressão com o lugar onde a pessoa morreu, no Brasil em {ano}. Quanto maior o quadrado, mais mortes; tudo soma 100. Troque para homens ou mulheres e compare a coluna Casa.",
+        "nota": "Hospital é onde a pessoa morreu, não onde foi agredida: muitas vítimas morrem no hospital. Só agressões (a intervenção legal não traz o meio). Outro meio inclui meio não informado.",
+        "rot": {
+          "todos": "Todos",
+          "homens": "Homens",
+          "mulheres": "Mulheres"
+        },
+        "aria": "Homicídios por meio e lugar da morte"
+      },
+      "meios": {
+        "armaDeFogo": "Arma de fogo",
+        "cortante": "Objeto cortante",
+        "contundente": "Objeto contundente",
+        "forcaFisica": "Força física ou enforcamento",
+        "outro": "Outro meio"
+      },
+      "locais": {
+        "Via pública": "Rua",
+        "Domicílio": "Casa",
+        "Hospital": "Hospital",
+        "Outro estabelecimento de saúde": "Outro serviço de saúde",
+        "Outros": "Outro lugar",
+        "Ignorado": "Não informado"
+      },
+      "arma": {
+        "titulo": "De cada 100 homicídios, quantos por arma de fogo?",
+        "desc": "Agressões por arma de fogo em {ano}, em cada estado.",
+        "aria": "Parte dos homicídios por arma de fogo, por estado",
+        "ref": "Brasil"
+      },
+      "casa": {
+        "titulo": "Em casa ou na rua: homens e mulheres",
+        "desc": "De cada 100 pessoas mortas por homicídio em {ano}, quantas morreram em casa. Morrer em casa não quer dizer que quem matou foi um parceiro: o SIM não diz quem agrediu.",
+        "aria": "Parte das mortes em casa, homens e mulheres, por estado",
+        "cab": [
+          "",
+          "Mulheres",
+          "Homens"
+        ]
+      },
+      "indet": {
+        "titulo": "Onde não se sabe se foi homicídio",
+        "desc": "De cada 100 mortes violentas em {ano}, quantas têm intenção não sabida: não se sabe se foi agressão, acidente ou suicídio. Esconder esse número faria alguns estados parecerem mais seguros do que são.",
+        "aria": "Mortes de intenção não sabida, por estado",
+        "ref": "Brasil"
+      }
+    },
+    "mulher": {
+      "titulo": "Contra a mulher",
+      "descricao": "Mulheres mortas por homicídio em cada estado do Brasil, por 100 mil mulheres, e onde morreram.",
+      "taxa": {
+        "titulo": "Onde mais mulheres são mortas por agressão, e onde?",
+        "desc": "Homicídios de mulheres para cada 100 mil mulheres em {ano}. A parte escura da barra é quem morreu em casa; a clara, quem morreu fora.",
+        "aria": "Homicídios de mulheres por 100 mil mulheres, por estado",
+        "casa": "Em casa",
+        "fora": "Fora de casa",
+        "nota": "Taxa de mulheres: conta do StatWorld com a parte de mulheres da população no Censo 2022."
+      },
+      "homens": {
+        "titulo": "Mulheres e homens",
+        "desc": "Homicídios por 100 mil mulheres e por 100 mil homens em {ano}. Os homens morrem muito mais; as mulheres morrem mais em casa.",
+        "aria": "Homicídios de mulheres e de homens por 100 mil",
+        "cab": [
+          "",
+          "Mulheres",
+          "Homens"
+        ]
+      },
+      "breve": "Em breve: quem agrediu (atendimentos da saúde, SINAN) e o feminicídio nos registros da polícia, se o Sinesp publicar por estado."
+    },
+    "sp": {
+      "titulo": "Segurança em São Paulo",
+      "descricao": "Homicídios, mortes no trânsito e suicídios em cada um dos 645 municípios de São Paulo, com a média de três anos, fonte e data.",
+      "faixa": {
+        "titulo": "Homicídios em cada cidade de São Paulo",
+        "desc": "Homicídios por 100 mil habitantes, média de {a1} a {a2}, pela cidade onde a pessoa morava. Em cidade pequena, uma morte a mais ou a menos muda muito a taxa: abaixo de {min} habitantes a cidade fica de fora, com \"poucos casos\".",
+        "aria": "Homicídios por 100 mil em cada município de São Paulo",
+        "eixo": [
+          "menos homicídios",
+          "mais homicídios"
+        ],
+        "buscar": "Buscar município",
+        "cidades": "cidades",
+        "posicao": "{p}º de {n}",
+        "nenhuma": "Nenhuma cidade encontrada",
+        "ref": "São Paulo"
+      },
+      "dez": {
+        "titulo": "As 10 cidades com a maior e a menor taxa",
+        "desc": "Só entram as cidades com pelo menos {min} habitantes, para comparar com casos suficientes. A ordem vem do número.",
+        "maior": "Maior taxa",
+        "menor": "Menor taxa",
+        "aria": "Cidades com maior e menor taxa de homicídios"
+      },
+      "nuvem": {
+        "titulo": "Homicídio e trânsito: o que pesa mais em cada cidade?",
+        "desc": "Cada ponto é uma cidade. Para a direita, mais mortes no trânsito; para cima, mais homicídios (por 100 mil, média de {a1} a {a2}). Cidades com poucos casos ficam de fora.",
+        "eixoX": "Mortes no trânsito por 100 mil",
+        "eixoY": "Homicídios por 100 mil",
+        "aria": "Homicídios e mortes no trânsito nos municípios de São Paulo"
+      },
+      "causa": {
+        "titulo": "O que mais mata de forma violenta nas cidades de São Paulo?",
+        "desc": "Em quantas cidades cada causa é a primeira (por 100 mil, média de {a1} a {a2}), entre as que têm casos suficientes.",
+        "aria": "Número de cidades em que cada causa é a primeira"
+      }
+    }
+  }
+}
