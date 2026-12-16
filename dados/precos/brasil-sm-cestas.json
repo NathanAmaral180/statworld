@@ -1,7 +1,7 @@
 {
   "_explicacao": "Quantas cestas básicas o salário mínimo compra, média de cada ano. Gerado por scripts/precos/baixar.mjs. Não edite à mão.",
   "pais": "BR",
-  "baixadoEm": "2026-11-23",
+  "baixadoEm": "2026-12-16",
   "salarioMinimo": 1621,
   "serie": {
     "nome": "Cestas básicas que o salário mínimo compra",
@@ -10,9 +10,9 @@
     "fontes": [
       {
         "nome": "DIEESE (via Ipeadata)",
-        "publicacao": "Pesquisa Nacional da Cesta Básica de Alimentos, outubro de 2026",
+        "publicacao": "Pesquisa Nacional da Cesta Básica de Alimentos, novembro de 2026",
         "url": "http://www.ipeadata.gov.br/ExibeSerie.aspx?serid=CESBTOTAL",
-        "dataAtualizacao": "2026-11-17"
+        "dataAtualizacao": "2026-12-15"
       },
       {
         "nome": "Ipeadata",
@@ -206,9 +206,9 @@
       },
       {
         "periodo": "2026",
-        "nome": "2026 (jan–out)",
-        "valor": 2.19,
-        "meses": 10,
+        "nome": "2026 (jan–nov)",
+        "valor": 2.17,
+        "meses": 11,
         "capitais": 27
       }
     ]
