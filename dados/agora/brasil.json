@@ -7,14 +7,14 @@
       "id": "dolar",
       "rotulo": "Dólar comercial, venda (PTAX)",
       "frequencia": "diário",
-      "valor": 5.7868,
+      "valor": 5.7691,
       "formato": "moeda",
       "casas": 2,
-      "data": "2026-12-15",
+      "data": "2026-12-16",
       "variacao": {
         "tipo": "percentual",
-        "valor": 0.3155011614603298,
-        "desde": "2026-12-14"
+        "valor": -0.3058685283749307,
+        "desde": "2026-12-15"
       },
       "fontes": [
         {
