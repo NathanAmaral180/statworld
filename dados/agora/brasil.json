@@ -1,20 +1,20 @@
 {
   "_explicacao": "Indicadores da faixa \"Agora\". Gerado por scripts/brasil-agora/baixar.mjs. Não edite à mão. Cada número traz a data a que se refere.",
   "pais": "BR",
-  "baixadoEm": "2026-12-18",
+  "baixadoEm": "2026-12-19",
   "indicadores": [
     {
       "id": "dolar",
       "rotulo": "Dólar comercial, venda (PTAX)",
       "frequencia": "diário",
-      "valor": 5.7256,
+      "valor": 5.6807,
       "formato": "moeda",
       "casas": 2,
-      "data": "2026-12-17",
+      "data": "2026-12-18",
       "variacao": {
         "tipo": "percentual",
-        "valor": -0.75401709105406,
-        "desde": "2026-12-16"
+        "valor": -0.7841972893670612,
+        "desde": "2026-12-17"
       },
       "fontes": [
         {
@@ -31,7 +31,7 @@
       "valor": 13.75,
       "formato": "percentual",
       "casas": 2,
-      "data": "2026-12-18",
+      "data": "2026-12-19",
       "variacao": {
         "tipo": "pontos",
         "valor": -0.25,
