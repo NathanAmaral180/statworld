@@ -331,7 +331,7 @@
       "numero": 4,
       "nome": "Transporte e infraestrutura",
       "grupo": "economia-infraestrutura",
-      "situacao": "em-breve",
+      "situacao": "no-ar",
       "subdivisoes": [
         "Rodovias (BRs e estaduais)",
         "Ferrovias (carga e passageiros, concessões, projetos)",
@@ -352,7 +352,115 @@
         "Senatran"
       ],
       "nivelMaisFino": "Município",
-      "ideias": "docs/IDEIAS-infraestrutura.md"
+      "ideias": "docs/IDEIAS-infraestrutura.md",
+      "nomeCurto": "Transporte",
+      "cabecalho": true,
+      "resumo": "Trilhos, rodovias, aeroportos e portos no mapa; onde se morre nas BRs.",
+      "href": "/transporte",
+      "numeroDoMundo": "transporte",
+      "abas": {
+        "grupos": [
+          {
+            "id": "geral",
+            "nome": "Visão geral",
+            "nomeCurto": "Geral"
+          },
+          {
+            "id": "trilhos",
+            "nome": "Trilhos"
+          },
+          {
+            "id": "agua",
+            "nome": "Água"
+          },
+          {
+            "id": "ar",
+            "nome": "Ar"
+          },
+          {
+            "id": "estradas",
+            "nome": "Estradas"
+          },
+          {
+            "id": "veiculos",
+            "nome": "Veículos"
+          },
+          {
+            "id": "perto",
+            "nome": "Perto de você",
+            "nomeCurto": "Perto"
+          }
+        ],
+        "itens": [
+          {
+            "id": "visao",
+            "nome": "Visão geral",
+            "grupo": "geral",
+            "situacao": "no-ar",
+            "href": "/transporte"
+          },
+          {
+            "id": "trilhos",
+            "nome": "Mapa dos trilhos",
+            "nomeCurto": "Trilhos",
+            "grupo": "trilhos",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "carga-trilhos",
+            "nome": "Carga nos trilhos",
+            "nomeCurto": "Carga",
+            "grupo": "trilhos",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "projetos",
+            "nome": "Projetos",
+            "grupo": "trilhos",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "portos",
+            "nome": "Portos",
+            "grupo": "agua",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "rios",
+            "nome": "Rios",
+            "grupo": "agua",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "aeroportos",
+            "nome": "Aeroportos e rotas",
+            "nomeCurto": "Aeroportos",
+            "grupo": "ar",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "estradas",
+            "nome": "Estradas e acidentes",
+            "nomeCurto": "Estradas",
+            "grupo": "estradas",
+            "situacao": "no-ar",
+            "href": "/transporte/estradas-e-acidentes"
+          },
+          {
+            "id": "frota",
+            "nome": "Frota",
+            "grupo": "veiculos",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "perto",
+            "nome": "Perto de você",
+            "nomeCurto": "Perto",
+            "grupo": "perto",
+            "situacao": "em-breve"
+          }
+        ]
+      }
     },
     {
       "id": "demografia",
@@ -1219,7 +1327,7 @@
       "numero": 16,
       "nome": "Meio ambiente e clima",
       "grupo": "planeta-tecnologia",
-      "situacao": "em-breve",
+      "situacao": "no-ar",
       "subdivisoes": [
         "Desmatamento",
         "Queimadas",
@@ -1234,7 +1342,140 @@
         "SEEG",
         "INMET"
       ],
-      "nivelMaisFino": "Município"
+      "nivelMaisFino": "Município",
+      "nomeCurto": "Meio ambiente",
+      "cabecalho": true,
+      "resumo": "Focos de calor mês a mês desde 2003 e desmatamento da Amazônia Legal desde 1988.",
+      "href": "/meio-ambiente/queimadas",
+      "numeroDoMundo": "ambiente",
+      "abas": {
+        "grupos": [
+          {
+            "id": "geral",
+            "nome": "Visão geral",
+            "nomeCurto": "Geral"
+          },
+          {
+            "id": "terra",
+            "nome": "Terra"
+          },
+          {
+            "id": "fogo",
+            "nome": "Fogo"
+          },
+          {
+            "id": "ar",
+            "nome": "Ar"
+          },
+          {
+            "id": "agua",
+            "nome": "Água e tempo",
+            "nomeCurto": "Água"
+          },
+          {
+            "id": "protecao",
+            "nome": "Proteção"
+          }
+        ],
+        "itens": [
+          {
+            "id": "visao",
+            "nome": "Visão geral",
+            "grupo": "geral",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "terra",
+            "nome": "O que ocupa a terra",
+            "nomeCurto": "Terra",
+            "grupo": "terra",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "desmatamento",
+            "nome": "Desmatamento",
+            "grupo": "terra",
+            "situacao": "no-ar",
+            "href": "/meio-ambiente/desmatamento"
+          },
+          {
+            "id": "lavoura",
+            "nome": "De onde veio a lavoura",
+            "nomeCurto": "Lavoura",
+            "grupo": "terra",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "fogo",
+            "nome": "O ano do fogo",
+            "grupo": "fogo",
+            "situacao": "no-ar",
+            "href": "/meio-ambiente/queimadas"
+          },
+          {
+            "id": "area-queimada",
+            "nome": "Área queimada",
+            "grupo": "fogo",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "emissoes",
+            "nome": "Emissões",
+            "grupo": "ar",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "qualidade-ar",
+            "nome": "Qualidade do ar",
+            "grupo": "ar",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "clima",
+            "nome": "Chuva e calor",
+            "grupo": "agua",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "desastres",
+            "nome": "Desastres",
+            "grupo": "agua",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "reservatorios",
+            "nome": "Reservatórios",
+            "grupo": "agua",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "lixo-esgoto",
+            "nome": "Lixo e esgoto",
+            "grupo": "agua",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "areas-protegidas",
+            "nome": "Áreas protegidas",
+            "nomeCurto": "Áreas",
+            "grupo": "protecao",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "especies",
+            "nome": "Bichos ameaçados",
+            "nomeCurto": "Bichos",
+            "grupo": "protecao",
+            "situacao": "em-breve"
+          },
+          {
+            "id": "multas",
+            "nome": "Multas",
+            "grupo": "protecao",
+            "situacao": "em-breve"
+          }
+        ]
+      }
     },
     {
       "id": "tecnologia-conectividade",

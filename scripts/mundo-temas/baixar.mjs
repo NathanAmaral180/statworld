@@ -13,6 +13,8 @@ const TEMAS = [
   { tema: 'politica', indicador: 'SG.GEN.PARL.ZS', rotulo: 'Cadeiras de parlamentos ocupadas por mulheres', unidade: '%', origem: 'União Interparlamentar' },
   { tema: 'educacao', indicador: 'SE.ADT.LITR.ZS', rotulo: 'Adultos que sabem ler e escrever no mundo', unidade: '%', origem: 'UNESCO, Instituto de Estatística' },
   { tema: 'seguranca', indicador: 'VC.IHR.PSRC.P5', rotulo: 'Homicídios por 100 mil habitantes no mundo', unidade: 'por 100 mil', origem: 'UNODC (ONU, Escritório sobre Drogas e Crime)' },
+  { tema: 'transporte', indicador: 'IS.AIR.PSGR', rotulo: 'Passageiros transportados por avião no mundo', unidade: 'pessoas', origem: 'OACI (Organização da Aviação Civil Internacional)' },
+  { tema: 'ambiente', indicador: 'AG.LND.FRST.ZS', rotulo: 'Terra do mundo coberta por floresta', unidade: '%', origem: 'FAO' },
   { tema: 'demografia', indicador: 'SP.POP.TOTL', rotulo: 'População mundial', unidade: 'pessoas', origem: 'ONU, World Population Prospects' },
 ];
 

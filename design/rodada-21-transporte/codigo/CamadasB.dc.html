@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Celular · camadas abertas</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="width: 375px; height: 812px; position: relative; overflow: hidden; background: var(--bg)">
+<header style="display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 16px; border-bottom: 1px solid var(--line)">
+<span aria-hidden="true" style="display: grid; grid-template-columns: 8px 8px; gap: 2px"><span style="width: 8px; height: 8px; background: var(--r3)"></span><span style="width: 8px; height: 8px; background: var(--r5)"></span><span style="width: 8px; height: 8px; background: var(--r4)"></span><span style="width: 8px; height: 8px; background: var(--r2)"></span></span>
+<b style="font-size: 17px">StatWorld</b><span style="color: var(--faint)">/</span><span style="font-size: 15px; color: var(--sub)">Transporte</span>
+</header>
+<div style="padding: 10px 8px 0">
+<dc-import name="MapaTr" escopo="br" cor-trilho="{{cor}}" conc="RMS" situacoes="{{sits}}" largura="{{ 359 }}" pontos="{{pontos}}" rotulos="{{ false }}" aria="Mapa com as camadas escolhidas" hint-size="100%,370px"></dc-import>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(14,16,19,.32)"></div>
+<section role="dialog" aria-label="Camadas do mapa" style="position: absolute; left: 0; right: 0; bottom: 0; top: 236px; background: var(--bg); border-radius: 18px 18px 0 0; padding: 10px 20px 20px; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: center; margin-bottom: 8px"><span style="width: 40px; height: 4px; border-radius: 2px; background: var(--line2)"></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 20px; font-weight: 700">Camadas</h2><span style="font-size: 13px; color: var(--sub)">{{ligadas}} de 5 ligadas</span></div>
+<ul class="tr-lista" style="margin-top: 6px">
+<sc-for list="{{camadas}}" as="c" hint-placeholder-count="5">
+<li style="min-height: 60px">
+<span style="{{c.amostra}}"></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 16px; color: var(--ink); font-weight: 600">{{c.nome}}</span><span style="display: block; font-size: 13px; color: var(--sub)">{{c.det}}</span></span>
+<sc-if value="{{c.pode}}" hint-placeholder-val="{{ true }}"><button type="button" role="switch" aria-checked="{{c.on}}" aria-label="{{c.nome}}" onClick="{{c.pick}}" style="{{c.trilho}}"><span style="{{c.bola}}"></span></button></sc-if>
+<sc-if value="{{c.bloq}}" hint-placeholder-val="{{ false }}"><span class="sw-selo">{{c.selo}}</span></sc-if>
+</li>
+</sc-for>
+</ul>
+<sc-if value="{{trilhosOn}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 12px"><div style="font-size: 13px; color: var(--sub); margin-bottom: 6px">Cor dos trilhos</div><div class="sg-seg sg-seg-sm" role="group" aria-label="Cor dos trilhos" style="width: 100%"><button type="button" aria-pressed="{{pSit}}" onClick="{{vSit}}" style="flex: 1">Situação</button><button type="button" aria-pressed="{{pConc}}" onClick="{{vConc}}" style="flex: 1">Concessão</button></div></div>
+</sc-if>
+<button type="button" style="margin-top: auto; min-height: 48px; border: 0; border-radius: 12px; background: var(--ink); color: var(--bg); font-size: 16px; font-weight: 600; cursor: pointer">Ver no mapa</button>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":375,"height":812}}'>
+const AM = { trilhos: 'display:block;width:28px;height:4px;flex:none;border-radius:2px;background:var(--m-trilho)', portos: 'display:block;width:14px;height:14px;margin:0 7px;border-radius:50%;flex:none;background:var(--m-agua)', aeros: 'display:block;width:11px;height:11px;margin:0 8px;transform:rotate(45deg);flex:none;background:var(--m-ar)', estradas: 'display:block;width:28px;height:6px;flex:none;border-radius:2px;background:var(--m-estrada);opacity:.45', rios: 'display:block;width:28px;height:4px;flex:none;border-radius:2px;background:var(--m-agua);opacity:.45' };
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { on: { trilhos: true, portos: true, aeros: true }, cor: 'situacao' }; }
+  renderVals() {
+    const st = this.state;
+    const C = [['trilhos', 'Trilhos', 'à vista: 2.741 trechos em operação', ''], ['portos', 'Portos', 'à vista: 22 · tamanho pela carga', ''], ['aeros', 'Aeroportos', 'à vista: 32 com voo comercial', ''], ['estradas', 'Estradas federais', 'o traçado ainda não foi baixado', 'A baixar'], ['rios', 'Rios navegáveis', 'o traçado ainda não foi baixado', 'Em breve']];
+    const camadas = C.map(c => { const on = !!st.on[c[0]]; const pode = !c[3];
+      return { nome: c[1], det: c[2], selo: c[3], pode, bloq: !pode, on: on ? 'true' : 'false', amostra: AM[c[0]],
+        pick: () => this.setState(s => ({ on: Object.assign({}, s.on, { [c[0]]: !s.on[c[0]] }) })),
+        trilho: 'position:relative;width:52px;height:32px;border-radius:16px;border:0;cursor:pointer;flex:none;background:' + (on ? 'var(--ink)' : 'var(--line2)'),
+        bola: 'position:absolute;top:3px;left:' + (on ? 23 : 3) + 'px;width:26px;height:26px;border-radius:50%;background:var(--bg);transition:left .2s' }; });
+    const pontos = [];
+    if (st.on.portos) [['Santos', -46.30, -23.97, 9], ['Paranaguá', -48.51, -25.50, 7], ['Itaqui', -44.37, -2.57, 9], ['Tubarão', -40.25, -20.29, 8]].forEach((p, i) => pontos.push({ id: 'p' + i, nome: p[0], tipo: 'porto', lon: p[1], lat: p[2], r: p[3] * 0.8 }));
+    if (st.on.aeros) [['GRU', -46.47, -23.43, 7], ['BSB', -47.92, -15.87, 6], ['GIG', -43.25, -22.81, 5], ['REC', -34.92, -8.13, 5]].forEach(a => pontos.push({ id: a[0], nome: a[0], tipo: 'aero', lon: a[1], lat: a[2], r: a[3] * 0.7 }));
+    return { tema: this.props.tema ?? 'claro', camadas, ligadas: Object.keys(st.on).filter(k => st.on[k]).length, trilhosOn: !!st.on.trilhos,
+      cor: st.on.trilhos ? st.cor : 'nenhum', sits: ['operacao', 'obra', 'planejada', 'estudo', 'desativada'], pontos,
+      pSit: st.cor === 'situacao' ? 'true' : 'false', pConc: st.cor === 'concessao' ? 'true' : 'false', vSit: () => this.setState({ cor: 'situacao' }), vConc: () => this.setState({ cor: 'concessao' }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+{
+  "_explicacao": "Textos do tema Transporte (design da rodada 21, design/rodada-21-transporte/). As páginas são montadas em src/lib/transporte.ts a partir de dados/transporte/ e dados/infraestrutura/. Nenhum número fica aqui: {chaves} são trocadas pelos números dos dados.",
+  "trilha": "Transporte",
+  "rotuloAbas": "Abas de Transporte",
+  "textos": {
+    "semDado": "sem dado",
+    "naoTem": "não tem",
+    "verTodos": "Ver todas",
+    "mostrarMenos": "Mostrar menos",
+    "fechar": "Fechar",
+    "vazio": "Passe o mouse num estado para ver o cartão; clique para fixar.",
+    "vazioBR": "Passe o mouse numa BR para ver o cartão dela; clique para fixar.",
+    "rotuloSeletor": "Escolha a forma",
+    "anual": "Anual",
+    "mensal": "Mensal",
+    "traçado": "Traçado oficial",
+    "de": "de",
+    "km": "km",
+    "mi": "mi"
+  },
+  "camadas": {
+    "titulo": "Camadas",
+    "trilhos": "Trilhos",
+    "estradas": "Rodovias federais",
+    "rios": "Rios navegáveis",
+    "aeroportos": "Aeroportos",
+    "portos": "Portos"
+  },
+  "zoom": {
+    "voltar": "← Brasil inteiro",
+    "dica": "Clique de novo em {estado} para abrir o estado.",
+    "dicaToque": "Toque de novo em {estado} para ver o cartão do estado.",
+    "breve": "A página de {estado} no Transporte ainda não existe: vem em breve.",
+    "carregando": "Trazendo o traçado detalhado de {estado}…",
+    "erro": "Não deu para baixar o traçado detalhado; o mapa continua com o traçado simples."
+  },
+  "situacaoTrilho": {
+    "operacao": "Trilho em operação",
+    "obra": "Em obra",
+    "planejada": "Planejada",
+    "estudo": "Em estudo",
+    "desativada": "Desativada"
+  },
+  "situacaoEstrada": {
+    "duplicada": "Duplicada",
+    "pavimentada": "Pavimentada (pista simples)",
+    "obras": "Em obras",
+    "terra": "De terra ou só aberta",
+    "estadual": "Estrada estadual no traçado da BR",
+    "planejada": "Planejada (ainda sem estrada)"
+  },
+  "legendaPontos": {
+    "aeroporto": "Aeroporto com voo comercial (tamanho: passageiros em {ano})",
+    "porto": "Porto organizado ou terminal de carga",
+    "rio": "Rio navegável"
+  },
+  "fonte": {
+    "ferrovias": "Ministério dos Transportes, BIT, Base Georreferenciada de Ferrovias ({versao}).",
+    "rodovias": "Ministério dos Transportes, BIT, rodovias federais do SNV (versão {versao}).",
+    "bit": "Ministério dos Transportes, BIT, portos e hidrovias (abril de 2024).",
+    "anac": "ANAC, Dados Estatísticos do Transporte Aéreo, até {mes}; baixado em {data}.",
+    "prf": "PRF, dados abertos de acidentes (agrupados por ocorrência), até {ate}; baixado em {data}.",
+    "senatran": "Senatran, frota de veículos por município, {mes}; IBGE, projeção da população, {ano}.",
+    "sim": "Ministério da Saúde, SIM, {ano} (aba Segurança)."
+  },
+  "abas": {
+    "visao": {
+      "titulo": "Transporte no Brasil",
+      "descricao": "Por onde o Brasil se move: trilhos pela situação de cada trecho, rodovias federais, aeroportos e portos no mapa, com o que cada estado tem.",
+      "rede": {
+        "titulo": "Por onde o Brasil se move?",
+        "desc": "Trilhos pela situação de cada trecho, rodovias federais existentes, aeroportos com voo comercial (losango, pelo número de passageiros) e portos de carga. Ligue e desligue as camadas. Carga e passageiros não se somam.",
+        "aria": "Mapa do Brasil com trilhos, rodovias federais, aeroportos e portos",
+        "nota": "As linhas não seguem a fronteira: os quilômetros de cada estado somam os trechos pelo estado que a base oficial dá a cada um. A base de ferrovias não diz se o trecho leva carga, gente ou os dois."
+      },
+      "cartao": {
+        "selo": "Traçado oficial",
+        "sobre": "Estado",
+        "sobreBR": "País",
+        "rotulo": "de trilho em operação",
+        "titCoracao": "O que o estado tem",
+        "titCoracaoBR": "O que o país tem",
+        "linhas": [
+          "Trilho em operação",
+          "BR duplicada ou pavimentada",
+          "Passageiros nos aeroportos em {ano}"
+        ],
+        "fatos": [
+          "Mortos nas BRs em {ano}",
+          "Veículos por mil moradores",
+          "Posição em trilho em operação"
+        ],
+        "fonte": "Ministério dos Transportes, BIT · ANAC · PRF · Senatran"
+      },
+      "trilho": {
+        "titulo": "Quanto do trilho do Brasil está em operação?",
+        "desc": "Todos os trechos da base do Ministério dos Transportes, somados pela situação. Cada quadradinho é 1% dos quilômetros.",
+        "nota": "A base mostra o que está mapeado hoje. Ramais arrancados há décadas podem não estar nela, então \"desativada\" é o mínimo, não o total que um dia existiu. \"Planejada\" e \"em estudo\" não dizem que a obra vai acontecer, nem quando.",
+        "aria": "100 quadradinhos: quilômetros de trilho pela situação"
+      },
+      "aeroportos": {
+        "titulo": "Quais aeroportos mais recebem gente?",
+        "desc": "Passageiros que embarcaram e desembarcaram em {ano}, em milhões. A seta diz se subiu ou desceu desde {antes}.",
+        "nota": "Um passageiro de voo dentro do Brasil conta duas vezes: na saída e na chegada. Carga aérea é outra conta, nunca somada às pessoas.",
+        "aria": "Aeroportos com mais passageiros"
+      },
+      "fitas": {
+        "titulo": "Em que trechos das BRs mais se morre?",
+        "desc": "As 10 BRs com mais mortos de {a0} a {a1}, esticadas de ponta a ponta em pedaços de 10 km. Quanto mais escuro o pedaço, mais mortos. A linha marca onde a BR troca de estado.",
+        "link": "Abrir Estradas e acidentes"
+      },
+      "frota": {
+        "titulo": "Onde há mais motos que carros?",
+        "desc": "Carros e motos para cada mil moradores em cada estado, em {mes}. As linhas tracejadas marcam o Brasil: acima da horizontal, mais motos por mil moradores que o país; à direita da vertical, mais carros.",
+        "eixoX": "Carros por mil moradores",
+        "eixoY": "Motos por mil moradores",
+        "aria": "Carros e motos por mil moradores em cada estado",
+        "nota": "Carros = automóvel, caminhonete, camioneta e utilitário. Motos = motocicleta, motoneta, ciclomotor, triciclo e quadriciclo. Frota registrada não é frota que circula: veículo parado que não deu baixa continua contando."
+      },
+      "aviso": "Em breve neste tema: Trilhos (concessões, projetos e carga da ANTT), Portos (carga da ANTAQ), Aeroportos e rotas, Frota, Perto de você e São Paulo cidade por cidade."
+    },
+    "estradas": {
+      "titulo": "Estradas e acidentes nas BRs",
+      "descricao": "Onde se morre nas rodovias federais, trecho por trecho, em que dia e hora, e por qual causa anotada pela PRF; como estão as BRs.",
+      "fitas": {
+        "titulo": "Em que trechos das BRs mais se morre?",
+        "desc": "Cada BR esticada de ponta a ponta, em pedaços de 10 km. Quanto mais escuro o pedaço, mais mortos de {a0} a {a1}. A linha marca onde a BR troca de estado. Toque numa BR para ver os piores pedaços.",
+        "aria": "Fitas das BRs com mortos por pedaço de 10 km",
+        "escala": [
+          "nenhum",
+          "mais mortos"
+        ],
+        "nota": "O quilômetro é o do marco da BR em cada estado: ele recomeça do zero quando a BR entra em outro estado. Pedaços sem nenhuma morte nos 5 anos ficam claros."
+      },
+      "cartao": {
+        "selo": "{a0} a {a1}",
+        "sobre": "Rodovia federal",
+        "rotulo": "mortos registrados pela PRF",
+        "titCoracao": "Os 5 pedaços de 10 km com mais mortos",
+        "pedaco": "{uf}, km {de} a {ate}",
+        "fatos": [
+          "Extensão (SNV)",
+          "Mortos por 100 km",
+          "Acidentes com morto"
+        ],
+        "fonte": "PRF · Ministério dos Transportes, BIT (SNV)"
+      },
+      "estados": {
+        "titulo": "Em que estados mais se morre nas BRs?",
+        "desc": "Mortos em acidentes nas rodovias federais em {ano}, para cada 100 km de BR existente no estado.",
+        "rotTaxa": "Por 100 km de BR",
+        "rotTotal": "Total de mortos",
+        "aria": "Mortos nas BRs por estado",
+        "nota": "BR existente = duplicada, pista simples, em obras ou de terra (sem as planejadas e sem os trechos que são estrada estadual). Estado com muita BR concedida ou com estradas estaduais movimentadas pode ter poucos mortos nas BRs e muitos nas outras estradas."
+      },
+      "situacao": {
+        "titulo": "Como estão as BRs?",
+        "desc": "As rodovias federais pela situação de cada trecho no Sistema Nacional de Viação.",
+        "aria": "Mapa das rodovias federais pela situação",
+        "rotBarras": "Km por estado",
+        "ariaBarras": "Km de rodovia federal por estado, pela situação",
+        "nota": "Trechos \"planejados\" que já são estrada estadual aparecem à parte: a estrada existe, só não é federal."
+      },
+      "calor": {
+        "titulo": "Em que dia e hora mais se morre nas BRs?",
+        "desc": "Mortos em {ano}, por dia da semana e hora do registro. Cada quadradinho é uma hora; quanto mais escuro, mais mortos.",
+        "aria": "Mortos nas BRs por dia da semana e hora",
+        "dias": {
+          "dom": "Domingo",
+          "seg": "Segunda",
+          "ter": "Terça",
+          "qua": "Quarta",
+          "qui": "Quinta",
+          "sex": "Sexta",
+          "sab": "Sábado"
+        }
+      },
+      "causas": {
+        "titulo": "O que a PRF registra como causa?",
+        "desc": "Acidentes com morto em {ano}, de cada 100, pela causa principal anotada na ocorrência. As 10 mais comuns.",
+        "nota": "A causa é a que o policial registra no local. Não é o resultado de uma perícia.",
+        "aria": "Causas dos acidentes com morto"
+      },
+      "tipos": {
+        "titulo": "E de que tipo são?",
+        "desc": "Acidentes com morto em {ano}, de cada 100, pelo tipo. Os 10 mais comuns.",
+        "aria": "Tipos dos acidentes com morto"
+      },
+      "ano": {
+        "titulo": "Como {ano} se compara aos anos anteriores?",
+        "desc": "Mortos somados mês a mês, do 1º de janeiro até o fim de cada mês. A faixa vai do menor ao maior ano de {a0} a {a1}; a linha forte é {ano}, até {mes}.",
+        "faixa": "{a0} a {a1}, do menor ao maior",
+        "media": "Média de {a0} a {a1}",
+        "apuracao": "Último mês: ainda pode mudar",
+        "aria": "Mortos nas BRs somados desde janeiro",
+        "nota": "Os meses mais recentes ainda podem mudar quando a PRF atualizar o arquivo."
+      },
+      "saude": {
+        "titulo": "Por que a PRF e a Saúde dão números diferentes?",
+        "desc": "As duas contam mortes no trânsito, de jeitos diferentes. Lado a lado, nunca somadas.",
+        "prf": {
+          "rot": "PRF · nesta aba",
+          "unidade": "mortos nas BRs em {ano}",
+          "itens": [
+            "Só nas rodovias federais",
+            "Pelo lugar do acidente",
+            "Mortes registradas na ocorrência"
+          ]
+        },
+        "sim": {
+          "rot": "Saúde, SIM · aba Segurança",
+          "unidade": "mortes no trânsito em {ano}",
+          "itens": [
+            "Todas as ruas e estradas",
+            "Pela cidade onde a pessoa morava",
+            "Inclui quem morreu dias depois, no hospital"
+          ],
+          "link": "Abrir Segurança · O que mais mata"
+        }
+      },
+      "aviso": "Em breve: as BRs de São Paulo cidade por cidade e a ficha de Campinas e Borá."
+    }
+  }
+}

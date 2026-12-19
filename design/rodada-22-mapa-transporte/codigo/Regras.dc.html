@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Regras do mapa de linhas e pontos</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-claro" style="background: var(--bg); min-height: 100vh">
+<main class="sw-wrap" style="padding-top: 48px; padding-bottom: 80px">
+<div class="sw-kick">Para quem constrói</div>
+<h1 class="sw-h1" style="margin: 10px 0 12px">Como o mapa desenha linhas e pontos</h1>
+<p style="margin: 0; font-size: 17px; color: var(--sub); max-width: 820px">O mesmo componente para todos os países e níveis: contornos do IBGE (ou do país), traçados da base oficial e pontos com posição real. As cores, tipos de transporte e textos vêm da configuração do tema.</p>
+
+<div class="sg-2" style="margin-top: 40px; gap: 32px 48px">
+
+<section style="border-top: 1px solid var(--ink); padding-top: 18px">
+<h2 class="sg-h3">1. Ordem das camadas</h2>
+<p style="font-size: 15px; line-height: 1.55; color: var(--sub)">De baixo para cima: estados ou cidades → trilho desativado → em estudo → planejado → em obra → em operação → estradas → rios → portos → aeroportos → nomes. O que funciona hoje fica por cima do que ainda não existe; os pontos ficam sempre acima das linhas.</p>
+<svg role="img" aria-label="Pilha de camadas" viewBox="0 0 560 150" width="100%" style="display: block; margin-top: 8px">
+<rect x="20" y="104" width="300" height="34" rx="4" style="fill: var(--track)"></rect><text x="336" y="125" style="font-size: 13px; fill: var(--sub)">estados e cidades</text>
+<line x1="30" y1="86" x2="310" y2="86" style="stroke: var(--hatch)" stroke-width="3"></line><text x="336" y="90" style="font-size: 13px; fill: var(--sub)">trilho desativado, estudo, planejado</text>
+<line x1="30" y1="62" x2="310" y2="62" style="stroke: var(--m-trilho)" stroke-width="3"></line><text x="336" y="66" style="font-size: 13px; fill: var(--sub)">obra e operação</text>
+<line x1="30" y1="40" x2="310" y2="40" style="stroke: var(--m-estrada)" stroke-width="6"></line><line x1="30" y1="40" x2="310" y2="40" style="stroke: var(--bg)" stroke-width="1.4" stroke-dasharray="5 5"></line><text x="336" y="44" style="font-size: 13px; fill: var(--sub)">estradas (quando houver)</text>
+<circle cx="120" cy="16" r="8" style="fill: var(--m-agua); stroke: var(--bg)" stroke-width="2"></circle><rect x="194" y="9" width="13" height="13" transform="rotate(45 200 16)" style="fill: var(--m-ar); stroke: var(--bg)" stroke-width="2"></rect><text x="336" y="20" style="font-size: 13px; fill: var(--sub)">portos, aeroportos, nomes</text>
+</svg>
+</section>
+
+<section style="border-top: 1px solid var(--ink); padding-top: 18px">
+<h2 class="sg-h3">2. Estrada e trilho lado a lado</h2>
+<p style="font-size: 15px; line-height: 1.55; color: var(--sub)">Estrada é faixa larga com tracejado claro no meio; trilho é linha fina e, de perto, ganha dormentes. Se os dois correm juntos a menos de 4 px, o trilho se afasta 3 px para o lado de dentro da curva. Forma e largura dizem o que é cada um, não só a cor.</p>
+<svg role="img" aria-label="Estrada e trilho paralelos" viewBox="0 0 560 110" width="100%" style="display: block; margin-top: 8px">
+<path d="M20 70 C160 70 220 30 360 30 S520 50 540 50" fill="none" style="stroke: var(--m-estrada)" stroke-width="9"></path>
+<path d="M20 70 C160 70 220 30 360 30 S520 50 540 50" fill="none" style="stroke: var(--bg)" stroke-width="1.6" stroke-dasharray="7 6"></path>
+<path d="M20 82 C160 82 220 42 360 42 S520 62 540 62" fill="none" style="stroke: var(--m-trilho)" stroke-width="2.4"></path>
+<path d="M20 82 C160 82 220 42 360 42 S520 62 540 62" fill="none" style="stroke: var(--m-trilho)" stroke-width="8" stroke-dasharray="1.5 6"></path>
+<text x="20" y="104" style="font-size: 13px; fill: var(--sub)">BR (faixa) e ferrovia (linha com dormentes), afastadas 3 px</text>
+</svg>
+</section>
+
+<section style="border-top: 1px solid var(--ink); padding-top: 18px">
+<h2 class="sg-h3">3. Várias concessões no mesmo trilho</h2>
+<p style="font-size: 15px; line-height: 1.55; color: var(--sub)">No modo concessão, uma acende de cada vez e o resto fica em cinza. Onde duas usam o mesmo trilho (direito de passagem), a linha acesa continua por cima do cinza e o cartão do trecho lista as duas. Nunca um arco-íris de 12 cores.</p>
+<svg role="img" aria-label="Uma concessão acesa sobre a rede em cinza" viewBox="0 0 560 110" width="100%" style="display: block; margin-top: 8px">
+<path d="M20 90 L180 60 L300 60 L540 20" fill="none" style="stroke: var(--bar)" stroke-width="2"></path>
+<path d="M180 60 L260 100" fill="none" style="stroke: var(--bar)" stroke-width="2"></path>
+<path d="M60 20 L180 60 L300 60 L420 96" fill="none" style="stroke: var(--m-trilho)" stroke-width="3.4"></path>
+<text x="196" y="50" style="font-size: 13px; font-weight: 600; fill: var(--ink)">trecho em comum: as duas no cartão</text>
+</svg>
+</section>
+
+<section style="border-top: 1px solid var(--ink); padding-top: 18px">
+<h2 class="sg-h3">4. Zoom e nomes</h2>
+<p style="font-size: 15px; line-height: 1.55; color: var(--sub)">O zoom segue o mapa dos municípios de SP que já está no site: botões + e −, rolagem e pinça. A trilha em cima ("Brasil › São Paulo › Região") volta um nível. Os nomes aparecem por tamanho de cidade, nunca um em cima do outro.</p>
+<table class="sg-tab" style="margin-top: 6px"><thead><tr><th>Nível</th><th style="text-align: left">O que aparece</th></tr></thead><tbody>
+<tr><td>País</td><td style="text-align: left">Siglas dos estados; portos e aeroportos sem nome</td></tr>
+<tr><td>Estado</td><td style="text-align: left">Cidades com mais de 300 mil moradores; nome dos maiores portos e aeroportos</td></tr>
+<tr><td>Região</td><td style="text-align: left">Cidades com mais de 50 mil; todas as linhas com nome no cartão</td></tr>
+<tr><td>Perto da cidade</td><td style="text-align: left">Todas as cidades vizinhas; dormentes no trilho</td></tr>
+</tbody></table>
+</section>
+
+<section style="border-top: 1px solid var(--ink); padding-top: 18px">
+<h2 class="sg-h3">5. Tocar numa linha fina</h2>
+<p style="font-size: 15px; line-height: 1.55; color: var(--sub)">A área de toque é um círculo de 60 px em volta do dedo, invisível. Pegou uma coisa só: abre o cartão. Pegou várias: abre a lista "O que está aqui", como já fazemos com cidades pequenas. No computador, o mouse acende a linha mais perto até 12 px.</p>
+<svg role="img" aria-label="Círculo de toque pegando três linhas" viewBox="0 0 560 110" width="100%" style="display: block; margin-top: 8px">
+<line x1="20" y1="40" x2="540" y2="60" style="stroke: var(--m-trilho)" stroke-width="2.4"></line>
+<line x1="20" y1="80" x2="540" y2="44" style="stroke: var(--m-trilho)" stroke-width="2.4"></line>
+<line x1="200" y1="10" x2="360" y2="104" style="stroke: var(--sub)" stroke-width="1.6" stroke-dasharray="5 4"></line>
+<circle cx="282" cy="56" r="30" style="fill: color-mix(in oklch, var(--ink) 8%, transparent); stroke: var(--ink)" stroke-width="2"></circle>
+<text x="330" y="100" style="font-size: 13px; fill: var(--sub)">3 linhas no círculo → lista</text>
+</svg>
+</section>
+
+<section style="border-top: 1px solid var(--ink); padding-top: 18px">
+<h2 class="sg-h3">6. Linhas não seguem a fronteira</h2>
+<p style="font-size: 15px; line-height: 1.55; color: var(--sub)">Cada trecho da base já vem com o estado e o município. Os números "por estado" e "por cidade" somam os trechos pelo que a base diz, e o mapa de linhas convive com a cor dos lugares por baixo. Teclado e leitor de tela: toda tela com mapa tem a lista do que está à vista, com os mesmos números.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px"><span class="sw-selo">Escolher linha ou ponto → cartão com fonte e data</span><span class="sw-selo">"Não tem" ≠ "sem dado"</span><span class="sw-selo">Pessoas ≠ toneladas</span></div>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

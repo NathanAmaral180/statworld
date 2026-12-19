@@ -1,0 +1,227 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-17T23:40:43Z"
+ },
+ "title": "Rodada 23 · Mapa de Transporte · direção de arte",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "Os 3 caminhos",
+   "is_interactive": true
+  },
+  "CartaBrasil.dc.html": {
+   "x": 0,
+   "y": 1360,
+   "w": 1440,
+   "h": 1000,
+   "title": "Carta · Brasil inteiro (claro)",
+   "is_interactive": true
+  },
+  "CartaBrasilOutro.dc.html": {
+   "x": 1520,
+   "y": 1360,
+   "w": 1440,
+   "h": 1000,
+   "title": "Carta · Brasil inteiro (cianotipia)",
+   "is_interactive": true
+  },
+  "CartaSaoPaulo.dc.html": {
+   "x": 3040,
+   "y": 1360,
+   "w": 1440,
+   "h": 1000,
+   "title": "Carta · São Paulo de perto",
+   "is_interactive": true
+  },
+  "CartaCelular.dc.html": {
+   "x": 4560,
+   "y": 1360,
+   "w": 375,
+   "h": 812,
+   "title": "Carta · celular",
+   "is_interactive": true
+  },
+  "CartaMovimento.dc.html": {
+   "x": 5015,
+   "y": 1360,
+   "w": 1440,
+   "h": 760,
+   "title": "Carta · movimento",
+   "is_interactive": true
+  },
+  "CartaPouco.dc.html": {
+   "x": 6535,
+   "y": 1360,
+   "w": 1440,
+   "h": 1000,
+   "title": "Carta · o pouco (Pará e Roraima)",
+   "is_interactive": true
+  },
+  "EsteiraBrasil.dc.html": {
+   "x": 0,
+   "y": 2720,
+   "w": 1440,
+   "h": 1000,
+   "title": "Esteira · Brasil inteiro (claro)",
+   "is_interactive": true
+  },
+  "EsteiraBrasilOutro.dc.html": {
+   "x": 1520,
+   "y": 2720,
+   "w": 1440,
+   "h": 1000,
+   "title": "Esteira · Brasil inteiro (escuro)",
+   "is_interactive": true
+  },
+  "EsteiraSaoPaulo.dc.html": {
+   "x": 3040,
+   "y": 2720,
+   "w": 1440,
+   "h": 1000,
+   "title": "Esteira · São Paulo de perto",
+   "is_interactive": true
+  },
+  "EsteiraCelular.dc.html": {
+   "x": 4560,
+   "y": 2720,
+   "w": 375,
+   "h": 812,
+   "title": "Esteira · celular",
+   "is_interactive": true
+  },
+  "EsteiraMovimento.dc.html": {
+   "x": 5015,
+   "y": 2720,
+   "w": 1440,
+   "h": 760,
+   "title": "Esteira · movimento",
+   "is_interactive": true
+  },
+  "EsteiraPouco.dc.html": {
+   "x": 6535,
+   "y": 2720,
+   "w": 1440,
+   "h": 1000,
+   "title": "Esteira · o pouco (Pará e Roraima)",
+   "is_interactive": true
+  },
+  "NoiteBrasil.dc.html": {
+   "x": 0,
+   "y": 4080,
+   "w": 1440,
+   "h": 1000,
+   "title": "Noite · Brasil inteiro (escuro)",
+   "is_interactive": true
+  },
+  "NoiteBrasilOutro.dc.html": {
+   "x": 1520,
+   "y": 4080,
+   "w": 1440,
+   "h": 1000,
+   "title": "Noite · Brasil inteiro (grafite)",
+   "is_interactive": true
+  },
+  "NoiteSaoPaulo.dc.html": {
+   "x": 3040,
+   "y": 4080,
+   "w": 1440,
+   "h": 1000,
+   "title": "Noite · São Paulo de perto",
+   "is_interactive": true
+  },
+  "NoiteCelular.dc.html": {
+   "x": 4560,
+   "y": 4080,
+   "w": 375,
+   "h": 812,
+   "title": "Noite · celular",
+   "is_interactive": true
+  },
+  "NoiteMovimento.dc.html": {
+   "x": 5015,
+   "y": 4080,
+   "w": 1440,
+   "h": 760,
+   "title": "Noite · movimento",
+   "is_interactive": true
+  },
+  "NoitePouco.dc.html": {
+   "x": 6535,
+   "y": 4080,
+   "w": 1440,
+   "h": 1000,
+   "title": "Noite · o pouco (Pará e Roraima)",
+   "is_interactive": true
+  },
+  "Mapa.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 900,
+   "h": 900,
+   "title": "Peça: o mapa dos 3 caminhos (props caminho, tema, vista)"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "CartaBrasil.dc.html",
+  "CartaBrasilOutro.dc.html",
+  "CartaSaoPaulo.dc.html",
+  "CartaCelular.dc.html",
+  "CartaMovimento.dc.html",
+  "CartaPouco.dc.html",
+  "EsteiraBrasil.dc.html",
+  "EsteiraBrasilOutro.dc.html",
+  "EsteiraSaoPaulo.dc.html",
+  "EsteiraCelular.dc.html",
+  "EsteiraMovimento.dc.html",
+  "EsteiraPouco.dc.html",
+  "NoiteBrasil.dc.html",
+  "NoiteBrasilOutro.dc.html",
+  "NoiteSaoPaulo.dc.html",
+  "NoiteCelular.dc.html",
+  "NoiteMovimento.dc.html",
+  "NoitePouco.dc.html",
+  "Mapa.dc.html"
+ ],
+ "notes": {
+  "t-carta": {
+   "x": 0,
+   "y": 1120,
+   "text": "Caminho 1 · Carta: O Brasil como uma carta de navegação.",
+   "kind": "title1",
+   "maxW": 8000
+  },
+  "t-esteira": {
+   "x": 0,
+   "y": 2480,
+   "text": "Caminho 2 · Esteira: O Brasil como uma esteira de carga.",
+   "kind": "title1",
+   "maxW": 8000
+  },
+  "t-noite": {
+   "x": 0,
+   "y": 3840,
+   "text": "Caminho 3 · Noite: O Brasil visto do alto, de noite.",
+   "kind": "title1",
+   "maxW": 8000
+  }
+ },
+ "designSystems": [
+  {
+   "title": "StatWorld",
+   "namespace": "statworld",
+   "artifact": "https://claude.ai/code/artifact/fdf03d0c-66ac-4cfd-ad91-68afd12a17fc",
+   "version": "1797087001-da61",
+   "copiedAt": "2026-12-17T23:40:43Z"
+  }
+ ]
+}

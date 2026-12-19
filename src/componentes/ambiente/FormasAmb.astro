@@ -1,0 +1,173 @@
+---
+// Formas próprias do tema Meio ambiente (rodada 24): anéis (um por ano), calendário estado × mês com o mapa do mês,
+// barras do PRODES com o cartão do ano, "quanto é isso?" em cidades, biomas em blocos de anos e textos lado a lado.
+// O desenho inicial sai pronto do servidor; ▶, faixa, escolha de mês e busca estão em ambiente-cliente.ts.
+interface Props { tipo: string; p: any }
+const { tipo, p } = Astro.props;
+const T = p.textos;
+const ponto = (r: number, m: number) => { const a = ((m + 0.5) / 12) * 2 * Math.PI; return { x: (r * Math.sin(a)).toFixed(1), y: (-r * Math.cos(a)).toFixed(1) }; };
+const anel = tipo === 'aneis' ? p.anos[p.inicial] : null;
+const barra = tipo === 'prodes' ? p.anos.at(-1) : null;
+const modo = tipo === 'calendario' ? p.modos[0] : null;
+const vb = tipo === 'calendario' ? (() => { const m = p.ajustes.margem; return `${-m.esquerda} ${-m.cima} ${p.geo.largura + m.esquerda + m.direita} ${p.geo.altura + m.cima + m.baixo}`; })() : '';
+---
+{tipo === 'aneis' && (
+  <div class="am-duas" data-am-aneis={JSON.stringify({ i: p.inicial, anos: p.anos.map(({ fatias, ...a }: any) => a) })}>
+    <div class="am-aneis fm">
+      <svg viewBox="-334 -334 668 668" role="img" aria-label={p.aria}>
+        {p.anos.map((a: any, i: number) => (
+          <g data-am-ano={i}>{a.fatias.map((f: any) => <path class="am-fatia" d={f.d} data-am-cor={f.cor} data-apur={f.apur ? '' : undefined}><title>{f.rot}</title></path>)}</g>
+        ))}
+        <circle class="am-anel" data-am-anel="1" r={anel.r1}></circle>
+        <circle class="am-anel" data-am-anel="2" r={anel.r2}></circle>
+        {p.meses.map((m: string, i: number) => <text class="am-mes" {...ponto(317, i)}>{m}</text>)}
+        <text class="am-centro-ano" y="-16" data-am-t="ano">{anel.ano}</text>
+        <text class="am-centro-v" y="10" data-am-t="total">{anel.total}</text>
+        <text class="am-centro-t" y="30" data-am-t="centro">{anel.centro}</text>
+      </svg>
+      <div class="am-controle">
+        <button type="button" class="fm-play" data-am-play aria-label={T.tocar} data-rot-tocar={T.tocar} data-rot-pausar={T.pausar}>
+          <svg class="fm-i-play" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"></path></svg>
+          <svg class="fm-i-pausa" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"></path></svg>
+        </button>
+        <input type="range" min="0" max={p.anos.length - 1} value={p.inicial} aria-label={T.ano} aria-valuetext={String(anel.ano)} data-am-faixa />
+        <b aria-hidden="true" data-am-t="ano">{anel.ano}</b>
+      </div>
+      <ul class="am-leg">
+        <li>{T.legenda}</li>
+        {p.legenda.map((l: string, i: number) => <li><i data-am-cor={i + 1}></i>{l}</li>)}
+        {p.temApuracao && <li><i class="am-leg-apur"></i>{T.apuracao}</li>}
+      </ul>
+    </div>
+    <aside class="am-cartao" aria-live="polite">
+      <div class="am-cartao-topo"><span>{T.sobre}</span><span class="fm-selo">{T.diario}</span></div>
+      <h3>{T.lugar}</h3>
+      <div class="am-num" data-am-t="total">{anel.total}</div>
+      <div class="am-rot" data-am-t="rotulo">{anel.rotulo}</div>
+      <p class="am-kick">{T.porMes}</p>
+      <div class="am-meses" data-am-meses>
+        {anel.meses.map((m: any) => <span style={`height:${m.h ?? 0}%`} data-ext={m.ext ? '' : undefined} data-vazio={m.h == null ? '' : undefined} title={m.rot}></span>)}
+      </div>
+      <div class="am-meses-x" aria-hidden="true">{p.meses.map((m: string) => <span>{m[0]}</span>)}</div>
+      <dl class="am-fatos">
+        <div><dt>{T.forte}</dt><dd data-am-t="forte">{anel.forte}</dd></div>
+        <div><dt>{T.calmo}</dt><dd data-am-t="calmo">{anel.calmo}</dd></div>
+        <div><dt>{T.media}</dt><dd>{p.media}</dd></div>
+      </dl>
+    </aside>
+  </div>
+)}
+
+{tipo === 'calendario' && (
+  <div data-am-cal={JSON.stringify({ mes: p.mes, meses: p.meses, semDado: T.semDado, modos: p.modos })}>
+    <div class="am-cal-topo fm">
+      <button type="button" class="fm-play" data-am-play aria-label={T.tocarMeses} data-rot-tocar={T.tocarMeses} data-rot-pausar={T.pausar}>
+        <svg class="fm-i-play" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"></path></svg>
+        <svg class="fm-i-pausa" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"></path></svg>
+      </button>
+      <b aria-live="polite" data-am-mes>{p.meses[p.mes]}</b>
+      <div class="am-seg" role="group" aria-label={T.grupoAno}>
+        {p.modos.map((m: any, i: number) => <button type="button" aria-pressed={String(i === 0)} data-am-modo={i}>{m.rot}</button>)}
+      </div>
+    </div>
+    <div class="am-cal">
+      <div>
+        <div class="am-cal-grade">
+          <span></span>
+          {p.curtos.map((m: string, i: number) => <button type="button" aria-label={p.meses[i]} aria-pressed={String(i === p.mes)} data-am-col={i}><span class="so-pc">{m}</span><span class="so-cel">{m[0]}</span></button>)}
+          {p.ufs.map((u: any) => (
+            <>
+              <span class="am-cal-uf" data-foco={u.sigla}><span class="so-pc">{u.nome}</span><span class="so-cel">{u.sigla}</span></span>
+              {modo.uf[u.sigla].c.map((c: number, m: number) => (
+                <span class="am-cel" data-am-uf={u.sigla} data-am-m={m} data-am-cor={c || undefined} data-vazio={c ? undefined : ''} data-pico={modo.uf[u.sigla].p === m ? '' : undefined} data-nome={u.nome} title={`${u.nome}, ${p.meses[m]}: ${modo.uf[u.sigla].r[m]}`}></span>
+              ))}
+            </>
+          ))}
+        </div>
+        <ul class="am-leg">
+          <li>{T.legenda}</li>
+          {p.legenda.map((l: string, i: number) => <li><i data-am-cor={i + 1}></i>{l}</li>)}
+          <li><i class="am-leg-pico"></i>{T.pico}</li>
+        </ul>
+        <p class="fm-nota" data-am-nota hidden></p>
+      </div>
+      <div class="am-cal-mapa">
+        <p class="am-kick" style="margin:0 0 8px">{T.mapa} · <span data-am-mes>{p.meses[p.mes]}</span></p>
+        <svg viewBox={vb} role="img" aria-label={T.ariaMapa}>
+          {p.geo.unidades.map((u: any) => <path d={u.caminho} data-foco={u.sigla} data-am-mapa={u.sigla} data-am-cor={modo.uf[u.sigla].c[p.mes] || undefined} data-nome={u.nome}><title>{u.nome}: {modo.uf[u.sigla].r[p.mes]}</title></path>)}
+        </svg>
+      </div>
+    </div>
+  </div>
+)}
+
+{tipo === 'prodes' && (
+  <div class="am-duas" data-am-prodes={JSON.stringify(p.anos)}>
+    <div class="fm">
+      <div class="am-cols" role="group" aria-label={p.aria}>
+        {p.anos.map((a: any, i: number) => (
+          <button type="button" tabindex="-1" data-am-i={i} data-est={a.est ? '' : undefined} aria-pressed={String(a === barra)} aria-label={`${a.ano}: ${a.total} ${T.km2}`} title={`${a.ano}: ${a.total} ${T.km2}`}><span style={`height:${a.h}%`}></span></button>
+        ))}
+      </div>
+      <div class="am-cols-x" aria-hidden="true">{p.marcas.map((m: any) => <span style={`left:${m.x}%`}>{m.a}</span>)}</div>
+      <div class="am-controle">
+        <button type="button" class="fm-play" data-am-play aria-label={T.tocar} data-rot-tocar={T.tocar} data-rot-pausar={T.pausar}>
+          <svg class="fm-i-play" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"></path></svg>
+          <svg class="fm-i-pausa" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"></path></svg>
+        </button>
+        <input type="range" min="0" max={p.anos.length - 1} value={p.anos.length - 1} aria-label={T.ano} aria-valuetext={`${barra.ano}: ${barra.total} ${T.km2}`} data-am-faixa />
+        <b aria-hidden="true" data-am-t="ano">{barra.ano}</b>
+      </div>
+      <p class="fm-nota">{p.notas.join(' ')}</p>
+      <div class="am-prodes">
+        <h3>{T.calTitulo}</h3>
+        <p>{T.calTexto}</p>
+        <div class="am-prodes-grade" aria-hidden="true">
+          <b>{T.calendario}</b>{p.meses.map((m: any) => <span>{m.m}</span>)}
+          <b>{T.prodes}</b>{p.meses.map((m: any) => <span data-on={m.on ? '' : undefined}></span>)}
+          <b></b>{p.anosCal.map((a: number) => <em>{a}</em>)}
+        </div>
+      </div>
+    </div>
+    <aside class="am-cartao" aria-live="polite">
+      <div class="am-cartao-topo"><span>{T.sobre}</span><span class="fm-selo">{T.anual}</span></div>
+      <h3>{T.lugar}</h3>
+      <div class="am-num"><span data-am-t="total">{barra.total}</span> <small>{T.km2}</small></div>
+      <div class="am-rot"><span data-am-t="rotulo">{barra.rotulo}</span><span class="fm-selo" data-am-est hidden={!barra.est}>{T.estimativa}</span></div>
+      <p class="am-kick">{T.estados}</p>
+      <ul class="am-lista" data-am-lista>{barra.ufs.map((u: any) => <li><span>{u.nome}</span><i><span style={`width:${u.w}%`}></span></i><b>{u.v}</b></li>)}</ul>
+      <dl class="am-fatos">
+        <div><dt>{T.antes}</dt><dd data-am-t="antes">{barra.antes}</dd></div>
+        <div><dt>{T.maior}</dt><dd>{p.maior}</dd></div>
+        <div><dt>{T.menor}</dt><dd>{p.menor}</dd></div>
+      </dl>
+    </aside>
+  </div>
+)}
+
+{tipo === 'tamanho' && (
+  <div data-am-tamanho={JSON.stringify(p)}>
+    <p class="am-tam-frase" aria-live="polite" data-am-frase></p>
+    <div class="am-tam-figs" aria-hidden="true" data-am-figs></div>
+    <p class="fm-nota" style="margin:0 0 18px" data-am-limite></p>
+    <div class="am-busca">
+      <label>{T.rotulo}<input type="search" placeholder={T.busca} autocomplete="off" data-am-busca /></label>
+      <ul hidden data-am-sugestoes></ul>
+    </div>
+  </div>
+)}
+
+{tipo === 'biomas' && (
+  <div>
+    {p.biomas.map((b: any) => (
+      <div class="am-bio">
+        <h3>{b.nome}<small>{b.maior}</small></h3>
+        <div class="am-bio-barras" role="img" aria-label={`${b.aria}. ${b.barras.map((x: any) => x.rot).join('; ')}`}>{b.barras.map((x: any) => <span style={`flex:${x.f};height:${x.h}%`} title={x.rot}></span>)}</div>
+        <div class="am-bio-ult">{b.ultimo}<small>{b.em}</small></div>
+        <div class="am-bio-x" aria-hidden="true"><span>{b.ini}</span><span>{b.fim}</span></div>
+      </div>
+    ))}
+  </div>
+)}
+
+{tipo === 'textos' && <dl class="am-textos">{p.itens.map((i: any) => <div><dt>{i.nome}</dt><dd>{i.txt}</dd></div>)}</dl>}

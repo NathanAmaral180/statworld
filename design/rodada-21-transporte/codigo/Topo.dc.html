@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Topo do tema Transporte</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw" style="background: var(--bg)">
+<nav aria-label="Trilha" style="font-size: 15px; color: var(--sub); display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{trilha}}" as="t" hint-placeholder-count="3"><span>{{t.sep}}</span><a href="#" style="color: var(--sub)">{{t.nome}}</a></sc-for>
+</nav>
+<h1 class="sw-h1" style="margin: 12px 0 14px">{{titulo}}</h1>
+<div style="display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; font-size: 16px; color: var(--sub)">
+<a href="#" style="{{nivBr}}">Brasil por estado</a><span aria-hidden="true">·</span><a href="#" style="{{nivSp}}">São Paulo por município</a><span aria-hidden="true">·</span><span>outros estados por município</span><span class="sw-selo" style="font-style: italic">Em breve</span>
+</div>
+<nav class="sw-scroll" aria-label="Grupos do tema" style="display: flex; gap: 32px; margin-top: 30px; border-bottom: 1px solid var(--line); font-size: 17px; white-space: nowrap">
+<sc-for list="{{grupos}}" as="g" hint-placeholder-count="7"><a href="#" aria-current="{{g.atual}}" onClick="{{g.pick}}" style="{{g.estilo}}">{{g.nome}}</a></sc-for>
+</nav>
+<nav class="sw-abas2 sw-scroll" aria-label="Abas do grupo">
+<sc-for list="{{subs}}" as="t" hint-placeholder-count="10">
+<sc-if value="{{t.rotulo}}" hint-placeholder-val="{{ false }}"><span class="sw-grupo">{{t.nome}}</span></sc-if>
+<sc-if value="{{t.link}}" hint-placeholder-val="{{ true }}"><a href="#" aria-current="{{t.atual}}" style="display: inline-flex; gap: 6px; align-items: center">{{t.nome}}<sc-if value="{{t.selo}}" hint-placeholder-val="{{ false }}"><span class="sw-selo" style="font-weight: 400">{{t.selo}}</span></sc-if></a></sc-if>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nivel":{"editor":"enum","options":["br","sp","cidade"],"default":"br"},"grupo":{"editor":"enum","options":["Visão geral","Trilhos","Água","Ar","Estradas","Veículos","Perto de você"],"default":"Visão geral"},"aba":{"editor":"text","default":""},"titulo":{"editor":null,"default":""},"lugar":{"editor":null,"default":""},"$preview":{"width":1440,"height":300}}'>
+// Grupos e abas vêm da configuração do tema; nada aqui é só do Brasil.
+const GR = {
+  'Trilhos': ['Mapa dos trilhos', 'Carga nos trilhos', 'Projetos'],
+  'Água': ['Portos', 'Rios'],
+  'Ar': ['Aeroportos', 'Rotas'],
+  'Estradas': ['Rodovias federais', 'Acidentes nas BRs'],
+  'Veículos': ['Frota', 'Motos e carros'],
+  'Perto de você': ['Perto de você']
+};
+const SELO = {
+  br: { 'Rios': 'Em breve', 'Rodovias federais': 'Traçado a baixar' },
+  sp: { 'Carga nos trilhos': 'Só o estado', 'Projetos': 'Só o estado', 'Rios': 'Em breve', 'Rodovias federais': 'Traçado a baixar' },
+  cidade: { 'Carga nos trilhos': 'Só o estado', 'Projetos': 'Só o estado', 'Portos': 'Sem dado neste nível', 'Rios': 'Em breve', 'Rodovias federais': 'Traçado a baixar' }
+};
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { grupo: null }; }
+  renderVals() {
+    const nivel = this.props.nivel ?? 'br';
+    const g0 = this.state.grupo ?? (this.props.grupo ?? 'Visão geral');
+    const aba = this.props.aba ?? '';
+    const titulo = this.props.titulo || (nivel === 'br' ? 'O transporte do Brasil' : 'O transporte de São Paulo');
+    const tn = ['Transporte', 'Brasil'];
+    if (nivel !== 'br') tn.push('São Paulo');
+    if (this.props.lugar) tn.push(this.props.lugar);
+    const trilha = tn.map((n, i) => ({ nome: n, sep: i ? '/' : '' }));
+    const pick = (n) => (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ grupo: n }); };
+    const grupos = ['Visão geral'].concat(Object.keys(GR)).map(n => ({
+      nome: n, atual: n === g0 ? 'page' : 'false', pick: pick(n),
+      estilo: 'padding:0 0 12px;margin-bottom:-1px;border-bottom:2px solid ' + (n === g0 ? 'var(--ink)' : 'transparent') + ';color:' + (n === g0 ? 'var(--ink);font-weight:600' : 'var(--sub)')
+    }));
+    const selos = SELO[nivel] || {};
+    const subs = [];
+    if (g0 === 'Visão geral') {
+      Object.keys(GR).forEach(k => { if (GR[k][0] !== k) subs.push({ nome: k, rotulo: true, link: false, atual: 'false', selo: '' }); GR[k].forEach(x => subs.push({ nome: x, rotulo: false, link: true, atual: 'false', selo: selos[x] || '' })); });
+    } else {
+      (GR[g0] || []).forEach(x => subs.push({ nome: x, rotulo: false, link: true, atual: x === aba ? 'page' : 'false', selo: selos[x] || '' }));
+    }
+    const on = 'color:var(--ink);font-weight:600', off = 'color:var(--accent)';
+    return { trilha, titulo, grupos, subs, nivBr: nivel === 'br' ? on : off, nivSp: nivel === 'br' ? off : on };
+  }
+}
+</script>
+</body>
+</html>

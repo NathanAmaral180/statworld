@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mapa de Transporte v2 · componente</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw" data-m2="{{chave}}" style="position: relative; background: var(--bg)">
+<div class="m2-barra">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<sc-if value="{{perto}}" hint-placeholder-val="{{ false }}"><button type="button" class="m2-btn" onClick="{{voltar}}"><span aria-hidden="true">←</span> Brasil inteiro</button></sc-if>
+<span style="font-size: 17px; font-weight: 600">{{onde}}</span>
+<span style="font-size: 14px; color: var(--sub)">{{ondeNota}}</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<sc-if value="{{temMov}}" hint-placeholder-val="{{ false }}"><button type="button" class="m2-btn" aria-pressed="{{pausadoTxt}}" onClick="{{pausar}}" aria-label="{{pausaAria}}"><span aria-hidden="true">{{pausaIcone}}</span>{{pausaRot}}</button></sc-if>
+<button type="button" class="m2-btn m2-cel" onClick="{{abreFolha}}" aria-expanded="{{folhaTxt}}"><span style="display: inline-flex; gap: 3px" aria-hidden="true"><sc-for list="{{pastilhas}}" as="p" hint-placeholder-count="4"><i style="{{p}}"></i></sc-for></span>Camadas e legenda</button>
+</div>
+</div>
+
+<div class="{{gradeClasse}}">
+<div>
+<div class="m2-mapa" style="{{mapaEstilo}}">
+<sc-if value="{{carregando}}" hint-placeholder-val="{{ false }}"><div class="sw-hatch" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><span style="background: var(--bg); padding: 6px 10px; border-radius: 8px; font-size: 14px; color: var(--sub)">Mapa do site · carregando</span></div></sc-if>
+<sc-if value="{{pronto}}" hint-placeholder-val="{{ true }}">
+<svg role="img" aria-label="{{aria}}" viewBox="{{vb}}" preserveAspectRatio="xMidYMid meet">
+<defs><pattern id="{{idHatch}}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill: var(--bg)"></rect><line x1="1" y1="0" x2="1" y2="6" style="stroke: var(--hatch)" stroke-width="1.3"></line></pattern></defs>
+<sc-for list="{{ufs}}" as="a" hint-placeholder-count="27"><path d="{{a.d}}" style="{{a.estilo}}" vector-effect="non-scaling-stroke" onMouseEnter="{{a.entra}}" onClick="{{a.clica}}"></path></sc-for>
+<sc-for list="{{munis}}" as="m" hint-placeholder-count="0"><path d="{{m.d}}" transform="{{m.t}}" style="{{m.estilo}}" vector-effect="non-scaling-stroke"></path></sc-for>
+<sc-for list="{{linhas}}" as="l" hint-placeholder-count="8"><path d="{{l.d}}" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" style="{{l.estilo}}"></path></sc-for>
+<sc-for list="{{portos}}" as="p" hint-placeholder-count="0"><circle cx="{{p.x}}" cy="{{p.y}}" r="{{p.r}}" vector-effect="non-scaling-stroke" style="{{p.estilo}}"></circle></sc-for>
+<sc-for list="{{aeros}}" as="p" hint-placeholder-count="0"><rect x="{{p.x0}}" y="{{p.y0}}" width="{{p.s}}" height="{{p.s}}" transform="{{p.t}}" vector-effect="non-scaling-stroke" style="{{p.estilo}}"></rect></sc-for>
+<sc-if value="{{temVeu}}" hint-placeholder-val="{{ false }}"><path d="{{veu}}" fill-rule="evenodd" style="fill: var(--bg); opacity: .62; pointer-events: none"></path><path d="{{contorno}}" fill="none" vector-effect="non-scaling-stroke" style="stroke: var(--ink); stroke-width: 1.6; pointer-events: none"></path></sc-if>
+<sc-for list="{{escudos}}" as="b" hint-placeholder-count="0"><g style="pointer-events: none"><rect x="{{b.x0}}" y="{{b.y0}}" width="{{b.w}}" height="{{b.h}}" rx="{{b.r}}" vector-effect="non-scaling-stroke" style="fill: var(--bg); stroke: var(--m-estrada); stroke-width: 1.2"></rect><text x="{{b.x}}" y="{{b.y}}" text-anchor="middle" dominant-baseline="central" style="{{b.estilo}}">{{b.t}}</text></g></sc-for>
+<sc-for list="{{rots}}" as="r" hint-placeholder-count="0"><text x="{{r.x}}" y="{{r.y}}" text-anchor="{{r.ancora}}" dominant-baseline="central" style="{{r.estilo}}">{{r.t}}</text></sc-for>
+</svg>
+</sc-if>
+<canvas data-m2c="{{chave}}" aria-hidden="true" style="pointer-events: none"></canvas>
+<sc-if value="{{temSelo}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 12px; top: 12px; display: flex; flex-direction: column; gap: 6px; max-width: 70%; pointer-events: none"><sc-for list="{{selos}}" as="s" hint-placeholder-count="2"><span style="align-self: flex-start; background: var(--bg); border: 1px solid var(--line2); border-radius: 8px; padding: 5px 9px; font-size: 13px; color: var(--sub)">{{s}}</span></sc-for></div></sc-if>
+<sc-if value="{{temConvite}}" hint-placeholder-val="{{ false }}"><button type="button" class="m2-pilula" onClick="{{abrirUf}}">{{convite}} <span aria-hidden="true">→</span></button></sc-if>
+<sc-if value="{{temToast}}" hint-placeholder-val="{{ false }}"><div role="status" style="position: absolute; left: 50%; top: 14px; transform: translateX(-50%); background: var(--bg); border: 1px solid var(--ink); border-radius: 10px; padding: 10px 14px; font-size: 14px; max-width: 86%">{{toast}}</div></sc-if>
+
+</div>
+<sc-if value="{{barraTempo}}" hint-placeholder-val="{{ false }}">
+<div class="m2-tempo">
+<div style="display: flex; align-items: center; gap: 12px"><button type="button" class="m2-btn" onClick="{{tocar}}" aria-label="{{tocarAria}}" style="width: 44px; padding: 0; justify-content: center">{{tocarIcone}}</button><b style="font-size: 28px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{ano}}</b></div>
+<div><input type="range" min="2010" max="2025" step="1" value="{{ano}}" onChange="{{mudaAno}}" aria-label="Ano"><div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--faint)"><span>2010</span><span>2015</span><span>2020</span><span>2025</span></div></div>
+<div style="grid-column: 1 / -1; display: flex; gap: 8px 18px; flex-wrap: wrap; font-size: 14px; color: var(--sub)"><span>Passageiros nos aeroportos em {{ano}}: <b style="color: var(--ink)">{{paxAno}}</b> <span class="sw-selo">Anual</span></span><span>Ferrovias no país: <b style="color: var(--ink)">00.000 km</b> <span class="sw-selo sw-selo-ex">Exemplo</span> IBGE, a conferir</span></div>
+</div>
+</sc-if>
+<sc-if value="{{inteiro}}" hint-placeholder-val="{{ true }}"><details style="margin-top: 12px; font-size: 15px; color: var(--sub)">
+<summary style="cursor: pointer; min-height: 44px; display: flex; align-items: center">O que está à vista, em lista ({{nLista}} itens)</summary>
+<table class="sg-tab" style="margin-top: 6px"><thead><tr><th style="text-align: left">Camada</th><th>À vista</th><th style="text-align: left">Fonte</th></tr></thead><tbody><sc-for list="{{lista}}" as="i" hint-placeholder-count="6"><tr><td style="text-align: left">{{i.c}}</td><td>{{i.v}}</td><td style="text-align: left; font-size: 13px">{{i.f}}</td></tr></sc-for></tbody></table>
+</details></sc-if>
+</div>
+
+<sc-if value="{{inteiro}}" hint-placeholder-val="{{ true }}"><aside class="m2-painel m2-desk" aria-label="Camadas e legenda">
+<b style="font-size: 17px">Camadas e legenda</b>
+<p style="margin: 4px 0 0; font-size: 13px; color: var(--sub)">Cada linha é ao mesmo tempo a legenda e o botão.</p>
+<sc-for list="{{grupos}}" as="g" hint-placeholder-count="3"><div class="m2-grupo">{{g.nome}}</div><sc-for list="{{g.itens}}" as="c" hint-placeholder-count="3"><div class="m2-linha"><span style="{{c.amostra}}"></span><span><span style="display: block; font-size: 15px; color: var(--ink)">{{c.nome}}</span><span style="display: block; font-size: 12px; color: var(--sub)">{{c.meta}}</span></span><button type="button" role="switch" class="m2-sw" aria-checked="{{c.on}}" aria-label="{{c.nome}}" disabled="{{c.bloq}}" onClick="{{c.pick}}" style="{{c.trilho}}"><span style="{{c.bola}}"></span></button></div></sc-for></sc-for>
+<div class="sg-fonte" style="margin-top: 12px"><span>Ministério dos Transportes, BIT (ferrovias abr/2024, rodovias SNV 2023, hidrovias e portos abr/2024) · ANAC, 2010 a 2025 · IBGE</span></div>
+</aside></sc-if>
+</div>
+<sc-if value="{{folha}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" onClick="{{fechaFolha}}" style="position: fixed; inset: 0; z-index: 3; background: rgba(14,16,19,.32)"></div>
+<section class="m2-folha" role="dialog" aria-label="Camadas e legenda">
+<div style="display: flex; justify-content: center; margin-bottom: 6px"><span style="width: 40px; height: 4px; border-radius: 2px; background: var(--line2)"></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><b style="font-size: 18px">Camadas e legenda</b><button type="button" class="m2-btn" onClick="{{fechaFolha}}" style="min-height: 40px">Pronto</button></div>
+<sc-for list="{{grupos}}" as="g" hint-placeholder-count="3"><div class="m2-grupo">{{g.nome}}</div><sc-for list="{{g.itens}}" as="c" hint-placeholder-count="3"><div class="m2-linha"><span style="{{c.amostra}}"></span><span><span style="display: block; font-size: 15px">{{c.nome}}</span><span style="display: block; font-size: 12px; color: var(--sub)">{{c.meta}}</span></span><button type="button" role="switch" class="m2-sw" aria-checked="{{c.on}}" aria-label="{{c.nome}}" disabled="{{c.bloq}}" onClick="{{c.pick}}" style="{{c.trilho}}"><span style="{{c.bola}}"></span></button></div></sc-for></sc-for>
+</section>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"chave":{"editor":null,"default":"m"},"nivel":{"editor":"enum","options":["br","uf","regiao"],"default":"br"},"uf":{"editor":"enum","options":["SP","PA"],"default":"SP"},"regiao":{"editor":null,"default":null},"camadas":{"editor":null,"default":null},"tempo":{"editor":"boolean","default":false},"ano":{"editor":"int","default":2025},"mov":{"editor":"enum","options":["off","on","reduzido"],"default":"off"},"folha":{"editor":"boolean","default":false},"modo":{"editor":"enum","options":["transporte","agro"],"default":"transporte"},"convite":{"editor":"boolean","default":true},"compacto":{"editor":"boolean","default":false},"$preview":{"width":1360,"height":1100}}'>
+// ---------- Configuração (sai do código: outro país troca só isto)
+const URL_GEO = '/_blob/cb491b154946fdb0408540c34658a49c';
+const CFG = {
+  pais: 'Brasil',
+  ufNome: { SP: 'São Paulo', PA: 'Pará' },
+  detalhe: ['SP', 'PA'],
+  limitePontos: { computador: 700, celular: 260 },
+  camadas: [
+    { id: 'trilhos', grupo: 'Linhas', nome: 'Trilhos em operação', amostra: 'trilho', on: true, tempo: 'sem ano por trecho', km: ['trilhos', 'operacao'] },
+    { id: 'trilhosOutros', grupo: 'Linhas', nome: 'Trilhos em obra, planejados, em estudo e desativados', amostra: 'trilhoProj', on: false, tempo: 'sem ano por trecho' },
+    { id: 'federais', grupo: 'Linhas', nome: 'Rodovias federais', amostra: 'federal', on: true, tempo: 'só o mapa de 2023', km: ['estradas', 'pavimentada', 'duplicada'] },
+    { id: 'estaduais', grupo: 'Linhas', nome: 'Estradas estaduais', amostra: 'estadual', on: true, nivel: 'uf', exemplo: true },
+    { id: 'vicinais', grupo: 'Linhas', nome: 'Municipais e de terra', amostra: 'vicinal', on: true, nivel: 'regiao', exemplo: true },
+    { id: 'rios', grupo: 'Linhas', nome: 'Rios navegáveis', amostra: 'rio', on: true },
+    { id: 'aeros', grupo: 'Pontos', nome: 'Aeroportos', amostra: 'aero', on: true, tempo: '2010 a 2025' },
+    { id: 'portos', grupo: 'Pontos', nome: 'Portos', amostra: 'porto', on: true },
+    { id: 'movAr', grupo: 'Movimento', nome: 'Aviões nas rotas', amostra: 'movAr', on: true, mov: true },
+    { id: 'movBr', grupo: 'Movimento', nome: 'Veículos nas BRs', amostra: 'movBr', on: true, mov: true }
+  ]
+};
+const AM = {
+  trilho: 'display:block;width:28px;height:3px;border-radius:2px;background:var(--m-trilho)',
+  trilhoProj: 'display:block;width:28px;height:0;border-top:2px dashed var(--sub)',
+  federal: 'display:block;width:28px;height:4px;border-radius:2px;background:var(--m-estrada);box-shadow:0 0 0 1px var(--bg)',
+  estadual: 'display:block;width:28px;height:2px;border-radius:1px;background:color-mix(in oklch,var(--m-estrada) 45%,var(--bg))',
+  vicinal: 'display:block;width:28px;height:0;border-top:1.5px dashed var(--line2)',
+  rio: 'display:block;width:28px;height:3px;border-radius:2px;background:var(--m-agua)',
+  aero: 'display:block;width:11px;height:11px;margin-left:8px;transform:rotate(45deg);background:var(--m-ar)',
+  porto: 'display:block;width:10px;height:10px;margin-left:9px;border-radius:50%;background:var(--m-agua)',
+  movAr: 'display:block;width:28px;height:6px;background:radial-gradient(circle,var(--m-ar) 2px,transparent 2.5px) 0 0/9px 6px',
+  movBr: 'display:block;width:28px;height:6px;background:radial-gradient(circle,var(--m-veiculo) 2px,transparent 2.5px) 0 0/7px 6px'
+};
+// Agro de longe: produto líder de cada estado (exemplo, a ligar com dados/agro).
+const AGRO_UF = { SP: 'cana', MT: 'soja', GO: 'soja', MS: 'soja', PR: 'soja', RS: 'soja', SC: 'gado', MG: 'cafe', BA: 'soja', TO: 'soja', MA: 'soja', PI: 'soja', PA: 'gado', RO: 'gado', AC: 'gado', AM: 'outro', RR: 'gado', AP: 'outro', PE: 'cana', AL: 'cana', PB: 'cana', RN: 'outro', CE: 'outro', SE: 'laranja', ES: 'cafe', RJ: 'outro', DF: 'soja' };
+const PRODUTO = { soja: ['Soja', 'var(--p-soja)'], cana: ['Cana', 'var(--p-cana)'], laranja: ['Laranja', 'var(--p-laranja)'], cafe: ['Café', 'var(--p-cafe)'], gado: ['Gado', 'var(--p-gado)'], outro: ['Outros', 'var(--p-outro)'] };
+let GEO = null, PROM = null;
+function carregar() { if (!PROM) PROM = fetch(URL_GEO).then(r => r.json()).then(j => { GEO = j; return j; }); return PROM; }
+const fmt = (n) => Math.round(n).toLocaleString('pt-BR');
+const mi = (n) => (n / 1e6).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' mi';
+function caixaQuadrada(c, folga) { const w = c[2] - c[0], h = c[3] - c[1], s = Math.max(w, h) * (1 + folga); return [(c[0] + c[2]) / 2 - s / 2, (c[1] + c[3]) / 2 - s / 2, s, s]; }
+function ufCaixa(id) { const d = GEO.br.uf[id].d; const n = d.match(/-?\d+\.?\d*/g).map(Number); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let i = 0; i < n.length - 1; i += 2) { x0 = Math.min(x0, n[i]); x1 = Math.max(x1, n[i]); y0 = Math.min(y0, n[i + 1]); y1 = Math.max(y1, n[i + 1]); } return [x0, y0, x1, y1]; }
+const BRVB = [-20, -10, 1040, 1047];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const cam = {}; CFG.camadas.forEach(c => { cam[c.id] = c.on; });
+    Object.assign(cam, props.camadas || {});
+    this.state = { ok: !!GEO, nivel: props.nivel ?? 'br', uf: props.uf ?? 'SP', vb: null, cam, ano: props.ano ?? 2025, tocando: false, pausado: false, folha: !!props.folha, toast: null, previa: null, w: 860 };
+  }
+  componentDidMount() {
+    const pronto = () => { this.setState({ ok: true, vb: this.vbAlvo(this.state.nivel, this.state.uf) }); this.iniciar(); };
+    if (!GEO) carregar().then(pronto).catch(() => {}); else pronto();
+    this.medir = () => { const el = document.querySelector('[data-m2="' + (this.props.chave ?? 'm') + '"] .m2-mapa'); if (el && el.clientWidth && Math.abs(el.clientWidth - this.state.w) > 4) this.setState({ w: el.clientWidth }); };
+    setTimeout(this.medir, 50);
+    if (window.ResizeObserver) { this.ro = new ResizeObserver(() => this.medir()); setTimeout(() => { const el = document.querySelector('[data-m2="' + (this.props.chave ?? 'm') + '"]'); if (el) this.ro.observe(el); }, 60); }
+  }
+  componentWillUnmount() { this.parar = true; cancelAnimationFrame(this.raf); clearInterval(this.relogio); if (this.ro) this.ro.disconnect(); }
+  reduzido() { return this.props.mov === 'reduzido' || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  vbAlvo(nivel, uf) {
+    if (!GEO) return BRVB;
+    if (nivel === 'regiao' && this.props.regiao) return this.props.regiao;
+    if (nivel === 'br') return BRVB;
+    const det = GEO.det[uf];
+    return caixaQuadrada(det ? det.caixa : ufCaixa(uf), 0.04);
+  }
+  // Aproximar: o enquadramento anda até o alvo em 0,6 s.
+  irPara(nivel, uf) {
+    const de = this.state.vb || BRVB, para = this.vbAlvo(nivel, uf), t0 = performance.now(), T = 600;
+    this.setState({ nivel, uf, anim: true, toast: null, previa: null });
+    const passo = (t) => { const k = Math.min(1, (t - t0) / T), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      this.setState({ vb: de.map((v, i) => v + (para[i] - v) * e) });
+      if (k < 1) requestAnimationFrame(passo); else this.setState({ anim: false }); };
+    requestAnimationFrame(passo);
+  }
+  // Movimento: pontos desenhados num canvas por cima do SVG; um ponto = uma quantidade fixa (escrita na legenda).
+  iniciar() {
+    if (this.props.mov !== 'on' || this.reduzido() || this.rodando) return;
+    this.rodando = true;
+    const sel = '[data-m2c="' + (this.props.chave ?? 'm') + '"]';
+    const prova = document.createElement('span'); prova.style.display = 'none';
+    const cor = (v) => { prova.style.color = v; return getComputedStyle(prova).color; };
+    const caminhos = (lista, tipo) => lista.map(m => { const L = [0]; for (let i = 1; i < m.pts.length; i++) L.push(L[i - 1] + Math.hypot(m.pts[i][0] - m.pts[i - 1][0], m.pts[i][1] - m.pts[i - 1][1])); return { pts: m.pts, L, tot: L[L.length - 1], v: m.v, tipo, fase: Math.random() }; });
+    const todos = caminhos(GEO.mov.ar, 'ar').concat(caminhos(GEO.mov.br, 'br'));
+    const ponto = (c, d) => { let i = 1; while (i < c.L.length - 1 && c.L[i] < d) i++; const a = c.L[i - 1], b = c.L[i], t = b > a ? (d - a) / (b - a) : 0; return [c.pts[i - 1][0] + (c.pts[i][0] - c.pts[i - 1][0]) * t, c.pts[i - 1][1] + (c.pts[i][1] - c.pts[i - 1][1]) * t]; };
+    let ultimo = performance.now(), tempo = 0;
+    const quadro = (agora) => {
+      if (this.parar) return;
+      this.raf = requestAnimationFrame(quadro);
+      const cv = document.querySelector(sel); if (!cv) return;
+      if (!prova.parentNode) cv.parentNode.appendChild(prova);
+      const dt = Math.min(0.05, (agora - ultimo) / 1000); ultimo = agora;
+      if (!this.state.pausado) tempo += dt;
+      const W = cv.clientWidth, H = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+      if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+      const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      const vb = this.state.vb || BRVB, s = Math.min(W / vb[2], H / vb[3]), ox = (W - vb[2] * s) / 2, oy = (H - vb[3] * s) / 2;
+      const cam = this.state.cam, celular = W < 600, limite = celular ? CFG.limitePontos.celular : CFG.limitePontos.computador;
+      const cAr = cor('var(--m-ar)'), cBr = cor('var(--m-veiculo)');
+      // Quantos pontos: proporcional ao número (v) e ao comprimento na tela; corta no limite.
+      const vis = todos.filter(c => (c.tipo === 'ar' ? cam.movAr : cam.movBr));
+      let pedidos = vis.map(c => Math.max(1, c.v * c.tot * s / (c.tipo === 'ar' ? 260 : 210)));
+      const soma = pedidos.reduce((a, b) => a + b, 0), k = soma > limite ? limite / soma : 1;
+      vis.forEach((c, j) => {
+        const n = Math.max(1, Math.round(pedidos[j] * k)), vel = (c.tipo === 'ar' ? 46 : 13) / s;
+        ctx.fillStyle = c.tipo === 'ar' ? cAr : cBr;
+        for (let q = 0; q < n; q++) {
+          const d = ((tempo * vel) + (q / n + c.fase) * c.tot) % c.tot;
+          const p = ponto(c, d), x = ox + (p[0] - vb[0]) * s, y = oy + (p[1] - vb[1]) * s;
+          if (x < -4 || y < -4 || x > W + 4 || y > H + 4) continue;
+          ctx.beginPath(); ctx.arc(x, y, c.tipo === 'ar' ? 2.1 : 1.6, 0, 6.2832); ctx.fill();
+        }
+      });
+    };
+    this.raf = requestAnimationFrame(quadro);
+  }
+  renderVals() {
+    const st = this.state, P = this.props;
+    const chave = P.chave ?? 'm';
+    const comp = !!this.props.compacto;
+    const base = { chave, inteiro: !comp, gradeClasse: comp ? 'm2 m2-um' : 'm2', carregando: true, pronto: false, mapaEstilo: 'aspect-ratio:1/1', ufs: [], munis: [], linhas: [], portos: [], aeros: [], escudos: [], rots: [], selos: [], temSelo: false, grupos: [], lista: [], nLista: 0, pastilhas: [], vb: '0 0 10 10', idHatch: 'h' + chave };
+    if (!GEO || !st.ok || !st.vb) return Object.assign(base, { perto: false, onde: CFG.pais, ondeNota: '', temMov: false, temConvite: false, temToast: false, folha: false, barraTempo: false, temVeu: false });
+    const vb = st.vb, nivel = st.nivel, uf = st.uf, perto = nivel !== 'br';
+    const u = vb[2] / st.w;                       // unidades do desenho por pixel de tela
+    const cam = st.cam, B = GEO.br, det = perto ? GEO.det[uf] : null, agro = P.modo === 'agro';
+    const temMov = P.mov === 'on' || P.mov === 'reduzido', reduz = temMov && this.reduzido();
+    const ano = st.ano, iAno = B.anos.indexOf(ano), temTempo = !!P.tempo;
+    // ---- estados
+    const ufs = Object.keys(B.uf).map(id => {
+      const foco = perto && id === uf, hov = !perto && id === st.previa;
+      let fill = foco ? 'var(--bg)' : (hov ? 'var(--surf)' : 'var(--bg)');
+      if (agro && !perto) fill = PRODUTO[AGRO_UF[id] || 'outro'][1];
+      return { d: B.uf[id].d, estilo: 'fill:' + fill + ';stroke:' + (perto ? 'var(--line)' : 'var(--line2)') + ';stroke-width:' + (perto ? .6 : .7) + ';cursor:pointer',
+        entra: () => { if (!perto && st.previa !== id) this.setState({ previa: id }); },
+        clica: () => { if (!perto) this.irPara('uf', id); else if (id === uf) this.setState({ toast: (window.innerWidth < 600 ? 'Abriria o cartão de ' : 'Abriria a página de ') + (CFG.ufNome[id] || B.uf[id].nome) + ' em Transporte · em breve' }); else this.irPara('br', uf); } };
+    });
+    // ---- municípios (contorno fino) e Agro
+    const munis = [];
+    if (perto && det && det.mun) {
+      const t = 'matrix(' + det.munM.join(' ') + ')';
+      if (agro) { Object.keys(det.munC).forEach(c => { const p = det.agro[c]; munis.push({ d: det.munC[c], t, estilo: 'fill:' + PRODUTO[p][1] + ';opacity:' + (p === 'cana' ? .32 : .95) + ';stroke:var(--bg);stroke-width:.4' }); }); }
+      else munis.push({ d: det.mun, t, estilo: 'fill:none;stroke:var(--line);stroke-width:.5' });
+    }
+    // ---- linhas (hierarquia: fundo fino, trilho forte; de perto, mais níveis)
+    const L = [], src = det || B, sEst = src.estradas, sTri = src.trilhos, sRio = src.rios;
+    const est = (d, s) => { if (d && !agro) L.push({ d, estilo: s }); };  // no Agro aproximado, as linhas saem: o assunto é a terra
+    const tempoFora = temTempo && ano !== 2023;
+    const opF = tempoFora ? ';opacity:.28' : '';
+    if (cam.rios) { est(sRio.navegavel, 'stroke:var(--m-agua);stroke-width:' + (perto ? 1.7 : .9)); if (perto) est(sRio.sazonal, 'stroke:var(--m-agua);stroke-width:1.1;stroke-dasharray:4 3'); }
+    if (perto && cam.vicinais && nivel === 'regiao' && det && !agro) est(det.vicEx, 'stroke:var(--line2);stroke-width:.7;stroke-dasharray:2 1.5');
+    if (perto && cam.estaduais && det && !agro) est(det.estEx, 'stroke:color-mix(in oklch,var(--m-estrada) 45%,var(--bg));stroke-width:' + (nivel === 'regiao' ? 1.3 : .9));
+    if (cam.federais) {
+      if (perto) {
+        est(sEst.estadual, 'stroke:color-mix(in oklch,var(--m-estrada) 60%,var(--bg));stroke-width:1.2' + opF);
+        est(sEst.terra, 'stroke:var(--m-estrada);stroke-width:1.2;stroke-dasharray:1.5 2.5' + opF);
+        est(sEst.obras, 'stroke:var(--m-estrada);stroke-width:1.8;stroke-dasharray:5 3' + opF);
+        est(sEst.pavimentada, 'stroke:var(--bg);stroke-width:3.6' + opF); est(sEst.pavimentada, 'stroke:var(--m-estrada);stroke-width:1.9' + opF);
+        est(sEst.duplicada, 'stroke:var(--bg);stroke-width:4.6' + opF); est(sEst.duplicada, 'stroke:var(--m-estrada);stroke-width:2.8' + opF);
+      } else {
+        est(sEst.pavimentada, 'stroke:color-mix(in oklch,var(--m-estrada) 60%,var(--bg));stroke-width:.8' + opF);
+        est(sEst.duplicada, 'stroke:color-mix(in oklch,var(--m-estrada) 80%,var(--bg));stroke-width:1.1' + opF);
+      }
+    }
+    if (cam.trilhosOutros) { est(sTri.desativada, 'stroke:var(--hatch);stroke-width:1.4'); est(sTri.estudo, 'stroke:var(--faint);stroke-width:1.2;stroke-dasharray:.5 3'); est(sTri.planejada, 'stroke:var(--sub);stroke-width:1;stroke-dasharray:4 3'); est(sTri.obra, 'stroke:var(--m-trilho);stroke-width:1.6;stroke-dasharray:6 3'); }
+    if (cam.trilhos) { if (perto) est(sTri.operacao, 'stroke:var(--bg);stroke-width:3.4'); est(sTri.operacao, 'stroke:var(--m-trilho);stroke-width:' + (perto ? 2 : 1.4)); }
+    // Movimento parado (movimento reduzido): a espessura mostra o mesmo número que os pontos mostrariam.
+    if (reduz) {
+      if (cam.movBr) GEO.mov.br.forEach(m => L.push({ d: 'M' + m.pts.map(p => p.join(',')).join('L'), estilo: 'stroke:var(--m-veiculo);opacity:.55;stroke-width:' + (0.6 + m.v * .55).toFixed(2) }));
+      if (cam.movAr) GEO.mov.ar.forEach(m => L.push({ d: 'M' + m.pts.map(p => p.join(',')).join('L'), estilo: 'stroke:var(--m-ar);opacity:.6;stroke-width:' + (0.5 + m.v * .5).toFixed(2) }));
+    }
+    // ---- véu fora do estado escolhido
+    const temVeu = perto;
+    const veu = perto ? 'M-2000,-2000H3000V3000H-2000Z' + B.uf[uf].d : '', contorno = perto ? B.uf[uf].d : '';
+    // ---- pontos
+    const dentro = (x, y) => x >= vb[0] && x <= vb[0] + vb[2] && y >= vb[1] && y <= vb[1] + vb[3];
+    const portos = [], aeros = [];
+    if (cam.portos && !agro) B.portos.forEach(p => { if (!perto && p[2] !== 'organizado') return; if (!dentro(p[0], p[1])) return;
+      const r = (p[2] === 'organizado' ? 3.4 : 2.3) * u; portos.push({ x: p[0], y: p[1], r: r.toFixed(3), estilo: 'fill:var(--m-agua);stroke:var(--bg);stroke-width:1.2;opacity:' + (p[2] === 'organizado' ? 1 : .75), nome: p[3], tipo: p[2], uf: p[4] }); });
+    if (cam.aeros && !agro) B.aeros.forEach(a => { const pax = a.p[iAno < 0 ? a.p.length - 1 : iAno]; if (!pax || !dentro(a.x, a.y)) return;
+      const px = Math.min(30, 3 + Math.sqrt(pax / 1e6) * (perto ? 4 : 3.1)), sz = px * u;
+      aeros.push({ x0: (a.x - sz / 2).toFixed(3), y0: (a.y - sz / 2).toFixed(3), s: sz.toFixed(3), t: 'rotate(45 ' + a.x + ' ' + a.y + ')', estilo: 'fill:var(--m-ar);opacity:.88;stroke:var(--bg);stroke-width:1.2', a, pax, px }); });
+    aeros.sort((p, q) => q.pax - p.pax);
+    // ---- nomes: só de perto, por prioridade, sem atropelar
+    const caixas = [], rots = [], escudos = [];
+    const cabe = (x0, y0, x1, y1) => { if (x0 < vb[0] || y0 < vb[1] || x1 > vb[0] + vb[2] || y1 > vb[1] + vb[3]) return false; for (const c of caixas) if (x0 < c[2] && x1 > c[0] && y0 < c[3] && y1 > c[1]) return false; caixas.push([x0, y0, x1, y1]); return true; };
+    if (perto && !st.anim && det) {
+      const fs = (px) => (px * u).toFixed(3);
+      const halo = ';stroke:var(--bg);stroke-width:' + (3 * u).toFixed(3) + 'px;paint-order:stroke;pointer-events:none';
+      // 1) cidades grandes  2) escudos das BRs  3) aeroportos e portos maiores  4) cidades menores
+      const cid = det.cidades.slice(0, nivel === 'regiao' ? 90 : 40).filter(c => dentro(c[1], c[2]));
+      const nomeCid = (c, i) => { const px = c[3] > 1e6 ? 14 : c[3] > 300000 ? 13 : 12, w = c[0].length * px * 0.56 * u, h = px * 1.2 * u;
+        if (cabe(c[1] - w / 2, c[2] - h / 2, c[1] + w / 2, c[2] + h / 2)) rots.push({ x: c[1], y: c[2], t: c[0], ancora: 'middle', estilo: 'font-size:' + fs(px) + 'px;font-weight:' + (c[3] > 300000 ? 700 : 600) + ';fill:var(--ink)' + halo }); };
+      aeros.filter(p => p.pax > 2e6).forEach(p => { const h = p.px * u * 0.5; caixas.push([p.a.x - h, p.a.y - h, p.a.x + h, p.a.y + h]); });
+      cid.slice(0, 8).forEach(nomeCid);
+      if (cam.federais && !agro) det.brs.forEach(b => { const t = b[0].replace(/^0/, ''), w = (t.length * 7 + 10) * u, h = 16 * u; if (cabe(b[1] - w / 2, b[2] - h / 2, b[1] + w / 2, b[2] + h / 2)) escudos.push({ x: b[1], y: b[2], t, x0: b[1] - w / 2, y0: b[2] - h / 2, w, h, r: 4 * u, estilo: 'font-size:' + fs(11) + 'px;font-weight:700;fill:var(--ink)' }); });
+      aeros.filter(p => p.a.uf === uf).slice(0, 3).forEach(p => { const n = p.a.cid === p.a.n ? p.a.n : p.a.n.length > 16 ? p.a.cid : p.a.n, px = 12, w = n.length * px * .56 * u, h = 14 * u, x = p.a.x + (p.px / 2 + 5) * u;
+        if (cabe(x, p.a.y - h / 2, x + w, p.a.y + h / 2)) rots.push({ x, y: p.a.y, t: n, ancora: 'start', estilo: 'font-size:' + fs(px) + 'px;font-weight:600;fill:color-mix(in oklch,var(--m-ar) 70%,var(--ink))' + halo }); });
+      portos.filter(p => p.tipo === 'organizado' && p.uf === uf).slice(0, 3).forEach(p => { const n = 'Porto de ' + p.nome, px = 12, w = n.length * px * .56 * u, h = 14 * u, x = p.x + 7 * u;
+        if (cabe(x, p.y - h / 2, x + w, p.y + h / 2)) rots.push({ x, y: p.y, t: n, ancora: 'start', estilo: 'font-size:' + fs(px) + 'px;font-weight:600;fill:color-mix(in oklch,var(--m-agua) 70%,var(--ink))' + halo }); });
+      cid.slice(8).forEach(nomeCid);
+    }
+    // ---- selos no canto do mapa
+    const selos = [];
+    if (temTempo) { selos.push('Aeroportos: ' + ano + ' (ANAC)'); if (cam.federais) selos.push(ano === 2023 ? 'Rodovias federais: mapa de 2023' : 'Rodovias federais: só há o mapa de 2023 (apagado)'); if (cam.trilhos) selos.push('Trilhos: sem ano por trecho, desenho de abril de 2024'); }
+    if (perto && det && (cam.estaduais || cam.vicinais) && !agro) selos.push('Estaduais e municipais: traçado de exemplo (IBGE 1:250.000, a baixar)');
+    if (perto && !det) selos.push('Detalhe deste estado: baixado na hora (só SP e PA neste protótipo)');
+    if (reduz) selos.push('Movimento reduzido: a espessura mostra o mesmo número');
+    if (agro && perto) selos.push('Agro · exemplo: cores sorteadas por região');
+    // ---- legenda viva (= camadas)
+    const nivelOk = (c) => !c.nivel || (c.nivel === 'uf' && perto) || (c.nivel === 'regiao' && nivel === 'regiao');
+    const kmUF = (c) => { if (!c.km) return ''; const tab = B.kmUF[c.km[0]]; let t = 0; if (perto) { const z = tab[uf] || {}; c.km.slice(1).forEach(k => { t += z[k] || 0; }); } else Object.keys(tab).forEach(x => c.km.slice(1).forEach(k => { t += tab[x][k] || 0; })); return fmt(t) + ' km' + (perto ? ' em ' + (CFG.ufNome[uf] || uf) : ' no país'); };
+    const nomesGrupo = ['Linhas', 'Pontos', 'Movimento'];
+    const camadas = CFG.camadas.filter(c => (!c.mov || temMov) && !(agro && ['portos', 'aeros', 'estaduais', 'vicinais'].indexOf(c.id) >= 0));
+    const grupos = nomesGrupo.map(g => ({ nome: g, itens: camadas.filter(c => c.grupo === g).map(c => {
+      const ok = nivelOk(c), on = ok && !!cam[c.id];
+      let meta = c.exemplo ? 'traçado de exemplo · ' + (c.nivel === 'uf' ? 'aparece ao aproximar' : 'aparece bem de perto') : kmUF(c);
+      if (c.id === 'aeros') meta = 'tamanho = passageiros em ' + ano;
+      if (c.id === 'portos') meta = perto ? 'públicos (maiores) e privados' : 'portos organizados';
+      if (c.id === 'movAr') meta = reduz ? 'parado: arco mais grosso = mais passageiros' : '1 ponto ≈ 0.000 passageiros por dia · exemplo';
+      if (c.id === 'movBr') meta = reduz ? 'parado: faixa mais grossa = mais veículos' : '1 ponto ≈ 0.000 veículos por dia · exemplo';
+      if (temTempo && c.tempo) meta += ' · ' + c.tempo;
+      if (!ok) meta = c.nivel === 'uf' ? 'aparece ao aproximar um estado' : 'aparece bem de perto';
+      return { nome: c.nome, meta, amostra: AM[c.amostra] + ';flex:none', on: on ? 'true' : 'false', bloq: !ok,
+        pick: () => this.setState(s => ({ cam: Object.assign({}, s.cam, { [c.id]: !s.cam[c.id] }) })),
+        trilho: 'background:' + (on ? 'var(--ink)' : 'var(--line2)') + (ok ? '' : ';opacity:.5;cursor:default'), bola: 'left:' + (on ? 19 : 3) + 'px' }; }) })).filter(g => g.itens.length);
+    if (agro) grupos.splice(0, grupos.length);
+    if (agro) grupos.unshift({ nome: perto ? 'Agro · produto líder de cada cidade' : 'Agro · produto líder de cada estado', itens: Object.keys(PRODUTO).filter(k => perto ? k !== 'soja' : true).map(k => ({ nome: PRODUTO[k][0] + (perto && k === 'cana' ? ' · líder do estado (mais claro)' : ''), meta: !perto ? 'clique no estado para ver as regiões' : k === 'cana' ? 'o produto principal de São Paulo fica de fundo' : 'região que produz outra coisa', amostra: 'display:block;width:18px;height:18px;border-radius:4px;margin-left:5px;flex:none;background:' + PRODUTO[k][1] + (perto && k === 'cana' ? ';opacity:.4' : ''), on: 'true', bloq: true, pick: () => {}, trilho: 'display:none', bola: '' })) });
+    const pastilhas = camadas.filter(c => cam[c.id] && nivelOk(c)).slice(0, 5).map(c => AM[c.amostra].replace('width:28px', 'width:12px').replace('margin-left:8px', 'margin:0 2px').replace('margin-left:9px', 'margin:0 1px'));
+    // ---- lista acessível
+    const lista = [];
+    camadas.forEach(c => { if (!cam[c.id] || !nivelOk(c) || c.mov) return; const v = c.id === 'aeros' ? aeros.length + ' aeroportos' : c.id === 'portos' ? portos.length + ' portos' : (kmUF(c) || (c.exemplo ? 'exemplo' : 'à vista'));
+      lista.push({ c: c.nome, v, f: c.id === 'aeros' ? 'ANAC' : c.exemplo ? 'IBGE, BC250 (a baixar)' : 'Ministério dos Transportes, BIT' }); });
+    aeros.slice(0, perto ? 6 : 10).forEach(p => lista.push({ c: 'Aeroporto · ' + p.a.cid + ' (' + p.a.c + ')', v: mi(p.pax) + ' passageiros em ' + ano, f: 'ANAC' }));
+    if (agro) { lista.length = 0; lista.push({ c: perto ? 'Produto líder de cada cidade' : 'Produto líder de cada estado', v: perto ? '645 cidades · exemplo' : '27 estados · exemplo', f: 'IBGE, PAM e PPM (a baixar)' }); }
+    const onde = perto ? (CFG.ufNome[uf] || B.uf[uf].nome) + (nivel === 'regiao' ? ' · região de Campinas' : '') : CFG.pais + ' inteiro';
+    const ondeNota = agro ? (perto ? 'o produto do estado fica de fundo' : 'clique num estado para ver as regiões') : perto ? (nivel === 'regiao' ? 'municipais aparecem neste nível' : 'nomes e estaduais aparecem de perto') : 'clique num estado para aproximar';
+    const paxTot = B.aeros.reduce((a, z) => a + (z.p[iAno] || 0), 0);
+    const reproduz = () => { if (this.state.tocando) { clearInterval(this.relogio); this.setState({ tocando: false }); return; }
+      if (this.state.ano >= 2025) this.setState({ ano: 2010 }); this.setState({ tocando: true });
+      this.relogio = setInterval(() => { if (this.state.ano >= 2025) { clearInterval(this.relogio); this.setState({ tocando: false }); } else this.setState(s => ({ ano: s.ano + 1 })); }, 700); };
+    return Object.assign(base, {
+      carregando: false, pronto: true, vb: vb.map(v => v.toFixed(2)).join(' '), mapaEstilo: 'aspect-ratio:1/1',
+      aria: 'Mapa de transporte: ' + onde + '. A lista abaixo do mapa traz as mesmas informações.',
+      ufs, munis, linhas: L, portos, aeros, escudos, rots: rots.filter(r => r.t), temVeu, veu, contorno,
+      temSelo: selos.length > 0, selos, grupos, pastilhas, lista, nLista: lista.length,
+      perto, onde, ondeNota, voltar: () => this.irPara('br', uf),
+      temConvite: perto && !st.anim && (P.convite ?? true) && !agro, convite: (CFG.ufNome[uf] || B.uf[uf].nome) + ': clique de novo para abrir a página',
+      abrirUf: () => this.setState({ toast: 'Abriria a página de ' + (CFG.ufNome[uf] || B.uf[uf].nome) + ' em Transporte · em breve' }),
+      temToast: !!st.toast, toast: st.toast,
+      temMov, pausadoTxt: st.pausado ? 'true' : 'false', pausaIcone: reduz ? '■' : st.pausado ? '▶' : '❚❚', pausaRot: reduz ? 'Parado' : st.pausado ? 'Continuar' : 'Pausar', pausaAria: reduz ? 'Movimento reduzido ligado no aparelho' : st.pausado ? 'Continuar o movimento' : 'Pausar o movimento',
+      pausar: () => { if (!reduz) this.setState(s => ({ pausado: !s.pausado })); },
+      folha: st.folha, folhaTxt: st.folha ? 'true' : 'false', abreFolha: () => this.setState({ folha: true }), fechaFolha: () => this.setState({ folha: false }),
+      barraTempo: temTempo && !comp, ano, paxAno: mi(paxTot), tocar: reproduz, tocarIcone: st.tocando ? '❚❚' : '▶', tocarAria: st.tocando ? 'Pausar os anos' : 'Passar os anos',
+      mudaAno: (e) => this.setState({ ano: +e.target.value })
+    });
+  }
+}
+</script>
+</body>
+</html>

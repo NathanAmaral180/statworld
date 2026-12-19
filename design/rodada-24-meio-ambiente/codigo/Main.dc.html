@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Meio ambiente e clima · Visão geral do Brasil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{v}}; min-height: 100vh; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-variant-numeric: tabular-nums; padding-bottom: 80px">
+<dc-import name="Topo" tema="{{tema}}" cel="{{cel}}" grupo="geral" hint-size="100%,330px"></dc-import>
+<main style="max-width: 1440px; margin: 0 auto; padding: 0 {{pad}}; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 36px; align-items: flex-start">
+<section style="flex: 999 1 640px; min-width: 0" aria-labelledby="q1">
+<h2 id="q1" style="margin: 0; font-size: {{h2}}; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em">O que mudou desde que o Brasil começou a medir?</h2>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: var(--sub); max-width: 640px">Cada linha é uma fonte, no mesmo eixo do tempo. Onde a linha começa é onde a medição começa. Aperte ▶ para andar pelos anos.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 18px">
+<button onClick="{{toggle}}" aria-label="{{playLabel}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line2); background: var(--ink); color: var(--bg); display: flex; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="fill: currentColor"><path d="{{playIcon}}"></path></svg></button>
+<label style="display: flex; align-items: center; gap: 12px; flex: 1 1 260px; font-size: 15px; color: var(--sub)"><span style="font-size: 26px; font-weight: 700; color: var(--ink); min-width: 64px">{{ano}}</span><input type="range" min="1960" max="2026" value="{{ano}}" onInput="{{arrasta}}" aria-label="Ano" style="flex: 1; accent-color: var(--accent)"></label>
+<span style="font-size: 14px; color: var(--faint)">As curvas são de exemplo; o começo e o fim de cada fonte são reais.</span>
+</div>
+<div role="list" style="margin-top: 22px; border-top: 1px solid var(--line)">
+<div aria-hidden="true" style="display: grid; grid-template-columns: {{cols}}; gap: 16px; padding: 8px 0; font-size: 13px; color: var(--faint)">
+<span></span><div style="position: relative; height: 16px"><sc-for list="{{ticks}}" as="t" hint-placeholder-count="7"><span style="position: absolute; left: {{t.x}}; transform: translateX(-50%)">{{t.a}}</span></sc-for></div><sc-if value="{{pc}}" hint-placeholder-val="{{ true }}"><span style="text-align: right">ÚLTIMO DADO</span></sc-if>
+</div>
+<sc-for list="{{faixas}}" as="f" hint-placeholder-count="7">
+<div role="listitem" style="display: grid; grid-template-columns: {{cols}}; gap: 6px 16px; padding: 14px 0; border-top: 1px solid var(--line); align-items: center">
+<div style="min-width: 0">
+<a href="#" style="font-size: 16px; font-weight: 600; color: var(--ink); text-decoration: none">{{f.t}}</a>
+<div style="font-size: 13px; color: var(--faint); margin-top: 2px">{{f.fonte}} · {{f.span}}</div>
+</div>
+<div style="position: relative; height: 52px; min-width: 0">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; border-bottom: 1px dashed var(--line2)"></div>
+<svg viewBox="0 0 660 52" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible" aria-hidden="true">
+<path d="{{f.area}}" style="fill: {{f.cor}}; opacity: .22"></path>
+<path d="{{f.linha}}" style="fill: none; stroke: {{f.cor}}; stroke-width: 2.4; stroke-linejoin: round" vector-effect="non-scaling-stroke"></path>
+<path d="{{f.parcial}}" style="fill: none; stroke: {{f.cor}}; stroke-width: 2.4; stroke-dasharray: 3 3" vector-effect="non-scaling-stroke"></path>
+</svg>
+<sc-for list="{{f.marcas}}" as="m" hint-placeholder-count="0">
+<span style="position: absolute; left: {{m.x}}; width: {{m.w}}; top: {{m.y}}; height: 5px; border: 1.5px solid var(--cal); border-bottom: none; box-sizing: border-box"><span style="position: absolute; left: 3px; top: 3px; font-size: 11px; line-height: 1; color: var(--sub); white-space: nowrap">{{m.t}}</span></span>
+</sc-for>
+<span style="position: absolute; top: -4px; bottom: -4px; left: {{cursor}}; width: 2px; background: var(--ink); opacity: .75"></span>
+</div>
+<div style="{{celUltimo}}">
+<div style="font-size: 16px; font-weight: 600">{{f.valor}}</div>
+<div style="font-size: 13px; color: var(--faint)">{{f.nota}} <span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">{{f.selo}}</span></div>
+</div>
+</div>
+</sc-for>
+</div>
+<details style="margin-top: 16px; font-size: 15px; color: var(--sub)"><summary style="cursor: pointer; color: var(--accent)">Ver as fontes em lista</summary><p style="margin: 8px 0 0; line-height: 1.5">Emissões: SEEG 14, 1970–2025. Terra: MapBiomas Coleção 11, 1985–2025. Desmatamento: INPE PRODES, 1988–2026. Focos: INPE Queimadas, 2003 até hoje. Desastres: Atlas Digital de Desastres, 1991–2025. Áreas protegidas: MMA CNUC, julho de 2026. Clima: INMET, normais 1961–1990, 1981–2010 e 1991–2020, e estações automáticas até novembro de 2026.</p></details>
+</section>
+<aside style="flex: 1 1 340px; max-width: {{cardMax}}; min-width: 0; background: var(--surf); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; box-sizing: border-box" aria-label="Cartão do lugar: Brasil">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 15px; color: var(--sub)">País</span><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 2px 6px; color: var(--sub)">DIÁRIO</span></div>
+<div style="font-size: 26px; font-weight: 600; letter-spacing: -0.01em; margin-top: 6px">Brasil</div>
+<div style="margin-top: 6px"><div style="font-size: {{numCard}}; font-weight: 700; letter-spacing: -0.02em; line-height: 1">136.393</div><div style="font-size: 18px; color: var(--sub); margin-top: 6px">focos de calor em 2025</div></div>
+<div style="margin-top: 20px">
+<div style="display: flex; justify-content: space-between; font-size: 14px; color: var(--sub); margin-bottom: 8px"><span>O que ocupa a terra · cada quadrado = 1%</span><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 5px">EXEMPLO</span></div>
+<div style="display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 2px" role="img" aria-label="Quadro de 100 quadrados com o que ocupa a terra do Brasil, valores de exemplo">
+<sc-for list="{{quadro}}" as="q" hint-placeholder-count="100"><span style="aspect-ratio: 1; background: {{q}}; border-radius: 1px"></span></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 13px; color: var(--sub)">
+<sc-for list="{{leg}}" as="l" hint-placeholder-count="6"><span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: {{l.c}}; border-radius: 2px"></span>{{l.t}}</span></sc-for>
+</div>
+</div>
+<dl style="margin: 18px 0 0; border-top: 1px solid var(--line); padding-top: 12px; font-size: 15px">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 5px 0"><dt style="color: var(--sub)">Desmatamento na Amazônia, ano PRODES 2026</dt><dd style="margin: 0; font-weight: 600; text-align: right; white-space: nowrap">3.335 km² <span style="font-size: 10px; font-weight: 400; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">ESTIMATIVA</span></dd></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 5px 0"><dt style="color: var(--sub)">Desastres registrados, 1991–2025</dt><dd style="margin: 0; font-weight: 600">76.190</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 5px 0"><dt style="color: var(--sub)">Unidades de conservação</dt><dd style="margin: 0; font-weight: 600">3.576</dd></div>
+</dl>
+<p style="margin: 12px 0 0; font-size: 13px; line-height: 1.4; color: var(--faint)">INPE, Programa Queimadas, satélite de referência · INPE, PRODES · Atlas Digital de Desastres no Brasil · MMA, CNUC, julho de 2026 · consultado em 18 dez 2026</p>
+<p style="margin: 10px 0 0; font-size: 13px; line-height: 1.4; color: var(--sub)">Foco é um ponto quente visto pelo satélite, não um incêndio: um incêndio grande gera vários focos, e fogo pequeno pode não aparecer.</p>
+</aside>
+</div>
+<div style="border-top: 1px solid var(--line); margin-top: 56px"></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax({{minBloco}}, 1fr)); gap: 48px 56px; margin-top: 44px">
+<section>
+<h3 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 700">Que desastre as prefeituras mais registram?</h3>
+<p style="margin: 6px 0 16px; font-size: 15px; color: var(--sub)">Registros de 1991 a 2025, em 5.256 municípios.</p>
+<div style="display: flex; height: 36px; border-radius: 2px; overflow: hidden" role="img" aria-label="De 76.190 registros, cerca de 33 mil são de estiagem e seca">
+<span style="flex: 33; background: var(--sec)"></span><span style="flex: 43.19; background: var(--track); border-left: 2px solid var(--bg)"></span>
+</div>
+<div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 15px"><span><b>33 mil</b> estiagem e seca</span><span style="color: var(--sub)">76.190 no total</span></div>
+<p style="margin: 10px 0 0; font-size: 14px; color: var(--sub); line-height: 1.45">O registro depende da prefeitura e melhorou com o tempo: mais registros não quer dizer, sozinho, mais desastres.</p>
+<p style="margin: 10px 0 0; font-size: 13px; color: var(--faint)"><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">ANUAL</span> Defesa Civil Nacional, Atlas Digital de Desastres no Brasil, 1991–2025</p>
+</section>
+<section>
+<h3 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 700">Quanto o fogo muda ao longo do ano?</h3>
+<p style="margin: 6px 0 16px; font-size: 15px; color: var(--sub)">Focos de calor em 2025, mês mais calmo e mês mais forte.</p>
+<div style="display: grid; grid-template-columns: 74px 1fr; gap: 10px 12px; align-items: center; font-size: 15px">
+<span style="color: var(--sub)">Abril</span><div style="display: flex; align-items: center; gap: 8px"><span style="width: 5.7%; height: 22px; background: var(--f3); border-radius: 2px"></span><b>1.641</b></div>
+<span style="color: var(--sub)">Outubro</span><div style="display: flex; align-items: center; gap: 8px"><span style="width: 82%; height: 22px; background: var(--f4); border-radius: 2px"></span><b>28.678</b></div>
+</div>
+<p style="margin: 12px 0 0; font-size: 14px; color: var(--sub); line-height: 1.45">Outubro teve mais de 17 vezes os focos de abril.</p>
+<p style="margin: 10px 0 0; font-size: 13px; color: var(--faint)"><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">DIÁRIO</span> INPE, Programa Queimadas, satélite de referência, 2025</p>
+</section>
+<section>
+<h3 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 700">Quanto da Amazônia foi desmatado no último ano?</h3>
+<p style="margin: 6px 0 16px; font-size: 15px; color: var(--sub)">Ano PRODES: de agosto a julho.</p>
+<div style="display: grid; grid-template-columns: 74px 1fr; gap: 10px 12px; align-items: center; font-size: 15px">
+<span style="color: var(--sub)">2025</span><div style="display: flex; align-items: center; gap: 8px"><span style="width: 78%; height: 22px; background: var(--min); border-radius: 2px"></span><b>5.731</b></div>
+<span style="color: var(--sub)">2026</span><div style="display: flex; align-items: center; gap: 8px"><span style="width: 45.4%; height: 22px; border: 2px dashed var(--min); box-sizing: border-box; border-radius: 2px"></span><b>3.335</b><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">ESTIMATIVA</span></div>
+</div>
+<p style="margin: 12px 0 0; font-size: 14px; color: var(--sub); line-height: 1.45">Em km². O valor fechado de 2026 sai depois; a barra tracejada é a estimativa.</p>
+<p style="margin: 10px 0 0; font-size: 13px; color: var(--faint)"><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">ANUAL</span> INPE, PRODES Amazônia Legal</p>
+</section>
+<section>
+<h3 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 700">Quantos bichos estão na lista de ameaçados?</h3>
+<p style="margin: 6px 0 16px; font-size: 15px; color: var(--sub)">790 espécies e subespécies. Um ponto para cada uma.</p>
+<div style="display: grid; grid-template-columns: repeat({{colPontos}}, minmax(0, 1fr)); gap: 2px" role="img" aria-label="790 pontos, um para cada espécie ameaçada">
+<sc-for list="{{pontos}}" as="p" hint-placeholder-count="790"><span style="aspect-ratio: 1; border-radius: 50%; background: var(--en)"></span></sc-for>
+</div>
+<p style="margin: 12px 0 0; font-size: 14px; color: var(--sub); line-height: 1.45">A lista vale para o Brasil inteiro: ela não diz o estado nem o bioma.</p>
+<p style="margin: 10px 0 0; font-size: 13px; color: var(--faint)">MMA, Portaria 1.704, junho de 2026</p>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"cel":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1900}}'>
+const SW_T={claro:{bg:'#ffffff',surf:'#f3f4f6',ink:'#111318',sub:'#50565f',faint:'#676d76',accent:'#2557c7',hatch:'#b4bac3',track:'#edeff2',bar:'#b9c6dc',line:'rgba(17,19,24,.10)',line2:'rgba(17,19,24,.22)',up:'oklch(0.52 0.12 150)',down:'oklch(0.55 0.16 28)',r1:'oklch(0.955 0.018 250)',r2:'oklch(0.885 0.045 250)',r3:'oklch(0.795 0.085 252)',r4:'oklch(0.675 0.125 254)',r5:'oklch(0.535 0.145 257)',r6:'oklch(0.395 0.125 260)',flo:'oklch(0.46 0.10 150)',sav:'oklch(0.67 0.11 128)',cam:'oklch(0.83 0.08 112)',pas:'oklch(0.88 0.12 90)',lav:'oklch(0.64 0.16 350)',cid:'oklch(0.34 0.02 265)',min:'oklch(0.56 0.12 50)',agu:'oklch(0.60 0.12 238)',out:'oklch(0.80 0 0)',fog:'oklch(0.62 0.19 38)',f1:'oklch(0.96 0.04 90)',f2:'oklch(0.89 0.10 80)',f3:'oklch(0.79 0.15 62)',f4:'oklch(0.66 0.18 42)',f5:'oklch(0.48 0.16 30)',chu:'oklch(0.55 0.13 248)',chu2:'oklch(0.86 0.05 245)',cal:'oklch(0.58 0.17 35)',sec:'oklch(0.74 0.13 78)',eUT:'oklch(0.48 0.09 55)',eAG:'oklch(0.80 0.13 92)',eEN:'oklch(0.50 0.10 210)',eIP:'oklch(0.70 0.03 260)',eRE:'oklch(0.58 0.13 325)',vu:'oklch(0.84 0.07 28)',en:'oklch(0.66 0.13 30)',cr:'oklch(0.45 0.13 25)'},escuro:{bg:'#0e1013',surf:'#171a1f',ink:'#eceef1',sub:'#a7adb6',faint:'#8f959e',accent:'#86aef7',hatch:'#434951',track:'#1f232a',bar:'#3d4a60',line:'rgba(236,238,241,.12)',line2:'rgba(236,238,241,.26)',up:'oklch(0.74 0.12 150)',down:'oklch(0.72 0.13 28)',r1:'oklch(0.315 0.035 255)',r2:'oklch(0.405 0.065 255)',r3:'oklch(0.505 0.095 254)',r4:'oklch(0.615 0.115 252)',r5:'oklch(0.735 0.105 250)',r6:'oklch(0.865 0.065 248)',flo:'oklch(0.62 0.11 150)',sav:'oklch(0.76 0.10 128)',cam:'oklch(0.50 0.06 112)',pas:'oklch(0.86 0.11 90)',lav:'oklch(0.70 0.14 350)',cid:'oklch(0.94 0.01 265)',min:'oklch(0.68 0.12 50)',agu:'oklch(0.68 0.11 238)',out:'oklch(0.42 0 0)',fog:'oklch(0.72 0.17 45)',f1:'oklch(0.27 0.03 60)',f2:'oklch(0.40 0.08 55)',f3:'oklch(0.56 0.13 50)',f4:'oklch(0.72 0.16 52)',f5:'oklch(0.88 0.13 80)',chu:'oklch(0.72 0.11 245)',chu2:'oklch(0.36 0.06 250)',cal:'oklch(0.74 0.15 40)',sec:'oklch(0.80 0.12 78)',eUT:'oklch(0.64 0.09 55)',eAG:'oklch(0.84 0.12 92)',eEN:'oklch(0.72 0.09 210)',eIP:'oklch(0.58 0.03 260)',eRE:'oklch(0.70 0.11 325)',vu:'oklch(0.44 0.07 28)',en:'oklch(0.62 0.12 30)',cr:'oklch(0.82 0.10 28)'}};
+const SW_V=(t)=>{const o=SW_T[t==='escuro'?'escuro':'claro'];return Object.keys(o).map(k=>'--'+k+':'+o[k]).join(';')};
+
+class Component extends DCLogic {
+constructor(p){super(p);this.state={ano:2026,tocando:false};}
+componentWillUnmount(){clearInterval(this.t);}
+toggle(){
+if(this.state.tocando){clearInterval(this.t);this.setState({tocando:false});return;}
+const calmo=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(calmo){this.setState({ano:2026});return;}
+let a=this.state.ano>=2026?1960:this.state.ano;this.setState({ano:a,tocando:true});
+this.t=setInterval(()=>{a++;if(a>2026){clearInterval(this.t);this.setState({tocando:false});return;}this.setState({ano:a});},140);
+}
+renderVals() {
+const p=this.props, cel=!!p.cel, A0=1960, A1=2026, W=660, H=50;
+const X=(a)=>((a-A0)/(A1-A0))*W;
+const pct=(a)=>(((a-A0)/(A1-A0))*100).toFixed(2)+'%';
+const serie=(a0,a1,f)=>{const pts=[];for(let a=a0;a<=a1;a++)pts.push([X(a),H-f((a-a0)/Math.max(1,a1-a0),a)*H*0.9]);return pts;};
+const L=(pts)=>pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('');
+const Ar=(pts)=>L(pts)+'L'+pts[pts.length-1][0].toFixed(1)+' '+H+'L'+pts[0][0].toFixed(1)+' '+H+'Z';
+const s=Math.sin;
+const defs=[
+{t:'Emissões de gases',fonte:'SEEG 14',span:'1970–2025',a0:1970,a1:2025,cor:'var(--eUT)',f:(u)=>.35+.25*u+.35*Math.exp(-Math.pow((u-.6)/.07,2))+.05*s(u*40),valor:'00,0 bi t CO₂e',nota:'2025, bruta',selo:'EXEMPLO'},
+{t:'Floresta no país',fonte:'MapBiomas 11',span:'1985–2025',a0:1985,a1:2025,cor:'var(--flo)',f:(u)=>.95-.25*u,valor:'00,0% da área',nota:'2025',selo:'EXEMPLO'},
+{t:'Desmatamento na Amazônia',fonte:'INPE PRODES',span:'1988–2026',a0:1988,a1:2025,cor:'var(--min)',f:(u)=>.25+.6*Math.exp(-Math.pow((u-.2)/.04,2))+.5*Math.exp(-Math.pow((u-.43)/.06,2))+.25*Math.exp(-Math.pow((u-.88)/.06,2))+.05*s(u*30),valor:'3.335 km²',nota:'ano 2026',selo:'ESTIMATIVA',parc:[2025,2026,.25]},
+{t:'Focos de calor',fonte:'INPE Queimadas',span:'2003 até hoje',a0:2003,a1:2025,cor:'var(--fog)',f:(u)=>.45+.25*s(u*19)+.2*s(u*7+1),valor:'136.393',nota:'focos em 2025',selo:'DIÁRIO',parc:[2025,2026,.5]},
+{t:'Desastres registrados',fonte:'Atlas Digital',span:'1991–2025',a0:1991,a1:2025,cor:'var(--chu)',f:(u)=>.1+.6*u+.12*s(u*25),valor:'76.190',nota:'registros no total',selo:'ANUAL'},
+{t:'Áreas protegidas',fonte:'MMA CNUC',span:'desde 1934',a0:1960,a1:2026,cor:'var(--sav)',f:(u)=>.04+.92*Math.pow(u,2.2),valor:'3.576',nota:'unidades, jul 2026',selo:'ANUAL'},
+{t:'Chuva e calor',fonte:'INMET',span:'normais desde 1961',a0:0,cor:'var(--cal)',valor:'cerca de 550',nota:'estações automáticas',selo:'HORÁRIO',marcas:[[1961,1990,2,'1961–1990'],[1981,2010,19,'1981–2010'],[1991,2020,36,'1991–2020']]}];
+const ano=this.state.ano;
+const faixas=defs.map(d=>{
+let linha='',area='',parcial='';
+if(d.a0){const pts=serie(d.a0,d.a1,d.f);linha=L(pts);area=Ar(pts);
+if(d.parc){const q=pts[pts.length-1];parcial='M'+q[0].toFixed(1)+' '+q[1].toFixed(1)+'L'+X(d.parc[1]).toFixed(1)+' '+(H-d.parc[2]*H*.9).toFixed(1);}}
+const marcas=(d.marcas||[]).map(m=>({x:pct(m[0]),w:'calc('+pct(m[1])+' - '+pct(m[0])+')',y:m[2]+'px',t:m[3]}));
+return {t:d.t,fonte:d.fonte,span:d.span,cor:d.cor,linha,area,parcial,marcas,valor:d.valor,nota:d.nota,selo:d.selo};});
+const ticks=[1960,1970,1980,1990,2000,2010,2020].map(a=>({a:String(a),x:a===1960?'18px':pct(a)}));
+const C=['var(--flo)','var(--sav)','var(--cam)','var(--pas)','var(--lav)','var(--cid)','var(--agu)','var(--out)'];
+const N=[48,10,6,19,9,1,2,5];const quadro=[];N.forEach((n,i)=>{for(let k=0;k<n;k++)quadro.push(C[i]);});
+const leg=[['Floresta',0],['Savana',1],['Campo',2],['Pasto',3],['Lavoura',4],['Cidade',5],['Água',6],['Outros',7]].map(x=>({t:x[0],c:C[x[1]]}));
+return {v:SW_V(p.tema),tema:p.tema||'claro',cel,pc:!cel,pad:cel?'16px':'56px',h2:cel?'22px':'26px',
+cols:cel?'1fr':'190px minmax(0,1fr) 170px',celUltimo:cel?'display:flex;align-items:baseline;gap:10px':'text-align:right',cardMax:cel?'100%':'440px',numCard:cel?'40px':'52px',minBloco:cel?'260px':'420px',
+ano,cursor:pct(ano),ticks:cel?ticks.filter((t,i)=>i%2===0):ticks,faixas,quadro,leg,pontos:new Array(790).fill(0),colPontos:cel?30:50,
+toggle:()=>this.toggle(),arrasta:(e)=>{clearInterval(this.t);this.setState({ano:+e.target.value,tocando:false});},
+playLabel:this.state.tocando?'Pausar':'Andar pelos anos',playIcon:this.state.tocando?'M3 2h4v12H3zM9 2h4v12H9z':'M4 2l10 6-10 6z'};
+}
+}
+</script>
+</body>
+</html>

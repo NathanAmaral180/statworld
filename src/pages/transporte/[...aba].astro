@@ -1,0 +1,14 @@
+---
+// Transporte do Brasil (design da rodada 21): as abas e os endereços vêm do cadastro (src/config/catalogo.json,
+// tema "transporte-infraestrutura"); cada aba é montada em src/lib/transporte.ts. Abas sem endereço aparecem "em breve".
+import PaginaTransporte from '../../componentes/transporte/PaginaTransporte.astro';
+import pais from '../../config/paises/brasil.json';
+import catalogo from '../../config/catalogo.json';
+
+export function getStaticPaths() {
+  const tema = catalogo.temas.find((t: any) => t.id === 'transporte-infraestrutura') as any;
+  return tema.abas.itens.filter((a: any) => a.href).map((a: any) => ({ params: { aba: a.href.replace(/^\/transporte\/?/, '') || undefined }, props: { aba: a.id } }));
+}
+const { aba } = Astro.props;
+---
+<PaginaTransporte pais={pais} aba={aba} />

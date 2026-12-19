@@ -1,0 +1,128 @@
+---
+// Formas novas do tema Transporte (rodada 21, design/rodada-21-transporte/), além das formas comuns de src/componentes/formas/:
+// rede (mapa de linhas e pontos com camadas), quadrados (100 quadradinhos por categoria), fitas (cada BR esticada em
+// pedaços de 10 km), calor (dia da semana × hora) e comparar (duas contas lado a lado, nunca somadas).
+// Tudo desenhado no servidor; o navegador só liga e desliga camadas (transporte-cliente.ts) e cuida do foco (formas-cliente.ts).
+interface Props { tipo: string; p: any }
+const { tipo, p } = Astro.props;
+const nf0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+// Tons de 0 (nenhum) a 5 (mais): mistura da cor com o fundo, e o último puxado para a tinta.
+const tom = (k: number, cor = 'var(--m-estrada)') => (k <= 0 ? 'var(--track)' : k >= 5 ? `color-mix(in oklab, ${cor} 70%, var(--ink))` : `color-mix(in oklab, ${cor} ${[0, 30, 52, 74, 100][k]}%, var(--bg))`);
+// Pedaços seguidos com o mesmo tom viram um só (a página fica bem mais leve).
+const seguidos = (tons: number[]) => tons.reduce<[number, number][]>((o, k) => { const u = o.at(-1); if (u && u[0] === k) u[1]++; else o.push([k, 1]); return o; }, []);
+const vb = tipo === 'rede' ? `${-p.margem.esquerda} ${-p.margem.cima} ${p.largura + p.margem.esquerda + p.margem.direita} ${p.altura + p.margem.cima + p.margem.baixo}` : '';
+---
+{tipo === 'rede' && (
+  <figure class="tr-rede" data-tr-rede data-tr-zoom={p.zoom ? JSON.stringify(p.zoom) : undefined}>
+    {p.camadas.length > 1 && <fieldset class="tr-camadas">
+      <legend>{p.rotCamadas}</legend>
+      {p.camadas.map((c: any) => (
+        <label class="tr-camada"><input type="checkbox" data-tr-camada={c.id} checked={c.ligada} /><i class={`tr-am tr-am-${c.id}`}></i>{c.rot}</label>
+      ))}
+    </fieldset>}
+    <div class="tr-mapa">
+      {p.zoom && (
+        <div class="tr-zoom-barra" data-tr-zoom-barra hidden>
+          <button type="button" class="tr-zoom-volta" data-tr-zoom-volta>{p.zoom.textos.voltar}</button>
+          <span class="tr-zoom-txt" data-tr-zoom-txt aria-live="polite"></span>
+        </div>
+      )}
+      <svg viewBox={vb} data-vb={vb} role="img" aria-label={p.aria}>
+        <g class="tr-ufs">
+          {p.estados.map((u: any) => (
+            <path class="tr-uf" d={u.caminho} data-uf={u.sigla} data-nome={u.nome} data-foco={p.foco ? u.sigla : undefined} tabindex={p.foco || p.zoom ? '0' : undefined} role={p.foco || p.zoom ? 'button' : undefined} aria-label={p.foco || p.zoom ? u.nome : undefined}><title>{u.nome}</title></path>
+          ))}
+        </g>
+        {p.camadas.filter((c: any) => c.linhas).map((c: any) => (
+          <g data-tr-g={c.id} hidden={!c.ligada} aria-hidden="true">
+            {c.linhas.map((l: any) => l.d && <path class={`tr-l tr-grosso ${l.classe}`} d={l.d} data-tr-sit={l.sit} vector-effect="non-scaling-stroke"></path>)}
+          </g>
+        ))}
+        {p.camadas.filter((c: any) => c.pontos).map((c: any) => (
+          <g data-tr-g={c.id} hidden={!c.ligada}>
+            {c.pontos.map((pt: any) => c.id === 'aeroportos'
+              ? <rect class="tr-aero" data-r={pt.r} data-x={pt.x} data-y={pt.y} x={pt.x - pt.r} y={pt.y - pt.r} width={pt.r * 2} height={pt.r * 2} transform={`rotate(45 ${pt.x} ${pt.y})`}><title>{pt.rot}</title></rect>
+              : <circle class="tr-porto" data-r={pt.r} cx={pt.x} cy={pt.y} r={pt.r}><title>{pt.rot}</title></circle>)}
+          </g>
+        ))}
+        {p.estados.map((u: any) => !p.chamadas[u.sigla] && <text class="tr-sigla" x={u.centro[0]} y={u.centro[1]} text-anchor="middle" dominant-baseline="central" aria-hidden="true">{u.sigla}</text>)}
+      </svg>
+    </div>
+    <div class="tr-legs">
+      {p.camadas.map((c: any) => (
+        <ul class="tr-leg" data-tr-leg={c.id} hidden={!c.ligada}>
+          <li class="tr-leg-tit">{c.rot}</li>
+          {(c.legenda ?? []).map((l: any) => <li><i class={`tr-am ${l.classe}`}></i>{l.rot}</li>)}
+        </ul>
+      ))}
+    </div>
+    {p.lista && (
+      <details class="tr-lista">
+        <summary>{p.lista.rot}</summary>
+        <table><thead><tr>{p.lista.cab.map((h: string) => <th>{h}</th>)}</tr></thead>
+          <tbody>{p.lista.linhas.map((l: string[]) => <tr>{l.map((x, i) => (i === 0 ? <th scope="row">{x}</th> : <td>{x}</td>))}</tr>)}</tbody></table>
+      </details>
+    )}
+  </figure>
+)}
+
+{tipo === 'quadrados' && (
+  <div class="tr-quad">
+    <div class="tr-cem" role="img" aria-label={p.aria + ': ' + p.itens.map((i: any) => `${i.rot} ${i.pct}`).join(', ')}>
+      {p.itens.flatMap((i: any) => Array.from({ length: i.n }, () => <i style={`background:${i.cor}`}></i>))}
+    </div>
+    <ul class="tr-cem-leg">
+      {p.itens.map((i: any) => <li><i style={`background:${i.cor}`}></i><span>{i.rot}</span><b>{i.pct}</b><small>{i.txt}</small></li>)}
+    </ul>
+  </div>
+)}
+
+{tipo === 'fitas' && (
+  <div class="tr-fitas" role="list" aria-label={p.aria}>
+    <div class="tr-fita-esc" aria-hidden="true"><span>{p.escala[0]}</span>{[0, 1, 2, 3, 4, 5].map((k) => <i style={`background:${tom(k)}`}></i>)}<span>{p.escala[1]}</span></div>
+    {p.linhas.map((l: any, n: number) => (
+      <button type="button" role="listitem" class="tr-fita" data-foco={p.foco ? l.id : undefined} aria-pressed={p.foco ? 'false' : undefined} hidden={p.limite && n >= p.limite ? true : undefined} data-tr-extra={p.limite && n >= p.limite ? '' : undefined}
+        aria-label={`${l.nome}: ${l.total}`}>
+        <span class="tr-fita-nome"><b>{l.nome}</b><span>{l.total}</span></span>
+        <span class="tr-fita-trilho" style={`width:${l.largura}%`}>
+          {l.ufs.map((u: any) => (
+            <span class="tr-fita-uf" style={`flex-grow:${u.n}`} title={u.uf}>
+              {seguidos(u.tons).map(([k, n]) => <i class={`tr-t${k}`} style={n > 1 ? `flex-grow:${n}` : undefined}></i>)}
+            </span>
+          ))}
+        </span>
+        <span class="tr-fita-ufs" style={`width:${l.largura}%`} aria-hidden="true">{l.ufs.map((u: any) => <span style={`flex-grow:${u.n}`}>{u.n >= 8 ? u.uf : ''}</span>)}</span>
+      </button>
+    ))}
+    {p.limite && p.linhas.length > p.limite && <button type="button" class="fm-mais tr-ver" data-tr-ver data-mais={p.verTodos} data-menos={p.mostrarMenos}>{p.verTodos}</button>}
+  </div>
+)}
+
+{tipo === 'calor' && (
+  <figure class="tr-calor" role="img" aria-label={p.aria + '. ' + p.dias.map((d: any) => `${d.rot}: ${d.total}`).join(', ')}>
+    <div class="tr-calor-grade">
+      <span></span>{Array.from({ length: 24 }, (_, h) => <span class="tr-calor-h">{h % 6 === 0 ? `${h}h` : ''}</span>)}
+      {p.dias.map((d: any) => (
+        <>
+          <span class="tr-calor-dia"><span class="so-pc">{d.rot}</span><span class="so-cel">{d.curto}</span></span>
+          {d.horas.map((v: number, h: number) => <i style={`background:${tom(v == null ? 0 : Math.min(5, Math.ceil((v / p.max) * 5)), 'var(--m-trilho)')}`} title={`${d.rot}, ${h}h: ${v ?? '—'}`}></i>)}
+        </>
+      ))}
+    </div>
+    <div class="tr-fita-esc" aria-hidden="true"><span>{p.escala[0]}</span>{[0, 1, 2, 3, 4, 5].map((k) => <i style={`background:${tom(k, 'var(--m-trilho)')}`}></i>)}<span>{p.escala[1]}</span></div>
+  </figure>
+)}
+
+{tipo === 'comparar' && (
+  <div class="tr-comp">
+    {p.lados.map((l: any) => (
+      <div class="tr-comp-lado">
+        <span class="fm-kick">{l.rot}</span>
+        <div class="tr-comp-num">{l.numero}</div>
+        <div class="tr-comp-uni">{l.unidade}</div>
+        <ul>{l.itens.map((i: string) => <li>{i}</li>)}</ul>
+        {l.link && <a href={l.link.href}>{l.link.rot} →</a>}
+      </div>
+    ))}
+  </div>
+)}

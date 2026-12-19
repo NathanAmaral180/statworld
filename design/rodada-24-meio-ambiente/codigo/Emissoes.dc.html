@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ar · Emissões: de onde vêm, por estado</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{v}}; min-height: 100vh; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-variant-numeric: tabular-nums; padding-bottom: 80px">
+<dc-import name="Topo" tema="{{tema}}" cel="{{cel}}" grupo="ar" aba="emissoes" hint-size="100%,380px"></dc-import>
+<main style="max-width: 1440px; margin: 0 auto; padding: 0 {{pad}}; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 28px">
+<div role="group" aria-label="Bruta ou líquida" style="display: flex; gap: 4px; background: var(--surf); padding: 4px; border-radius: 12px">
+<button aria-pressed="true" style="height: 40px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 9px; background: var(--bg); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600">Emissão bruta</button>
+<button aria-pressed="false" style="height: 40px; padding: 0 14px; border: none; border-radius: 9px; background: transparent; color: var(--sub); font: inherit; font-size: 15px">Líquida</button>
+</div>
+<div role="group" aria-label="Total ou por pessoa" style="display: flex; gap: 4px; background: var(--surf); padding: 4px; border-radius: 12px">
+<button aria-pressed="true" style="height: 40px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 9px; background: var(--bg); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600">Total</button>
+<button aria-pressed="false" style="height: 40px; padding: 0 14px; border: none; border-radius: 9px; background: transparent; color: var(--sub); font: inherit; font-size: 15px">Por pessoa</button>
+</div>
+<div role="group" aria-label="Forma" style="display: flex; gap: 4px; background: var(--surf); padding: 4px; border-radius: 12px; margin-left: auto">
+<button aria-pressed="true" style="height: 40px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 9px; background: var(--bg); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600">Mapa</button>
+<button aria-pressed="false" style="height: 40px; padding: 0 14px; border: none; border-radius: 9px; background: transparent; color: var(--sub); font: inherit; font-size: 15px">Barras em ordem</button>
+</div>
+</div>
+<h2 style="margin: 28px 0 0; font-size: {{h2}}; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em">O que mais emite gases em cada estado?</h2>
+<p style="margin: 8px 0 0; font-size: 16px; color: var(--sub); line-height: 1.5; max-width: 760px">Cada estado tem a cor do setor que mais emite. Em boa parte do país não é carro nem fábrica: é a mudança no uso da terra e a agropecuária.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 48px; margin-top: 24px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0">
+<div style="max-width: 640px"><dc-import name="MapaBR" tema="{{tema}}" cores="{{coresMapa}}" destaque="MT" siglas="{{ true }}" rotulo="Mapa do setor que mais emite em cada estado, exemplo" hint-size="100%,650px"></dc-import></div>
+<ul style="list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 16px 0 0; padding: 0; font-size: 15px">
+<sc-for list="{{setores}}" as="s" hint-placeholder-count="5"><li style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 3px; background: {{s.c}}"></span>{{s.t}} <span style="color: var(--sub)">· {{s.n}} estados</span></li></sc-for>
+</ul>
+<p style="margin: 12px 0 0; font-size: 13px; color: var(--faint)"><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">ANUAL</span> <span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">ESTIMATIVA</span> <span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">EXEMPLO</span> SEEG, versão 14, emissão bruta em 2025, em toneladas de CO₂ equivalente</p>
+</div>
+<aside style="flex: 1 1 340px; max-width: {{cardMax}}; min-width: 0; background: var(--surf); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; box-sizing: border-box" aria-label="Cartão do lugar: Mato Grosso">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 15px; color: var(--sub)">Centro-Oeste · 0º de 27</span><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 2px 6px; color: var(--sub)">ESTIMATIVA</span></div>
+<div style="font-size: 26px; font-weight: 600; margin-top: 6px">Mato Grosso</div>
+<div style="font-size: {{numCard}}; font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin-top: 6px">00,0 <span style="font-size: 18px; font-weight: 400; color: var(--sub)">mi t CO₂e</span></div>
+<div style="font-size: 15px; color: var(--sub); margin-top: 6px">emissão bruta em 2025 <span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px">EXEMPLO</span></div>
+<div style="margin-top: 20px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--sub)"><span>← tira do ar</span><span>põe no ar →</span></div>
+<div style="position: relative; height: 34px; margin-top: 6px; display: flex">
+<span style="flex: 28; background: var(--flo); border-radius: 2px 0 0 2px"></span>
+<span style="width: 2px; background: var(--ink)"></span>
+<span style="flex: 46; background: var(--eUT)"></span><span style="flex: 30; background: var(--eAG)"></span><span style="flex: 10; background: var(--eEN)"></span><span style="flex: 4; background: var(--eRE); border-radius: 0 2px 2px 0"></span>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; margin-top: 8px"><span>Remoções <b>00,0</b></span><span>Bruta <b>00,0</b></span></div>
+<div style="font-size: 14px; color: var(--sub); margin-top: 4px">Líquida = bruta − remoções = <b style="color: var(--ink)">00,0</b> mi t CO₂e</div>
+</div>
+<dl style="margin: 16px 0 0; border-top: 1px solid var(--line); padding-top: 10px; font-size: 15px">
+<div style="display: flex; justify-content: space-between; padding: 5px 0"><dt style="color: var(--sub)">Setor que mais emite</dt><dd style="margin: 0; font-weight: 600">Uso da terra</dd></div>
+<div style="display: flex; justify-content: space-between; padding: 5px 0"><dt style="color: var(--sub)">Por pessoa</dt><dd style="margin: 0; font-weight: 600">00,0 t</dd></div>
+<div style="display: flex; justify-content: space-between; padding: 5px 0"><dt style="color: var(--sub)">Brasil, por pessoa</dt><dd style="margin: 0; font-weight: 600">00,0 t</dd></div>
+</dl>
+<p style="margin: 10px 0 0; font-size: 13px; color: var(--faint)">SEEG (Observatório do Clima), versão 14, 1970–2025 · todas as emissões são estimativas</p>
+</aside>
+</div>
+<div style="border-top: 1px solid var(--line); margin-top: 52px"></div>
+<h3 style="margin: 44px 0 0; font-size: 22px; font-weight: 700">Quanto cada estado põe no ar e quanto a mata tira?</h3>
+<p style="margin: 6px 0 0; font-size: 15px; color: var(--sub); max-width: 760px">À direita do zero, o que é emitido, por setor. À esquerda, o que a vegetação tira do ar. O traço preto é o saldo, a emissão líquida.</p>
+<div style="margin-top: 20px">
+<div style="display: grid; grid-template-columns: {{colNome}} 1fr; gap: 0 12px; font-size: 13px; color: var(--faint); padding-bottom: 6px"><span></span><div style="display: flex"><span style="flex: {{fEsq}}; text-align: right; padding-right: 6px">← remoções</span><span style="flex: {{fDir}}; padding-left: 6px">emissão bruta →</span></div></div>
+<sc-for list="{{linhas}}" as="l" hint-placeholder-count="14">
+<div style="display: grid; grid-template-columns: {{colNome}} 1fr; gap: 0 12px; align-items: center; padding: 4px 0">
+<span style="font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{l.t}}</span>
+<div style="display: flex; align-items: center; position: relative; height: 18px">
+<div style="flex: {{fEsq}}; display: flex; justify-content: flex-end; height: 100%"><span style="width: {{l.rem}}; background: var(--flo); opacity: .85; border-radius: 2px 0 0 2px"></span></div>
+<span style="width: 2px; align-self: stretch; background: var(--line2)"></span>
+<div style="flex: {{fDir}}; display: flex; height: 100%"><sc-for list="{{l.seg}}" as="g" hint-placeholder-count="5"><span style="width: {{g.w}}; background: {{g.c}}"></span></sc-for></div>
+<span style="position: absolute; left: {{l.liq}}; top: -3px; bottom: -3px; width: 3px; background: var(--ink); border-radius: 1px"></span>
+</div>
+</div>
+</sc-for>
+</div>
+<a href="#" style="display: inline-block; margin-top: 12px; font-size: 15px; color: var(--accent); font-weight: 600; text-decoration: none">Ver todos os 27 estados</a>
+<p style="margin: 10px 0 0; font-size: 13px; color: var(--faint)"><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">ESTIMATIVA</span> <span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">EXEMPLO</span> SEEG, versão 14, 2025, t CO₂e · bruta e remoções nunca entram somadas na mesma barra</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax({{minBloco}}, 1fr)); gap: 48px 56px; margin-top: 52px">
+<section>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.25">No total ou por pessoa, quem fica no alto?</h3>
+<p style="margin: 6px 0 16px; font-size: 15px; color: var(--sub)">Os 8 primeiros em cada conta. Estados com pouca gente sobem quando a conta é por pessoa.</p>
+<svg viewBox="0 0 520 300" style="width: 100%; height: auto; display: block" role="img" aria-label="Duas colunas de posições ligadas por linhas, exemplo">
+<text x="130" y="14" text-anchor="end" style="font-size: 13px; font-weight: 600; letter-spacing: .08em; fill: var(--sub)">TOTAL</text>
+<text x="390" y="14" style="font-size: 13px; font-weight: 600; letter-spacing: .08em; fill: var(--sub)">POR PESSOA</text>
+<sc-for list="{{bump}}" as="b" hint-placeholder-count="8">
+<line x1="140" y1="{{b.y1}}" x2="{{b.x2}}" y2="{{b.y2}}" style="stroke: {{b.c}}; stroke-width: 2.5"></line>
+<circle cx="140" cy="{{b.y1}}" r="5" style="fill: {{b.c}}"></circle><circle cx="380" cy="{{b.y2}}" r="5" style="fill: {{b.c}}; opacity: {{b.op}}"></circle>
+<text x="130" y="{{b.y1}}" text-anchor="end" dominant-baseline="central" style="font-size: 15px; fill: var(--ink)">{{b.t}}</text>
+<text x="390" y="{{b.y2}}" dominant-baseline="central" style="font-size: 15px; fill: var(--ink); opacity: {{b.op}}">{{b.t}}</text>
+</sc-for>
+</svg>
+<p style="margin: 10px 0 0; font-size: 13px; color: var(--faint)"><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">EXEMPLO</span> SEEG 14 · IBGE, população</p>
+</section>
+<section>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.25">Como ler estes números</h3>
+<dl style="margin: 12px 0 0; font-size: 15px; line-height: 1.45">
+<div style="padding: 10px 0; border-top: 1px solid var(--line)"><dt style="font-weight: 600">CO₂ equivalente</dt><dd style="margin: 2px 0 0; color: var(--sub)">Cada gás (metano, óxido nitroso) é convertido no quanto de CO₂ esquentaria a mesma coisa.</dd></div>
+<div style="padding: 10px 0; border-top: 1px solid var(--line)"><dt style="font-weight: 600">Bruta e líquida</dt><dd style="margin: 2px 0 0; color: var(--sub)">Bruta é tudo o que foi emitido. Líquida desconta o que a vegetação tirou do ar. Dizemos sempre qual das duas está na tela.</dd></div>
+<div style="padding: 10px 0; border-top: 1px solid var(--line)"><dt style="font-weight: 600">Estimativa</dt><dd style="margin: 2px 0 0; color: var(--sub)">Ninguém mede o gás na saída de cada fazenda ou carro: o SEEG calcula a partir de dados de atividade. Por isso todo número leva o selo.</dd></div>
+</dl>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"cel":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2300}}'>
+const SW_T={claro:{bg:'#ffffff',surf:'#f3f4f6',ink:'#111318',sub:'#50565f',faint:'#676d76',accent:'#2557c7',hatch:'#b4bac3',track:'#edeff2',bar:'#b9c6dc',line:'rgba(17,19,24,.10)',line2:'rgba(17,19,24,.22)',up:'oklch(0.52 0.12 150)',down:'oklch(0.55 0.16 28)',r1:'oklch(0.955 0.018 250)',r2:'oklch(0.885 0.045 250)',r3:'oklch(0.795 0.085 252)',r4:'oklch(0.675 0.125 254)',r5:'oklch(0.535 0.145 257)',r6:'oklch(0.395 0.125 260)',flo:'oklch(0.46 0.10 150)',sav:'oklch(0.67 0.11 128)',cam:'oklch(0.83 0.08 112)',pas:'oklch(0.88 0.12 90)',lav:'oklch(0.64 0.16 350)',cid:'oklch(0.34 0.02 265)',min:'oklch(0.56 0.12 50)',agu:'oklch(0.60 0.12 238)',out:'oklch(0.80 0 0)',fog:'oklch(0.62 0.19 38)',f1:'oklch(0.96 0.04 90)',f2:'oklch(0.89 0.10 80)',f3:'oklch(0.79 0.15 62)',f4:'oklch(0.66 0.18 42)',f5:'oklch(0.48 0.16 30)',chu:'oklch(0.55 0.13 248)',chu2:'oklch(0.86 0.05 245)',cal:'oklch(0.58 0.17 35)',sec:'oklch(0.74 0.13 78)',eUT:'oklch(0.48 0.09 55)',eAG:'oklch(0.80 0.13 92)',eEN:'oklch(0.50 0.10 210)',eIP:'oklch(0.70 0.03 260)',eRE:'oklch(0.58 0.13 325)',vu:'oklch(0.84 0.07 28)',en:'oklch(0.66 0.13 30)',cr:'oklch(0.45 0.13 25)'},escuro:{bg:'#0e1013',surf:'#171a1f',ink:'#eceef1',sub:'#a7adb6',faint:'#8f959e',accent:'#86aef7',hatch:'#434951',track:'#1f232a',bar:'#3d4a60',line:'rgba(236,238,241,.12)',line2:'rgba(236,238,241,.26)',up:'oklch(0.74 0.12 150)',down:'oklch(0.72 0.13 28)',r1:'oklch(0.315 0.035 255)',r2:'oklch(0.405 0.065 255)',r3:'oklch(0.505 0.095 254)',r4:'oklch(0.615 0.115 252)',r5:'oklch(0.735 0.105 250)',r6:'oklch(0.865 0.065 248)',flo:'oklch(0.62 0.11 150)',sav:'oklch(0.76 0.10 128)',cam:'oklch(0.50 0.06 112)',pas:'oklch(0.86 0.11 90)',lav:'oklch(0.70 0.14 350)',cid:'oklch(0.94 0.01 265)',min:'oklch(0.68 0.12 50)',agu:'oklch(0.68 0.11 238)',out:'oklch(0.42 0 0)',fog:'oklch(0.72 0.17 45)',f1:'oklch(0.27 0.03 60)',f2:'oklch(0.40 0.08 55)',f3:'oklch(0.56 0.13 50)',f4:'oklch(0.72 0.16 52)',f5:'oklch(0.88 0.13 80)',chu:'oklch(0.72 0.11 245)',chu2:'oklch(0.36 0.06 250)',cal:'oklch(0.74 0.15 40)',sec:'oklch(0.80 0.12 78)',eUT:'oklch(0.64 0.09 55)',eAG:'oklch(0.84 0.12 92)',eEN:'oklch(0.72 0.09 210)',eIP:'oklch(0.58 0.03 260)',eRE:'oklch(0.70 0.11 325)',vu:'oklch(0.44 0.07 28)',en:'oklch(0.62 0.12 30)',cr:'oklch(0.82 0.10 28)'}};
+const SW_V=(t)=>{const o=SW_T[t==='escuro'?'escuro':'claro'];return Object.keys(o).map(k=>'--'+k+':'+o[k]).join(';')};
+
+const SET=[['eUT','Mudança de uso da terra'],['eAG','Agropecuária'],['eEN','Energia'],['eIP','Processos industriais'],['eRE','Resíduos']];
+const PRF={N:[60,22,10,2,6],MT:[46,34,12,3,5],CO:[20,52,18,4,6],NE:[18,30,34,6,12],SE:[6,20,48,14,12],S:[8,44,32,8,8]};
+const RG={AC:'N',AM:'N',AP:'N',PA:'N',RO:'N',RR:'N',TO:'N',MA:'N',MT:'MT',GO:'CO',DF:'SE',MS:'CO',MG:'CO',BA:'NE',PI:'NE',CE:'NE',RN:'NE',PB:'NE',PE:'NE',AL:'NE',SE:'NE',ES:'SE',RJ:'SE',SP:'SE',PR:'S',SC:'S',RS:'S'};
+const NM={PA:'Pará',MT:'Mato Grosso',SP:'São Paulo',MG:'Minas Gerais',AM:'Amazonas',RO:'Rondônia',GO:'Goiás',RS:'Rio Grande do Sul',MA:'Maranhão',BA:'Bahia',PR:'Paraná',MS:'Mato Grosso do Sul',RJ:'Rio de Janeiro',TO:'Tocantins'};
+class Component extends DCLogic {
+renderVals() {
+const p=this.props, cel=!!p.cel;
+const h=(s,k)=>{let x=7;for(let i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i)+k)%9973;return x/9973;};
+const coresMapa={};const cont=[0,0,0,0,0];
+Object.keys(RG).forEach(u=>{const pr=PRF[RG[u]].map((v,i)=>v*(0.8+0.4*h(u,i)));let b=0;pr.forEach((v,i)=>{if(v>pr[b])b=i;});cont[b]++;coresMapa[u]='var(--'+SET[b][0]+')';});
+const setores=SET.map((s,i)=>({t:s[1],c:'var(--'+s[0]+')',n:cont[i]})).filter(s=>s.n>0);
+const ord=Object.keys(NM);const tot=ord.map((u,i)=>100-i*5.6);
+const linhas=ord.map((u,i)=>{const pr=PRF[RG[u]];const T=tot[i];const rem=(RG[u]==='N'||u==='MT'?.45:.12)*T*(.7+.5*h(u,3));
+return {t:cel?u:NM[u],rem:(rem*0.64/36*100).toFixed(1)+'%',seg:pr.map((v,k)=>({w:(v/100*T).toFixed(1)+'%',c:'var(--'+SET[k][0]+')'})),liq:(36+(T-rem)*0.64).toFixed(1)+'%'};});
+const ys=(i)=>36+i*33;const tl=['PA','MT','SP','MG','AM','RO','GO','RS'];const pp=['RO','MT','PA','AC','TO','MS','AM','GO'];
+const cor=['var(--eUT)','var(--eAG)','var(--eEN)','var(--sub)'];
+const bump=tl.map((u,i)=>{const j=pp.indexOf(u);return {t:u,y1:ys(i),y2:j<0?ys(i)+8:ys(j),x2:j<0?190:380,op:j<0?0:1,c:j<0?'var(--line2)':cor[i%3]};});
+return {v:SW_V(p.tema),tema:p.tema||'claro',cel,pad:cel?'16px':'56px',h2:cel?'22px':'26px',numCard:cel?'40px':'52px',cardMax:cel?'100%':'420px',minBloco:cel?'280px':'440px',colNome:cel?'34px':'170px',fEsq:'36',fDir:'64',
+coresMapa,setores,linhas,bump};
+}
+}
+</script>
+</body>
+</html>

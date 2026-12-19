@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Transporte · Os trilhos do Brasil</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Transporte" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 36px; padding-bottom: 80px">
+<dc-import name="Topo" nivel="br" grupo="Trilhos" aba="Mapa dos trilhos" titulo="Os trilhos do Brasil" hint-size="100%,250px"></dc-import>
+
+<div style="display: flex; gap: 14px 24px; align-items: center; flex-wrap: wrap; margin-top: 28px">
+<div class="sg-seg" role="group" aria-label="Cor dos trilhos"><button type="button" aria-pressed="{{mSit}}" onClick="{{verSit}}">Cor por situação</button><button type="button" aria-pressed="{{mConc}}" onClick="{{verConc}}">Cor por concessão</button></div>
+<sc-if value="{{eSit}}" hint-placeholder-val="{{ true }}">
+<div class="tr-chips" role="group" aria-label="Situações à vista">
+<sc-for list="{{fsit}}" as="c" hint-placeholder-count="5"><button type="button" class="tr-chip" aria-pressed="{{c.on}}" onClick="{{c.pick}}"><span class="tr-caixa" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="stroke: var(--bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.2l2 2 4-4.4"></path></svg></span><span style="{{c.amostra}}"></span>{{c.rot}}</button></sc-for>
+</div>
+</sc-if>
+</div>
+
+<section class="sw-open" style="margin-top: 28px">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">{{pergunta}}</h2><span class="sw-selo">Traçado oficial</span></div>
+<p style="margin: 6px 0 0; font-size: 16px; color: var(--sub); max-width: 760px">{{explica}}</p>
+<sc-if value="{{eConc}}" hint-placeholder-val="{{ false }}">
+<div class="tr-chips" role="group" aria-label="Concessão em destaque" style="margin-top: 16px">
+<sc-for list="{{concs}}" as="c" hint-placeholder-count="12"><button type="button" class="tr-chip" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="min-height: 40px">{{c.sigla}}</button></sc-for>
+</div>
+</sc-if>
+<div style="margin-top: 18px; max-width: 900px">
+<dc-import name="MapaTr" escopo="br" cor-trilho="{{modo}}" conc="{{conc}}" situacoes="{{situacoes}}" cores="{{coresUf}}" foco="{{foco}}" on-foco="{{mudaFoco}}" aria="{{ariaMapa}}" hint-size="100%,925px"></dc-import>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Situação em abril de 2024</span><span>Ministério dos Transportes, BIT, Base Georreferenciada de Ferrovias · IBGE, malhas</span></div>
+<p class="sg-nota" style="margin: 8px 0 0; max-width: 760px">"Planejada" e "em estudo" são a situação que a base dá ao trecho. Não querem dizer que a obra vai acontecer, nem quando. A base não diz se o trecho leva carga, gente ou os dois.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px">
+<a href="TrilhosRegiao.dc.html" class="tr-chip" style="text-decoration: none">Aproximar: Campinas e Grande São Paulo</a>
+<span class="tr-chip" style="border-style: dashed">Aproximar: Grande Porto Alegre <span class="sw-selo">Em breve</span></span>
+</div>
+</div>
+<aside class="sw-lado" aria-live="polite">
+<article class="sw-card" style="background: var(--bg); border: 1px solid var(--line2); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="sw-selo">{{p.selo}}</span><span style="font-size: 15px; color: var(--sub)">{{p.sobre}}</span></div>
+<div>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em">{{p.nome}}</h3>
+<div style="display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-top: 8px"><span style="font-size: 52px; line-height: 1; font-weight: 700; letter-spacing: -0.02em">{{p.num}}</span><span style="font-size: 18px; color: var(--sub)">km</span></div>
+<div style="font-size: 15px; color: var(--sub); margin-top: 6px">{{p.rot}}</div>
+</div>
+<div style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sub)">De cada 100 km de trilho daqui</span>
+<div role="img" aria-label="{{p.aria}}" style="display: flex; gap: 2px; height: 30px"><sc-for list="{{p.partes}}" as="q" hint-placeholder-count="5"><i style="{{q.estilo}}"></i></sc-for></div>
+<sc-for list="{{p.partes}}" as="q" hint-placeholder-count="5"><div style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--sub)"><i style="{{q.ponto}}"></i><span style="flex: 1">{{q.rot}}</span><b style="color: var(--ink)">{{q.km}} km</b><span style="width: 40px; text-align: right">{{q.pct}}</span></div></sc-for>
+</div>
+<div style="background: var(--surf); border-radius: 10px; padding: 6px 14px">
+<sc-for list="{{p.fatos}}" as="f" hint-placeholder-count="3"><div style="{{f.estilo}}"><span style="color: var(--sub); font-size: 15px">{{f.r}}</span><b style="font-size: 15px; text-align: right">{{f.v}}</b></div></sc-for>
+</div>
+<div class="sg-fonte" style="margin-top: 0"><span class="sw-selo">Abril de 2024</span><span>Ministério dos Transportes, BIT · somado do traçado</span></div>
+</article>
+<sc-if value="{{temFoco}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{soltar}}" style="margin-top: 10px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); font-size: 14px; cursor: pointer">Voltar para o Brasil</button></sc-if>
+</aside>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Quantos km de trilho cada estado tem, e em que situação?</h2><span class="sw-selo">Do traçado oficial</span></div>
+<p style="margin: 8px 0 24px; font-size: 16px; color: var(--sub); max-width: 760px">Em ordem dos quilômetros em operação. Amazonas e Roraima não têm nenhum trecho na base.</p>
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 1100px">
+<sc-for list="{{ranking}}" as="r" hint-placeholder-count="27"><button type="button" class="tr-rk" onMouseEnter="{{r.entra}}" onClick="{{r.clica}}" style="{{r.linha}}"><span style="font-size: 15px">{{r.nome}}</span><span style="display: flex; gap: 1px; height: 16px"><sc-for list="{{r.partes}}" as="q" hint-placeholder-count="5"><i style="{{q}}"></i></sc-for></span><b style="font-size: 15px; text-align: right">{{r.km}}</b></button></sc-for>
+</div>
+<p class="sg-nota" style="margin: 12px 0 0">O número à direita é o trilho em operação, em km. A barra mostra também obra, planejada, em estudo e desativada, na mesma escala.</p>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Em que pé estão os grandes projetos?</h2><span class="sw-selo">Do traçado oficial</span></div>
+<p style="margin: 8px 0 24px; font-size: 16px; color: var(--sub); max-width: 760px">Os quilômetros de cada projeto pela situação que a base dá. Sem datas: a fonte não promete nenhuma.</p>
+<div class="sg-x"><table class="sg-tab" style="min-width: 760px">
+<thead><tr><th>Projeto</th><th style="text-align: left; width: 46%">Situação dos trechos</th><th>Em operação</th><th>Em obra</th><th>Planejada ou em estudo</th></tr></thead>
+<tbody><sc-for list="{{projetos}}" as="p" hint-placeholder-count="4"><tr><td><b>{{p.nome}}</b><div style="font-size: 13px; color: var(--sub)">{{p.ufs}}</div></td><td style="text-align: left"><span style="display: flex; gap: 1px; height: 18px"><sc-for list="{{p.partes}}" as="q" hint-placeholder-count="4"><i style="{{q}}"></i></sc-for></span></td><td>{{p.op}}</td><td>{{p.ob}}</td><td>{{p.pl}}</td></tr></sc-for></tbody>
+</table></div>
+<div class="sg-fonte"><span class="sw-selo">Abril de 2024</span><span>Ministério dos Transportes, BIT · nomes como estão na base</span></div>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Cada concessão no seu mapa</h2><span class="sw-selo">Traçado oficial</span></div>
+<p style="margin: 8px 0 24px; font-size: 16px; color: var(--sub); max-width: 760px">Uma concessão por quadro, com o resto da rede em cinza. Toque num quadro para acender a concessão no mapa grande.</p>
+<div class="tr-minis">
+<sc-for list="{{minis}}" as="m" hint-placeholder-count="12">
+<button type="button" onClick="{{m.pick}}" style="{{m.estilo}}">
+<dc-import name="MapaTr" escopo="br" cor-trilho="concessao" conc="{{m.k}}" rotulos="{{ false }}" largura="{{ 220 }}" aria="{{m.aria}}" hint-size="100%,230px"></dc-import>
+<span style="display: block; font-size: 14px; font-weight: 600; margin-top: 8px">{{m.nome}}</span>
+<span style="display: block; font-size: 13px; color: var(--sub)">{{m.km}} km em operação · {{m.ufs}}</span>
+</button>
+</sc-for>
+</div>
+<p class="sg-nota" style="margin: 12px 0 0">Nomes oficiais das concessionárias, sem logo e sem nota. Parte dos trechos da base não tem concessão preenchida.</p>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Quanta carga passa pelos trilhos este ano?</h2><span class="sw-selo sw-selo-ex">Exemplo · curvas ilustrativas</span></div>
+<p style="margin: 8px 0 20px; font-size: 16px; color: var(--sub); max-width: 760px">Toneladas por mês. A faixa cinza vai do menor ao maior mês de 2021 a 2025; a linha forte é 2026, ainda sendo desenhada.</p>
+<div class="sg-seg sg-seg-sm sw-scroll" role="group" aria-label="Concessionária" style="margin-bottom: 16px"><sc-for list="{{opsCarga}}" as="o" hint-placeholder-count="5"><button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.rot}}</button></sc-for></div>
+<div style="position: relative; max-width: 980px">
+<svg role="img" aria-label="Carga mensal nos trilhos, 2026 sobre a faixa de 2021 a 2025. Exemplo." viewBox="0 0 600 220" width="100%" style="display: block; overflow: visible">
+<path d="{{faixa}}" style="fill: var(--track)"></path>
+<polyline points="{{media}}" fill="none" vector-effect="non-scaling-stroke" style="stroke: var(--faint); stroke-width: 1.2; stroke-dasharray: 4 4"></polyline>
+<polyline points="{{ano}}" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" style="stroke: var(--m-trilho); stroke-width: 3"></polyline>
+<polyline points="{{apura}}" fill="none" vector-effect="non-scaling-stroke" style="stroke: var(--m-trilho); stroke-width: 3; stroke-dasharray: 2 5"></polyline>
+<circle cx="{{ponta.x}}" cy="{{ponta.y}}" r="5" style="fill: var(--m-trilho)"></circle>
+<sc-for list="{{meses}}" as="m" hint-placeholder-count="12"><text x="{{m.x}}" y="214" text-anchor="middle" style="font-size: 11px; fill: var(--faint)">{{m.t}}</text></sc-for>
+</svg>
+</div>
+<div class="sg-leg" style="margin-top: 12px"><span><i class="sg-ponto" style="background: var(--track)"></i>2021 a 2025, do menor ao maior</span><span><i style="width: 18px; border-top: 1.5px dashed var(--faint)"></i>média</span><span><i style="width: 18px; height: 3px; background: var(--m-trilho)"></i>2026</span><span><i style="width: 18px; border-top: 3px dotted var(--m-trilho)"></i>em apuração</span></div>
+<div class="sg-fonte"><span class="sw-selo">Mensal</span><span>ANTT, acompanhamento das concessionárias de carga · última atualização 00 de mês de 2026</span></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":4500}}'>
+function rng(s) { return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+const NOMES = {AC:'Acre',AL:'Alagoas',AP:'Amapá',AM:'Amazonas',BA:'Bahia',CE:'Ceará',DF:'Distrito Federal',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MT:'Mato Grosso',MS:'Mato Grosso do Sul',MG:'Minas Gerais',PA:'Pará',PB:'Paraíba',PR:'Paraná',PE:'Pernambuco',PI:'Piauí',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RS:'Rio Grande do Sul',RO:'Rondônia',RR:'Roraima',SC:'Santa Catarina',SP:'São Paulo',SE:'Sergipe',TO:'Tocantins'};
+// km por situação [operação, obra, planejada, em estudo, desativada], somados do traçado oficial (BIT, abril de 2024)
+const KMUF = {"SP":[4454,0,257,396,1079],"MG":[4367,0,2691,0,1052],"RS":[3098,0,543,794,598],"PB":[598,0,0,0,41],"MA":[1245,0,351,318,0],"CE":[720,495,142,0,0],"TO":[778,0,0,344,0],"SC":[1277,0,475,938,92],"RJ":[1245,0,255,0,207],"PR":[2148,0,1159,562,138],"GO":[1535,222,276,478,32],"BA":[1400,914,334,96,258],"MS":[1490,0,940,0,18],"PE":[1177,362,254,0,64],"MT":[350,141,1360,718,0],"PI":[236,359,0,224,258],"AL":[354,0,0,0,0],"DF":[39,0,162,46,0],"PA":[427,0,877,596,0],"AC":[0,0,706,0,0],"ES":[481,0,0,0,0],"RN":[322,0,0,0,257],"RO":[0,0,943,0,0],"AP":[0,0,0,0,176],"SE":[260,0,0,0,0],"AM":[0,0,0,0,0],"RR":[0,0,0,0,0]};
+const KMBR = [28000, 2493, 11725, 5510, 4271];
+const CONC = [
+  ['RMS','Rumo Malha Sul - RMS','PR, RS, SC, SP',[6962,0,0,0,117]], ['FCA','Ferrovia Centro-Atlântica S.A. - FCA','8 estados',[6632,0,0,0,605]],
+  ['FTL','Ferrovia Transnordestina Logística - FTL','8 estados do Nordeste',[3359,3,0,0,44]], ['RMP','Rumo Malha Paulista - RMP','SP',[1902,0,0,0,39]],
+  ['RMO','Rumo Malha Oeste - RMO','MS, SP',[1826,0,0,0,18]], ['MRS','Minas Rio São Paulo Logística S.A. - MRS','MG, RJ, SP',[1767,0,0,0,16]],
+  ['RMC','Rumo Malha Central - RMC','GO, MG, SP, TO',[1410,0,0,0,0]], ['EFC','Estrada de Ferro Carajás - EFC','MA, PA',[908,0,0,0,0]],
+  ['EFVM','Estrada de Ferro Vitória-Minas - EFVM','ES, MG',[846,0,0,0,5]], ['RMN','Rumo Malha Norte - RMN','GO, MS, MT, SP',[721,0,0,0,0]],
+  ['VLI','Valor da Logística Integrada - VLI','MA, TO',[674,0,0,0,0]], ['TLSA','Transnordestina Logística S.A. - TLSA','CE, PE, PI',[462,1213,0,0,17]]
+];
+const PROJ = [['Ferrogrão (EF-170)','MT, PA',[0,0,444,851,0]],['Ferrovia de Integração Centro Oeste (FICO)','GO, MT, RO',[0,363,1280,464,0]],['Ferrovia de Integração Oeste Leste (FIOL)','BA, GO, TO',[0,412,0,780,0]],['Transnordestina (TLSA)','CE, PE, PI',[462,1213,0,0,17]]];
+const SITS = [['operacao','Em operação','background:var(--m-trilho)'],['obra','Em obra','background:repeating-linear-gradient(90deg,var(--m-trilho) 0 6px,transparent 6px 9px);box-shadow:inset 0 0 0 1px var(--m-trilho)'],['planejada','Planejada','background:var(--sub)'],['estudo','Em estudo','background:radial-gradient(var(--faint) 1.2px,transparent 1.6px) 0 0/5px 5px;box-shadow:inset 0 0 0 1px var(--faint)'],['desativada','Desativada','background:var(--hatch)']];
+const fmt = (n) => Math.round(n).toLocaleString('pt-BR');
+function partes(km) { const t = km.reduce((a, b) => a + b, 0) || 1; return SITS.map((s, i) => ({ rot: s[1], km: fmt(km[i]), pct: Math.round(km[i] / t * 100) + '%', estilo: 'display:block;flex:' + km[i] + ' 1 0;border-radius:2px;' + s[2] + (km[i] ? '' : ';display:none'), ponto: 'display:block;width:12px;height:12px;border-radius:3px;flex:none;' + s[2] })); }
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { modo: 'situacao', so: ['operacao','obra','planejada','estudo','desativada'], conc: 'RMS', fixo: null, previa: null, op: 0 }; }
+  renderVals() {
+    const tema = this.props.tema ?? 'claro';
+    const st = this.state, eSit = st.modo === 'situacao';
+    const tg = (k) => () => this.setState(s => ({ so: s.so.indexOf(k) >= 0 ? s.so.filter(x => x !== k) : s.so.concat([k]) }));
+    const fsit = SITS.map(s => ({ rot: s[1], on: st.so.indexOf(s[0]) >= 0 ? 'true' : 'false', pick: tg(s[0]), amostra: 'display:block;width:14px;height:14px;border-radius:3px;' + s[2] }));
+    const foco = st.previa ?? st.fixo;
+    const mudaFoco = (id, m) => { if (m === 'previa') this.setState({ previa: id }); else if (m === 'fixar') this.setState(s => ({ fixo: s.fixo === id ? null : id, previa: null })); else this.setState({ previa: null }); };
+    const c = CONC.find(x => x[0] === st.conc);
+    let p;
+    if (!eSit) {
+      const k = c[3]; p = { selo: 'Concessão', sobre: 'passa por ' + c[2], nome: c[1], num: fmt(k[0]), rot: 'km em operação', partes: partes(k), aria: 'Situação dos trechos da concessão',
+        fatos: [{ r: 'Desativados na concessão', v: fmt(k[4]) + ' km' }, { r: 'Em obra', v: fmt(k[1]) + ' km' }, { r: 'Carga em 2025', v: '00,0 mi t · exemplo' }] };
+    } else if (foco && KMUF[foco]) {
+      const k = KMUF[foco], t = k.reduce((a, b) => a + b, 0);
+      const pos = Object.keys(KMUF).sort((a, b) => KMUF[b][0] - KMUF[a][0]).indexOf(foco) + 1;
+      p = { selo: 'Estado', sobre: pos + 'º de 27 em trilho em operação', nome: NOMES[foco], num: fmt(k[0]), rot: 'km de trilho em operação', partes: partes(k), aria: 'Situação dos trechos no estado',
+        fatos: t ? [{ r: 'Desativados', v: fmt(k[4]) + ' km' }, { r: 'Em obra', v: fmt(k[1]) + ' km' }, { r: 'Planejados ou em estudo', v: fmt(k[2] + k[3]) + ' km' }] : [{ r: 'Trechos na base', v: 'não tem' }, { r: 'Projetos', v: 'não tem' }, { r: 'Estação mais perto', v: 'a conferir' }] };
+    } else {
+      p = { selo: 'País', sobre: '27 estados', nome: 'Brasil', num: fmt(KMBR[0]), rot: 'km de trilho em operação', partes: partes(KMBR), aria: 'De cada 100 km na base: 54 em operação, 5 em obra, 23 planejados, 11 em estudo, 8 desativados',
+        fatos: [{ r: 'Desativados', v: fmt(KMBR[4]) + ' km' }, { r: 'Em obra', v: fmt(KMBR[1]) + ' km' }, { r: 'Planejados ou em estudo', v: fmt(KMBR[2] + KMBR[3]) + ' km' }] };
+    }
+    p.fatos = p.fatos.map((f, i, a) => Object.assign({}, f, { estilo: 'display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 0;' + (i < a.length - 1 ? 'border-bottom:1px solid var(--line)' : '') }));
+    const ord = Object.keys(KMUF).sort((a, b) => KMUF[b][0] - KMUF[a][0] || (KMUF[b].reduce((x, y) => x + y) - KMUF[a].reduce((x, y) => x + y)));
+    const mx = Math.max.apply(null, ord.map(u => KMUF[u].reduce((a, b) => a + b, 0)));
+    const ranking = ord.map(u => { const k = KMUF[u], t = k.reduce((a, b) => a + b, 0), on = u === foco;
+      return { nome: NOMES[u], km: t ? fmt(k[0]) : 'não tem', entra: () => mudaFoco(u, 'previa'), clica: () => mudaFoco(u, 'fixar'),
+        partes: (t ? SITS.map((s, i) => 'display:block;width:' + (k[i] / mx * 100).toFixed(2) + '%;' + s[2]) : ['display:block;width:100%;background:var(--track)']),
+        linha: 'border:0;width:100%;text-align:left;padding:4px 8px;border-radius:8px;cursor:pointer;color:var(--ink);background:' + (on ? 'var(--surf);box-shadow:inset 3px 0 0 var(--accent)' : 'transparent') }; });
+    const projetos = PROJ.map(x => { const k = x[2], t = k.reduce((a, b) => a + b, 0); return { nome: x[0], ufs: x[1], op: k[0] ? fmt(k[0]) + ' km' : '—', ob: k[1] ? fmt(k[1]) + ' km' : '—', pl: (k[2] + k[3]) ? fmt(k[2] + k[3]) + ' km' : '—', partes: SITS.map((s, i) => 'display:block;flex:' + k[i] + ' 1 0;border-radius:2px;' + s[2] + (k[i] ? '' : ';display:none')) }; });
+    const minis = CONC.map(x => ({ k: x[0], nome: x[1], ufs: x[2], km: fmt(x[3][0]), aria: 'Trechos da ' + x[1], pick: () => this.setState({ modo: 'concessao', conc: x[0] }),
+      estilo: 'border:1px solid ' + (!eSit && st.conc === x[0] ? 'var(--ink)' : 'var(--line)') + ';border-radius:12px;padding:12px;background:var(--bg);text-align:left;cursor:pointer;color:var(--ink)' }));
+    const concs = CONC.map(x => ({ sigla: x[0], on: st.conc === x[0] ? 'true' : 'false', pick: () => this.setState({ conc: x[0] }) }));
+    // Carga: curvas ilustrativas
+    const r = rng(7 + st.op * 3);
+    const X = (i) => (i * 600 / 11).toFixed(1), Y = (v) => (200 - v * 1.7).toFixed(1);
+    const base = Array.from({ length: 12 }, (_, i) => 60 + Math.sin(i / 1.9) * 14 + r() * 8);
+    const lo = base.map(v => v - 10 - r() * 6), hi = base.map(v => v + 12 + r() * 6);
+    const faixa = 'M' + hi.map((v, i) => X(i) + ',' + Y(v)).join('L') + 'L' + lo.slice().reverse().map((v, i) => X(11 - i) + ',' + Y(v)).join('L') + 'Z';
+    const ano = base.slice(0, 10).map((v, i) => v + 6 + r() * 6);
+    const MES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+    return {
+      tema, temaRot: tema === 'escuro' ? 'Tema claro' : 'Tema escuro',
+      mSit: eSit ? 'true' : 'false', mConc: eSit ? 'false' : 'true', eSit, eConc: !eSit,
+      verSit: () => this.setState({ modo: 'situacao' }), verConc: () => this.setState({ modo: 'concessao' }),
+      fsit, concs, modo: st.modo, conc: st.conc, situacoes: st.so,
+      coresUf: { AM: 'color-mix(in oklch, var(--track) 55%, var(--bg))', RR: 'color-mix(in oklch, var(--track) 55%, var(--bg))' },
+      pergunta: eSit ? 'Onde o Brasil tem trilho, e quanto dele anda?' : 'Por onde passa cada concessão?',
+      explica: eSit ? 'Cada trecho da base oficial, pela situação. Desligue uma situação para ver as outras melhor. Passe o mouse num estado para ver os números dele.' : 'Uma concessão acesa de cada vez; o resto da rede fica em cinza. Assim nenhuma cor compete com outra.',
+      ariaMapa: eSit ? 'Mapa dos trilhos do Brasil pela situação de cada trecho' : 'Mapa dos trilhos com a concessão escolhida em destaque',
+      foco, mudaFoco, p, temFoco: !!st.fixo, soltar: () => this.setState({ fixo: null, previa: null }),
+      ranking, projetos, minis,
+      opsCarga: ['Todas', 'RMS', 'RMP', 'FCA', 'MRS', 'EFC', 'EFVM'].map((o, i) => ({ rot: o, on: st.op === i ? 'true' : 'false', pick: () => this.setState({ op: i }) })),
+      faixa, media: base.map((v, i) => X(i) + ',' + Y(v)).join(' '), ano: ano.slice(0, 9).map((v, i) => X(i) + ',' + Y(v)).join(' '),
+      apura: [8, 9].map(i => X(i) + ',' + Y(ano[i])).join(' '), ponta: { x: X(9), y: Y(ano[9]) },
+      meses: MES.map((m, i) => ({ x: X(i), t: m }))
+    };
+  }
+}
+</script>
+</body>
+</html>

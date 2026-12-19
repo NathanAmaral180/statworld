@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mapa v2 · Agro aproximado</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Economia" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 15px; color: var(--sub)">Economia / Brasil / Agro</nav>
+<h1 style="margin: 10px 0 6px; font-size: 32px; font-weight: 700; letter-spacing: -0.02em">O que cada lugar mais produz?</h1>
+<p style="margin: 0 0 14px; font-size: 16px; color: var(--sub); max-width: 780px">Depois do 1º clique em São Paulo. O estado é da cana, e ela fica de fundo, mais clara. Com as cores fortes, saltam as regiões que produzem outra coisa: o gado no oeste, a laranja no centro, o café no nordeste do estado.</p>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 22px"><span class="sw-selo sw-selo-ex">Exemplo</span><span style="font-size: 14px; color: var(--sub)">Distribuição de exemplo. O dado real é o produto líder de cada município (IBGE, Produção Agrícola Municipal e Pesquisa da Pecuária Municipal), a baixar.</span></div>
+<dc-import name="Mapa2" chave="ag1" nivel="uf" uf="SP" modo="agro" hint-size="100%,1180px"></dc-import>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":1650}}'>
+class Component extends DCLogic {
+  renderVals() { const tema = this.props.tema ?? 'claro'; return { tema, temaRot: tema === 'escuro' ? 'Tema claro' : 'Tema escuro' }; }
+}
+</script>
+</body>
+</html>

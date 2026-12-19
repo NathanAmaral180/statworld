@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Transporte · São Paulo · Acidentes nas BRs</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Transporte" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 36px; padding-bottom: 80px">
+<dc-import name="Topo" nivel="sp" grupo="Estradas" aba="Acidentes nas BRs" hint-size="100%,250px"></dc-import>
+
+<div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 28px">
+<input type="search" aria-label="Buscar município" placeholder="Buscar entre as 645 cidades" style="min-height: 44px; width: 300px; max-width: 100%; border: 1px solid var(--line2); border-radius: 10px; padding: 0 14px; background: var(--bg); font-size: 16px">
+<div class="sg-seg" role="group" aria-label="Forma"><button type="button" aria-pressed="{{fLista}}" onClick="{{verLista}}">Barras em ordem</button><button type="button" aria-pressed="{{fMapa}}" onClick="{{verMapa}}">Mapa</button></div>
+</div>
+
+<section class="sg-cols" style="margin-top: 28px">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Em quais cidades mais se morre nas BRs?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 6px 0 0; font-size: 16px; color: var(--sub); max-width: 760px">Mortos em acidentes nas rodovias federais de 2021 a 2025, por 100 mil moradores, pela cidade onde o acidente aconteceu. Só as cidades cortadas por BR.</p>
+<div class="sg-fonte" style="margin-top: 10px"><span class="sw-selo">Anual</span><span>PRF, dados abertos de acidentes, 2021 a 2025 · IBGE, população</span></div>
+<p style="display: flex; gap: 10px; margin: 16px 0 20px; font-size: 15px; line-height: 1.5; color: var(--sub); max-width: 760px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" style="flex: none; margin-top: 1px"><circle cx="10" cy="10" r="8.2"></circle><path d="M10 9v5M10 6.2v.1" stroke-linecap="round"></path></svg><span>A taxa pela população da cidade é dura com cidades pequenas cortadas por BR movimentada: quem morre ali quase nunca mora ali. Por isso o total de mortos fica ao lado da taxa.</span></p>
+<sc-if value="{{eLista}}" hint-placeholder-val="{{ true }}">
+<div class="tr-rk" style="padding: 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sub); margin-bottom: 6px"><span>Cidade</span><span>Mortos por 100 mil</span><span style="text-align: right">Mortos</span></div>
+<div style="display: flex; flex-direction: column; gap: 3px">
+<sc-for list="{{lista}}" as="l" hint-placeholder-count="16"><button type="button" class="tr-rk" onMouseEnter="{{l.entra}}" onClick="{{l.clica}}" style="{{l.linha}}"><span style="font-size: 15px">{{l.pos}} {{l.nome}}</span><span style="position: relative; height: 14px; background: var(--track); border-radius: 2px"><sc-if value="{{l.temBarra}}" hint-placeholder-val="{{ true }}"><i style="{{l.barra}}"></i></sc-if><sc-if value="{{l.poucos}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; display: flex; align-items: center; gap: 8px; padding-left: 6px; font-size: 13px; color: var(--sub)"><span aria-hidden="true" style="width: 24px; height: 10px; background-image: radial-gradient(var(--sub) 1px, transparent 1.3px); background-size: 4px 4px"></span>poucos casos</span></sc-if></span><b style="font-size: 15px; text-align: right">{{l.v}}</b></button></sc-for>
+</div>
+<button type="button" style="margin-top: 14px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); font-size: 15px; cursor: pointer">Ver as 000 cidades cortadas por BR</button>
+<p class="sg-nota" style="margin: 10px 0 0">"Poucos casos": menos de 00 mortos em 5 anos; a taxa não diz nada. "Não tem BR" (Borá e outras 000) fica fora da lista e aparece no mapa em cinza liso.</p>
+</sc-if>
+<sc-if value="{{eMapa}}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 980px"><dc-import name="MapaTr" escopo="sp" cor-trilho="nenhum" sorteio="{{sorteio}}" foco="{{foco}}" on-foco="{{mudaFoco}}" aria="Mapa dos municípios de SP pelos mortos nas BRs. Exemplo." hint-size="100%,660px"></dc-import></div>
+<div class="sg-leg" style="margin-top: 14px"><sc-for list="{{faixas}}" as="f" hint-placeholder-count="5"><span><i class="sg-ponto" style="{{f.cor}}"></i>{{f.rot}}</span></sc-for><span><i class="sg-ponto" style="background-image: radial-gradient(var(--sub) 1px, transparent 1.3px); background-size: 4px 4px; box-shadow: inset 0 0 0 1px var(--line2)"></i>poucos casos</span><span><i class="sg-ponto" style="background: var(--track); box-shadow: inset 0 0 0 1px var(--line2)"></i>não tem BR</span><span><i class="sg-ponto sw-hatch" style="box-shadow: inset 0 0 0 1px var(--line2)"></i>sem dado</span></div>
+<p class="sg-nota" style="margin: 8px 0 0">Cores sorteadas. O traçado das BRs entra por cima quando o SNV for baixado.</p>
+</sc-if>
+</div>
+<aside class="sw-lado" aria-live="polite">
+<article class="sw-card" style="background: var(--bg); border: 1px solid var(--line2); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="sw-selo">Município</span><span style="font-size: 15px; color: var(--sub)">{{card.sobre}}</span><span class="sw-selo sw-selo-ex" style="margin-left: auto">Exemplo</span></div>
+<div>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em">{{card.nome}}</h3>
+<sc-if value="{{card.temBr}}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-top: 8px"><span style="font-size: 52px; line-height: 1; font-weight: 700; letter-spacing: -0.02em">00</span><span style="font-size: 18px; color: var(--sub)">mortos nas BRs</span></div><div style="font-size: 15px; color: var(--sub); margin-top: 6px">De 2021 a 2025, dentro do município</div></sc-if>
+<sc-if value="{{card.semBr}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 10px; margin-top: 12px"><span aria-hidden="true" style="width: 34px; height: 18px; border-radius: 3px; background: var(--track)"></span><span style="font-size: 28px; font-weight: 700; letter-spacing: -0.01em">não tem BR</span></div><div style="font-size: 15px; color: var(--sub); margin-top: 6px">Nenhuma rodovia federal passa pela cidade (a conferir no SNV)</div></sc-if>
+</div>
+<div style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 16px 0">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sub)">Comparado</span>
+<table class="sg-tab" style="margin-top: 8px"><thead><tr><th></th><th>Cidade</th><th>Estado</th><th>Brasil</th></tr></thead><tbody>
+<tr><td>Mortos por 100 mil</td><td>{{card.taxa}}</td><td>00,0</td><td>00,0</td></tr>
+<tr><td>Acidentes com morto</td><td>{{card.acid}}</td><td>0.000</td><td>00.000</td></tr>
+</tbody></table>
+</div>
+<div class="sg-fonte" style="margin-top: 0"><span class="sw-selo">Anual</span><span>PRF, 2021 a 2025 · IBGE, população</span></div>
+<a href="Ficha.dc.html" style="font-size: 15px; font-weight: 600">Abrir a ficha de {{card.nome}} →</a>
+</article>
+<div style="display: flex; gap: 8px; margin-top: 12px"><button type="button" onClick="{{verCamp}}" class="tr-chip">Campinas</button><button type="button" onClick="{{verBora}}" class="tr-chip">Borá</button></div>
+</aside>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">As BRs que cortam São Paulo, só no trecho paulista</h2><span class="sw-selo sw-selo-ex">Exemplo · tons sorteados</span></div>
+<p style="margin: 8px 0 20px; font-size: 16px; color: var(--sub); max-width: 760px">Pedaços de 10 km, de onde a BR entra no estado até onde sai. Os nomes embaixo são as regiões do IBGE.</p>
+<sc-for list="{{brs}}" as="b" hint-placeholder-count="5"><dc-import name="Fita" br="{{b.br}}" trecho="{{b.t}}" semente="{{b.s}}" hint-size="100%,70px"></dc-import></sc-for>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>PRF, acidentes 2021 a 2025 · trechos de 10 km por quilômetro da BR</span></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":2500}}'>
+function rng(s) { return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+const LISTA = Array.from({ length: 16 }, (_, i) => i);
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { forma: 'lista', cid: 'campinas', fixo: null, previa: null }; }
+  renderVals() {
+    const tema = this.props.tema ?? 'claro';
+    const st = this.state;
+    const foco = st.previa ?? st.fixo;
+    const mudaFoco = (id, m) => { if (m === 'previa') this.setState({ previa: id }); else if (m === 'fixar') this.setState(s => ({ fixo: s.fixo === id ? null : id, previa: null })); else this.setState({ previa: null }); };
+    const r = rng(53);
+    const lista = LISTA.map(i => { const poucos = i >= 12; const camp = i === 7; return { pos: (i + 1) + 'º', nome: camp ? 'Campinas' : 'Nome da cidade', v: poucos ? '0' : '00', poucos, temBarra: !poucos,
+      barra: 'display:block;height:100%;border-radius:2px;background:' + (camp ? 'var(--accent)' : 'var(--bar)') + ';width:' + (100 - i * 6 - r() * 3).toFixed(0) + '%',
+      entra: () => {}, clica: () => this.setState({ cid: camp ? 'campinas' : st.cid }),
+      linha: 'border:0;width:100%;text-align:left;padding:3px 8px;border-radius:8px;cursor:pointer;color:var(--ink);background:' + (camp ? 'var(--surf);box-shadow:inset 3px 0 0 var(--accent)' : 'transparent') }; });
+    const TOM = ['var(--r2)', 'var(--r3)', 'var(--r4)', 'var(--r5)', 'var(--r6)'];
+    const sorteio = { semente: 59, tons: TOM, nao: 0.55, semdado: 0.03 };
+    const card = st.cid === 'bora' ? { nome: 'Borá', sobre: 'São Paulo · 645º em população', temBr: false, semBr: true, taxa: '—', acid: '—' } : { nome: 'Campinas', sobre: 'São Paulo · 000º de 000 com BR', temBr: true, semBr: false, taxa: '00,0', acid: '00' };
+    return {
+      tema, temaRot: tema === 'escuro' ? 'Tema claro' : 'Tema escuro',
+      fLista: st.forma === 'lista' ? 'true' : 'false', fMapa: st.forma === 'mapa' ? 'true' : 'false', eLista: st.forma === 'lista', eMapa: st.forma === 'mapa',
+      verLista: () => this.setState({ forma: 'lista' }), verMapa: () => this.setState({ forma: 'mapa' }),
+      lista, sorteio, foco, mudaFoco, card, verCamp: () => this.setState({ cid: 'campinas' }), verBora: () => this.setState({ cid: 'bora' }),
+      faixas: TOM.map((t, i) => ({ cor: 'background:' + t, rot: i === 0 ? 'até 00' : i === 4 ? '00 ou mais' : '00 a 00' })),
+      brs: [
+        { br: 'BR-116', t: [['Vale do Paraíba', 230], ['Grande SP', 70], ['Registro', 200]], s: 5 },
+        { br: 'BR-381', t: [['Grande SP', 40], ['Bragança', 50]], s: 9 },
+        { br: 'BR-153', t: [['S. J. do Rio Preto', 170], ['Marília', 150], ['Ourinhos', 100]], s: 13 },
+        { br: 'BR-050', t: [['Campinas', 90], ['Ribeirão Preto', 190]], s: 17 },
+        { br: 'BR-101', t: [['Litoral Norte', 120], ['Santos', 60]], s: 21 }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

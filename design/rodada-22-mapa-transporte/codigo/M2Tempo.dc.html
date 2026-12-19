@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mapa de Transporte v2 · linha do tempo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Transporte" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 15px; color: var(--sub)">Transporte / Brasil / Visão geral</nav>
+<h1 style="margin: 10px 0 6px; font-size: 32px; font-weight: 700; letter-spacing: -0.02em">Como o Brasil passou a voar mais?</h1>
+<p style="margin: 0 0 22px; font-size: 16px; color: var(--sub); max-width: 780px">Aperte ▶ para ver os aeroportos crescerem de 2010 a 2025. Cada camada diz de quando é: o que não tem ano fica parado, com um aviso no canto do mapa.</p>
+<dc-import name="Mapa2" chave="t1" nivel="br" tempo="{{ true }}" ano="{{ 2025 }}" hint-size="100%,1300px"></dc-import>
+
+<section style="margin-top: 72px; border-top: 1px solid var(--line); padding-top: 32px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">2010 e 2025, lado a lado</h2><span class="sw-selo">ANAC · real</span></div>
+<p style="margin: 6px 0 22px; font-size: 16px; color: var(--sub); max-width: 780px">O mesmo mapa nos dois anos. Repare em Viracopos: em 2010 tinha menos da metade dos passageiros de 2025. As rodovias federais aparecem apagadas em 2010 porque o único mapa que temos é o de 2023.</p>
+<div class="sg-2" style="gap: 24px">
+<div><div style="font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px">2010</div><dc-import name="Mapa2" chave="t2" nivel="br" tempo="{{ true }}" ano="{{ 2010 }}" compacto="{{ true }}" hint-size="100%,720px"></dc-import></div>
+<div><div style="font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px">2025</div><dc-import name="Mapa2" chave="t3" nivel="br" tempo="{{ true }}" ano="{{ 2025 }}" compacto="{{ true }}" hint-size="100%,720px"></dc-import></div>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Mensal</span><span>ANAC, Dados Estatísticos do Transporte Aéreo, passageiros pagos e grátis, 2010 a 2025 · Ministério dos Transportes, BIT, SNV de 2023</span></div>
+</section>
+
+<section style="margin-top: 56px">
+<h2 style="margin: 0 0 14px; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">De quando é cada camada</h2>
+<div class="sg-x"><table class="sg-tab" style="min-width: 760px; max-width: 1100px">
+<thead><tr><th style="text-align: left">Camada</th><th style="text-align: left">Anos que existem</th><th style="text-align: left">O que o mapa faz nos outros anos</th></tr></thead>
+<tbody>
+<tr><td style="text-align: left"><b>Aeroportos</b></td><td style="text-align: left">2010 a 2025, mês a mês</td><td style="text-align: left">O losango cresce e encolhe pelos passageiros do ano</td></tr>
+<tr><td style="text-align: left"><b>Rodovias federais</b></td><td style="text-align: left">Só 2023 (versões antigas do SNV a conferir)</td><td style="text-align: left">Ficam apagadas, com o selo "só há o mapa de 2023"</td></tr>
+<tr><td style="text-align: left"><b>Trilhos</b></td><td style="text-align: left">Sem ano por trecho; só o total do país (IBGE, a conferir)</td><td style="text-align: left">Ficam parados, com selo; o total de km anda num número embaixo do mapa</td></tr>
+<tr><td style="text-align: left"><b>Portos e carga nos trilhos</b></td><td style="text-align: left">ANTAQ e ANTT, a conferir</td><td style="text-align: left">Quando chegarem, o ponto do porto cresce como o do aeroporto</td></tr>
+</tbody></table></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":3050}}'>
+class Component extends DCLogic {
+  renderVals() { const tema = this.props.tema ?? 'claro'; return { tema, temaRot: tema === 'escuro' ? 'Tema claro' : 'Tema escuro' }; }
+}
+</script>
+</body>
+</html>

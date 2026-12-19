@@ -1,0 +1,144 @@
+/* Tema Transporte (rodada 21). Cores dos modos vindas do design (design/rodada-21-transporte/codigo/sw.css: --m-trilho,
+   --m-estrada, --m-agua, --m-ar), no claro e no escuro. Forma e largura dizem o que é cada linha, não só a cor:
+   estrada = faixa larga, trilho = linha fina e forte; o que ainda não existe é tracejado. */
+:root { --m-trilho: oklch(0.50 0.14 32); --m-estrada: oklch(0.66 0.13 75); --m-agua: oklch(0.55 0.10 205); --m-ar: oklch(0.50 0.13 300); }
+:root[data-theme="dark"] { --m-trilho: oklch(0.72 0.12 35); --m-estrada: oklch(0.80 0.11 78); --m-agua: oklch(0.74 0.09 205); --m-ar: oklch(0.74 0.11 300); }
+
+/* ---------- mapa de linhas e pontos ---------- */
+.tr-rede { margin: 0; }
+.tr-rede [hidden] { display: none; } /* "hidden" não esconde grupos de SVG sozinho */
+.tr-camadas { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 12px; padding: 0; border: 0; }
+.tr-camadas legend { float: left; margin-right: 8px; padding: 6px 0; font-size: 13px; color: var(--sub); }
+.tr-camada { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 12px 4px 8px; border: 1px solid var(--line2); border-radius: 999px; font-size: 14px; cursor: pointer; user-select: none; }
+.tr-camada:has(input:checked) { border-color: var(--ink); }
+.tr-camada:has(input:not(:checked)) { color: var(--faint); }
+.tr-camada:has(input:not(:checked)) .tr-am { opacity: .35; }
+.tr-camada input { margin: 0; accent-color: var(--ink); }
+.tr-mapa svg { display: block; width: 100%; height: auto; max-height: 82vh; }
+.tr-uf { fill: var(--surf); stroke: var(--bg); stroke-width: 1.2; vector-effect: non-scaling-stroke; outline: none; }
+.tr-uf[data-foco] { cursor: pointer; }
+.tr-uf[data-foco]:hover, .tr-uf.fm-ativo { fill: color-mix(in oklab, var(--accent) 16%, var(--surf)); }
+.tr-uf.fm-ativo { stroke: var(--ink); stroke-width: 1.6; }
+.tr-sigla { font-size: 11px; fill: var(--faint); pointer-events: none; }
+.tr-l { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+/* trilhos */
+.tr-op { stroke: var(--m-trilho); stroke-width: 2; }
+.tr-obra { stroke: var(--m-trilho); stroke-width: 1.6; stroke-dasharray: 5 3; }
+.tr-plan { stroke: var(--sub); stroke-width: 1.1; stroke-dasharray: 4 3; }
+.tr-est { stroke: var(--faint); stroke-width: 1; stroke-dasharray: 1.5 3; }
+.tr-des { stroke: var(--hatch); stroke-width: 1; }
+/* estradas (por baixo dos trilhos, mais claras) */
+.es-dup { stroke: var(--m-estrada); stroke-width: 2.4; }
+.es-pav { stroke: color-mix(in oklab, var(--m-estrada) 62%, var(--bg)); stroke-width: 1.3; }
+.es-obr { stroke: var(--m-estrada); stroke-width: 1.3; stroke-dasharray: 4 3; }
+.es-ter { stroke: color-mix(in oklab, var(--m-estrada) 45%, var(--bg)); stroke-width: 1; stroke-dasharray: 1.5 2.5; }
+.es-est { stroke: color-mix(in oklab, var(--sub) 40%, var(--bg)); stroke-width: 1; }
+.es-plan { stroke: var(--faint); stroke-width: .8; stroke-dasharray: 3 4; }
+/* rios */
+.ri-nav { stroke: var(--m-agua); stroke-width: 1.4; opacity: .8; }
+.ri-saz { stroke: var(--m-agua); stroke-width: 1; stroke-dasharray: 3 3; opacity: .7; }
+/* pontos */
+.tr-aero { fill: var(--m-ar); stroke: var(--bg); stroke-width: .8; }
+.tr-porto { fill: var(--m-agua); stroke: var(--bg); stroke-width: .8; }
+.tr-ufs:has(.fm-ativo) ~ g .tr-aero, .tr-ufs:has(.fm-ativo) ~ g .tr-porto { opacity: .85; }
+/* amostras da legenda */
+.tr-legs { margin: 12px 0 0; display: grid; gap: 6px; }
+.tr-legs .tr-leg[hidden] { display: none; }
+.tr-leg-tit { min-width: 118px; font-weight: 600; color: var(--ink); }
+.tr-leg { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--sub); }
+.tr-leg li { display: inline-flex; align-items: center; gap: 8px; }
+.tr-am { display: inline-block; flex: none; width: 24px; height: 0; border-top: 3px solid var(--m-trilho); }
+.tr-am-trilhos { border-top: 3px solid var(--m-trilho); }
+.tr-am-estradas { border-top: 5px solid var(--m-estrada); }
+.tr-am-rios { border-top: 3px solid var(--m-agua); }
+.tr-am-aeroportos, .tr-am.am-aero { width: 10px; height: 10px; border: 0; background: var(--m-ar); transform: rotate(45deg); margin: 0 7px; }
+.tr-am-portos, .tr-am.am-porto { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--m-agua); margin: 0 6px; }
+.tr-am.am-op { border-top: 3px solid var(--m-trilho); }
+.tr-am.am-obra { border-top: 3px dashed var(--m-trilho); }
+.tr-am.am-plan { border-top: 2px dashed var(--sub); }
+.tr-am.am-est { border-top: 2px dotted var(--faint); }
+.tr-am.am-des { border-top: 2px solid var(--hatch); }
+.tr-am.am-dup { border-top: 5px solid var(--m-estrada); }
+.tr-am.am-pav { border-top: 3px solid color-mix(in oklab, var(--m-estrada) 62%, var(--bg)); }
+.tr-am.am-obr { border-top: 3px dashed var(--m-estrada); }
+.tr-am.am-ter { border-top: 2px dotted color-mix(in oklab, var(--m-estrada) 60%, var(--bg)); }
+.tr-am.am-estadual { border-top: 2px solid color-mix(in oklab, var(--sub) 40%, var(--bg)); }
+.tr-am.am-planr { border-top: 2px dashed var(--faint); }
+.tr-am.am-rio { border-top: 3px solid var(--m-agua); }
+.tr-lista { margin-top: 14px; font-size: 14px; }
+.tr-lista summary { cursor: pointer; color: var(--sub); }
+.tr-lista table { margin-top: 8px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tr-lista th, .tr-lista td { padding: 4px 14px 4px 0; text-align: left; border-bottom: 1px solid var(--line); font-weight: 400; }
+.tr-lista thead th { color: var(--sub); font-size: 13px; }
+.tr-lista td { text-align: right; }
+
+/* ---------- 100 quadradinhos ---------- */
+.tr-quad { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 28px; align-items: start; }
+.tr-cem { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; aspect-ratio: 1; }
+.tr-cem i { border-radius: 2px; }
+.tr-cem-leg { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.tr-cem-leg li { display: grid; grid-template-columns: 14px 1fr auto; gap: 2px 10px; align-items: baseline; font-size: 15px; }
+.tr-cem-leg i { width: 14px; height: 14px; border-radius: 2px; align-self: center; }
+.tr-cem-leg b { font-variant-numeric: tabular-nums; }
+.tr-cem-leg small { grid-column: 2 / 4; color: var(--sub); font-size: 13px; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .tr-quad { grid-template-columns: 1fr; } .tr-cem { max-width: 260px; } }
+
+/* ---------- fitas das BRs ---------- */
+.tr-fitas { display: grid; gap: 4px; }
+.tr-fita-esc { display: flex; align-items: center; gap: 3px; margin: 0 0 10px; font-size: 13px; color: var(--sub); }
+.tr-fita-esc i { width: 18px; height: 10px; border-radius: 1px; }
+.tr-fita-esc span:first-child { margin-right: 6px; }
+.tr-fita-esc span:last-child { margin-left: 6px; }
+.tr-fita { display: block; width: 100%; padding: 6px 8px; border: 1px solid transparent; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.tr-fita:hover, .tr-fita.fm-ativo { border-color: var(--line2); background: var(--surf); }
+.tr-fita.fm-ativo { border-color: var(--ink); }
+.tr-fita-nome { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 4px; font-size: 14px; }
+.tr-fita-nome span { color: var(--sub); font-variant-numeric: tabular-nums; }
+.tr-fita-trilho { display: flex; gap: 2px; height: 14px; }
+.tr-fita-uf { display: flex; flex-basis: 0; min-width: 1px; gap: 0; }
+.tr-fita-uf + .tr-fita-uf { border-left: 2px solid var(--ink); padding-left: 1px; }
+.tr-fita-uf i { flex: 1 1 0; min-width: 0; }
+.tr-fita-ufs { display: flex; gap: 2px; margin-top: 2px; font-size: 11px; color: var(--faint); }
+.tr-fita-ufs span { flex-basis: 0; min-width: 0; overflow: hidden; white-space: nowrap; }
+.tr-ver { margin-top: 10px; justify-self: start; }
+
+/* ---------- dia × hora ---------- */
+.tr-calor { margin: 0; }
+.tr-calor-grade { display: grid; grid-template-columns: auto repeat(24, minmax(8px, 1fr)); gap: 2px; align-items: center; }
+.tr-calor-grade i { aspect-ratio: 1; border-radius: 2px; }
+.tr-calor-h { font-size: 11px; color: var(--faint); }
+.tr-calor-dia { padding-right: 8px; font-size: 13px; color: var(--sub); }
+.tr-calor .tr-fita-esc { margin-top: 12px; }
+
+/* ---------- lado a lado ---------- */
+.tr-comp { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 860px; }
+.tr-comp-lado { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; }
+.tr-comp-num { margin-top: 8px; font-size: 40px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.tr-comp-uni { color: var(--sub); font-size: 15px; }
+.tr-comp ul { margin: 14px 0 0; padding-left: 18px; font-size: 15px; display: grid; gap: 4px; }
+.tr-comp a { display: inline-block; margin-top: 12px; color: var(--accent); font-weight: 600; text-decoration: none; font-size: 15px; }
+@media (max-width: 640px) { .tr-comp { grid-template-columns: 1fr; } .tr-comp-num { font-size: 32px; } }
+
+/* tons das fitas (estrada): 0 = nenhum morto, 1–5 do claro ao forte */
+.tr-t0 { background: var(--track); }
+.tr-t1 { background: color-mix(in oklab, var(--m-estrada) 30%, var(--bg)); }
+.tr-t2 { background: color-mix(in oklab, var(--m-estrada) 52%, var(--bg)); }
+.tr-t3 { background: color-mix(in oklab, var(--m-estrada) 74%, var(--bg)); }
+.tr-t4 { background: var(--m-estrada); }
+.tr-t5 { background: color-mix(in oklab, var(--m-estrada) 70%, var(--ink)); }
+
+/* ---------- aproximar um estado (teste) ---------- */
+.tr-mapa { position: relative; overflow: hidden; }
+.tr-zoom-barra { position: absolute; z-index: 2; top: 8px; left: 8px; right: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; pointer-events: none; }
+.tr-zoom-barra[hidden] { display: none; }
+.tr-zoom-volta { pointer-events: auto; min-height: 40px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; box-shadow: 0 1px 3px color-mix(in oklab, var(--ink) 12%, transparent); }
+.tr-zoom-txt { padding: 4px 10px; border-radius: 6px; background: color-mix(in oklab, var(--bg) 88%, transparent); font-size: 13px; color: var(--sub); }
+.tr-zoom-txt:empty { display: none; }
+.tr-rede[data-tr-zoom] .tr-uf { cursor: pointer; }
+.tr-aproximado .tr-uf:not(.tr-este) { fill: color-mix(in oklab, var(--surf) 45%, var(--bg)); }
+.tr-aproximado .tr-uf.tr-este { stroke: var(--ink); stroke-width: 1.6; }
+.tr-aproximado .tr-sigla { display: none; }
+.tr-com-detalhe .tr-grosso { opacity: .18; }
+.tr-aproximado .es-dup { stroke-width: 3.2; } .tr-aproximado .es-pav { stroke-width: 1.8; } .tr-aproximado .tr-op { stroke-width: 2.6; }
+.tr-aproximado .es-est { stroke: color-mix(in oklab, var(--sub) 60%, var(--bg)); stroke-width: 1.4; }
+@media (prefers-reduced-motion: no-preference) { .tr-uf { transition: fill .3s; } }

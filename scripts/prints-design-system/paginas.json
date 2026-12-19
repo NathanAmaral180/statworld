@@ -241,6 +241,26 @@
       "id": "sp-seguranca-crimes",
       "caminho": "/sp/seguranca/crimes-registrados",
       "nome": "SP · Segurança · Crimes registrados"
+    },
+    {
+      "id": "transporte",
+      "caminho": "/transporte",
+      "nome": "Transporte · Visão geral"
+    },
+    {
+      "id": "transporte-estradas",
+      "caminho": "/transporte/estradas-e-acidentes",
+      "nome": "Transporte · Estradas e acidentes"
+    },
+    {
+      "id": "ambiente-fogo",
+      "caminho": "/meio-ambiente/queimadas",
+      "nome": "Meio ambiente · O ano do fogo"
+    },
+    {
+      "id": "ambiente-desmatamento",
+      "caminho": "/meio-ambiente/desmatamento",
+      "nome": "Meio ambiente · Desmatamento"
     }
   ],
   "escuro": [

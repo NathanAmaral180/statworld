@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mapa de Transporte v2 · regras</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<main class="sw-wrap" style="padding-top: 48px; padding-bottom: 80px">
+<div class="sw-kick">Para quem constrói · rodada 22</div>
+<h1 class="sw-h1" style="margin: 10px 0 12px">Regras do mapa de linhas e pontos</h1>
+<p style="margin: 0; font-size: 17px; color: var(--sub); max-width: 860px">Um componente só (<b style="color: var(--ink)">Mapa2</b>), em JavaScript simples, com a configuração separada. Serve para Transporte e, trocando a configuração, para o Agro e outros mapas. Nada aqui é exclusivo do Brasil: camadas, níveis de estrada, cores e textos vêm da configuração do país.</p>
+
+<section class="sg-bloco">
+<h2 class="sg-h3">1. Os níveis de aproximação</h2>
+<div class="sg-x" style="margin-top: 14px"><table class="sg-tab" style="min-width: 980px">
+<thead><tr><th style="text-align: left">Nível</th><th style="text-align: left">Linhas</th><th style="text-align: left">Pontos</th><th style="text-align: left">Nomes</th><th style="text-align: left">Movimento (limite)</th></tr></thead>
+<tbody>
+<tr><td style="text-align: left"><b>País</b></td><td style="text-align: left">Trilho em operação forte; BRs pavimentadas e duplicadas de fundo; rios navegáveis finos</td><td style="text-align: left">Aeroportos (tamanho = passageiros); só portos organizados</td><td style="text-align: left">Nenhum</td><td style="text-align: left">700 pontos no computador, 260 no celular</td></tr>
+<tr><td style="text-align: left"><b>Estado</b> (1º clique)</td><td style="text-align: left">+ todas as situações das BRs; estaduais; rio sazonal; contorno dos municípios</td><td style="text-align: left">+ portos privados e de transbordo</td><td style="text-align: left">Cidades por população, escudos das BRs, 3 aeroportos e 3 portos do estado</td><td style="text-align: left">Mesmo limite; o ponto vale o mesmo, aparecem mais por rota</td></tr>
+<tr><td style="text-align: left"><b>Região</b> (zoom)</td><td style="text-align: left">+ municipais e de terra</td><td style="text-align: left">Todos</td><td style="text-align: left">Até 90 cidades, sem se tocar</td><td style="text-align: left">Mesmo limite</td></tr>
+<tr><td style="text-align: left"><b>Página do estado</b> (2º clique)</td><td style="text-align: left" colspan="4">Abre a página do estado no tema (hoje "em breve"). No celular, o 2º toque abre o cartão, porque o cartão sobe por cima do mapa.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sg-bloco">
+<h2 class="sg-h3">2. Cores, espessuras e forma</h2>
+<p style="margin: 8px 0 16px; font-size: 16px; color: var(--sub); max-width: 860px">Espessuras em pixels de tela (não crescem com o zoom). Cada camada se distingue também pela forma, não só pela cor, para funcionar com daltonismo e no escuro.</p>
+<div class="sg-x"><table class="sg-tab" style="min-width: 980px">
+<thead><tr><th style="text-align: left">Camada</th><th style="text-align: left">Cor</th><th>De longe</th><th>De perto</th><th style="text-align: left">Forma</th></tr></thead>
+<tbody>
+<tr><td style="text-align: left"><b>Trilho em operação</b></td><td style="text-align: left"><code>--m-trilho</code></td><td>1,4 px</td><td>2 px + contorno 3,4 px no fundo</td><td style="text-align: left">Linha cheia; desativado em <code>--hatch</code>, planejado e em estudo tracejados em cinza</td></tr>
+<tr><td style="text-align: left"><b>BR duplicada</b></td><td style="text-align: left"><code>--m-estrada</code></td><td>1,1 px a 80%</td><td>2,8 px + contorno 4,6 px</td><td style="text-align: left">Faixa mais larga</td></tr>
+<tr><td style="text-align: left"><b>BR pavimentada</b></td><td style="text-align: left"><code>--m-estrada</code></td><td>0,8 px a 60%</td><td>1,9 px + contorno 3,6 px</td><td style="text-align: left">Faixa</td></tr>
+<tr><td style="text-align: left"><b>BR em obra · de terra</b></td><td style="text-align: left"><code>--m-estrada</code></td><td>escondida</td><td>1,8 px · 1,2 px</td><td style="text-align: left">Tracejado 5/3 · pontilhado 1,5/2,5</td></tr>
+<tr><td style="text-align: left"><b>Estadual no traçado da BR</b></td><td style="text-align: left"><code>--m-estrada</code> 60%</td><td>escondida</td><td>1,2 px</td><td style="text-align: left">Linha clara (são os 27,6 mil km que o SNV chama de "planejada")</td></tr>
+<tr><td style="text-align: left"><b>Estrada estadual</b></td><td style="text-align: left"><code>--m-estrada</code> 45%</td><td>escondida</td><td>0,9 px (1,3 na região)</td><td style="text-align: left">Linha fina clara</td></tr>
+<tr><td style="text-align: left"><b>Municipal e de terra</b></td><td style="text-align: left"><code>--line2</code></td><td>escondida</td><td>só na região: 0,7 px</td><td style="text-align: left">Tracejado curto</td></tr>
+<tr><td style="text-align: left"><b>Rio navegável · sazonal</b></td><td style="text-align: left"><code>--m-agua</code></td><td>0,9 px · escondido</td><td>1,7 px · 1,1 px</td><td style="text-align: left">Linha cheia · tracejado 4/3</td></tr>
+<tr><td style="text-align: left"><b>Aeroporto</b></td><td style="text-align: left"><code>--m-ar</code></td><td colspan="2">Losango, lado = 3 + √(passageiros em milhões) × 3,1 px (× 4 de perto), máximo 30 px</td><td style="text-align: left">Losango</td></tr>
+<tr><td style="text-align: left"><b>Porto</b></td><td style="text-align: left"><code>--m-agua</code></td><td>só organizados, 3,4 px</td><td>+ privados 2,3 px</td><td style="text-align: left">Círculo</td></tr>
+</tbody></table></div>
+<svg role="img" aria-label="Os três níveis de estrada lado a lado" viewBox="0 0 900 120" width="100%" style="display: block; max-width: 900px; margin-top: 20px">
+<path d="M20 30 C250 10 500 50 880 26" fill="none" style="stroke: var(--bg)" stroke-width="7"></path><path d="M20 30 C250 10 500 50 880 26" fill="none" style="stroke: var(--m-estrada)" stroke-width="4"></path><text x="20" y="54" style="font-size: 13px; fill: var(--sub)">federal (BR)</text>
+<path d="M20 78 C300 62 520 92 880 72" fill="none" style="stroke: color-mix(in oklch, var(--m-estrada) 45%, var(--bg))" stroke-width="1.6"></path><text x="320" y="96" style="font-size: 13px; fill: var(--sub)">estadual</text>
+<path d="M600 110 C640 96 700 112 760 92" fill="none" style="stroke: var(--line2)" stroke-width="1.2" stroke-dasharray="3 2"></path><text x="770" y="114" style="font-size: 13px; fill: var(--sub)">municipal e de terra</text>
+</svg>
+</section>
+
+<section class="sg-bloco">
+<div class="sg-2" style="gap: 32px 48px">
+<div>
+<h2 class="sg-h3">3. Nomes</h2>
+<ol style="margin: 12px 0 0; padding-left: 20px; font-size: 15px; line-height: 1.7; color: var(--sub)">
+<li>No país inteiro, nenhum nome: só a lista acessível.</li>
+<li>De perto, por ordem: as 8 maiores cidades, os escudos das BRs, os 3 aeroportos e os 3 portos organizados do estado, depois as outras cidades.</li>
+<li>Cada nome só entra se não tocar em outro nem num aeroporto grande; o que não cabe espera o próximo zoom.</li>
+<li>Tamanho: 14 px acima de 1 milhão de moradores, 13 acima de 300 mil, 12 o resto; contorno da cor do fundo.</li>
+<li>Durante a animação de aproximar, nenhum nome (aparecem no fim, de uma vez).</li>
+</ol>
+</div>
+<div>
+<h2 class="sg-h3">4. Aproximar</h2>
+<ol style="margin: 12px 0 0; padding-left: 20px; font-size: 15px; line-height: 1.7; color: var(--sub)">
+<li>1º clique num estado: o enquadramento anda até ele em 0,6 s (aceleração suave). Os vizinhos ganham um véu da cor do fundo a 62% e o estado, contorno <code>--ink</code>.</li>
+<li>O traçado detalhado do estado é baixado nessa hora (SP: ~0,4 MB; PA: ~0,25 MB).</li>
+<li>O convite: a pílula escura embaixo do mapa ("São Paulo: clique de novo para abrir a página →") e o cursor de mão no estado.</li>
+<li>Voltar: "← Brasil inteiro", Esc com o foco no mapa, ou clicar fora do estado.</li>
+<li>No Agro: no país, cada estado com o seu produto líder; de perto, o produto líder do estado fica de fundo, mais claro, e as regiões que produzem outra coisa saltam.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="sg-bloco">
+<div class="sg-2" style="gap: 32px 48px">
+<div>
+<h2 class="sg-h3">5. Tempo</h2>
+<ol style="margin: 12px 0 0; padding-left: 20px; font-size: 15px; line-height: 1.7; color: var(--sub)">
+<li>A faixa fica embaixo do mapa: ▶, a faixa de arrastar de 2010 a 2025 e o ano grande. ▶ anda um ano a cada 0,7 s.</li>
+<li>O que muda com o ano: tamanho dos aeroportos (já); cor da situação das BRs, quando houver SNV de outros anos; tamanho dos portos (ANTAQ).</li>
+<li>Camada sem aquele ano fica apagada (28%) com um selo no canto do mapa: "só há o mapa de 2023". Trilhos sem ano por trecho ficam parados, com selo; o total do país anda num número embaixo.</li>
+<li>Os anos de cada camada também aparecem na legenda, ao lado do nome.</li>
+</ol>
+</div>
+<div>
+<h2 class="sg-h3">6. Movimento</h2>
+<ol style="margin: 12px 0 0; padding-left: 20px; font-size: 15px; line-height: 1.7; color: var(--sub)">
+<li>Um ponto é uma quantidade fixa, escrita na legenda ("1 ponto ≈ 0.000 passageiros por dia"). Rota com o dobro, o dobro de pontos.</li>
+<li>Aviões a 46 px/s, veículos a 13 px/s, trens (quando houver ANTT) a 9 px/s. Sem rastro, sem brilho, círculos de 2 px.</li>
+<li>Limite: 700 pontos no computador, 260 no celular. Se passar, todos diminuem na mesma proporção e a legenda diz o novo valor do ponto.</li>
+<li>Pausar sempre na barra do mapa. Para sozinho fora da tela e com a aba escondida.</li>
+<li>Com "movimento reduzido" no aparelho nada anda: os mesmos números viram espessura da linha.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="sg-bloco">
+<h2 class="sg-h3">7. Desenho e leveza</h2>
+<div class="sg-2" style="gap: 32px 48px; margin-top: 12px">
+<div style="font-size: 15px; line-height: 1.7; color: var(--sub)">
+<p style="margin: 0"><b style="color: var(--ink)">SVG para o que fica parado</b> (estados, linhas, pontos, nomes). As linhas de cada tipo vão num caminho só por nível ("um path por situação"), então são poucas dezenas de elementos, mesmo com milhares de trechos.</p>
+<p style="margin: 12px 0 0"><b style="color: var(--ink)">Um canvas por cima, só para os pontos que andam.</b> Um laço de animação, posições calculadas ao longo de linhas já preparadas (com o comprimento acumulado). Desenhar 700 círculos por quadro num canvas é leve num celular comum; mexer 700 elementos de SVG não é.</p>
+<p style="margin: 12px 0 0"><b style="color: var(--ink)">WebGL não precisa</b> neste tamanho. Só valeria a partir de dezenas de milhares de pontos.</p>
+</div>
+<div style="font-size: 15px; line-height: 1.7; color: var(--sub)">
+<p style="margin: 0"><b style="color: var(--ink)">Arquivos.</b> País: <code>brasil-mapa-transporte.json</code> (0,5 MB), carregado com a página. Estado: o pedaço de <code>brasil-mapa-detalhe.json</code> daquele estado, baixado no 1º clique. Movimento: linhas das rotas e das BRs já emendadas, num arquivo à parte.</p>
+<p style="margin: 12px 0 0"><b style="color: var(--ink)">Nomes</b> colocados no navegador, na hora, com a largura real do mapa (uma passada simples por prioridade).</p>
+<p style="margin: 12px 0 0"><b style="color: var(--ink)">Acessibilidade.</b> Embaixo de todo mapa, a lista do que está à vista, com os mesmos números, também de perto. Estados alcançáveis pelo teclado. Foco visível de 2 px <code>--accent</code>. A legenda são botões de verdade (switch).</p>
+</div>
+</div>
+</section>
+
+<section class="sg-bloco">
+<h2 class="sg-h3">8. A configuração, separada do código</h2>
+<pre style="margin: 14px 0 0; padding: 18px 20px; background: var(--surf); border-radius: 12px; overflow-x: auto; font-size: 13px; line-height: 1.55; color: var(--ink)">{{config}}</pre>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":2800}}'>
+const CONFIG = `{
+  "pais": "Brasil",
+  "niveis": ["pais", "estado", "regiao"],
+  "detalhe": { "url": "/dados/transporte/brasil-mapa-detalhe.json", "porEstado": true },
+  "limitePontos": { "computador": 700, "celular": 260 },
+  "camadas": [
+    { "id": "trilhos",   "cor": "--m-trilho",  "aparece": "pais",   "anos": null,          "fonte": "BIT, ferrovias, abr/2024" },
+    { "id": "federais",  "cor": "--m-estrada", "aparece": "pais",   "anos": [2023],        "fonte": "BIT, SNV 2023" },
+    { "id": "estaduais", "cor": "--m-estrada", "aparece": "estado", "anos": null,          "fonte": "IBGE, BC250 (a baixar)" },
+    { "id": "vicinais",  "cor": "--line2",     "aparece": "regiao", "anos": null,          "fonte": "IBGE, BC250 (a baixar)" },
+    { "id": "rios",      "cor": "--m-agua",    "aparece": "pais",   "anos": null,          "fonte": "BIT, hidrovias, abr/2024" },
+    { "id": "aeros",     "cor": "--m-ar",      "aparece": "pais",   "anos": [2010, 2025],  "fonte": "ANAC" },
+    { "id": "movAr",     "cor": "--m-ar",      "ponto": "passageiros por dia", "fonte": "ANAC, origem e destino (a baixar)" },
+    { "id": "movBr",     "cor": "--m-veiculo", "ponto": "veículos por dia",    "fonte": "DNIT, PNCT (a baixar)" }
+  ]
+}`;
+class Component extends DCLogic {
+  renderVals() { return { tema: this.props.tema ?? 'claro', config: CONFIG }; }
+}
+</script>
+</body>
+</html>

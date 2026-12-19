@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Troca entre estado, bioma e Amazônia Legal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{v}}; min-height: 100vh; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-variant-numeric: tabular-nums; padding-bottom: 80px">
+<dc-import name="Topo" tema="{{tema}}" cel="{{cel}}" grupo="fogo" aba="ano" nivel="{{nivel}}" trilha="{{trilha}}" hint-size="100%,380px"></dc-import>
+<main style="max-width: 1440px; margin: 0 auto; padding: 0 {{pad}}; box-sizing: border-box">
+<div style="margin-top: 28px; padding: 16px 18px; background: var(--surf); border-radius: 12px; max-width: 920px">
+<div style="font-size: 15px; font-weight: 600">O seletor é a linha de níveis que o site já tem</div>
+<p style="margin: 4px 0 0; font-size: 14px; color: var(--sub); line-height: 1.45">"Brasil por bioma" e "Amazônia Legal" entram ao lado de "Brasil por estado". Trocar muda a trilha, o selo do cartão e o ranking. A aba, o ano e a medida continuam os mesmos.</p>
+</div>
+<sc-if value="{{pc}}" hint-placeholder-val="{{ true }}">
+<div role="radiogroup" aria-label="Dividir o Brasil por" style="display: flex; gap: 4px; background: var(--surf); padding: 4px; border-radius: 12px; margin-top: 24px; width: fit-content">
+<sc-for list="{{opcoes}}" as="o" hint-placeholder-count="3"><button role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="{{o.st}}">{{o.t}}</button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{cel}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 20px; border: 1px solid var(--line2); border-radius: 16px; overflow: hidden">
+<div style="padding: 14px 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center"><b style="font-size: 17px">Ver o Brasil por</b><span style="font-size: 14px; color: var(--sub)">o que abre ao tocar em "Ver:"</span></div>
+<div role="radiogroup" aria-label="Dividir o Brasil por">
+<sc-for list="{{opcoes}}" as="o" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="display: flex; gap: 12px; width: 100%; text-align: left; padding: 14px 16px; border: none; border-bottom: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit">
+<span style="{{o.radio}}"></span><span><span style="display: block; font-size: 16px; font-weight: 600">{{o.t}}</span><span style="display: block; font-size: 14px; color: var(--sub); margin-top: 2px">{{o.d}}</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 48px; margin-top: 28px; align-items: flex-start">
+<section style="flex: 999 1 560px; min-width: 0">
+<h2 style="margin: 0; font-size: {{h2}}; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em">{{pergunta}}</h2>
+<p style="margin: 8px 0 0; font-size: 16px; color: var(--sub)">Focos de calor por 1.000 km² em 2025.</p>
+<div style="margin-top: 18px; max-width: 620px">
+<sc-if value="{{temMapa}}" hint-placeholder-val="{{ true }}">
+<dc-import name="MapaBR" tema="{{tema}}" cores="{{cores}}" apagar="{{apagar}}" destaque="{{destaque}}" siglas="{{ true }}" rotulo="Mapa do recorte escolhido, exemplo" hint-size="100%,630px"></dc-import>
+</sc-if>
+<sc-if value="{{semMapa}}" hint-placeholder-val="{{ false }}">
+<div style="aspect-ratio: 560 / 572; border: 1.5px dashed var(--line2); border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 24px; background: repeating-linear-gradient(45deg, transparent 0 8px, color-mix(in oklab, var(--hatch) 35%, transparent) 8px 10px)">
+<b style="font-size: 18px">mapa do site</b>
+<span style="font-size: 15px; color: var(--sub); max-width: 320px">Limites dos 6 biomas. Ainda não temos o desenho; entra aqui no mesmo estilo do mapa por estado.</span>
+</div>
+</sc-if>
+</div>
+</section>
+<aside style="flex: 1 1 360px; max-width: {{cardMax}}; min-width: 0">
+<div style="background: var(--surf); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 10px; letter-spacing: .08em; border: 1.5px solid var(--ink); border-radius: 4px; padding: 3px 7px; font-weight: 600">{{selo}}</span><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 2px 6px; color: var(--sub)">DIÁRIO</span></div>
+<div style="font-size: 26px; font-weight: 600; margin-top: 10px">{{nomeCard}}</div>
+<div style="font-size: {{numCard}}; font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin-top: 6px">00,0</div>
+<div style="font-size: 16px; color: var(--sub); margin-top: 6px">focos por 1.000 km² em 2025 <span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px">EXEMPLO</span></div>
+<p style="margin: 12px 0 0; font-size: 14px; color: var(--sub); line-height: 1.45">{{nota}}</p>
+</div>
+<div style="margin-top: 22px; font-size: 13px; letter-spacing: .08em; font-weight: 600; color: var(--sub); display: flex; justify-content: space-between"><span>{{cabRank}}</span><span>POR 1.000 KM²</span></div>
+<sc-for list="{{rank}}" as="r" hint-placeholder-count="6">
+<div style="{{r.st}}"><span style="color: var(--faint); font-size: 13px">{{r.i}}</span><span>{{r.t}}</span><span style="height: 10px; background: var(--track); border-radius: 2px"><span style="display: block; height: 100%; width: {{r.w}}; background: {{r.c}}; border-radius: 2px"></span></span><b style="text-align: right">00,0</b></div>
+</sc-for>
+</aside>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax({{minBloco}}, 1fr)); gap: 32px 48px; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 36px">
+<section><h3 style="margin: 0; font-size: 18px; font-weight: 700">Quando a aba não tem o recorte</h3><p style="margin: 6px 0 0; font-size: 15px; color: var(--sub); line-height: 1.5">A opção continua na linha, em cinza, e a tela mostra "sem dado neste nível". Ex.: os bichos ameaçados só existem para o Brasil inteiro.</p></section>
+<section><h3 style="margin: 0; font-size: 18px; font-weight: 700">O Maranhão na Amazônia Legal</h3><p style="margin: 6px 0 0; font-size: 15px; color: var(--sub); line-height: 1.5">Ele entra só em parte. No mapa fica mais claro, e o cartão avisa. Os números são os que a fonte dá para o recorte, nunca a soma dos estados.</p></section>
+<section><h3 style="margin: 0; font-size: 18px; font-weight: 700">Um bioma cruza estados</h3><p style="margin: 6px 0 0; font-size: 15px; color: var(--sub); line-height: 1.5">O Cerrado passa por vários estados. Ao clicar num estado dentro do recorte por bioma, abre a parte daquele estado naquele bioma.</p></section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"cel":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1650}}'>
+const SW_T={claro:{bg:'#ffffff',surf:'#f3f4f6',ink:'#111318',sub:'#50565f',faint:'#676d76',accent:'#2557c7',hatch:'#b4bac3',track:'#edeff2',bar:'#b9c6dc',line:'rgba(17,19,24,.10)',line2:'rgba(17,19,24,.22)',up:'oklch(0.52 0.12 150)',down:'oklch(0.55 0.16 28)',r1:'oklch(0.955 0.018 250)',r2:'oklch(0.885 0.045 250)',r3:'oklch(0.795 0.085 252)',r4:'oklch(0.675 0.125 254)',r5:'oklch(0.535 0.145 257)',r6:'oklch(0.395 0.125 260)',flo:'oklch(0.46 0.10 150)',sav:'oklch(0.67 0.11 128)',cam:'oklch(0.83 0.08 112)',pas:'oklch(0.88 0.12 90)',lav:'oklch(0.64 0.16 350)',cid:'oklch(0.34 0.02 265)',min:'oklch(0.56 0.12 50)',agu:'oklch(0.60 0.12 238)',out:'oklch(0.80 0 0)',fog:'oklch(0.62 0.19 38)',f1:'oklch(0.96 0.04 90)',f2:'oklch(0.89 0.10 80)',f3:'oklch(0.79 0.15 62)',f4:'oklch(0.66 0.18 42)',f5:'oklch(0.48 0.16 30)',chu:'oklch(0.55 0.13 248)',chu2:'oklch(0.86 0.05 245)',cal:'oklch(0.58 0.17 35)',sec:'oklch(0.74 0.13 78)',eUT:'oklch(0.48 0.09 55)',eAG:'oklch(0.80 0.13 92)',eEN:'oklch(0.50 0.10 210)',eIP:'oklch(0.70 0.03 260)',eRE:'oklch(0.58 0.13 325)',vu:'oklch(0.84 0.07 28)',en:'oklch(0.66 0.13 30)',cr:'oklch(0.45 0.13 25)'},escuro:{bg:'#0e1013',surf:'#171a1f',ink:'#eceef1',sub:'#a7adb6',faint:'#8f959e',accent:'#86aef7',hatch:'#434951',track:'#1f232a',bar:'#3d4a60',line:'rgba(236,238,241,.12)',line2:'rgba(236,238,241,.26)',up:'oklch(0.74 0.12 150)',down:'oklch(0.72 0.13 28)',r1:'oklch(0.315 0.035 255)',r2:'oklch(0.405 0.065 255)',r3:'oklch(0.505 0.095 254)',r4:'oklch(0.615 0.115 252)',r5:'oklch(0.735 0.105 250)',r6:'oklch(0.865 0.065 248)',flo:'oklch(0.62 0.11 150)',sav:'oklch(0.76 0.10 128)',cam:'oklch(0.50 0.06 112)',pas:'oklch(0.86 0.11 90)',lav:'oklch(0.70 0.14 350)',cid:'oklch(0.94 0.01 265)',min:'oklch(0.68 0.12 50)',agu:'oklch(0.68 0.11 238)',out:'oklch(0.42 0 0)',fog:'oklch(0.72 0.17 45)',f1:'oklch(0.27 0.03 60)',f2:'oklch(0.40 0.08 55)',f3:'oklch(0.56 0.13 50)',f4:'oklch(0.72 0.16 52)',f5:'oklch(0.88 0.13 80)',chu:'oklch(0.72 0.11 245)',chu2:'oklch(0.36 0.06 250)',cal:'oklch(0.74 0.15 40)',sec:'oklch(0.80 0.12 78)',eUT:'oklch(0.64 0.09 55)',eAG:'oklch(0.84 0.12 92)',eEN:'oklch(0.72 0.09 210)',eIP:'oklch(0.58 0.03 260)',eRE:'oklch(0.70 0.11 325)',vu:'oklch(0.44 0.07 28)',en:'oklch(0.62 0.12 30)',cr:'oklch(0.82 0.10 28)'}};
+const SW_V=(t)=>{const o=SW_T[t==='escuro'?'escuro':'claro'];return Object.keys(o).map(k=>'--'+k+':'+o[k]).join(';')};
+
+const AL=['AC','AM','AP','PA','RO','RR','TO','MT','MA'];
+const TODOS=['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
+class Component extends DCLogic {
+constructor(p){super(p);this.state={r:'estado'};}
+renderVals() {
+const p=this.props, cel=!!p.cel, r=this.state.r;
+const h=(s)=>((s.charCodeAt(0)*37+s.charCodeAt(1)*101)%89)/89;
+const O=[['estado','Brasil por estado','Os 27 estados, com busca e ranking.'],['bioma','Brasil por bioma','Amazônia, Cerrado, Caatinga, Mata Atlântica, Pampa e Pantanal.'],['amazonia','Amazônia Legal','Os 9 estados da Amazônia Legal (o Maranhão em parte).']];
+const opcoes=O.map(o=>({t:o[1],d:o[2],on:o[0]===r,pick:()=>this.setState({r:o[0]}),
+st:'height:42px;padding:0 16px;border-radius:9px;font:inherit;font-size:15px;'+(o[0]===r?'background:var(--bg);color:var(--ink);font-weight:600;border:1px solid var(--line2)':'background:transparent;color:var(--sub);border:1px solid transparent'),
+radio:'flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;box-sizing:border-box;'+(o[0]===r?'border:6px solid var(--accent)':'border:2px solid var(--line2)')}));
+const cores={};const lista=r==='amazonia'?AL:TODOS;lista.forEach(u=>{cores[u]='var(--f'+(1+Math.floor(h(u)*5))+')';});if(r==='amazonia')cores.MA='color-mix(in oklab, var(--f3) 55%, var(--bg))';
+const B=['Cerrado','Amazônia','Pantanal','Caatinga','Mata Atlântica','Pampa'];
+const NM={MT:'Mato Grosso',TO:'Tocantins',PA:'Pará',MA:'Maranhão',PI:'Piauí',RO:'Rondônia'};
+let rank;if(r==='bioma')rank=B.map((t,i)=>({i:i+1,t,w:(92-i*13)+'%',c:'var(--f4)',on:i===0}));else rank=['MT','TO','PA','MA','PI','RO'].filter(u=>r!=='amazonia'||AL.indexOf(u)>=0).concat(r==='amazonia'?['AC']:[]).map((u,i)=>({i:i+1,t:NM[u]||'Acre',w:(92-i*12)+'%',c:'var(--f4)',on:u==='MT'}));
+rank=rank.map(x=>({...x,st:'display:grid;grid-template-columns:22px 1fr 1fr 48px;gap:10px;align-items:center;padding:7px 8px;margin:0 -8px;border-radius:8px;font-size:15px;'+(x.on?'background:var(--surf);box-shadow:inset 3px 0 0 var(--accent)':'')}));
+const T={estado:{selo:'ESTADO',nome:'Mato Grosso',nota:'Centro-Oeste · 0º de 27 estados',trilha:'Meio ambiente  /  Brasil  /  Mato Grosso',perg:'Onde há mais focos para o tamanho de cada estado?',cab:'ESTADO'},
+bioma:{selo:'BIOMA',nome:'Cerrado',nota:'0º de 6 biomas · o bioma cruza vários estados',trilha:'Meio ambiente  /  Brasil  /  Cerrado',perg:'Onde há mais focos para o tamanho de cada bioma?',cab:'BIOMA'},
+amazonia:{selo:'AMAZÔNIA LEGAL',nome:'Mato Grosso',nota:'0º de 9 estados da Amazônia Legal',trilha:'Meio ambiente  /  Brasil  /  Amazônia Legal',perg:'Onde há mais focos na Amazônia Legal?',cab:'ESTADO DA AMAZÔNIA LEGAL'}}[r];
+return {v:SW_V(p.tema),tema:p.tema||'claro',cel,pc:!cel,pad:cel?'16px':'56px',h2:cel?'22px':'26px',numCard:cel?'40px':'52px',cardMax:cel?'100%':'440px',minBloco:cel?'260px':'320px',
+nivel:r,opcoes,cores,apagar:r==='amazonia'?TODOS.filter(u=>AL.indexOf(u)<0):[],destaque:r==='bioma'?'':'MT',temMapa:r!=='bioma',semMapa:r==='bioma',
+selo:T.selo,nomeCard:T.nome,nota:T.nota,trilha:T.trilha,pergunta:T.perg,cabRank:T.cab,rank};
+}
+}
+</script>
+</body>
+</html>

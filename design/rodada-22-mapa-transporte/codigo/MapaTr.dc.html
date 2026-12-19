@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mapa de linhas e pontos</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw tr-mapa" style="width: 100%">
+<sc-if value="{{carregando}}" hint-placeholder-val="{{ false }}">
+<div class="sw-hatch" style="{{phEstilo}}"><span style="background: var(--bg); padding: 6px 10px; border-radius: 8px; font-size: 14px; color: var(--sub)">Mapa do site · carregando</span></div>
+</sc-if>
+<sc-if value="{{pronto}}" hint-placeholder-val="{{ true }}">
+<svg role="img" aria-label="{{aria}}" viewBox="{{vb}}" onMouseLeave="{{sair}}">
+<defs><pattern id="tr-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill: var(--bg)"></rect><line x1="1" y1="0" x2="1" y2="6" style="stroke: var(--hatch)" stroke-width="1.3"></line></pattern></defs>
+<sc-for list="{{areas}}" as="a" hint-placeholder-count="27"><path d="{{a.d}}" style="{{a.estilo}}" vector-effect="non-scaling-stroke" onMouseEnter="{{a.entra}}" onClick="{{a.clica}}"></path></sc-for>
+<sc-for list="{{linhas}}" as="l" hint-placeholder-count="5"><path d="{{l.d}}" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" style="{{l.estilo}}"></path></sc-for>
+<sc-for list="{{rotas}}" as="r" hint-placeholder-count="0"><path d="{{r.d}}" fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round" style="{{r.estilo}}"></path></sc-for>
+<sc-for list="{{aneis}}" as="c" hint-placeholder-count="0"><circle cx="{{c.x}}" cy="{{c.y}}" r="{{c.r}}" fill="none" vector-effect="non-scaling-stroke" style="stroke: var(--line2); stroke-dasharray: 3 4"></circle></sc-for>
+<sc-for list="{{portos}}" as="p" hint-placeholder-count="0"><circle cx="{{p.x}}" cy="{{p.y}}" r="{{p.r}}" vector-effect="non-scaling-stroke" style="{{p.estilo}}" onMouseEnter="{{p.entra}}" onClick="{{p.clica}}"></circle></sc-for>
+<sc-for list="{{aeros}}" as="p" hint-placeholder-count="0"><rect x="{{p.x0}}" y="{{p.y0}}" width="{{p.s}}" height="{{p.s}}" transform="{{p.t}}" vector-effect="non-scaling-stroke" style="{{p.estilo}}" onMouseEnter="{{p.entra}}" onClick="{{p.clica}}"></rect></sc-for>
+<sc-for list="{{pinos}}" as="p" hint-placeholder-count="0"><circle cx="{{p.x}}" cy="{{p.y}}" r="{{p.r}}" vector-effect="non-scaling-stroke" style="fill: var(--ink); stroke: var(--bg); stroke-width: 2"></circle></sc-for>
+<sc-for list="{{rots}}" as="r" hint-placeholder-count="27"><text x="{{r.x}}" y="{{r.y}}" text-anchor="{{r.ancora}}" dominant-baseline="central" style="{{r.estilo}}">{{r.t}}</text></sc-for>
+</svg>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"escopo":{"editor":"enum","options":["br","sp","regiao"],"default":"br"},"corTrilho":{"editor":"enum","options":["situacao","concessao","neutro","nenhum"],"default":"situacao"},"conc":{"editor":null,"default":null},"situacoes":{"editor":null,"default":null},"cores":{"editor":null,"default":{}},"modoMun":{"editor":null,"default":null},"pontos":{"editor":null,"default":[]},"rotas":{"editor":null,"default":null},"alvo":{"editor":null,"default":null},"foco":{"editor":null,"default":null},"onFoco":{"editor":null},"rotulos":{"editor":"boolean","default":true},"nomes":{"editor":null,"default":null},"caixa":{"editor":null,"default":null},"largura":{"editor":null,"default":900},"sorteio":{"editor":null,"default":null},"aria":{"editor":null,"default":"Mapa do Brasil com os trilhos"},"$preview":{"width":900,"height":925}}'>
+// Desenho: contornos do IBGE (como no site) e traçado oficial das ferrovias (BIT, abril de 2024), mesma projeção.
+const URL_GEO = '/_blob/971e3bc0c7f9e61518ac0aac5f18bad4';
+let GEO = null, PROM = null;
+function carregar() { if (!PROM) PROM = fetch(URL_GEO).then(r => r.json()).then(j => { GEO = j; return j; }); return PROM; }
+function fabrica(minLon, maxLon, minLat, maxLat) {
+  const kx = Math.cos((minLat + maxLat) / 2 * Math.PI / 180), esc = 1000 / ((maxLon - minLon) * kx);
+  return (lon, lat) => [(lon - minLon) * kx * esc, (maxLat - lat) * esc];
+}
+const PBR = fabrica(-73.9905, -34.793, -33.7507, 5.2718);
+const PSP = fabrica(-53.1101, -44.1613, -25.3121, -19.7797);
+const SIT = ['desativada', 'estudo', 'planejada', 'obra', 'operacao'];
+const PEQ = { DF: 1, SE: 1, AL: 1, RN: 1, PB: 1, ES: 1, RJ: 1 };
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ok: !!GEO }; }
+  componentDidMount() { if (!GEO) carregar().then(() => this.setState({ ok: true })).catch(() => {}); }
+  renderVals() {
+    const esc = this.props.escopo ?? 'br';
+    const vazio = { carregando: true, pronto: false, phEstilo: 'aspect-ratio:' + (esc === 'br' ? '1000/1027' : esc === 'sp' ? '1000/669' : '230/190') + ';border-radius:4px;display:flex;align-items:center;justify-content:center', areas: [], linhas: [], rotas: [], aneis: [], portos: [], aeros: [], pinos: [], rots: [], vb: '0 0 10 10', aria: '', sair: () => {} };
+    if (!GEO || !this.state.ok) return vazio;
+    const avisa = (id, m, info) => { if (this.props.onFoco) this.props.onFoco(id, m, info); };
+    const foco = this.props.foco ?? null;
+    const G = esc === 'br' ? GEO.br : GEO.sp;
+    const P = esc === 'br' ? PBR : PSP;
+    const caixa = this.props.caixa || (esc === 'regiao' ? [598, 330, 230, 190] : [0, 0, 1000, esc === 'br' ? 1027 : 669]);
+    const u = caixa[2] / (this.props.largura ?? 900); // unidades do desenho por pixel de tela
+    const cores = this.props.cores || {};
+    const fill = (c) => c === 'semdado' ? 'url(#tr-hatch)' : (c || 'var(--track)');
+    // Cores sorteadas para telas de exemplo: cada lugar ganha sempre a mesma cor pelo seu código.
+    const S = this.props.sorteio;
+    const sorteia = (id) => { if (!S) return null; let h = S.semente || 1; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 100003; const x = (h % 1000) / 1000, y = (Math.floor(h / 1000) % 97) / 97;
+      return x < (S.nao || 0) ? 'var(--track)' : x < (S.nao || 0) + (S.semdado || 0) ? 'semdado' : S.tons[Math.floor(y * S.tons.length)]; };
+    // Áreas: estados ou municípios
+    let areas;
+    if (esc === 'br') {
+      const ids = Object.keys(G.uf).sort((a, b) => (a === foco) - (b === foco));
+      areas = ids.map(id => ({ d: G.uf[id].d, estilo: 'fill:' + fill(cores[id] || sorteia(id)) + ';stroke:' + (id === foco ? 'var(--ink)' : 'var(--bg)') + ';stroke-width:' + (id === foco ? 2.4 : 1) + ';stroke-linejoin:round;cursor:pointer', entra: () => avisa(id, 'previa'), clica: () => avisa(id, 'fixar') }));
+    } else {
+      const mm = this.props.modoMun;
+      const TOM = { op: 'color-mix(in oklch, var(--m-trilho) 30%, var(--bg))', des: 'color-mix(in oklch, var(--hatch) 75%, var(--bg))', proj: 'color-mix(in oklch, var(--m-trilho) 9%, var(--bg))', nao: 'var(--track)' };
+      const ms = G.mun.slice().sort((a, b) => (a.c === foco) - (b.c === foco));
+      areas = ms.map(m => ({ d: m.d, estilo: 'fill:' + (mm === 'trilho' ? TOM[m.t] : fill(cores[m.c] || sorteia(m.c))) + ';stroke:' + (m.c === foco ? 'var(--ink)' : 'var(--bg)') + ';stroke-width:' + (m.c === foco ? 2.2 : (esc === 'regiao' ? 0.8 : 0.4)) + ';stroke-linejoin:round;cursor:pointer', entra: () => avisa(m.c, 'previa', { n: m.n, t: m.t }), clica: () => avisa(m.c, 'fixar', { n: m.n, t: m.t }) }));
+    }
+    // Linhas dos trilhos
+    const modo = this.props.corTrilho ?? 'situacao';
+    const so = this.props.situacoes || SIT;
+    const zw = esc === 'regiao' ? 1.35 : 1;
+    const dash = (a) => a.join(' '); // com non-scaling-stroke o tracejado é medido em pixels de tela
+    const EST = {
+      operacao: 'stroke:var(--m-trilho);stroke-width:' + (2 * zw),
+      obra: 'stroke:var(--m-trilho);stroke-width:' + (2 * zw) + ';stroke-dasharray:' + dash([6, 3]),
+      planejada: 'stroke:var(--sub);stroke-width:' + (1.3 * zw) + ';stroke-dasharray:' + dash([4, 3]),
+      estudo: 'stroke:var(--faint);stroke-width:' + (1.5 * zw) + ';stroke-dasharray:' + dash([0.5, 3.5]),
+      desativada: 'stroke:var(--hatch);stroke-width:' + (1.8 * zw)
+    };
+    let linhas = [];
+    if (modo === 'situacao') linhas = SIT.filter(s => so.indexOf(s) >= 0 && G.trilhos[s]).map(s => ({ d: G.trilhos[s], estilo: EST[s] }));
+    else if (modo === 'neutro') linhas = [{ d: G.trilhos.operacao, estilo: 'stroke:var(--line2);stroke-width:1.2' }];
+    else if (modo === 'concessao' && G.conc) {
+      const c = this.props.conc;
+      linhas = Object.keys(G.conc).filter(k => k !== c).map(k => ({ d: G.conc[k], estilo: 'stroke:' + (c ? 'var(--bar)' : 'var(--sub)') + ';stroke-width:' + (c ? 1.3 : 1.5) }));
+      if (c && G.conc[c]) linhas.push({ d: G.conc[c], estilo: 'stroke:var(--m-trilho);stroke-width:3.2' });
+    }
+    // Rotas a partir de uma cidade
+    let rotas = [];
+    const R = this.props.rotas;
+    if (R && R.de) {
+      const [x0, y0] = P(R.de[0], R.de[1]);
+      rotas = (R.para || []).map(t => {
+        const [x1, y1] = P(t.lon, t.lat); const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, dx = x1 - x0, dy = y1 - y0;
+        const cx = mx - dy * 0.22, cy = my + dx * 0.22;
+        return { d: 'M' + x0.toFixed(1) + ',' + y0.toFixed(1) + 'Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + x1.toFixed(1) + ',' + y1.toFixed(1), estilo: 'stroke:var(--m-ar);stroke-width:' + (t.w || 1.5) + ';opacity:' + (t.id === foco ? 1 : 0.8) };
+      });
+    }
+    // Pontos
+    const pts = this.props.pontos || [];
+    const portos = [], aeros = [], rots = [];
+    pts.forEach(p => {
+      const [x, y] = P(p.lon, p.lat); const on = p.id === foco;
+      const r = (p.r || 5) * u;
+      const estilo = 'fill:' + (p.cor || (p.tipo === 'aero' ? 'var(--m-ar)' : 'var(--m-agua)')) + ';stroke:' + (on ? 'var(--ink)' : 'var(--bg)') + ';stroke-width:' + (on ? 2.4 : 1.2) + ';cursor:pointer';
+      const ev = { entra: () => avisa(p.id, 'previa'), clica: () => avisa(p.id, 'fixar') };
+      if (p.tipo === 'aero') { const s = r * 1.6; aeros.push(Object.assign({ x0: (x - s / 2).toFixed(2), y0: (y - s / 2).toFixed(2), s: s.toFixed(2), t: 'rotate(45 ' + x.toFixed(2) + ' ' + y.toFixed(2) + ')', estilo }, ev)); }
+      else portos.push(Object.assign({ x: x.toFixed(2), y: y.toFixed(2), r: r.toFixed(2), estilo }, ev));
+      if (on || p.rot) rots.push({ x: (x + r + 5 * u).toFixed(2), y: y.toFixed(2), t: p.nome, ancora: 'start', estilo: 'font-size:' + (13 * u).toFixed(2) + 'px;font-weight:' + (on ? 700 : 600) + ';fill:var(--ink);stroke:var(--bg);stroke-width:' + (3 * u).toFixed(2) + 'px;paint-order:stroke;pointer-events:none' });
+    });
+    // Alvo (cidade escolhida) e anéis de distância
+    const pinos = [], aneis = [];
+    const A = this.props.alvo;
+    if (A) { const [x, y] = P(A.lon, A.lat); pinos.push({ x: x.toFixed(2), y: y.toFixed(2), r: (6 * u).toFixed(2) }); (A.aneis || []).forEach(rr => aneis.push({ x: x.toFixed(2), y: y.toFixed(2), r: rr })); }
+    // Rótulos de lugares
+    if (this.props.rotulos ?? true) {
+      if (esc === 'br') Object.keys(G.uf).forEach(id => { const s = G.uf[id]; rots.unshift({ x: s.x, y: s.y, t: id, ancora: 'middle', estilo: 'font-size:' + ((PEQ[id] ? 9 : 12.5) * u * 1.1).toFixed(2) + 'px;font-weight:' + (id === foco ? 700 : 600) + ';fill:var(--sub);stroke:var(--bg);stroke-width:' + (2.6 * u).toFixed(2) + 'px;paint-order:stroke;pointer-events:none' }); });
+      else (this.props.nomes || []).forEach(n => { const m = G.mun.find(z => z.n === n); if (m) rots.unshift({ x: m.x, y: m.y, t: n, ancora: 'middle', estilo: 'font-size:' + (13 * u).toFixed(2) + 'px;font-weight:' + (m.c === foco ? 700 : 600) + ';fill:var(--ink);stroke:var(--bg);stroke-width:' + (3 * u).toFixed(2) + 'px;paint-order:stroke;pointer-events:none' }); });
+    }
+    return { carregando: false, pronto: true, phEstilo: '', vb: caixa.join(' '), areas, linhas, rotas, aneis, portos, aeros, pinos, rots,
+      aria: this.props.aria ?? 'Mapa do Brasil com os trilhos', sair: () => avisa(null, 'sair') };
+  }
+}
+</script>
+</body>
+</html>

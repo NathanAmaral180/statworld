@@ -117,6 +117,20 @@
         "SP": "brasil-sp-ocorrencias"
       },
       "prisoes": "brasil-prisoes"
+    },
+    "transporte": {
+      "mapa": "brasil-mapa-transporte",
+      "acidentes": "brasil-acidentes-brs",
+      "aeroportos": "brasil-aeroportos",
+      "frota": "brasil-frota",
+      "detalhe": "brasil-mapa-detalhe"
+    },
+    "ambiente": {
+      "queimadas": "brasil-queimadas",
+      "desmatamento": "brasil-desmatamento",
+      "nomesMunicipios": "brasil-municipios-nomes",
+      "areaMunicipios": "brasil-municipios",
+      "cidadeReferencia": "3509502"
     }
   },
   "mapa": {
@@ -214,6 +228,14 @@
       "mulher",
       "ocorrencias",
       "prisoes"
+    ],
+    "transporte-infraestrutura": [
+      "visao",
+      "estradas"
+    ],
+    "meio-ambiente-clima": [
+      "desmatamento",
+      "fogo"
     ]
   },
   "slug": "brasil",

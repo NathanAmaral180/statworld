@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mapa de Transporte v2 · Pará aproximado</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Transporte" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 15px; color: var(--sub)">Transporte / Brasil / Visão geral</nav>
+<h1 style="margin: 10px 0 6px; font-size: 32px; font-weight: 700; letter-spacing: -0.02em">Por onde o Brasil se move?</h1>
+<p style="margin: 0 0 22px; font-size: 16px; color: var(--sub); max-width: 760px">Depois do 1º clique no Pará. Aqui o rio é a estrada: ele ganha peso de perto, e as BRs mostram os longos trechos de terra e em obra.</p>
+<dc-import name="Mapa2" chave="pa1" nivel="uf" uf="PA" hint-size="100%,1180px"></dc-import>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() { const tema = this.props.tema ?? 'claro'; return { tema, temaRot: tema === 'escuro' ? 'Tema claro' : 'Tema escuro' }; }
+}
+</script>
+</body>
+</html>

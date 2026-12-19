@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Celular · toque numa linha fina</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="width: 375px; height: 812px; position: relative; overflow: hidden; background: var(--bg)">
+<header style="display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 16px; border-bottom: 1px solid var(--line)">
+<span aria-hidden="true" style="display: grid; grid-template-columns: 8px 8px; gap: 2px"><span style="width: 8px; height: 8px; background: var(--r3)"></span><span style="width: 8px; height: 8px; background: var(--r5)"></span><span style="width: 8px; height: 8px; background: var(--r4)"></span><span style="width: 8px; height: 8px; background: var(--r2)"></span></span>
+<b style="font-size: 17px">StatWorld</b><span style="color: var(--faint)">/</span><span style="font-size: 15px; color: var(--sub)">Transporte</span>
+</header>
+<nav aria-label="Onde o mapa está" style="padding: 10px 16px; font-size: 14px; color: var(--sub)">Brasil › São Paulo › <b style="color: var(--ink)">Região de Jundiaí</b></nav>
+<div style="position: relative; margin: 0 8px">
+<dc-import name="MapaTr" escopo="regiao" caixa="{{caixa}}" modo-mun="trilho" cor-trilho="situacao" largura="{{ 359 }}" nomes="{{nomes}}" aria="Mapa aproximado da região de Jundiaí com os trilhos" hint-size="100%,300px"></dc-import>
+<span aria-hidden="true" style="position: absolute; left: calc(50% - 30px); top: calc(50% - 30px); width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--ink); background: color-mix(in oklch, var(--ink) 8%, transparent)"></span>
+<span aria-hidden="true" style="position: absolute; left: calc(50% - 4px); top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--ink)"></span>
+<div class="tr-zoom" role="group" aria-label="Zoom" style="top: 8px; right: 8px"><button type="button" aria-label="Aproximar">+</button><button type="button" aria-label="Afastar">−</button></div>
+</div>
+<section role="dialog" aria-label="O que está aqui" style="position: absolute; left: 0; right: 0; bottom: 0; top: 404px; background: var(--bg); border: 1px solid var(--line2); border-bottom: 0; border-radius: 18px 18px 0 0; padding: 10px 20px 20px; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: center; margin-bottom: 8px"><span style="width: 40px; height: 4px; border-radius: 2px; background: var(--line2)"></span></div>
+<h2 style="margin: 0; font-size: 20px; font-weight: 700">O que está aqui</h2>
+<p style="margin: 4px 0 6px; font-size: 13px; color: var(--sub)">4 coisas a até 30 px do seu dedo. Escolha uma.</p>
+<ul class="tr-lista">
+<sc-for list="{{itens}}" as="i" hint-placeholder-count="4"><li style="padding: 0; border-bottom: 1px solid var(--line)"><button type="button" onClick="{{i.pick}}" style="{{i.botao}}"><span style="{{i.amostra}}"></span><span style="flex: 1; min-width: 0; text-align: left"><span style="display: block; font-size: 13px; color: var(--sub)">{{i.tipo}}</span><span style="display: block; font-size: 15px; color: var(--ink)">{{i.nome}}</span></span><span aria-hidden="true" style="color: var(--faint)">›</span></button></li></sc-for>
+</ul>
+<p class="sg-nota" style="margin: 10px 0 0">No computador, passar o mouse acende a linha mais perto. No celular, a área de toque é um círculo de 60 px e, se pegar mais de uma coisa, abre esta lista.</p>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":375,"height":812}}'>
+const AM = { op: 'display:block;width:24px;height:4px;flex:none;border-radius:2px;background:var(--m-trilho)', plan: 'display:block;width:24px;height:0;flex:none;border-top:2px dashed var(--sub)', mun: 'display:block;width:16px;height:16px;margin:0 4px;flex:none;border-radius:3px;background:color-mix(in oklch, var(--m-trilho) 30%, var(--bg));box-shadow:inset 0 0 0 1.5px var(--ink)' };
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { esc: -1 }; }
+  renderVals() {
+    const L = [['op', 'Trilho em operação', 'Minas Rio São Paulo Logística S.A. - MRS'], ['op', 'Trilho em operação', 'Rumo Malha Paulista - RMP'], ['plan', 'Trilho planejado', 'Trecho sem concessão'], ['mun', 'Município', 'Jundiaí']];
+    const itens = L.map((l, i) => ({ tipo: l[1], nome: l[2], amostra: AM[l[0]], pick: () => this.setState({ esc: i }),
+      botao: 'display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 4px;border:0;cursor:pointer;color:var(--ink);background:' + (this.state.esc === i ? 'var(--surf)' : 'transparent') }));
+    return { tema: this.props.tema ?? 'claro', caixa: [662, 386, 62, 52], nomes: ['Jundiaí', 'Várzea Paulista', 'Campo Limpo Paulista', 'Itupeva', 'Louveira', 'Cajamar', 'Jarinu'], itens };
+  }
+}
+</script>
+</body>
+</html>

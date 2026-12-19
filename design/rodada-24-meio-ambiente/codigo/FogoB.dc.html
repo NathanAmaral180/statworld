@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Fogo · O ano do fogo, versão B: o fogo anda pelo país</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{v}}; min-height: 100vh; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-variant-numeric: tabular-nums; padding-bottom: 80px">
+<dc-import name="Topo" tema="{{tema}}" cel="{{cel}}" grupo="fogo" aba="ano" hint-size="100%,380px"></dc-import>
+<main style="max-width: 1440px; margin: 0 auto; padding: 0 {{pad}}; box-sizing: border-box">
+<h2 style="margin: 32px 0 0; font-size: {{h2}}; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em">O fogo tem calendário: quando chega a vez de cada estado?</h2>
+<p style="margin: 8px 0 0; font-size: 16px; color: var(--sub); line-height: 1.5; max-width: 780px">Os estados estão em ordem do mês em que mais queimam. A onda mostra o fogo andando pelo país ao longo do ano. Aperte ▶ ou clique num mês.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 18px">
+<button onClick="{{toggle}}" aria-label="{{playLabel}}" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--ink); color: var(--bg); display: flex; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="fill: currentColor"><path d="{{playIcon}}"></path></svg></button>
+<span style="font-size: 26px; font-weight: 700">{{nomeMes}}</span>
+<div role="group" aria-label="Ano" style="display: flex; gap: 4px; background: var(--surf); padding: 4px; border-radius: 12px; margin-left: auto">
+<button aria-pressed="true" style="height: 38px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 9px; background: var(--bg); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600">Média 2003–2025</button>
+<button aria-pressed="false" style="height: 38px; padding: 0 14px; border: none; border-radius: 9px; background: transparent; color: var(--sub); font: inherit; font-size: 15px">2025</button>
+<button aria-pressed="false" style="height: 38px; padding: 0 14px; border: none; border-radius: 9px; background: transparent; color: var(--sub); font: inherit; font-size: 15px">2026</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 48px; margin-top: 22px; align-items: flex-start">
+<div style="flex: 999 1 620px; min-width: 0">
+<div style="overflow-x: auto">
+<div style="display: grid; grid-template-columns: {{colNome}} repeat(12, minmax(0, 1fr)); gap: 3px; min-width: {{minHeat}}; font-size: 13px">
+<span></span>
+<sc-for list="{{cab}}" as="c" hint-placeholder-count="12"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.st}}">{{c.t}}</button></sc-for>
+<sc-for list="{{linhas}}" as="l" hint-placeholder-count="27">
+<span style="font-size: 14px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: center">{{l.t}}</span>
+<sc-for list="{{l.c}}" as="x" hint-placeholder-count="12"><span style="{{x}}"></span></sc-for>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 14px; font-size: 14px; color: var(--sub)">
+<span>Focos no mês, para o tamanho do estado</span>
+<span style="display: flex; gap: 2px"><span style="width: 24px; height: 12px; background: var(--f1)"></span><span style="width: 24px; height: 12px; background: var(--f2)"></span><span style="width: 24px; height: 12px; background: var(--f3)"></span><span style="width: 24px; height: 12px; background: var(--f4)"></span><span style="width: 24px; height: 12px; background: var(--f5)"></span></span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 12px; outline: 2px solid var(--ink); outline-offset: -2px"></span>mês de pico</span>
+<span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 5px">EXEMPLO</span>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; max-width: {{mapMax}}">
+<div style="font-size: 13px; letter-spacing: .08em; font-weight: 600; color: var(--sub)">FOCOS EM {{mesMaiusc}}</div>
+<div style="margin-top: 10px"><dc-import name="MapaBR" tema="{{tema}}" cores="{{coresMes}}" siglas="{{ true }}" destaque="" rotulo="Mapa dos focos por estado no mês escolhido, exemplo" hint-size="100%,470px"></dc-import></div>
+<p style="margin: 12px 0 0; font-size: 14px; line-height: 1.45; color: var(--sub)">No celular e no mapa mostramos o total de cada estado, não os mais de cem mil pontos do ano.</p>
+<p style="margin: 8px 0 0; font-size: 13px; color: var(--faint)"><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">MENSAL</span> INPE, Programa Queimadas, satélite de referência, 2003–2025</p>
+</div>
+</div>
+<div style="display: flex; gap: 12px; margin-top: 36px; padding: 16px 18px; border: 1px solid var(--line2); border-radius: 12px; max-width: 900px">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 1px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Foco é um ponto quente visto pelo satélite. Não é um incêndio nem área queimada: um incêndio grande gera vários focos, e fogo pequeno pode não aparecer. A área queimada (MapBiomas Fogo) fica na aba ao lado e nunca é somada aos focos.</p>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"cel":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1500}}'>
+const SW_T={claro:{bg:'#ffffff',surf:'#f3f4f6',ink:'#111318',sub:'#50565f',faint:'#676d76',accent:'#2557c7',hatch:'#b4bac3',track:'#edeff2',bar:'#b9c6dc',line:'rgba(17,19,24,.10)',line2:'rgba(17,19,24,.22)',up:'oklch(0.52 0.12 150)',down:'oklch(0.55 0.16 28)',r1:'oklch(0.955 0.018 250)',r2:'oklch(0.885 0.045 250)',r3:'oklch(0.795 0.085 252)',r4:'oklch(0.675 0.125 254)',r5:'oklch(0.535 0.145 257)',r6:'oklch(0.395 0.125 260)',flo:'oklch(0.46 0.10 150)',sav:'oklch(0.67 0.11 128)',cam:'oklch(0.83 0.08 112)',pas:'oklch(0.88 0.12 90)',lav:'oklch(0.64 0.16 350)',cid:'oklch(0.34 0.02 265)',min:'oklch(0.56 0.12 50)',agu:'oklch(0.60 0.12 238)',out:'oklch(0.80 0 0)',fog:'oklch(0.62 0.19 38)',f1:'oklch(0.96 0.04 90)',f2:'oklch(0.89 0.10 80)',f3:'oklch(0.79 0.15 62)',f4:'oklch(0.66 0.18 42)',f5:'oklch(0.48 0.16 30)',chu:'oklch(0.55 0.13 248)',chu2:'oklch(0.86 0.05 245)',cal:'oklch(0.58 0.17 35)',sec:'oklch(0.74 0.13 78)',eUT:'oklch(0.48 0.09 55)',eAG:'oklch(0.80 0.13 92)',eEN:'oklch(0.50 0.10 210)',eIP:'oklch(0.70 0.03 260)',eRE:'oklch(0.58 0.13 325)',vu:'oklch(0.84 0.07 28)',en:'oklch(0.66 0.13 30)',cr:'oklch(0.45 0.13 25)'},escuro:{bg:'#0e1013',surf:'#171a1f',ink:'#eceef1',sub:'#a7adb6',faint:'#8f959e',accent:'#86aef7',hatch:'#434951',track:'#1f232a',bar:'#3d4a60',line:'rgba(236,238,241,.12)',line2:'rgba(236,238,241,.26)',up:'oklch(0.74 0.12 150)',down:'oklch(0.72 0.13 28)',r1:'oklch(0.315 0.035 255)',r2:'oklch(0.405 0.065 255)',r3:'oklch(0.505 0.095 254)',r4:'oklch(0.615 0.115 252)',r5:'oklch(0.735 0.105 250)',r6:'oklch(0.865 0.065 248)',flo:'oklch(0.62 0.11 150)',sav:'oklch(0.76 0.10 128)',cam:'oklch(0.50 0.06 112)',pas:'oklch(0.86 0.11 90)',lav:'oklch(0.70 0.14 350)',cid:'oklch(0.94 0.01 265)',min:'oklch(0.68 0.12 50)',agu:'oklch(0.68 0.11 238)',out:'oklch(0.42 0 0)',fog:'oklch(0.72 0.17 45)',f1:'oklch(0.27 0.03 60)',f2:'oklch(0.40 0.08 55)',f3:'oklch(0.56 0.13 50)',f4:'oklch(0.72 0.16 52)',f5:'oklch(0.88 0.13 80)',chu:'oklch(0.72 0.11 245)',chu2:'oklch(0.36 0.06 250)',cal:'oklch(0.74 0.15 40)',sec:'oklch(0.80 0.12 78)',eUT:'oklch(0.64 0.09 55)',eAG:'oklch(0.84 0.12 92)',eEN:'oklch(0.72 0.09 210)',eIP:'oklch(0.58 0.03 260)',eRE:'oklch(0.70 0.11 325)',vu:'oklch(0.44 0.07 28)',en:'oklch(0.62 0.12 30)',cr:'oklch(0.82 0.10 28)'}};
+const SW_V=(t)=>{const o=SW_T[t==='escuro'?'escuro':'claro'];return Object.keys(o).map(k=>'--'+k+':'+o[k]).join(';')};
+
+const UF=[['RR','Roraima',2.6],['CE','Ceará',10.7],['RN','Rio Grande do Norte',10.8],['PB','Paraíba',10.6],['PE','Pernambuco',10.5],['AL','Alagoas',10.2],['SE','Sergipe',10.1],['PI','Piauí',9.4],['MA','Maranhão',9.6],['BA','Bahia',9.3],['PA','Pará',9.2],['AP','Amapá',10.3],['TO','Tocantins',8.9],['AM','Amazonas',8.6],['AC','Acre',8.5],['RO','Rondônia',8.4],['MT','Mato Grosso',8.5],['GO','Goiás',8.7],['DF','Distrito Federal',8.6],['MS','Mato Grosso do Sul',8.8],['MG','Minas Gerais',8.9],['SP','São Paulo',7.9],['RJ','Rio de Janeiro',8.1],['ES','Espírito Santo',8.6],['PR','Paraná',7.7],['SC','Santa Catarina',7.6],['RS','Rio Grande do Sul',1.8]];
+const ORD=UF.slice().sort((a,b)=>((a[2]+3.5)%12)-((b[2]+3.5)%12));
+const INT={MT:1,PA:1,TO:1,MA:1,RO:1,AC:.9,AM:.8,PI:.85,MS:.75,GO:.7,BA:.6,RR:.6,AP:.5,MG:.5,CE:.5,DF:.5,PE:.3,PB:.3,RN:.3,AL:.25,SE:.25,SP:.35,RJ:.2,ES:.2,PR:.3,SC:.25,RS:.3};
+const MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const MN=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+class Component extends DCLogic {
+constructor(p){super(p);this.state={mes:8,tocando:false};}
+componentWillUnmount(){clearInterval(this.t);}
+toggle(){
+if(this.state.tocando){clearInterval(this.t);this.setState({tocando:false});return;}
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){return;}
+let m=0;this.setState({mes:m,tocando:true});
+this.t=setInterval(()=>{m++;if(m>11){clearInterval(this.t);this.setState({tocando:false});return;}this.setState({mes:m});},650);
+}
+renderVals() {
+const p=this.props, cel=!!p.cel, mes=this.state.mes;
+const val=(u,m)=>{const pk=u[2];const d=Math.min(Math.abs(m-pk),12-Math.abs(m-pk));return Math.exp(-d*d/3)*(INT[u[0]]||.3);};
+const cls=(v)=>Math.min(4,Math.floor(v*5));
+const linhas=ORD.map(u=>{const pk=Math.round(u[2])%12;return {t:cel?u[0]:u[1],c:MS.map((x,m)=>{const k=cls(val(u,m));return 'height:'+(cel?'20px':'22px')+';border-radius:2px;background:var(--f'+(k+1)+');'+(m===pk?'outline:2px solid var(--ink);outline-offset:-2px;':'')+(m===mes?'box-shadow:0 0 0 1px var(--accent);':'');})};});
+const cab=MS.map((t,m)=>({t:cel?t[0]:t,on:m===mes,pick:()=>{clearInterval(this.t);this.setState({mes:m,tocando:false});},st:'height:32px;border:none;border-radius:6px;font:inherit;font-size:13px;padding:0;'+(m===mes?'background:var(--ink);color:var(--bg);font-weight:600':'background:transparent;color:var(--sub)')}));
+const coresMes={};UF.forEach(u=>{coresMes[u[0]]='var(--f'+(cls(val(u,mes))+1)+')';});
+return {v:SW_V(p.tema),tema:p.tema||'claro',cel,pad:cel?'16px':'56px',h2:cel?'22px':'26px',colNome:cel?'34px':'170px',minHeat:cel?'330px':'560px',mapMax:cel?'100%':'520px',
+linhas,cab,coresMes,nomeMes:MN[mes][0].toUpperCase()+MN[mes].slice(1),mesMaiusc:MN[mes].toUpperCase(),
+toggle:()=>this.toggle(),playLabel:this.state.tocando?'Pausar':'Andar pelos meses',playIcon:this.state.tocando?'M3 2h4v12H3zM9 2h4v12H9z':'M4 2l10 6-10 6z'};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cartão do lugar · Transporte</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<article class="sw sw-card" aria-label="{{aria}}" style="background: var(--bg); border: 1px solid var(--line2); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+<div class="sw-alca" style="justify-content: center; margin: -8px 0 -4px"><span style="width: 40px; height: 4px; border-radius: 2px; background: var(--line2)"></span></div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+<span class="sw-selo">{{d.selo}}</span>
+<span style="font-size: 15px; color: var(--sub)">{{d.sobre}}</span>
+<sc-if value="{{d.exemplo}}" hint-placeholder-val="{{ true }}"><span class="sw-selo sw-selo-ex" style="margin-left: auto">Exemplo</span></sc-if>
+</div>
+<div>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em">{{d.lugar}}</h3>
+<div style="display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-top: 8px"><span style="font-size: 52px; line-height: 1; font-weight: 700; letter-spacing: -0.02em">{{d.numero}}</span><span style="font-size: 18px; color: var(--sub)">{{d.unidade}}</span></div>
+<div style="font-size: 15px; color: var(--sub); margin-top: 6px">{{d.rotulo}}</div>
+</div>
+
+<div style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline"><span style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sub)">As quatro vias</span><span style="font-size: 12px; color: var(--faint)">{{d.entre}}</span></div>
+<sc-for list="{{vias}}" as="v" hint-placeholder-count="4">
+<div>
+<div style="display: flex; align-items: center; gap: 10px">
+<sc-if value="{{v.eEstrada}}" hint-placeholder-val="{{ false }}"><svg class="tr-amostra" aria-hidden="true" viewBox="0 0 30 12"><line x1="0" y1="6" x2="30" y2="6" style="stroke: var(--m-estrada)" stroke-width="5"></line><line x1="1" y1="6" x2="30" y2="6" style="stroke: var(--bg)" stroke-width="1.2" stroke-dasharray="3 3"></line></svg></sc-if>
+<sc-if value="{{v.eTrilho}}" hint-placeholder-val="{{ true }}"><svg class="tr-amostra" aria-hidden="true" viewBox="0 0 30 12"><line x1="0" y1="6" x2="30" y2="6" style="stroke: var(--m-trilho)" stroke-width="2.4"></line><line x1="1" y1="6" x2="30" y2="6" style="stroke: var(--m-trilho)" stroke-width="8" stroke-dasharray="1.4 3.6"></line></svg></sc-if>
+<sc-if value="{{v.eAgua}}" hint-placeholder-val="{{ false }}"><svg class="tr-amostra" aria-hidden="true" viewBox="0 0 30 12"><circle cx="15" cy="6" r="5" style="fill: var(--m-agua); stroke: var(--bg)" stroke-width="1.2"></circle></svg></sc-if>
+<sc-if value="{{v.eAr}}" hint-placeholder-val="{{ false }}"><svg class="tr-amostra" aria-hidden="true" viewBox="0 0 30 12"><rect x="11" y="2" width="8" height="8" transform="rotate(45 15 6)" style="fill: var(--m-ar); stroke: var(--bg)" stroke-width="1.2"></rect></svg></sc-if>
+<span style="flex: 1; font-size: 15px; color: var(--sub)">{{v.r}}</span><b style="font-size: 15px">{{v.v}}</b>
+</div>
+<sc-if value="{{v.tem}}" hint-placeholder-val="{{ true }}">
+<div role="img" aria-label="{{v.aria}}" style="position: relative; height: 18px; margin: 8px 0 0 40px">
+<span style="position: absolute; left: 0; right: 0; top: 7px; height: 4px; border-radius: 2px; background: var(--track)"></span>
+<span style="position: absolute; left: 50%; top: 2px; width: 0; height: 14px; border-left: 1.5px dashed var(--faint)"></span>
+<span style="{{v.marca}}"></span>
+</div>
+<div style="display: flex; justify-content: space-between; margin-left: 40px; font-size: 12px; color: var(--faint)"><span>menor</span><span>{{v.pos}}</span><span>maior</span></div>
+</sc-if>
+<sc-if value="{{v.nao}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 10px; margin: 8px 0 0 40px"><span style="flex: 1; height: 18px; border-radius: 3px; background: var(--track)"></span><span style="font-size: 13px; color: var(--sub)">{{v.naoTxt}}</span></div>
+</sc-if>
+<sc-if value="{{v.semdado}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 10px; margin: 8px 0 0 40px"><span class="sw-hatch" style="flex: 1; height: 18px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--line2)"></span><span style="font-size: 13px; color: var(--faint)">sem dado</span></div>
+</sc-if>
+</div>
+</sc-for>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: var(--faint)">Cada faixa é uma medida diferente, com a sua unidade: não somar. A linha tracejada é o meio da lista.</p>
+</div>
+
+<div style="background: var(--surf); border-radius: 10px; padding: 6px 14px">
+<sc-for list="{{fatos}}" as="f" hint-placeholder-count="3"><div style="{{f.estilo}}"><span style="color: var(--sub); font-size: 15px">{{f.r}}</span><b style="font-size: 15px; text-align: right">{{f.v}}</b></div></sc-for>
+</div>
+<div class="sg-fonte" style="margin-top: 0"><span class="sw-selo">Mensal</span><span class="sw-selo">Anual</span><span>{{d.fonte}}</span></div>
+<sc-if value="{{temLink}}" hint-placeholder-val="{{ true }}"><a href="#" style="font-size: 15px; font-weight: 600">{{d.link}} →</a></sc-if>
+</article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dados":{"editor":null,"default":null},"$preview":{"width":440,"height":820}}'>
+const PADRAO = {
+  selo: 'País', sobre: '27 estados', lugar: 'Brasil', numero: '000', unidade: 'por mil habitantes', rotulo: 'Veículos por mil habitantes',
+  entre: 'posição entre os 27 estados',
+  vias: [
+    { k: 'trilho', r: 'Trilho em operação por área', v: '00 km por mil km²', p: 0.5, pos: '—' },
+    { k: 'estrada', r: 'BR pavimentada por área', v: '00 km por mil km²', p: 0.5, pos: '—' },
+    { k: 'agua', r: 'Carga nos portos', v: '000 mi t', p: 0.5, pos: '—' },
+    { k: 'ar', r: 'Passageiros nos aeroportos', v: '000 mi', p: 0.5, pos: '—' }
+  ],
+  fatos: [{ r: 'Trilhos em operação', v: '28.000 km' }, { r: 'Mortos nas BRs em 2025', v: '0.000' }, { r: 'Aeroportos com voo comercial', v: '000' }],
+  fonte: 'Ministério dos Transportes (BIT), ANTAQ, ANAC, PRF, Senatran',
+  exemplo: true, link: ''
+};
+class Component extends DCLogic {
+  renderVals() {
+    const d = Object.assign({}, PADRAO, this.props.dados || {});
+    const vias = (d.vias || []).map(v => {
+      const p = Math.max(0, Math.min(1, v.p ?? 0.5));
+      const tem = !v.nao && !v.semdado;
+      return { r: v.r, v: v.nao ? '' : (v.semdado ? '' : v.v), pos: v.pos || '',
+        eTrilho: v.k === 'trilho', eEstrada: v.k === 'estrada', eAgua: v.k === 'agua', eAr: v.k === 'ar',
+        tem, nao: !!v.nao, semdado: !!v.semdado, naoTxt: v.naoTxt || 'não tem',
+        marca: 'position:absolute;top:2px;left:calc(' + (p * 100).toFixed(1) + '% - 7px);width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--bg)',
+        aria: v.r + ': ' + (v.pos || '') };
+    });
+    const fatos = (d.fatos || []).map((f, i, a) => ({ r: f.r, v: f.v, estilo: 'display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 0;' + (i < a.length - 1 ? 'border-bottom:1px solid var(--line)' : '') }));
+    return { d, vias, fatos, temLink: !!d.link, aria: 'Cartão de ' + d.lugar };
+  }
+}
+</script>
+</body>
+</html>

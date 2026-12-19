@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carta · celular</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./arte.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="arte c-carta t-claro" style="position: relative; isolation: isolate; width: 375px; height: 812px; display: flex; flex-direction: column; overflow: hidden">
+<svg aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none"><filter id="papel-prancha" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 .16  0 0 0 0 .12  0 0 0 0 .07  0 0 0 .16 0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#papel-prancha)"></rect></svg>
+<div style="height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--linha)">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600"><span style="display: grid; grid-template-columns: repeat(2, 8px); gap: 2px" aria-hidden="true"><i style="width: 8px; height: 8px; background: oklch(0.80 0.06 250)"></i><i style="width: 8px; height: 8px; background: oklch(0.55 0.13 255)"></i><i style="width: 8px; height: 8px; background: oklch(0.68 0.10 252)"></i><i style="width: 8px; height: 8px; background: oklch(0.90 0.03 250)"></i></span>StatWorld</span>
+<span style="font-size: 14px; color: var(--tinta2)">Transporte</span>
+</div>
+<div style="padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; color: var(--tinta3)">Brasil / Transporte / Mapa</span>
+<h1 style="margin: 0; line-height: 1.05; font-family: &quot;Cormorant Garamond&quot;, Georgia, serif; font-size: 40px; font-weight: 600">Carta</h1>
+<span style="font-size: 15px; color: var(--tinta2)">O Brasil como uma carta de navegação.</span>
+</div>
+<div style="flex: none"><dc-import name="Mapa" caminho="carta" tema="claro" vista="br" w="{{ 375 }}" h="{{ 430 }}" mov="{{ true }}" botao="{{ true }}" selos="{{ false }}" rotulos="{{ true }}" chave="carta-cel" hint-size="375px,430px"></dc-import></div>
+<div style="padding: 12px 16px 0; display: flex; flex-direction: column; gap: 10px">
+<button type="button" class="btn" style="justify-content: space-between; width: 100%"><span>Camadas e legenda</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 9l4-4 4 4" style="fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round"></path></svg></button>
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: var(--tinta3)">Fonte: Ministério dos Transportes (BIT) · ANAC 2025 · IBGE. Anotações: exemplo.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":375,"height":812}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

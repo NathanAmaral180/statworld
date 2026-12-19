@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Transporte · Frota</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Transporte" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 36px; padding-bottom: 80px">
+<dc-import name="Topo" nivel="br" grupo="Veículos" aba="Motos e carros" titulo="Os veículos do Brasil" hint-size="100%,250px"></dc-import>
+
+<div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 28px">
+<div class="sg-seg" role="group" aria-label="Forma"><button type="button" aria-pressed="{{fPontos}}" onClick="{{verPontos}}">Pontos cruzados</button><button type="button" aria-pressed="{{fMapa}}" onClick="{{verMapa}}">Mapa</button></div>
+</div>
+
+<section class="sw-open" style="margin-top: 28px">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Onde há mais motos que carros?</h2><span class="sw-selo sw-selo-ex">Exemplo · posições sorteadas</span></div>
+<p style="margin: 6px 0 0; font-size: 16px; color: var(--sub); max-width: 760px">Carros e motos por mil habitantes em cada estado. Acima da linha, mais motos que carros.</p>
+<div class="sg-fonte" style="margin-top: 10px"><span class="sw-selo">Mensal</span><span>Senatran, frota por tipo (edição a conferir) · IBGE, população</span></div>
+<sc-if value="{{ePontos}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 18px; max-width: 860px">
+<svg role="img" aria-label="Pontos cruzados: carros por mil no eixo de baixo, motos por mil no eixo do lado. Exemplo." viewBox="-50 -10 680 520" width="100%" style="display: block; overflow: visible" onMouseLeave="{{sair}}">
+<polygon points="0,480 0,0 360,0" style="fill: var(--surf)"></polygon>
+<sc-for list="{{gx}}" as="g" hint-placeholder-count="6"><line x1="{{g.p}}" y1="0" x2="{{g.p}}" y2="480" style="stroke: var(--line)"></line><text x="{{g.p}}" y="500" text-anchor="middle" style="font-size: 12px; fill: var(--faint)">{{g.t}}</text></sc-for>
+<sc-for list="{{gy}}" as="g" hint-placeholder-count="6"><line x1="0" y1="{{g.p}}" x2="600" y2="{{g.p}}" style="stroke: var(--line)"></line><text x="-10" y="{{g.p}}" text-anchor="end" dominant-baseline="central" style="font-size: 12px; fill: var(--faint)">{{g.t}}</text></sc-for>
+<line x1="0" y1="480" x2="360" y2="0" style="stroke: var(--sub); stroke-width: 1.5; stroke-dasharray: 6 4"></line>
+<text x="262" y="126" transform="rotate(-53.13 262 126)" text-anchor="middle" style="font-size: 13px; font-weight: 600; fill: var(--sub)">tantas motos quanto carros</text>
+<text x="16" y="24" style="font-size: 13px; fill: var(--sub)">mais motos que carros</text>
+<text x="590" y="456" text-anchor="end" style="font-size: 13px; fill: var(--sub)">mais carros que motos</text>
+<sc-for list="{{pts}}" as="p" hint-placeholder-count="27"><g onMouseEnter="{{p.entra}}" onClick="{{p.clica}}" style="cursor: pointer"><circle cx="{{p.x}}" cy="{{p.y}}" r="{{p.r}}" style="{{p.estilo}}"></circle><text x="{{p.tx}}" y="{{p.y}}" dominant-baseline="central" style="{{p.rotEst}}">{{p.id}}</text></g></sc-for>
+<text x="300" y="516" text-anchor="middle" style="font-size: 13px; fill: var(--sub)">Carros por mil habitantes</text>
+<text x="-40" y="240" transform="rotate(-90 -40 240)" text-anchor="middle" style="font-size: 13px; fill: var(--sub)">Motos por mil habitantes</text>
+</svg>
+</div>
+</sc-if>
+<sc-if value="{{eMapa}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 18px; max-width: 760px"><dc-import name="MapaTr" escopo="br" cor-trilho="nenhum" cores="{{coresMapa}}" foco="{{foco}}" on-foco="{{mudaFoco}}" aria="Mapa dos estados: mais motos ou mais carros. Exemplo." hint-size="100%,780px"></dc-import></div>
+<div class="sg-leg" style="margin-top: 14px"><span><i class="sg-ponto" style="background: color-mix(in oklch, var(--m-trilho) 75%, var(--bg))"></i>bem mais motos</span><span><i class="sg-ponto" style="background: color-mix(in oklch, var(--m-trilho) 35%, var(--bg))"></i>um pouco mais motos</span><span><i class="sg-ponto" style="background: color-mix(in oklch, var(--m-estrada) 35%, var(--bg))"></i>um pouco mais carros</span><span><i class="sg-ponto" style="background: color-mix(in oklch, var(--m-estrada) 80%, var(--bg))"></i>bem mais carros</span></div>
+</sc-if>
+</div>
+<aside class="sw-lado" aria-live="polite">
+<dc-import name="Cartao" dados="{{cartao}}" hint-size="100%,820px"></dc-import>
+</aside>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Quantos veículos há para cada mil pessoas?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 20px; font-size: 16px; color: var(--sub); max-width: 760px">Todos os tipos somados: carro, moto, caminhão, ônibus e outros. A linha tracejada é o Brasil.</p>
+<div style="position: relative; display: flex; flex-direction: column; gap: 4px; max-width: 1100px">
+<sc-for list="{{barras}}" as="b" hint-placeholder-count="27"><button type="button" class="tr-rk" onMouseEnter="{{b.entra}}" onClick="{{b.clica}}" style="{{b.linha}}"><span style="font-size: 15px">{{b.nome}}</span><span style="position: relative; height: 14px; background: var(--track); border-radius: 2px"><i style="{{b.barra}}"></i><i style="{{refBr}}"></i></span><b style="font-size: 15px; text-align: right">000</b></button></sc-for>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Mensal</span><span>Senatran, frota (edição a conferir) · IBGE, população</span></div>
+</section>
+
+<section class="sg-bloco">
+<div class="sg-2">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Quanto as motos cresceram desde 2010?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 18px; font-size: 16px; color: var(--sub)">Motos por mil habitantes em 2010 (círculo vazio) e agora (cheio).</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{antes}}" as="a" hint-placeholder-count="10"><div style="display: grid; grid-template-columns: 130px minmax(0, 1fr) 56px; gap: 12px; align-items: center"><span style="font-size: 14px">{{a.nome}}</span><span style="position: relative; height: 18px"><span style="position: absolute; left: 0; right: 0; top: 8px; border-top: 1px solid var(--line)"></span><span style="{{a.seg}}"></span><span style="{{a.v0}}"></span><span style="{{a.v1}}"></span></span><b style="font-size: 14px; text-align: right">+00%</b></div></sc-for>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>Senatran, dezembro de 2010 e edição mais recente</span></div>
+</div>
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">De que é feita a frota?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 18px; font-size: 16px; color: var(--sub)">Se {{nomeFrota}} tivesse 100 veículos, quantos seriam de cada tipo.</p>
+<div role="img" aria-label="100 veículos divididos por tipo. Exemplo." style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; max-width: 360px"><sc-for list="{{cem}}" as="q" hint-placeholder-count="100"><i style="{{q}}"></i></sc-for></div>
+<div class="sg-leg" style="margin-top: 14px"><sc-for list="{{tiposV}}" as="t" hint-placeholder-count="5"><span><i class="sg-ponto" style="{{t.cor}}"></i>{{t.rot}} <b style="color: var(--ink)">00</b></span></sc-for></div>
+<div class="sg-fonte"><span class="sw-selo">Mensal</span><span>Senatran, frota por tipo de veículo</span></div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":3400}}'>
+function rng(s) { return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+const UFS = [['AC','Acre','Norte'],['AL','Alagoas','Nordeste'],['AP','Amapá','Norte'],['AM','Amazonas','Norte'],['BA','Bahia','Nordeste'],['CE','Ceará','Nordeste'],['DF','Distrito Federal','Centro-Oeste'],['ES','Espírito Santo','Sudeste'],['GO','Goiás','Centro-Oeste'],['MA','Maranhão','Nordeste'],['MT','Mato Grosso','Centro-Oeste'],['MS','Mato Grosso do Sul','Centro-Oeste'],['MG','Minas Gerais','Sudeste'],['PA','Pará','Norte'],['PB','Paraíba','Nordeste'],['PR','Paraná','Sul'],['PE','Pernambuco','Nordeste'],['PI','Piauí','Nordeste'],['RJ','Rio de Janeiro','Sudeste'],['RN','Rio Grande do Norte','Nordeste'],['RS','Rio Grande do Sul','Sul'],['RO','Rondônia','Norte'],['RR','Roraima','Norte'],['SC','Santa Catarina','Sul'],['SP','São Paulo','Sudeste'],['SE','Sergipe','Nordeste'],['TO','Tocantins','Norte']];
+// Posições de exemplo: Norte e Nordeste com mais motos, Sul e Sudeste com mais carros. A conferir na Senatran.
+const BASE = { Norte: [140, 170], Nordeste: [130, 150], 'Centro-Oeste': [300, 170], Sudeste: [350, 110], Sul: [430, 140] };
+const TIPOS = [['Automóvel', 'var(--m-estrada)'], ['Moto', 'var(--m-trilho)'], ['Caminhão', 'var(--sub)'], ['Ônibus', 'var(--m-agua)'], ['Outros', 'var(--k-outra)']];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { forma: 'pontos', fixo: null, previa: null }; }
+  renderVals() {
+    const tema = this.props.tema ?? 'claro';
+    const st = this.state;
+    const foco = st.previa ?? st.fixo;
+    const mudaFoco = (id, m) => { if (m === 'previa') this.setState({ previa: id }); else if (m === 'fixar') this.setState(s => ({ fixo: s.fixo === id ? null : id, previa: null })); else this.setState({ previa: null }); };
+    const r = rng(19);
+    const val = UFS.map(u => { const b = BASE[u[2]]; return { u, c: b[0] + (r() - 0.5) * 90, m: b[1] + (r() - 0.5) * 70 }; });
+    const sx = (v) => v / 500 * 600, sy = (v) => 480 - v / 300 * 480;
+    const pts = val.map(v => { const on = v.u[0] === foco; const x = sx(v.c), y = sy(v.m);
+      return { id: v.u[0], x: x.toFixed(1), y: y.toFixed(1), tx: (x + 11).toFixed(1), r: on ? 9 : 7, entra: () => mudaFoco(v.u[0], 'previa'), clica: () => mudaFoco(v.u[0], 'fixar'),
+        estilo: 'fill:' + (v.m > v.c ? 'var(--m-trilho)' : 'var(--m-estrada)') + ';stroke:' + (on ? 'var(--ink)' : 'var(--bg)') + ';stroke-width:' + (on ? 2.5 : 1.5),
+        rotEst: 'font-size:12px;font-weight:' + (on ? 700 : 600) + ';fill:var(--ink);stroke:var(--bg);stroke-width:3px;paint-order:stroke;pointer-events:none' }; });
+    const gx = [0, 100, 200, 300, 400, 500].map(v => ({ p: sx(v).toFixed(0), t: v === 0 ? '0' : '000' }));
+    const gy = [0, 60, 120, 180, 240, 300].map(v => ({ p: sy(v).toFixed(0), t: v === 0 ? '0' : '000' }));
+    const coresMapa = {}; val.forEach(v => { const rz = v.m / v.c; coresMapa[v.u[0]] = rz > 1.4 ? 'color-mix(in oklch, var(--m-trilho) 75%, var(--bg))' : rz > 1 ? 'color-mix(in oklch, var(--m-trilho) 35%, var(--bg))' : rz > 0.6 ? 'color-mix(in oklch, var(--m-estrada) 35%, var(--bg))' : 'color-mix(in oklch, var(--m-estrada) 80%, var(--bg))'; });
+    const uf = UFS.find(u => u[0] === foco);
+    const rv = rng(foco ? foco.charCodeAt(0) + foco.charCodeAt(1) : 3);
+    const via = (k, rot, v) => ({ k, r: rot, v, p: 0.1 + rv() * 0.8, pos: '0º de 27' });
+    const cartao = uf ? { selo: 'Estado', sobre: uf[2] + ' · 0º de 27', lugar: uf[1], fatos: [{ r: 'Motos por mil habitantes', v: '000' }, { r: 'Carros por mil habitantes', v: '000' }, { r: 'Veículos no total', v: '0,0 mi' }],
+      vias: [via('trilho', 'Trilho em operação por área', '00 km por mil km²'), via('estrada', 'BR pavimentada por área', '00 km por mil km²'), via('agua', 'Carga nos portos', '00 mi t'), via('ar', 'Passageiros nos aeroportos', '00 mi')], link: 'Abrir ' + uf[1] + ' por município' }
+      : { fatos: [{ r: 'Motos por mil habitantes', v: '000' }, { r: 'Carros por mil habitantes', v: '000' }, { r: 'Veículos no total', v: '000 mi' }] };
+    const rb = rng(29);
+    const ord = UFS.map(u => ({ u, v: 0.25 + rb() * 0.7 })).sort((a, b) => b.v - a.v);
+    const barras = ord.map(o => { const on = o.u[0] === foco; return { nome: o.u[1], entra: () => mudaFoco(o.u[0], 'previa'), clica: () => mudaFoco(o.u[0], 'fixar'),
+      barra: 'display:block;height:100%;border-radius:2px;background:' + (on ? 'var(--accent)' : 'var(--bar)') + ';width:' + (o.v * 100).toFixed(0) + '%',
+      linha: 'border:0;width:100%;text-align:left;padding:3px 8px;border-radius:8px;cursor:pointer;color:var(--ink);background:' + (on ? 'var(--surf);box-shadow:inset 3px 0 0 var(--accent)' : 'transparent') }; });
+    const ra = rng(37);
+    const antes = val.slice().sort((a, b) => b.m - a.m).slice(0, 10).map(v => { const v1 = Math.min(96, v.m / 300 * 100 + 10), v0 = Math.max(3, v1 - 15 - ra() * 30);
+      return { nome: v.u[1], seg: 'position:absolute;top:8px;height:2px;background:var(--sub);left:' + v0.toFixed(1) + '%;width:' + (v1 - v0).toFixed(1) + '%',
+        v0: 'position:absolute;top:3px;width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--sub);left:calc(' + v0.toFixed(1) + '% - 6px)',
+        v1: 'position:absolute;top:3px;width:12px;height:12px;border-radius:50%;background:var(--m-trilho);left:calc(' + v1.toFixed(1) + '% - 6px)' }; });
+    const nT = uf && (uf[2] === 'Norte' || uf[2] === 'Nordeste') ? [42, 46, 6, 2, 4] : [60, 26, 6, 2, 6];
+    const cem = []; TIPOS.forEach((t, i) => { for (let j = 0; j < nT[i]; j++) cem.push('display:block;aspect-ratio:1;border-radius:2px;background:' + t[1]); });
+    return {
+      tema, temaRot: tema === 'escuro' ? 'Tema claro' : 'Tema escuro',
+      fPontos: st.forma === 'pontos' ? 'true' : 'false', fMapa: st.forma === 'mapa' ? 'true' : 'false', ePontos: st.forma === 'pontos', eMapa: st.forma === 'mapa',
+      verPontos: () => this.setState({ forma: 'pontos' }), verMapa: () => this.setState({ forma: 'mapa' }),
+      pts, gx, gy, sair: () => this.setState({ previa: null }), coresMapa, foco, mudaFoco, cartao, barras,
+      refBr: 'position:absolute;top:-3px;bottom:-3px;left:58%;border-left:1.5px dashed var(--ink)',
+      antes, cem, nomeFrota: uf ? uf[1] : 'o Brasil', tiposV: TIPOS.map(t => ({ rot: t[0], cor: 'background:' + t[1] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

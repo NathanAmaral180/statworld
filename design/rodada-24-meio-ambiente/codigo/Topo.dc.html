@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Topo do tema Meio ambiente e clima</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{v}}; width: 100%; background: var(--bg); color: var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-variant-numeric: tabular-nums">
+<header style="height: {{hHead}}; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 28px; padding: 0 {{pad}}; box-sizing: border-box">
+<a href="#" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex: none">
+<span style="display: grid; grid-template-columns: repeat(2, 10px); gap: 2px" aria-hidden="true"><span style="width: 10px; height: 10px; background: var(--r3)"></span><span style="width: 10px; height: 10px; background: var(--r5)"></span><span style="width: 10px; height: 10px; background: var(--r4)"></span><span style="width: 10px; height: 10px; background: var(--r2)"></span></span>
+<span style="font-size: 20px; font-weight: 600; letter-spacing: -0.01em">StatWorld</span>
+</a>
+<sc-if value="{{pc}}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Temas" style="display: flex; gap: 28px; flex: 1; min-width: 0; align-self: stretch">
+<a href="#" style="display: flex; align-items: center; gap: 6px; font-size: 17px; color: var(--ink); font-weight: 600; text-decoration: none"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--accent)"></span>Agora</a>
+<a href="#" style="display: flex; align-items: center; font-size: 17px; color: var(--sub); text-decoration: none">Economia</a>
+<a href="#" style="display: flex; align-items: center; font-size: 17px; color: var(--sub); text-decoration: none">Demografia</a>
+<a href="#" style="display: flex; align-items: center; font-size: 17px; color: var(--sub); text-decoration: none">Saúde</a>
+<a href="#" style="display: flex; align-items: center; font-size: 17px; color: var(--sub); text-decoration: none">Educação</a>
+<a href="#" style="display: flex; align-items: center; font-size: 17px; color: var(--sub); text-decoration: none">Política</a>
+<a href="#" style="display: flex; align-items: center; font-size: 17px; color: var(--sub); text-decoration: none">Segurança</a>
+<a href="#" aria-current="page" style="display: flex; align-items: center; font-size: 17px; color: var(--ink); text-decoration: none; box-shadow: inset 0 -3px 0 var(--accent)">Meio ambiente</a>
+</nav>
+<button style="height: 42px; padding: 0 16px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; font-size: 15px; flex: none">{{botaoTema}}</button>
+</sc-if>
+<sc-if value="{{cel}}" hint-placeholder-val="{{ false }}">
+<span style="flex: 1"></span>
+<button aria-label="Abrir os temas" style="height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; font-size: 15px; display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Meio ambiente</button>
+</sc-if>
+</header>
+<div style="max-width: 1440px; margin: 0 auto; padding: {{padTop}} {{pad}} 0; box-sizing: border-box">
+<p style="margin: 0 0 14px; font-size: 15px; color: var(--sub)">{{trilha}}</p>
+<h1 style="margin: 0; font-size: {{h1}}; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">{{titulo}}</h1>
+<sc-if value="{{pc}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 18px; font-size: 15px; color: var(--sub)">
+<sc-for list="{{niveis}}" as="n" hint-placeholder-count="5">
+<span style="display: flex; align-items: center; gap: 14px"><sc-if value="{{n.sep}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="color: var(--faint)">·</span></sc-if><a href="#" style="{{n.st}}">{{n.t}}</a><sc-if value="{{n.breve}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 2px 5px; color: var(--faint); font-style: italic">EM BREVE</span></sc-if></span>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{cel}}" hint-placeholder-val="{{ false }}">
+<button style="margin-top: 14px; height: 44px; width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; border: 1px solid var(--line2); border-radius: 12px; background: var(--surf); color: var(--ink); font: inherit; font-size: 15px"><span><span style="color: var(--sub)">Ver: </span><b>{{nivelAtual}}</b></span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M6 9l6 6 6-6"></path></svg></button>
+</sc-if>
+<nav aria-label="Abas do tema" style="margin-top: {{gapTabs}}; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none">
+<div style="display: flex; gap: {{gapAba}}; min-width: max-content">
+<sc-for list="{{grupos}}" as="g" hint-placeholder-count="6">
+<a href="#" style="{{g.st}}">{{g.t}}</a>
+</sc-for>
+</div>
+</nav>
+<sc-if value="{{temSub}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 8px; margin-top: 14px; overflow-x: auto; scrollbar-width: none">
+<sc-for list="{{subs}}" as="s" hint-placeholder-count="3">
+<a href="#" style="{{s.st}}">{{s.t}}<sc-if value="{{s.breve}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; letter-spacing: .08em; margin-left: 6px; font-style: italic">EM BREVE</span></sc-if></a>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"cel":{"editor":"boolean","default":false},"grupo":{"editor":"enum","options":["geral","terra","fogo","ar","agua","protecao"],"default":"geral"},"aba":{"editor":"text","default":""},"nivel":{"editor":"enum","options":["estado","bioma","amazonia","sp","cidade"],"default":"estado"},"titulo":{"editor":"text","default":"O meio ambiente e o clima do Brasil"},"trilha":{"editor":"text","default":"Meio ambiente  /  Brasil"},"$preview":{"width":1440,"height":360}}'>
+const SW_T={claro:{bg:'#ffffff',surf:'#f3f4f6',ink:'#111318',sub:'#50565f',faint:'#676d76',accent:'#2557c7',hatch:'#b4bac3',track:'#edeff2',bar:'#b9c6dc',line:'rgba(17,19,24,.10)',line2:'rgba(17,19,24,.22)',up:'oklch(0.52 0.12 150)',down:'oklch(0.55 0.16 28)',r1:'oklch(0.955 0.018 250)',r2:'oklch(0.885 0.045 250)',r3:'oklch(0.795 0.085 252)',r4:'oklch(0.675 0.125 254)',r5:'oklch(0.535 0.145 257)',r6:'oklch(0.395 0.125 260)',flo:'oklch(0.46 0.10 150)',sav:'oklch(0.67 0.11 128)',cam:'oklch(0.83 0.08 112)',pas:'oklch(0.88 0.12 90)',lav:'oklch(0.64 0.16 350)',cid:'oklch(0.34 0.02 265)',min:'oklch(0.56 0.12 50)',agu:'oklch(0.60 0.12 238)',out:'oklch(0.80 0 0)',fog:'oklch(0.62 0.19 38)',f1:'oklch(0.96 0.04 90)',f2:'oklch(0.89 0.10 80)',f3:'oklch(0.79 0.15 62)',f4:'oklch(0.66 0.18 42)',f5:'oklch(0.48 0.16 30)',chu:'oklch(0.55 0.13 248)',chu2:'oklch(0.86 0.05 245)',cal:'oklch(0.58 0.17 35)',sec:'oklch(0.74 0.13 78)',eUT:'oklch(0.48 0.09 55)',eAG:'oklch(0.80 0.13 92)',eEN:'oklch(0.50 0.10 210)',eIP:'oklch(0.70 0.03 260)',eRE:'oklch(0.58 0.13 325)',vu:'oklch(0.84 0.07 28)',en:'oklch(0.66 0.13 30)',cr:'oklch(0.45 0.13 25)'},escuro:{bg:'#0e1013',surf:'#171a1f',ink:'#eceef1',sub:'#a7adb6',faint:'#8f959e',accent:'#86aef7',hatch:'#434951',track:'#1f232a',bar:'#3d4a60',line:'rgba(236,238,241,.12)',line2:'rgba(236,238,241,.26)',up:'oklch(0.74 0.12 150)',down:'oklch(0.72 0.13 28)',r1:'oklch(0.315 0.035 255)',r2:'oklch(0.405 0.065 255)',r3:'oklch(0.505 0.095 254)',r4:'oklch(0.615 0.115 252)',r5:'oklch(0.735 0.105 250)',r6:'oklch(0.865 0.065 248)',flo:'oklch(0.62 0.11 150)',sav:'oklch(0.76 0.10 128)',cam:'oklch(0.50 0.06 112)',pas:'oklch(0.86 0.11 90)',lav:'oklch(0.70 0.14 350)',cid:'oklch(0.94 0.01 265)',min:'oklch(0.68 0.12 50)',agu:'oklch(0.68 0.11 238)',out:'oklch(0.42 0 0)',fog:'oklch(0.72 0.17 45)',f1:'oklch(0.27 0.03 60)',f2:'oklch(0.40 0.08 55)',f3:'oklch(0.56 0.13 50)',f4:'oklch(0.72 0.16 52)',f5:'oklch(0.88 0.13 80)',chu:'oklch(0.72 0.11 245)',chu2:'oklch(0.36 0.06 250)',cal:'oklch(0.74 0.15 40)',sec:'oklch(0.80 0.12 78)',eUT:'oklch(0.64 0.09 55)',eAG:'oklch(0.84 0.12 92)',eEN:'oklch(0.72 0.09 210)',eIP:'oklch(0.58 0.03 260)',eRE:'oklch(0.70 0.11 325)',vu:'oklch(0.44 0.07 28)',en:'oklch(0.62 0.12 30)',cr:'oklch(0.82 0.10 28)'}};
+const SW_V=(t)=>{const o=SW_T[t==='escuro'?'escuro':'claro'];return Object.keys(o).map(k=>'--'+k+':'+o[k]).join(';')};
+
+const GR=[['geral','Visão geral',[]],['terra','Terra',[['ocupa','O que ocupa a terra'],['desmat','Desmatamento'],['origem','De onde veio a lavoura']]],['fogo','Fogo',[['ano','O ano do fogo'],['area','Área queimada']]],['ar','Ar',[['emissoes','Emissões'],['qualidade','Qualidade do ar',1]]],['agua','Água e tempo',[['clima','Chuva e calor'],['desastres','Desastres'],['reserv','Reservatórios',1],['esgoto','Lixo e esgoto',1]]],['protecao','Proteção',[['areas','Áreas protegidas'],['bichos','Bichos ameaçados'],['multas','Multas ambientais',1]]]];
+const NV=[['estado','Brasil por estado'],['bioma','Brasil por bioma'],['amazonia','Amazônia Legal'],['sp','São Paulo por município'],['outros','outros estados por município',1]];
+class Component extends DCLogic {
+renderVals() {
+const p=this.props, cel=!!p.cel, g=p.grupo||'geral', nv=p.nivel||'estado';
+const G=GR.find(x=>x[0]===g)||GR[0];
+const aba=p.aba||(G[2][0]?G[2][0][0]:'');
+const grupos=GR.map(x=>({t:x[1],st:'display:block;padding:0 0 14px;font-size:'+(cel?'16px':'17px')+';text-decoration:none;white-space:nowrap;'+(x[0]===g?'color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--ink)':'color:var(--sub)')}));
+const subs=G[2].map(s=>({t:s[1],breve:!!s[2],st:'display:flex;align-items:center;height:38px;padding:0 14px;border-radius:9px;font-size:15px;text-decoration:none;white-space:nowrap;'+(s[2]?'color:var(--faint);border:1px dashed var(--line2)':(s[0]===aba?'background:var(--ink);color:var(--bg);font-weight:600':'color:var(--ink);border:1px solid var(--line2)'))}));
+const niveis=NV.map((n,i)=>({t:n[1],sep:i>0,breve:!!n[2],st:'text-decoration:none;'+(n[2]?'color:var(--sub)':(n[0]===nv?'color:var(--ink);font-weight:600':'color:var(--accent)'))}));
+const cur=(NV.find(n=>n[0]===nv)||[0,p.titulo||''])[1];
+return {v:SW_V(p.tema),pc:!cel,cel,pad:cel?'16px':'56px',padTop:cel?'20px':'44px',hHead:cel?'60px':'84px',h1:cel?'32px':'56px',gapTabs:cel?'22px':'36px',gapAba:cel?'22px':'32px',
+botaoTema:p.tema==='escuro'?'Tema claro':'Tema escuro',titulo:p.titulo??'O meio ambiente e o clima do Brasil',trilha:p.trilha??'Meio ambiente  /  Brasil',
+grupos,subs,temSub:subs.length>0,niveis,nivelAtual:cur};
+}
+}
+</script>
+</body>
+</html>

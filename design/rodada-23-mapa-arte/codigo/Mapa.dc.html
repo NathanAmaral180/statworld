@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mapa de Transporte · peça dos 3 caminhos</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./arte.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{raiz}}" style="{{caixa}}">
+<sc-if value="{{carregando}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--tinta2)">Mapa · carregando</div>
+</sc-if>
+<sc-if value="{{pronto}}" hint-placeholder-val="{{ true }}">
+<svg width="100%" height="100%" viewBox="{{vb}}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="{{aria}}" style="display: block">
+<defs>
+<clipPath id="{{idClip}}"><path d="{{contorno}}"></path></clipPath>
+<radialGradient id="{{idLuz}}"><stop offset="0" style="stop-color: var(--luz); stop-opacity: .9"></stop><stop offset=".3" style="stop-color: var(--luz); stop-opacity: .32"></stop><stop offset="1" style="stop-color: var(--luz); stop-opacity: 0"></stop></radialGradient>
+<filter id="{{idPapel}}" x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency="{{freq}}" numOctaves="2" seed="7"></feTurbulence><feColorMatrix type="matrix" values="{{matriz}}"></feColorMatrix></filter>
+</defs>
+<sc-if value="{{temFundo}}" hint-placeholder-val="{{ true }}"><rect x="{{vbx}}" y="{{vby}}" width="{{vbw}}" height="{{vbh}}" style="fill: var(--fundo)"></rect></sc-if>
+<sc-for list="{{aneis}}" as="a" hint-placeholder-count="0"><path d="{{a.d}}" style="{{a.st}}"></path></sc-for>
+<sc-for list="{{ufs}}" as="u" hint-placeholder-count="27"><path d="{{u.d}}" style="{{u.st}}"></path></sc-for>
+<g clip-path="url(#{{idClip}})">
+<sc-for list="{{linhas}}" as="l" hint-placeholder-count="10"><path d="{{l.d}}" class="{{l.cls}}" style="{{l.st}}"></path></sc-for>
+</g>
+<sc-if value="{{temVeu}}" hint-placeholder-val="{{ false }}"><path d="{{veu}}" fill-rule="evenodd" style="{{veuSt}}"></path><path d="{{foco}}" style="{{focoSt}}"></path></sc-if>
+<sc-for list="{{luzes}}" as="g" hint-placeholder-count="0"><circle cx="{{g.x}}" cy="{{g.y}}" r="{{g.r}}" fill="url(#{{idLuz}})"></circle></sc-for>
+<sc-for list="{{marcas}}" as="m" hint-placeholder-count="0"><path d="{{m.d}}" style="{{m.st}}"></path></sc-for>
+<sc-for list="{{escudos}}" as="e" hint-placeholder-count="0"><rect x="{{e.x0}}" y="{{e.y0}}" width="{{e.w}}" height="{{e.h}}" rx="{{e.rx}}" style="{{e.st}}"></rect><text x="{{e.x}}" y="{{e.y}}" text-anchor="middle" dominant-baseline="central" style="{{e.tst}}">{{e.t}}</text></sc-for>
+<sc-for list="{{rotulos}}" as="r" hint-placeholder-count="0"><text x="{{r.x}}" y="{{r.y}}" text-anchor="{{r.anc}}" dominant-baseline="central" style="{{r.st}}">{{r.t}}</text></sc-for>
+<sc-if value="{{temPapel}}" hint-placeholder-val="{{ false }}"><rect x="{{vbx}}" y="{{vby}}" width="{{vbw}}" height="{{vbh}}" filter="url(#{{idPapel}})" style="pointer-events: none"></rect></sc-if>
+</svg>
+</sc-if>
+<sc-if value="{{temSelos}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 14px; top: 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; pointer-events: none">
+<sc-for list="{{selos}}" as="s" hint-placeholder-count="1"><span class="selo">{{s}}</span></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{temBotao}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="btn" onClick="{{pausar}}" aria-pressed="{{pausadoTxt}}" style="position: absolute; left: 14px; bottom: 14px">
+<sc-if value="{{rodando}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9M10 2.5v9" style="stroke: currentColor; stroke-width: 2; stroke-linecap: round"></path></svg><span>Pausar</span></sc-if>
+<sc-if value="{{parado}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5l7 4.5-7 4.5z" style="fill: currentColor"></path></svg><span>Seguir</span></sc-if>
+</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"caminho":{"editor":"enum","options":["carta","esteira","noite"],"default":"carta"},"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"vista":{"editor":"enum","options":["br","SP","PA","RR"],"default":"br"},"w":{"editor":"int","default":900},"h":{"editor":"int","default":900},"mov":{"editor":"boolean","default":true},"botao":{"editor":"boolean","default":false},"selos":{"editor":"boolean","default":true},"rotulos":{"editor":"boolean","default":true},"fase":{"editor":null,"default":null},"recorte":{"editor":null,"default":null},"chave":{"editor":null,"default":"m"},"$preview":{"width":900,"height":900}}'>
+// Dados: o traçado real do site (Ministério dos Transportes/BIT, ANAC, IBGE), simplificado para estas telas.
+const URL_DADOS = '/_blob/d6dcf2ab625c30949d974f1e6b56dc41';
+let G = null, PROM = null;
+function carregar() { if (!PROM) PROM = fetch(URL_DADOS).then(r => r.json()).then(j => { G = j; return j; }); return PROM; }
+// lon/lat -> coordenadas do mapa (ajuste feito com cidades conhecidas)
+const LL = (lon, lat) => [25.469 * lon - 0.01326 * lat + 1885.34, 0.06086 * lon - 26.3296 * lat + 141.897];
+const NUM = /-?\d+\.?\d*/g;
+const CX = {};
+function caixa(d) { if (CX[d.length + d.slice(0, 40)]) return CX[d.length + d.slice(0, 40)]; const n = d.match(NUM).map(Number); let a = 1e9, b = 1e9, c = -1e9, e = -1e9; for (let i = 0; i < n.length - 1; i += 2) { a = Math.min(a, n[i]); c = Math.max(c, n[i]); b = Math.min(b, n[i + 1]); e = Math.max(e, n[i + 1]); } return (CX[d.length + d.slice(0, 40)] = [a, b, c, e]); }
+function encaixa(c, w, h, folga) { let cx = (c[0] + c[2]) / 2, cy = (c[1] + c[3]) / 2, bw = (c[2] - c[0]) * (1 + folga), bh = (c[3] - c[1]) * (1 + folga); const ar = w / h; if (bw / bh > ar) bh = bw / ar; else bw = bh * ar; return [cx - bw / 2, cy - bh / 2, bw, bh]; }
+const f2 = (v) => +v.toFixed(2);
+function circ(x, y, r) { return `M${f2(x - r)},${f2(y)}a${f2(r)},${f2(r)} 0 1 0 ${f2(2 * r)},0a${f2(r)},${f2(r)} 0 1 0 ${f2(-2 * r)},0`; }
+function ancora(x, y, R) { return `M${f2(x)},${f2(y - R * .55)}L${f2(x)},${f2(y + R)}M${f2(x - R * .45)},${f2(y - R * .2)}L${f2(x + R * .45)},${f2(y - R * .2)}M${f2(x - R)},${f2(y + R * .2)}A${f2(R)},${f2(R)} 0 0 0 ${f2(x + R)},${f2(y + R * .2)}` + circ(x, y - R * .78, R * .22); }
+function arco(x, y, r, a0, a1) { const p = (a) => [x + r * Math.cos(a), y + r * Math.sin(a)], A = p(a0), B = p(a1); return `M${f2(A[0])},${f2(A[1])}A${f2(r)},${f2(r)} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${f2(B[0])},${f2(B[1])}`; }
+function compr(d) { let L = 0, M = 0, px = null, py = null; const t = d.match(/[ML]|-?\d+\.?\d*/g); let cmd = 'M'; for (let i = 0; i < t.length; i++) { if (t[i] === 'M' || t[i] === 'L') { cmd = t[i]; continue; } const x = +t[i], y = +t[++i]; if (cmd === 'M') { M = Math.max(M, L); L = 0; } else if (px !== null) L += Math.hypot(x - px, y - py); px = x; py = y; } return Math.max(M, L); }
+// Carga dos portos: EXEMPLO (fonte a conferir: ANTAQ). Frações da tonelagem.
+const MIX = { 'Santos': { conteiner: .45, graos: .4, geral: .15 }, 'Paranaguá': { graos: .7, conteiner: .2, geral: .1 }, 'Itaqui': { minerio: .75, graos: .2, geral: .05 }, 'Vitória': { minerio: .8, geral: .2 }, 'Itaguaí (Sepetiba)': { minerio: .85, geral: .15 }, 'Rio Grande': { graos: .6, conteiner: .3, geral: .1 }, 'Vila do Conde': { graos: .6, minerio: .3, geral: .1 }, 'Santarém': { graos: .9, geral: .1 }, 'Salvador': { conteiner: .5, geral: .5 }, 'Suape': { conteiner: .4, geral: .6 }, 'São Francisco do Sul': { graos: .5, conteiner: .5 }, 'Manaus': { conteiner: .6, geral: .4 }, 'Porto Velho': { graos: .9, geral: .1 }, 'Rio de Janeiro': { conteiner: .6, geral: .4 } };
+const RIOS = { PA: [['Rio Amazonas', -53.9, -2.05, -8], ['Rio Tapajós', -55.75, -4.9, -62], ['Rio Xingu', -52.6, -5.5, -70], ['Rio Tocantins', -49.85, -4.6, -78], ['Rio Pará', -49.6, -1.62, 0]], RR: [['Rio Branco', -61.2, 1.4, -60]] };
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ok: !!G, pausado: false }; }
+  componentDidMount() { if (!G) carregar().then(() => this.setState({ ok: true })).catch(() => {}); }
+  renderVals() {
+    const P = this.props, cam = P.caminho ?? 'carta', tema = P.tema ?? 'claro', vista = P.vista ?? 'br';
+    const W = P.w ?? 900, H = P.h ?? 900, chave = P.chave ?? 'm', fase = P.fase;
+    const mov = (P.mov ?? true) && fase == null;
+    const raiz = `arte c-${cam} t-${tema}` + (this.state.pausado ? ' pausado' : '');
+    const base = { raiz, caixa: `position: relative; width: ${W}px; height: ${H}px; overflow: hidden; background: ${cam === 'carta' ? 'transparent' : 'var(--fundo)'}`, carregando: true, pronto: false, temSelos: false, selos: [], temBotao: false, rodando: true, parado: false };
+    if (!G || !this.state.ok) return base;
+    // ---------- enquadramento
+    let alvo;
+    const todosUF = Object.values(G.uf).map(u => u.d).join('');
+    if (P.recorte) alvo = P.recorte;
+    else if (vista === 'br') alvo = caixa(todosUF);
+    else if (G.det[vista]) alvo = G.det[vista].caixa;
+    else alvo = caixa(G.uf[vista].d);
+    const folga = vista === 'br' ? .035 : .08;
+    const vb = encaixa(alvo, W, H, P.recorte ? 0 : folga);
+    const s = Math.min(W / vb[2], H / vb[3]);
+    const u = (px) => f2(px / s);
+    const dentro = (x, y, m) => x > vb[0] - m && x < vb[0] + vb[2] + m && y > vb[1] - m && y < vb[1] + vb[3] + m;
+    const perto = vista !== 'br';
+    const D = perto && G.det[vista] ? G.det[vista] : G.br;
+    // ---------- construtor de linhas
+    const linhas = [];
+    const L = (d, cor, w, o = {}) => {
+      if (!d) return;
+      let st = `fill: none; stroke: ${cor}; stroke-width: ${u(w)}; stroke-linecap: ${o.cap || 'round'}; stroke-linejoin: round; opacity: ${o.op ?? 1}`;
+      if (o.dash) st += `; stroke-dasharray: ${o.dash.map(u).join(' ')}`;
+      let cls = '';
+      if (o.flui) {
+        const per = o.dash.reduce((a, b) => a + b, 0) * (o.ciclos || 1), dur = per / (o.vel || 10);
+        if (fase != null) st += `; stroke-dashoffset: ${f2(-u(per) * fase)}`;
+        else if (mov) { cls = 'flui'; st += `; --per: ${-u(per)}; --dur: ${dur.toFixed(2)}s`; }
+      }
+      if (o.desenha) {
+        const Lx = o.desenha;
+        st = st.replace(/; stroke-dasharray:[^;]*/, '') + `; stroke-dasharray: ${f2(Lx)} ${f2(Lx * 2)}`;
+        if (fase != null) st += `; stroke-dashoffset: ${f2(Lx * (1 - fase))}`;
+        else if (mov) { cls = 'desenha'; st += `; --L: ${f2(Lx)}`; }
+      }
+      linhas.push({ d, st, cls });
+    };
+    const T = D.trilhos, E = D.estradas, R = D.rios;
+    const marcas = [], luzes = [], rotulos = [], escudos = [], aneis = [];
+    const M = (d, st) => marcas.push({ d, st });
+    const aeros = G.aeros.filter(a => dentro(a.x, a.y, 4) && a.p >= (perto ? 40000 : 1500000));
+    const portos = G.portos.filter(p => p[2] === 'organizado' && dentro(p[0], p[1], 4));
+    let selos = [];
+    const contorno = todosUF;
+    // ---------- CARTA
+    if (cam === 'carta') {
+      [[30, .26], [21, .34], [13, .42], [6, .55]].forEach(([w, op]) => { aneis.push({ d: contorno, st: `fill: none; stroke: var(--anel); stroke-width: ${u(w)}; stroke-linejoin: round; opacity: ${op}` }); aneis.push({ d: contorno, st: `fill: none; stroke: var(--fundo); stroke-width: ${u(w - 1.4)}; stroke-linejoin: round` }); });
+      if (R.sazonal) L(R.sazonal, 'var(--agua)', 1.3, { dash: [3, 2.2], op: .8 });
+      if (perto) L(E.planejada, 'var(--tinta3)', .6, { dash: [1, 3], op: .8 });
+      L(E.estadual, 'var(--tinta2)', perto ? .8 : .6, { dash: [5, 2.2] });
+      L(E.terra, 'var(--tinta)', .8, { dash: [1, 1.8] });
+      L(E.pavimentada, 'var(--tinta)', perto ? 1.1 : .7);
+      L(E.obras, 'var(--tinta)', 1, { dash: [4, 2] });
+      L(E.duplicada, 'var(--tinta)', perto ? 3.8 : 3.1);
+      L(E.duplicada, 'var(--estrada)', perto ? 2 : 1.5);
+      L(R.navegavel, 'var(--agua)', perto ? 3.4 : 2.5);
+      L(T.desativada, 'var(--tinta3)', .9, { dash: [1, 3], op: .7 });
+      L(T.estudo, 'var(--tinta)', .9, { dash: [5, 3], op: .45 });
+      L(T.planejada, 'var(--tinta)', .9, { dash: [5, 3], op: .65 });
+      L(T.obra, 'var(--tinta)', 1.1, { dash: [7, 2.5] });
+      L(T.operacao, 'var(--tinta)', perto ? 1.5 : 1.2);
+      L(T.operacao, 'var(--tinta)', perto ? 6.5 : 5, { dash: [1.1, perto ? 4.6 : 4], cap: 'butt' });
+      // movimento da carta: o traço novo do ano entra em vermelho, como anotação do cartógrafo
+      const novo = [E.obras, T.obra].filter(Boolean).join('');
+      if (novo && (mov || fase != null)) L(novo, 'var(--anota)', perto ? 2.6 : 2.2, { desenha: compr(novo) });
+      aeros.forEach(a => { const r = 2 + Math.sqrt(a.p / 1e6) * (perto ? 2.4 : 1.7); M(circ(a.x, a.y, u(r)), `fill: var(--terra); stroke: var(--tinta); stroke-width: ${u(1)}`); M(`M${f2(a.x - u(r * .55))},${f2(a.y)}L${f2(a.x + u(r * .55))},${f2(a.y)}M${f2(a.x)},${f2(a.y - u(r * .55))}L${f2(a.x)},${f2(a.y + u(r * .55))}`, `fill: none; stroke: var(--tinta); stroke-width: ${u(.9)}`); });
+      portos.forEach(p => M(ancora(p[0], p[1], u(perto ? 6.5 : 4.6)), `fill: none; stroke: var(--agua); stroke-width: ${u(1.2)}; stroke-linecap: round`));
+      if (novo) selos.push('Em vermelho: o que mudou no ano · exemplo');
+    }
+    // ---------- ESTEIRA
+    if (cam === 'esteira') {
+      const S = G.esteira;
+      // fundo: a rede inteira, fina e neutra
+      L(E.estadual, 'var(--rede)', perto ? .7 : .45, { op: .8 });
+      L(E.terra, 'var(--rede)', .6, { dash: [1.5, 2] });
+      L(E.pavimentada, 'var(--rede)', perto ? .9 : .6);
+      L(E.duplicada, 'var(--rede)', perto ? 1.6 : 1);
+      L(T.planejada, 'var(--rede)', .8, { dash: [4, 3] });
+      L(T.obra, 'var(--rede)', .8, { dash: [4, 3] });
+      L(S.rios.agua, 'var(--agua)', perto ? 2 : 1.4, { op: .85 });
+      if (perto && R.navegavel) L(R.navegavel, 'var(--agua)', 2, { op: .85 });
+      // forte: as linhas pela carga que levam (exemplo)
+      const cor = { minerio: 'var(--k-minerio)', graos: 'var(--k-graos)', conteiner: 'var(--k-conteiner)', geral: 'var(--k-geral)' };
+      S.brs.forEach(b => { const w = (perto ? 1.6 : 1) + b.v * (perto ? .6 : .42); L(b.d, cor[b.c], w, { op: b.c === 'graos' ? 1 : .42 }); L(b.d, 'var(--fenda)', w + 1, { dash: [1.2, 17], cap: 'butt', flui: true, vel: 12, op: .9 }); });
+      L(S.rios.graos, 'var(--agua)', perto ? 4.4 : 3.6);
+      L(S.rios.graos, 'var(--k-graos)', perto ? 3.8 : 3, { dash: [.01, 8], flui: true, vel: 6 });
+      ['geral', 'conteiner', 'graos', 'minerio'].forEach(c => { const d = S.trilhos[c]; if (!d) return; const w = { minerio: 4.8, graos: 3.8, conteiner: 3.6, geral: 2.6 }[c]; L(d, cor[c], perto ? w + 1.4 : w, { op: c === 'geral' ? .75 : 1 }); L(d, 'var(--fenda)', (perto ? w + 1.4 : w) + 1, { dash: [1.2, 15], cap: 'butt', flui: true, vel: 12 }); });
+      aeros.forEach(a => { const r = 1.4 + Math.sqrt(a.p / 1e6) * (perto ? 1.6 : 1.1); M(`M${f2(a.x - u(r))},${f2(a.y - u(r))}h${u(2 * r)}v${u(2 * r)}h${-u(2 * r)}z`, `fill: var(--fundo); stroke: var(--ar); stroke-width: ${u(1.1)}; opacity: .8`); });
+      // portos: a boca da esteira, com a mistura da carga (exemplo)
+      Object.entries(S.portos).forEach(([n, xy]) => {
+        if (!dentro(xy[0], xy[1], 4)) return; const mix = MIX[n]; const r = u(perto ? 11 : 8);
+        M(circ(xy[0], xy[1], r * 1.55), `fill: var(--fundo); stroke: none`);
+        if (!mix) { M(circ(xy[0], xy[1], r), `fill: none; stroke: var(--tinta2); stroke-width: ${u(2)}`); return; }
+        let a0 = -Math.PI / 2; Object.entries(mix).forEach(([c, fr]) => { const a1 = a0 + fr * 2 * Math.PI; M(arco(xy[0], xy[1], r, a0 + .08, a1 - .08), `fill: none; stroke: ${cor[c]}; stroke-width: ${u(perto ? 5 : 4.2)}; stroke-linecap: butt`); a0 = a1; });
+      });
+      selos.push('Carga de cada linha e de cada porto: exemplo');
+    }
+    // ---------- NOITE
+    if (cam === 'noite') {
+      const esc = tema === 'escuro';
+      L(R.navegavel, 'var(--agua)', perto ? 2.2 : 1.3, { op: esc ? .9 : .8 });
+      L(E.estadual, 'var(--estrada)', .5, { op: esc ? .16 : .22 });
+      if (perto) L(E.terra, 'var(--estrada)', .5, { op: .18, dash: [1, 2] });
+      L(E.pavimentada, 'var(--estrada)', perto ? .8 : .55, { op: esc ? .2 : .3 });
+      L(E.duplicada, 'var(--estrada)', perto ? 1.3 : .85, { op: esc ? .34 : .45 });
+      L(T.operacao, 'var(--trilho)', perto ? 1.3 : .9, { op: .85 });
+      L(T.desativada, 'var(--trilho)', .6, { op: .25, dash: [1, 2.5] });
+      // quanto mais passa, mais acesa (tráfego: exemplo)
+      G.mov.br.forEach(b => { const w = (perto ? .9 : .5) + b.v * (perto ? .2 : .13); L(b.d, 'var(--estrada)', w * 5, { op: esc ? .05 : .04 }); L(b.d, 'var(--estrada)', w, { op: .3 + b.v * .065 }); });
+      G.mov.ar.forEach(a => L(a.d, 'var(--ar)', .6, { op: esc ? .22 : .3 }));
+      if (mov || fase != null) {
+        G.mov.br.forEach(b => L(b.d, 'var(--luz)', (perto ? 2.2 : 1.6) + b.v * .1, { dash: [.01, 110 / b.v], flui: true, vel: 16, op: .95 }));
+        G.mov.ar.forEach(a => L(a.d, 'var(--ar)', 2.2, { dash: [.01, 190 / a.v], flui: true, vel: 38 }));
+      }
+      aeros.forEach(a => { const r = (perto ? 5 : 3) + Math.sqrt(a.p / 1e6) * (perto ? 7 : 4.2); luzes.push({ x: a.x, y: a.y, r: u(r) }); M(circ(a.x, a.y, u(1.1)), 'fill: var(--luz); stroke: none'); });
+      portos.forEach(p => M(circ(p[0], p[1], u(1.6)), 'fill: var(--agua); stroke: none; opacity: .95'));
+      selos.push('Tráfego nas BRs e voos: exemplo · aeroportos: ANAC 2025');
+    }
+    // ---------- estados, véu e nomes
+    const ufs = Object.entries(G.uf).map(([k, v]) => {
+      let st = 'fill: var(--terra); stroke: var(--divisa)';
+      if (cam === 'carta') st += `; stroke-width: ${u(.7)}; stroke-dasharray: ${u(4)} ${u(1.6)} ${u(1)} ${u(1.6)}`;
+      else st += `; stroke-width: ${u(cam === 'esteira' ? 1.2 : .7)}`;
+      return { d: v.d, st };
+    });
+    const r0 = `M${f2(vb[0] - 50)},${f2(vb[1] - 50)}h${f2(vb[2] + 100)}v${f2(vb[3] + 100)}h${f2(-vb[2] - 100)}z`;
+    const ufFoco = perto && !P.recorte ? G.uf[vista] : null;
+    const veuOp = cam === 'noite' ? .78 : cam === 'carta' ? .62 : .7;
+    // nomes de perto: portos e aeroportos reservam o lugar antes
+    const ocupado = [];
+    if (perto) {
+      const res = (x, y, rpx) => ocupado.push([x - u(rpx), y - u(rpx), x + u(rpx), y + u(rpx)]);
+      aeros.forEach(a => res(a.x, a.y, cam === 'noite' ? 4 : 3 + Math.sqrt(a.p / 1e6) * (cam === 'carta' ? 2.4 : 1.6)));
+      if (cam === 'esteira') Object.values(G.esteira.portos).forEach(xy => { if (dentro(xy[0], xy[1], 4)) res(xy[0], xy[1], 18); });
+      else portos.forEach(p => res(p[0], p[1], 7));
+    }
+    const cabe = (b) => { for (const o of ocupado) if (b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]) return false; ocupado.push(b); return true; };
+    const fam = cam === 'carta' ? '"Cormorant Garamond", Georgia, serif' : 'ui-sans-serif, system-ui, sans-serif';
+    const halo = (px) => `paint-order: stroke; stroke: var(--fundo); stroke-width: ${u(px)}; stroke-linejoin: round`;
+    if (perto && (P.rotulos ?? true) && !P.recorte) {
+      if (G.det[vista]) G.det[vista].brs.filter(b => dentro(b[1], b[2], -10)).slice(0, 9).forEach(b => {
+        const t = 'BR-' + b[0], fw = 11, w = u(t.length * fw * .62 + 10), h = u(fw + 7);
+        const bx = [b[1] - w / 2, b[2] - h / 2, b[1] + w / 2, b[2] + h / 2]; if (!cabe(bx)) return;
+        const stE = cam === 'carta' ? `fill: var(--fundo); stroke: var(--tinta); stroke-width: ${u(1)}` : cam === 'esteira' ? `fill: var(--fundo); stroke: var(--tinta2); stroke-width: ${u(1)}` : `fill: var(--fundo); stroke: var(--estrada); stroke-width: ${u(.8)}; opacity: .9`;
+        escudos.push({ x0: f2(bx[0]), y0: f2(bx[1]), w: f2(w), h: f2(h), rx: u(cam === 'carta' ? 1 : 4), st: stE, x: f2(b[1]), y: f2(b[2]), t, tst: `font-family: ${cam === 'carta' ? fam : 'ui-sans-serif, system-ui, sans-serif'}; font-size: ${u(fw)}px; font-weight: 600; fill: ${cam === 'noite' ? 'var(--estrada)' : 'var(--tinta)'}` });
+      });
+      (RIOS[vista] || []).forEach(([t, lo, la, ang]) => { const [x, y] = LL(lo, la); const fs = cam === 'carta' ? 17 : 13; rotulos.push({ x: f2(x), y: f2(y), t, anc: 'middle', st: `font-family: ${fam}; font-style: ${cam === 'carta' ? 'italic' : 'normal'}; font-size: ${u(fs)}px; letter-spacing: ${cam === 'carta' ? '.08em' : '.04em'}; fill: var(--agua); ${halo(3)}; transform-box: fill-box; transform-origin: center; transform: rotate(${ang}deg)` }); });
+      let cid = G.det[vista] ? G.det[vista].cidades.slice() : G.aeros.filter(a => a.uf === vista).map(a => [a.cid, a.x, a.y, a.p]);
+      cid.sort((a, b) => b[3] - a[3]);
+      let n = 0;
+      cid.forEach((c, i) => {
+        if (n >= 20 || !dentro(c[1], c[2], -6)) return;
+        const big = i < 3, fs = cam === 'carta' ? (big ? 19 : 15) : cam === 'noite' ? (big ? 13 : 11) : (big ? 15 : 13);
+        const ch = cam === 'noite' ? .72 : cam === 'carta' ? .5 : .56;
+        const tw = u(c[0].length * fs * ch), th = u(fs * 1.1), gap = u(6);
+        let bx = [c[1] + gap, c[2] - th / 2, c[1] + gap + tw, c[2] + th / 2], anc = 'start', x = c[1] + gap;
+        if (!cabe(bx)) { bx = [c[1] - gap - tw, c[2] - th / 2, c[1] - gap, c[2] + th / 2]; anc = 'end'; x = c[1] - gap; if (!cabe(bx)) return; }
+        n++;
+        M(circ(c[1], c[2], u(big ? 3 : 2.2)), `fill: ${cam === 'noite' ? 'var(--luz)' : 'var(--tinta)'}; stroke: var(--fundo); stroke-width: ${u(1.2)}`);
+        const upper = cam === 'noite';
+        rotulos.push({ x: f2(x), y: f2(c[2]), t: upper ? c[0].toUpperCase() : c[0], anc, st: `font-family: ${fam}; font-size: ${u(fs)}px; font-weight: ${big ? 700 : cam === 'carta' ? 600 : 500}; letter-spacing: ${upper ? '.12em' : '0'}; fill: ${big ? 'var(--tinta)' : 'var(--tinta2)'}; ${halo(3.5)}` });
+      });
+    }
+    const lista = selos.slice();
+    const temBotao = !!P.botao && mov;
+    const nome = { carta: 'Carta', esteira: 'Esteira', noite: 'Noite' }[cam];
+    const onde = { br: 'Brasil inteiro', SP: 'São Paulo', PA: 'Pará', RR: 'Roraima' }[vista] || vista;
+    return Object.assign(base, {
+      carregando: false, pronto: true, vb: vb.map(f2).join(' '), vbx: f2(vb[0]), vby: f2(vb[1]), vbw: f2(vb[2]), vbh: f2(vb[3]),
+      aria: `Mapa de transporte, caminho ${nome}: ${onde}. Trilhos, rodovias federais, rios navegáveis, portos e aeroportos.`,
+      idClip: 'clip-' + chave, idLuz: 'luz-' + chave, idPapel: 'papel-' + chave, contorno,
+      freq: f2(1.1 / s) || .9, matriz: tema === 'claro' ? '0 0 0 0 .16  0 0 0 0 .12  0 0 0 0 .07  0 0 0 .16 0' : '0 0 0 0 .95  0 0 0 0 .93  0 0 0 0 .86  0 0 0 .12 0',
+      temPapel: false, temFundo: cam !== 'carta', aneis, ufs, linhas, marcas, luzes, rotulos, escudos,
+      temVeu: !!ufFoco, veu: ufFoco ? r0 + ufFoco.d : '', veuSt: `fill: var(--fundo); opacity: ${veuOp}`, foco: ufFoco ? ufFoco.d : '', focoSt: `fill: none; stroke: var(--tinta); stroke-width: ${u(1.5)}`,
+      temSelos: (P.selos ?? true) && lista.length > 0, selos: lista,
+      temBotao, rodando: !this.state.pausado, parado: !!this.state.pausado, pausadoTxt: this.state.pausado ? 'true' : 'false',
+      pausar: () => this.setState({ pausado: !this.state.pausado })
+    });
+  }
+}
+</script>
+</body>
+</html>

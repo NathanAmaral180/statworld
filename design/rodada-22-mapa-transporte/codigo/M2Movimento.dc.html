@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mapa de Transporte v2 · movimento</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Transporte" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 32px; padding-bottom: 80px">
+<nav aria-label="Trilha" style="font-size: 15px; color: var(--sub)">Transporte / Brasil / Visão geral</nav>
+<h1 style="margin: 10px 0 6px; font-size: 32px; font-weight: 700; letter-spacing: -0.02em">{{titulo}}</h1>
+<p style="margin: 0 0 14px; font-size: 16px; color: var(--sub); max-width: 780px">{{frase}}</p>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 22px"><span class="sw-selo sw-selo-ex">Exemplo</span><span style="font-size: 14px; color: var(--sub)">Rotas e tráfego de exemplo: a quantidade por ponto vem da ANAC (origem e destino) e da contagem de tráfego do DNIT, ainda a baixar.</span></div>
+<dc-import name="Mapa2" chave="{{c1}}" nivel="br" mov="{{mov}}" hint-size="100%,1180px"></dc-import>
+
+<section style="margin-top: 72px; border-top: 1px solid var(--line); padding-top: 32px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">De perto, em São Paulo</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 6px 0 22px; font-size: 16px; color: var(--sub); max-width: 780px">O ponto vale o mesmo de perto e de longe; como o mapa aumenta, aparecem mais pontos por rota, até o limite do aparelho.</p>
+<dc-import name="Mapa2" chave="{{c2}}" nivel="uf" uf="SP" mov="{{mov}}" convite="{{ false }}" hint-size="100%,1180px"></dc-import>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"parado":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tema = this.props.tema ?? 'claro', parado = !!this.props.parado;
+    return { tema, temaRot: tema === 'escuro' ? 'Tema claro' : 'Tema escuro', mov: parado ? 'reduzido' : 'on',
+      c1: (parado ? 'mp1' : 'mv1') + tema, c2: (parado ? 'mp2' : 'mv2') + tema,
+      titulo: parado ? 'Por onde passa mais gente e mais carro? (movimento reduzido)' : 'Por onde passa mais gente e mais carro?',
+      frase: parado ? 'O aparelho pediu menos movimento, então nada anda. A mesma informação aparece na espessura: arco mais grosso, mais passageiros; faixa mais grossa, mais veículos.' : 'Cada ponto que anda é uma quantidade fixa, escrita na legenda. Onde passa mais, andam mais pontos. O botão Pausar fica sempre na barra do mapa.' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Proteção · Áreas protegidas e bichos ameaçados</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{v}}; min-height: 100vh; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-variant-numeric: tabular-nums; padding-bottom: 80px">
+<dc-import name="Topo" tema="{{tema}}" cel="{{cel}}" grupo="protecao" aba="areas" hint-size="100%,380px"></dc-import>
+<main style="max-width: 1440px; margin: 0 auto; padding: 0 {{pad}}; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 48px; margin-top: 32px; align-items: flex-start">
+<section style="flex: 999 1 640px; min-width: 0">
+<h2 style="margin: 0; font-size: {{h2}}; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em">Como as áreas protegidas foram nascendo, de 1934 até hoje?</h2>
+<p style="margin: 8px 0 0; font-size: 16px; color: var(--sub); line-height: 1.5">Quantas unidades de conservação existiam em cada ano, pelo ano de criação. Aperte ▶.</p>
+<div style="display: flex; align-items: center; gap: 14px; margin-top: 18px">
+<button onClick="{{toggle}}" aria-label="{{playLabel}}" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--ink); color: var(--bg); display: flex; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="fill: currentColor"><path d="{{playIcon}}"></path></svg></button>
+<span style="font-size: 26px; font-weight: 700">{{ano}}</span>
+<span style="font-size: 16px; color: var(--sub)"><b style="color: var(--ink)">{{contagem}}</b> unidades</span>
+</div>
+<div style="position: relative; margin-top: 18px">
+<svg viewBox="0 0 1000 340" preserveAspectRatio="none" style="width: calc(100% - 84px); height: {{hGraf}}; display: block" role="img" aria-label="Área empilhada das unidades de conservação somadas ano a ano, de 1934 a 2026; divisão de exemplo, total real de 3.576 em julho de 2026">
+<path d="{{aUso}}" style="fill: var(--sav)"></path>
+<path d="{{aInt}}" style="fill: var(--flo)"></path>
+<rect x="{{corteX}}" y="0" width="{{corteW}}" height="340" style="fill: var(--bg); opacity: .78"></rect>
+<line x1="0" y1="339" x2="1000" y2="339" style="stroke: var(--line2)" vector-effect="non-scaling-stroke"></line>
+</svg>
+<span style="position: absolute; right: 0; top: -2px; width: 76px; font-size: 14px; border-left: 2px solid var(--sav); padding-left: 8px; box-sizing: border-box"><b style="font-size: 18px">3.576</b><br><span style="color: var(--sub)">jul 2026</span></span>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--faint); margin-top: 8px; margin-right: 84px"><span>1934</span><span>1960</span><span>1980</span><span>2000</span><span>2026</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-size: 15px">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 3px; background: var(--flo)"></span>Proteção integral: parques, reservas biológicas</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 3px; background: var(--sav)"></span>Uso sustentável: APAs, reservas extrativistas</span>
+</div>
+<p style="margin: 12px 0 0; font-size: 13px; color: var(--faint)"><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">EXEMPLO</span> MMA, Cadastro Nacional de Unidades de Conservação (CNUC), julho de 2026 · o total é real; a forma e a divisão são de exemplo</p>
+</section>
+<aside style="flex: 1 1 340px; max-width: {{cardMax}}; min-width: 0; background: var(--surf); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; box-sizing: border-box" aria-label="Cartão do lugar: Brasil">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 15px; color: var(--sub)">País</span><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 2px 6px; color: var(--sub)">ANUAL</span></div>
+<div style="font-size: 26px; font-weight: 600; margin-top: 6px">Brasil</div>
+<div style="font-size: {{numCard}}; font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin-top: 6px">3.576</div>
+<div style="font-size: 17px; color: var(--sub); margin-top: 6px">unidades de conservação</div>
+<div style="margin-top: 18px">
+<div style="display: flex; height: 28px; gap: 2px"><span style="flex: 30; background: var(--flo); border-radius: 2px 0 0 2px"></span><span style="flex: 70; background: var(--sav); border-radius: 0 2px 2px 0"></span></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; margin-top: 6px"><span>Integral <b>0.000</b></span><span>Uso sustentável <b>0.000</b></span></div>
+</div>
+<dl style="margin: 16px 0 0; border-top: 1px solid var(--line); padding-top: 10px; font-size: 15px">
+<div style="display: flex; justify-content: space-between; padding: 5px 0"><dt style="color: var(--sub)">Federais</dt><dd style="margin: 0; font-weight: 600">000</dd></div>
+<div style="display: flex; justify-content: space-between; padding: 5px 0"><dt style="color: var(--sub)">Estaduais</dt><dd style="margin: 0; font-weight: 600">000</dd></div>
+<div style="display: flex; justify-content: space-between; padding: 5px 0"><dt style="color: var(--sub)">Municipais</dt><dd style="margin: 0; font-weight: 600">000</dd></div>
+</dl>
+<p style="margin: 10px 0 0; font-size: 14px; color: var(--sub); line-height: 1.45">As áreas se sobrepõem, então não somamos os hectares como se fossem separados. APA permite gente morando e produzindo: não é igual a parque.</p>
+<p style="margin: 10px 0 0; font-size: 13px; color: var(--faint)"><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">EXEMPLO</span> divisão · MMA, CNUC, julho de 2026</p>
+</aside>
+</div>
+<div style="border-top: 1px solid var(--line); margin-top: 52px"></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 44px">
+<div style="flex: 1 1 520px"><h2 style="margin: 0; font-size: {{h2}}; line-height: 1.2; font-weight: 700">Os 790 bichos da lista de ameaçados</h2>
+<p style="margin: 8px 0 0; font-size: 16px; color: var(--sub); line-height: 1.5">Um ponto para cada espécie ou subespécie, por grupo. A cor é o risco. A lista vale para o Brasil inteiro: ela não diz o estado nem o bioma.</p></div>
+<div role="group" aria-label="Agrupar por" style="display: flex; gap: 4px; background: var(--surf); padding: 4px; border-radius: 12px">
+<button aria-pressed="true" style="height: 40px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 9px; background: var(--bg); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600">Por grupo</button>
+<button aria-pressed="false" style="height: 40px; padding: 0 14px; border: none; border-radius: 9px; background: transparent; color: var(--sub); font: inherit; font-size: 15px">Por risco</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; font-size: 15px">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; background: var(--vu)"></span>Vulnerável</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; background: var(--en)"></span>Em perigo</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; background: var(--cr)"></span>Criticamente em perigo</span>
+</div>
+<div style="margin-top: 18px">
+<sc-for list="{{grupos}}" as="g" hint-placeholder-count="7">
+<div style="display: grid; grid-template-columns: {{colG}} 1fr; gap: 14px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line)">
+<div><div style="font-size: 16px; font-weight: 600">{{g.t}}</div><div style="font-size: 14px; color: var(--sub)">{{g.n}} espécies</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: {{gapP}}"><sc-for list="{{g.p}}" as="c" hint-placeholder-count="100"><span style="width: {{tamP}}; height: {{tamP}}; border-radius: 50%; background: {{c}}"></span></sc-for></div>
+</div>
+</sc-for>
+</div>
+<p style="margin: 12px 0 0; font-size: 13px; color: var(--faint)"><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">EXEMPLO</span> MMA, Portaria 1.704, junho de 2026 · o total de 790 é real; a divisão por grupo e risco é de exemplo · plantas ameaçadas: a conferir</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"cel":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1900}}'>
+const SW_T={claro:{bg:'#ffffff',surf:'#f3f4f6',ink:'#111318',sub:'#50565f',faint:'#676d76',accent:'#2557c7',hatch:'#b4bac3',track:'#edeff2',bar:'#b9c6dc',line:'rgba(17,19,24,.10)',line2:'rgba(17,19,24,.22)',up:'oklch(0.52 0.12 150)',down:'oklch(0.55 0.16 28)',r1:'oklch(0.955 0.018 250)',r2:'oklch(0.885 0.045 250)',r3:'oklch(0.795 0.085 252)',r4:'oklch(0.675 0.125 254)',r5:'oklch(0.535 0.145 257)',r6:'oklch(0.395 0.125 260)',flo:'oklch(0.46 0.10 150)',sav:'oklch(0.67 0.11 128)',cam:'oklch(0.83 0.08 112)',pas:'oklch(0.88 0.12 90)',lav:'oklch(0.64 0.16 350)',cid:'oklch(0.34 0.02 265)',min:'oklch(0.56 0.12 50)',agu:'oklch(0.60 0.12 238)',out:'oklch(0.80 0 0)',fog:'oklch(0.62 0.19 38)',f1:'oklch(0.96 0.04 90)',f2:'oklch(0.89 0.10 80)',f3:'oklch(0.79 0.15 62)',f4:'oklch(0.66 0.18 42)',f5:'oklch(0.48 0.16 30)',chu:'oklch(0.55 0.13 248)',chu2:'oklch(0.86 0.05 245)',cal:'oklch(0.58 0.17 35)',sec:'oklch(0.74 0.13 78)',eUT:'oklch(0.48 0.09 55)',eAG:'oklch(0.80 0.13 92)',eEN:'oklch(0.50 0.10 210)',eIP:'oklch(0.70 0.03 260)',eRE:'oklch(0.58 0.13 325)',vu:'oklch(0.84 0.07 28)',en:'oklch(0.66 0.13 30)',cr:'oklch(0.45 0.13 25)'},escuro:{bg:'#0e1013',surf:'#171a1f',ink:'#eceef1',sub:'#a7adb6',faint:'#8f959e',accent:'#86aef7',hatch:'#434951',track:'#1f232a',bar:'#3d4a60',line:'rgba(236,238,241,.12)',line2:'rgba(236,238,241,.26)',up:'oklch(0.74 0.12 150)',down:'oklch(0.72 0.13 28)',r1:'oklch(0.315 0.035 255)',r2:'oklch(0.405 0.065 255)',r3:'oklch(0.505 0.095 254)',r4:'oklch(0.615 0.115 252)',r5:'oklch(0.735 0.105 250)',r6:'oklch(0.865 0.065 248)',flo:'oklch(0.62 0.11 150)',sav:'oklch(0.76 0.10 128)',cam:'oklch(0.50 0.06 112)',pas:'oklch(0.86 0.11 90)',lav:'oklch(0.70 0.14 350)',cid:'oklch(0.94 0.01 265)',min:'oklch(0.68 0.12 50)',agu:'oklch(0.68 0.11 238)',out:'oklch(0.42 0 0)',fog:'oklch(0.72 0.17 45)',f1:'oklch(0.27 0.03 60)',f2:'oklch(0.40 0.08 55)',f3:'oklch(0.56 0.13 50)',f4:'oklch(0.72 0.16 52)',f5:'oklch(0.88 0.13 80)',chu:'oklch(0.72 0.11 245)',chu2:'oklch(0.36 0.06 250)',cal:'oklch(0.74 0.15 40)',sec:'oklch(0.80 0.12 78)',eUT:'oklch(0.64 0.09 55)',eAG:'oklch(0.84 0.12 92)',eEN:'oklch(0.72 0.09 210)',eIP:'oklch(0.58 0.03 260)',eRE:'oklch(0.70 0.11 325)',vu:'oklch(0.44 0.07 28)',en:'oklch(0.62 0.12 30)',cr:'oklch(0.82 0.10 28)'}};
+const SW_V=(t)=>{const o=SW_T[t==='escuro'?'escuro':'claro'];return Object.keys(o).map(k=>'--'+k+':'+o[k]).join(';')};
+
+class Component extends DCLogic {
+constructor(p){super(p);this.state={ano:2026,tocando:false};}
+componentWillUnmount(){clearInterval(this.t);}
+toggle(){
+if(this.state.tocando){clearInterval(this.t);this.setState({tocando:false});return;}
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){this.setState({ano:2026});return;}
+let a=1934;this.setState({ano:a,tocando:true});
+this.t=setInterval(()=>{a+=1;if(a>2026){clearInterval(this.t);this.setState({tocando:false});return;}this.setState({ano:a});},70);
+}
+renderVals() {
+const p=this.props, cel=!!p.cel, ano=this.state.ano;
+const A0=1934,A1=2026,W=1000,H=340,T=3576;
+const cum=(a)=>{const u=(a-A0)/(A1-A0);return T*(Math.pow(u,3.2)*.75+.25*Math.pow(Math.max(0,(u-.55)/.45),1.6))/1.0;};
+const integ=(a)=>cum(a)*(.42-.12*((a-A0)/(A1-A0)));
+const X=(a)=>((a-A0)/(A1-A0)*W).toFixed(1),Y=(v)=>(H-v/T*H*.92).toFixed(1);
+let top='',mid='';const anos=[];for(let a=A0;a<=A1;a++)anos.push(a);
+const pt=anos.map(a=>[X(a),Y(cum(a)),Y(integ(a))]);
+const aUso='M'+pt.map(q=>q[0]+' '+q[1]).join('L')+'L'+pt.slice().reverse().map(q=>q[0]+' '+q[2]).join('L')+'Z';
+const aInt='M'+pt.map(q=>q[0]+' '+q[2]).join('L')+'L'+W+' '+H+'L0 '+H+'Z';
+const G=[['Peixes',230],['Invertebrados',190],['Aves',150],['Mamíferos',90],['Anfíbios',60],['Répteis',50],['Outros grupos',20]];
+const h=(s,k)=>{let x=7;for(let i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i)+k)%9973;return x/9973;};
+const grupos=G.map(g=>{const pp=[];for(let i=0;i<g[1];i++){const r=h(g[0],i);pp.push(r<.5?'var(--vu)':(r<.82?'var(--en)':'var(--cr)'));}pp.sort((a,b)=>(a<b?-1:1));return {t:g[0],n:'00',p:pp};});
+return {v:SW_V(p.tema),tema:p.tema||'claro',cel,pad:cel?'16px':'56px',h2:cel?'22px':'26px',numCard:cel?'40px':'52px',cardMax:cel?'100%':'420px',hGraf:cel?'200px':'320px',colG:cel?'100px':'190px',gapP:cel?'3px':'5px',tamP:cel?'8px':'13px',
+ano,contagem:ano===2026?'3.576':Math.round(cum(ano)).toLocaleString('pt-BR')+' (exemplo)',aUso,aInt,corteX:X(ano),corteW:(W-Number(X(ano))+1).toFixed(1),grupos,
+toggle:()=>this.toggle(),playLabel:this.state.tocando?'Pausar':'Ver as áreas nascendo',playIcon:this.state.tocando?'M3 2h4v12H3zM9 2h4v12H9z':'M4 2l10 6-10 6z'};
+}
+}
+</script>
+</body>
+</html>

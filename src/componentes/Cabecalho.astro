@@ -82,7 +82,14 @@ const { temaAtual = 'economia' } = Astro.props;
 
   .tema-icone { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-  @media (max-width: 760px) {
+  nav a { white-space: nowrap; }
+  /* São nove temas: em telas médias o menu aperta; abaixo de 1190px vai para uma linha própria (rola de lado se precisar). */
+  @media (max-width: 1340px) {
+    .barra { gap: 28px; }
+    nav ul { gap: 20px; }
+    nav a, nav .em-breve { font-size: 16px; }
+  }
+  @media (max-width: 1190px) {
     .barra { height: auto; flex-wrap: wrap; gap: 0 16px; padding-top: 10px; }
     .logo { flex: 1; font-size: 18px; }
     nav { order: 3; flex-basis: 100%; overflow-x: auto; scrollbar-width: none; }

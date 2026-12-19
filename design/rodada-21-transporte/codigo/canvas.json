@@ -1,0 +1,889 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-14T23:10:00Z"
+ },
+ "title": "StatWorld · Rodada 21 · Transporte",
+ "launch": {
+  "view": "canvas",
+  "page": "visao"
+ },
+ "pages": [
+  {
+   "id": "visao",
+   "name": "1 · Visão geral"
+  },
+  {
+   "id": "trilhos",
+   "name": "2 · Os trilhos do Brasil"
+  },
+  {
+   "id": "regiao",
+   "name": "2 · Trilhos de perto: Campinas e São Paulo"
+  },
+  {
+   "id": "portos",
+   "name": "3 · Portos"
+  },
+  {
+   "id": "aeroportos",
+   "name": "4 · Aeroportos e rotas"
+  },
+  {
+   "id": "estradas",
+   "name": "5 · Estradas e acidentes"
+  },
+  {
+   "id": "frota",
+   "name": "6 · Frota"
+  },
+  {
+   "id": "perto",
+   "name": "6 · Perto de você"
+  },
+  {
+   "id": "sp",
+   "name": "7 · São Paulo por município"
+  },
+  {
+   "id": "spacid",
+   "name": "7 · SP · Acidentes nas BRs"
+  },
+  {
+   "id": "ficha",
+   "name": "8 · Campinas e Borá"
+  },
+  {
+   "id": "menu",
+   "name": "10 · Menu do tema"
+  },
+  {
+   "id": "camadas",
+   "name": "9 · Camadas no celular e regras do mapa"
+  },
+  {
+   "id": "comp",
+   "name": "Componentes"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 4100,
+   "page": "visao",
+   "title": "Transporte · Visão geral · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MainEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 4100,
+   "page": "visao",
+   "title": "Transporte · Visão geral · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MainCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 6600,
+   "page": "visao",
+   "title": "Transporte · Visão geral · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MainCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 6600,
+   "page": "visao",
+   "title": "Transporte · Visão geral · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Trilhos.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 4500,
+   "page": "trilhos",
+   "title": "Trilhos · Mapa dos trilhos · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TrilhosEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 4500,
+   "page": "trilhos",
+   "title": "Trilhos · Mapa dos trilhos · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TrilhosCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 8200,
+   "page": "trilhos",
+   "title": "Trilhos · Mapa dos trilhos · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TrilhosCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 8200,
+   "page": "trilhos",
+   "title": "Trilhos · Mapa dos trilhos · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TrilhosRegiao.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1900,
+   "page": "regiao",
+   "title": "Trilhos · aproximado em Campinas e Grande São Paulo · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TrilhosRegiaoEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1900,
+   "page": "regiao",
+   "title": "Trilhos · aproximado em Campinas e Grande São Paulo · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TrilhosRegiaoCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3300,
+   "page": "regiao",
+   "title": "Trilhos · aproximado em Campinas e Grande São Paulo · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TrilhosRegiaoCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3300,
+   "page": "regiao",
+   "title": "Trilhos · aproximado em Campinas e Grande São Paulo · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Portos.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3700,
+   "page": "portos",
+   "title": "Água · Portos · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PortosEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3700,
+   "page": "portos",
+   "title": "Água · Portos · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PortosCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 6400,
+   "page": "portos",
+   "title": "Água · Portos · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PortosCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 6400,
+   "page": "portos",
+   "title": "Água · Portos · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Aeroportos.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3600,
+   "page": "aeroportos",
+   "title": "Ar · Aeroportos e rotas · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AeroportosEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3600,
+   "page": "aeroportos",
+   "title": "Ar · Aeroportos e rotas · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AeroportosCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 6300,
+   "page": "aeroportos",
+   "title": "Ar · Aeroportos e rotas · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AeroportosCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 6300,
+   "page": "aeroportos",
+   "title": "Ar · Aeroportos e rotas · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Estradas.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 4100,
+   "page": "estradas",
+   "title": "Estradas · Acidentes nas BRs · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EstradasEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 4100,
+   "page": "estradas",
+   "title": "Estradas · Acidentes nas BRs · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EstradasCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 7000,
+   "page": "estradas",
+   "title": "Estradas · Acidentes nas BRs · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EstradasCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 7000,
+   "page": "estradas",
+   "title": "Estradas · Acidentes nas BRs · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Frota.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3400,
+   "page": "frota",
+   "title": "Veículos · Frota · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FrotaEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3400,
+   "page": "frota",
+   "title": "Veículos · Frota · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FrotaCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 6000,
+   "page": "frota",
+   "title": "Veículos · Frota · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FrotaCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 6000,
+   "page": "frota",
+   "title": "Veículos · Frota · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Perto.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2100,
+   "page": "perto",
+   "title": "Perto de você · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PertoEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2100,
+   "page": "perto",
+   "title": "Perto de você · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PertoCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3500,
+   "page": "perto",
+   "title": "Perto de você · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PertoCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3500,
+   "page": "perto",
+   "title": "Perto de você · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaoPaulo.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3300,
+   "page": "sp",
+   "title": "São Paulo por município · Visão geral · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaoPauloEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3300,
+   "page": "sp",
+   "title": "São Paulo por município · Visão geral · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaoPauloCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 6000,
+   "page": "sp",
+   "title": "São Paulo por município · Visão geral · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SaoPauloCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 6000,
+   "page": "sp",
+   "title": "São Paulo por município · Visão geral · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SPAcidentes.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2500,
+   "page": "spacid",
+   "title": "São Paulo por município · Acidentes nas BRs · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SPAcidentesEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2500,
+   "page": "spacid",
+   "title": "São Paulo por município · Acidentes nas BRs · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SPAcidentesCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 4400,
+   "page": "spacid",
+   "title": "São Paulo por município · Acidentes nas BRs · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SPAcidentesCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 4400,
+   "page": "spacid",
+   "title": "São Paulo por município · Acidentes nas BRs · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Ficha.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2300,
+   "page": "ficha",
+   "title": "Ficha de Campinas · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FichaEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2300,
+   "page": "ficha",
+   "title": "Ficha de Campinas · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FichaCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 4000,
+   "page": "ficha",
+   "title": "Ficha de Campinas · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FichaCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 4000,
+   "page": "ficha",
+   "title": "Ficha de Campinas · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FichaBora.dc.html": {
+   "x": 0,
+   "y": 4440,
+   "w": 1440,
+   "h": 2300,
+   "page": "ficha",
+   "title": "Ficha de Borá · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FichaBoraEscuro.dc.html": {
+   "x": 1520,
+   "y": 4440,
+   "w": 1440,
+   "h": 2300,
+   "page": "ficha",
+   "title": "Ficha de Borá · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FichaBoraCel.dc.html": {
+   "x": 3040,
+   "y": 4440,
+   "w": 375,
+   "h": 4000,
+   "page": "ficha",
+   "title": "Ficha de Borá · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FichaBoraCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 4440,
+   "w": 375,
+   "h": 4000,
+   "page": "ficha",
+   "title": "Ficha de Borá · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Menu.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2100,
+   "page": "menu",
+   "title": "Menu do tema · claro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MenuEscuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2100,
+   "page": "menu",
+   "title": "Menu do tema · escuro · 1440",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MenuCel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3600,
+   "page": "menu",
+   "title": "Menu do tema · claro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MenuCelEscuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3600,
+   "page": "menu",
+   "title": "Menu do tema · escuro · 375",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CamadasA.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 375,
+   "h": 812,
+   "page": "camadas",
+   "title": "Celular · mapa com o botão Camadas · claro · 375",
+   "is_interactive": true
+  },
+  "CamadasAEscuro.dc.html": {
+   "x": 0,
+   "y": 932,
+   "w": 375,
+   "h": 812,
+   "page": "camadas",
+   "title": "Celular · mapa com o botão Camadas · escuro · 375",
+   "is_interactive": true
+  },
+  "CamadasB.dc.html": {
+   "x": 455,
+   "y": 0,
+   "w": 375,
+   "h": 812,
+   "page": "camadas",
+   "title": "Celular · camadas abertas · claro · 375",
+   "is_interactive": true
+  },
+  "CamadasBEscuro.dc.html": {
+   "x": 455,
+   "y": 932,
+   "w": 375,
+   "h": 812,
+   "page": "camadas",
+   "title": "Celular · camadas abertas · escuro · 375",
+   "is_interactive": true
+  },
+  "CamadasC.dc.html": {
+   "x": 910,
+   "y": 0,
+   "w": 375,
+   "h": 812,
+   "page": "camadas",
+   "title": "Celular · toque numa linha fina · claro · 375",
+   "is_interactive": true
+  },
+  "CamadasCEscuro.dc.html": {
+   "x": 910,
+   "y": 932,
+   "w": 375,
+   "h": 812,
+   "page": "camadas",
+   "title": "Celular · toque numa linha fina · escuro · 375",
+   "is_interactive": true
+  },
+  "Regras.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1440,
+   "h": 1900,
+   "page": "camadas",
+   "title": "Regras do mapa de linhas · claro · 1440",
+   "expand": "fill"
+  },
+  "Cabecalho.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 84,
+   "page": "comp",
+   "title": "Componente · Cabecalho"
+  },
+  "Topo.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 300,
+   "page": "comp",
+   "title": "Componente · Topo do tema"
+  },
+  "Cartao.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 440,
+   "h": 820,
+   "page": "comp",
+   "title": "Componente · Cartão do lugar · Transporte"
+  },
+  "MapaTr.dc.html": {
+   "x": 3560,
+   "y": 0,
+   "w": 900,
+   "h": 925,
+   "page": "comp",
+   "title": "Componente · Mapa de linhas e pontos"
+  },
+  "Fita.dc.html": {
+   "x": 4540,
+   "y": 0,
+   "w": 900,
+   "h": 120,
+   "page": "comp",
+   "title": "Componente · Fita da BR"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "MainEscuro.dc.html",
+  "MainCel.dc.html",
+  "MainCelEscuro.dc.html",
+  "Trilhos.dc.html",
+  "TrilhosEscuro.dc.html",
+  "TrilhosCel.dc.html",
+  "TrilhosCelEscuro.dc.html",
+  "TrilhosRegiao.dc.html",
+  "TrilhosRegiaoEscuro.dc.html",
+  "TrilhosRegiaoCel.dc.html",
+  "TrilhosRegiaoCelEscuro.dc.html",
+  "Portos.dc.html",
+  "PortosEscuro.dc.html",
+  "PortosCel.dc.html",
+  "PortosCelEscuro.dc.html",
+  "Aeroportos.dc.html",
+  "AeroportosEscuro.dc.html",
+  "AeroportosCel.dc.html",
+  "AeroportosCelEscuro.dc.html",
+  "Estradas.dc.html",
+  "EstradasEscuro.dc.html",
+  "EstradasCel.dc.html",
+  "EstradasCelEscuro.dc.html",
+  "Frota.dc.html",
+  "FrotaEscuro.dc.html",
+  "FrotaCel.dc.html",
+  "FrotaCelEscuro.dc.html",
+  "Perto.dc.html",
+  "PertoEscuro.dc.html",
+  "PertoCel.dc.html",
+  "PertoCelEscuro.dc.html",
+  "SaoPaulo.dc.html",
+  "SaoPauloEscuro.dc.html",
+  "SaoPauloCel.dc.html",
+  "SaoPauloCelEscuro.dc.html",
+  "SPAcidentes.dc.html",
+  "SPAcidentesEscuro.dc.html",
+  "SPAcidentesCel.dc.html",
+  "SPAcidentesCelEscuro.dc.html",
+  "Ficha.dc.html",
+  "FichaEscuro.dc.html",
+  "FichaCel.dc.html",
+  "FichaCelEscuro.dc.html",
+  "FichaBora.dc.html",
+  "FichaBoraEscuro.dc.html",
+  "FichaBoraCel.dc.html",
+  "FichaBoraCelEscuro.dc.html",
+  "Menu.dc.html",
+  "MenuEscuro.dc.html",
+  "MenuCel.dc.html",
+  "MenuCelEscuro.dc.html",
+  "CamadasA.dc.html",
+  "CamadasAEscuro.dc.html",
+  "CamadasB.dc.html",
+  "CamadasBEscuro.dc.html",
+  "CamadasC.dc.html",
+  "CamadasCEscuro.dc.html",
+  "Regras.dc.html",
+  "Cabecalho.dc.html",
+  "Topo.dc.html",
+  "Cartao.dc.html",
+  "MapaTr.dc.html",
+  "Fita.dc.html"
+ ],
+ "notes": {
+  "n-visao": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "Visão geral. Aqui a rede é a história, então a aba abre no mapa: trilhos com o traçado oficial (BIT, abril de 2024), portos e aeroportos em pontos. Estradas e rios ficam \"a baixar\" até o traçado chegar. Ao lado, o cartão com o coração de Transporte: as quatro vias do lugar, cada uma com a sua medida, sem somar. Embaixo, um bloco curto por grupo. Os km dos trilhos são do traçado oficial; os outros números são \"00\" com selo Exemplo.",
+   "page": "visao",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-trilhos": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "Pedido com prioridade. Mapa de todo o país com a situação de cada trecho (operação, obra, planejada, em estudo, desativada), traçado e km reais da base do Ministério dos Transportes. \"Cor por concessão\" acende uma concessão de cada vez, sem arco-íris; embaixo, cada concessão no seu mapinha (a forma para compartilhar). Projetos com a situação oficial e sem datas.",
+   "page": "trilhos",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-regiao": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "A mesma tela, aproximada. O zoom segue o mapa dos municípios de SP: nomes aparecem conforme aproxima. Ao lado, a lista das linhas visíveis (para teclado e leitor de tela), com os km dentro do recorte.",
+   "page": "regiao",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-portos": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "Portos: o tamanho do ponto pela carga e a cor pelo que mais leva. Opção \"Estados\": cada estado com a cor da carga principal do seu maior porto, como o mapa do Agro. Cargas e cores de exemplo, a conferir na ANTAQ.",
+   "page": "portos",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-aeroportos": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "Rotas a partir de uma cidade (Campinas, Viracopos). Passageiros e carga sempre separados. Embaixo: os mais movimentados, quem cresceu e quem caiu, e o ano atual se desenhando por cima dos anteriores. Rotas e números de exemplo.",
+   "page": "aeroportos",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-estradas": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "A forma nova: a fita da BR. Cada BR esticada de ponta a ponta, em pedaços de 10 km, com o tom pelos mortos nos últimos 5 anos e a troca de estado marcada. Não precisa do traçado para funcionar; o mapa das BRs entra quando o SNV for baixado. Tom sóbrio, sem nomes nem casos. PRF ≠ SIM: lado a lado, sem somar.",
+   "page": "estradas",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-frota": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "Mais motos ou mais carros? Pontos cruzados: carros por mil × motos por mil, com a linha \"tantas motos quanto carros\". Os estados acima da linha têm mais motos. Opção de mapa. Embaixo: veículos por mil, antes e agora desde 2010 e de que é feita a frota.",
+   "page": "frota",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-perto": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "Uma ferramenta, não um ranking: escolhida a cidade, a BR, a estação de trem, o aeroporto com voo comercial e o porto mais próximos, em linha reta, num alvo de distâncias. Campinas e Borá lado a lado para mostrar os dois extremos. Estação de trem: a base não tem estações, fica \"a conferir\".",
+   "page": "perto",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-sp": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "SP por município. Abre no mapa \"Por onde passa o trilho\": cada cidade com trilho em operação, só desativado ou nenhum, calculado da base oficial (o município de cada trecho). Faixa das 645 cidades com busca, 10 maiores e menores, \"312º de 645\".",
+   "page": "sp",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-spacid": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "Outra aba de SP: os acidentes nas BRs pelo município onde aconteceram. Fitas das BRs só no trecho paulista. Cidades sem BR ficam \"não tem BR\" (diferente de \"sem dado\"). Poucos casos abaixo de um mínimo.",
+   "page": "spacid",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-ficha": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "A ficha da cidade: cartão com as quatro vias, tabela cidade × estado × Brasil com a posição entre as 645, e o que passa pela cidade. Em Borá quase tudo é \"não tem\": a ficha mostra isso com calma, sem esconder a página.",
+   "page": "ficha",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-menu": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "text": "O menu: grupos e abas, e a situação de cada aba em cada nível (tem, só o número do estado, sem dado neste nível, em breve).",
+   "page": "menu",
+   "fill": "blue",
+   "size": "m"
+  },
+  "n-camadas": {
+   "x": -520,
+   "y": 0,
+   "w": 440,
+   "page": "camadas",
+   "fill": "blue",
+   "size": "m",
+   "text": "Celular: o mapa ocupa a tela, \"Camadas\" abre uma folha de baixo com cada camada ligada ou desligada (amostra do traço, quantos itens à vista, \"a baixar\" quando ainda não há traçado). Tocar numa linha fina abre a lista do que está ali. À direita, as regras do desenho: linhas lado a lado, várias concessões no mesmo trilho, zoom e nomes."
+  }
+ },
+ "designSystems": [
+  {
+   "title": "StatWorld",
+   "namespace": "statworld",
+   "artifact": "https://claude.ai/code/artifact/fdf03d0c-66ac-4cfd-ad91-68afd12a17fc",
+   "version": "1797087001-da61",
+   "copiedAt": "2026-12-14T23:10:00Z"
+  }
+ ]
+}

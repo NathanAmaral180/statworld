@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Transporte · Aeroportos e rotas</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Transporte" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 36px; padding-bottom: 80px">
+<dc-import name="Topo" nivel="br" grupo="Ar" aba="Rotas" titulo="Os aeroportos do Brasil" hint-size="100%,250px"></dc-import>
+
+<div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 28px; position: relative">
+<span style="font-size: 16px; color: var(--sub)">Voos a partir de</span>
+<button type="button" aria-haspopup="listbox" aria-expanded="{{abertoTxt}}" onClick="{{abre}}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 10px; background: var(--bg); font-size: 16px; font-weight: 600; cursor: pointer">{{origem.cidade}} · {{origem.nome}} <span aria-hidden="true" style="color: var(--sub)">▾</span></button>
+<div class="sg-seg sg-seg-sm" role="group" aria-label="Medida"><button type="button" aria-pressed="true">Passageiros</button><button type="button" aria-pressed="false">Carga</button></div>
+<sc-if value="{{aberto}}" hint-placeholder-val="{{ false }}">
+<div role="listbox" aria-label="Aeroporto de origem" style="position: absolute; top: 52px; left: 0; z-index: 5; width: 320px; max-width: 100%; background: var(--bg); border: 1px solid var(--line2); border-radius: 12px; padding: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.08)">
+<input type="search" aria-label="Buscar cidade ou aeroporto" placeholder="Buscar cidade ou aeroporto" style="width: 100%; min-height: 44px; border: 1px solid var(--line2); border-radius: 8px; padding: 0 12px; background: var(--bg); font-size: 15px">
+<sc-for list="{{origens}}" as="o" hint-placeholder-count="6"><button type="button" role="option" aria-selected="{{o.sel}}" onClick="{{o.pick}}" style="{{o.estilo}}"><span>{{o.cidade}}</span><span style="color: var(--sub)">{{o.id}}</span></button></sc-for>
+</div>
+</sc-if>
+</div>
+
+<section class="sw-open" style="margin-top: 28px">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Para onde se voa direto a partir de {{origem.cidade}}?</h2><span class="sw-selo sw-selo-ex">Exemplo · rotas sorteadas</span></div>
+<p style="margin: 6px 0 0; font-size: 16px; color: var(--sub); max-width: 760px">Cada arco é uma rota com voo direto em 2025. Quanto mais grosso, mais passageiros. Passe o mouse num destino.</p>
+<div class="sg-fonte" style="margin-top: 10px"><span class="sw-selo">Mensal</span><span>ANAC, dados de demanda e oferta por rota, 2025</span></div>
+<div style="margin-top: 18px; max-width: 900px">
+<dc-import name="MapaTr" escopo="br" cor-trilho="nenhum" rotulos="{{ false }}" rotas="{{rotas}}" pontos="{{pontos}}" foco="{{foco}}" on-foco="{{mudaFoco}}" aria="{{ariaMapa}}" hint-size="100%,925px"></dc-import>
+</div>
+<div class="sg-leg" style="margin-top: 14px"><span><svg class="tr-amostra" aria-hidden="true" viewBox="0 0 30 12"><path d="M1 10 Q15 0 29 10" fill="none" style="stroke: var(--m-ar)" stroke-width="1.2"></path></svg>poucos passageiros</span><span><svg class="tr-amostra" aria-hidden="true" viewBox="0 0 30 12"><path d="M1 10 Q15 0 29 10" fill="none" style="stroke: var(--m-ar)" stroke-width="3.4"></path></svg>muitos passageiros</span><span><svg class="tr-amostra" aria-hidden="true" viewBox="0 0 30 12"><rect x="11" y="2" width="8" height="8" transform="rotate(45 15 6)" style="fill: var(--m-ar); stroke: var(--bg)"></rect></svg>aeroporto com voo comercial</span></div>
+</div>
+<aside class="sw-lado" aria-live="polite">
+<article class="sw-card" style="background: var(--bg); border: 1px solid var(--line2); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="sw-selo">Aeroporto</span><span style="font-size: 15px; color: var(--sub)">{{card.sobre}}</span><span class="sw-selo sw-selo-ex" style="margin-left: auto">Exemplo</span></div>
+<div>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em">{{card.nome}}</h3>
+<div style="display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-top: 8px"><span style="font-size: 52px; line-height: 1; font-weight: 700; letter-spacing: -0.02em">00,0</span><span style="font-size: 18px; color: var(--sub)">milhões de passageiros</span></div>
+<div style="font-size: 15px; color: var(--sub); margin-top: 6px">Embarques e desembarques em 2025</div>
+</div>
+<div style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sub)">Gente e carga, cada uma na sua conta</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="border: 1px solid var(--line); border-radius: 10px; padding: 12px"><div style="font-size: 13px; color: var(--sub)">Passageiros por mês</div><svg aria-hidden="true" width="100%" height="48" viewBox="0 0 100 48" preserveAspectRatio="none" style="display: block; margin-top: 8px"><polyline points="{{sparkP}}" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round" style="stroke: var(--m-ar); stroke-width: 2"></polyline></svg><div style="font-size: 13px; color: var(--sub); margin-top: 6px"><b style="color: var(--ink); font-size: 18px">0,0 mi</b> em out/2026</div></div>
+<div style="border: 1px solid var(--line); border-radius: 10px; padding: 12px"><div style="font-size: 13px; color: var(--sub)">Carga por mês</div><svg aria-hidden="true" width="100%" height="48" viewBox="0 0 100 48" preserveAspectRatio="none" style="display: block; margin-top: 8px"><polyline points="{{sparkC}}" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round" style="stroke: var(--sub); stroke-width: 2"></polyline></svg><div style="font-size: 13px; color: var(--sub); margin-top: 6px"><b style="color: var(--ink); font-size: 18px">00 mil t</b> em out/2026</div></div>
+</div>
+<p class="sg-nota" style="margin: 0">Pessoas e toneladas nunca se somam.</p>
+</div>
+<div style="background: var(--surf); border-radius: 10px; padding: 6px 14px">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line)"><span style="color: var(--sub); font-size: 15px">Destinos com voo direto</span><b style="font-size: 15px">00</b></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line)"><span style="color: var(--sub); font-size: 15px">Posição em passageiros</span><b style="font-size: 15px">0º de 000</b></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0"><span style="color: var(--sub); font-size: 15px">Mudança desde 2024</span><b style="font-size: 15px">+0,0%</b></div>
+</div>
+<div class="sg-fonte" style="margin-top: 0"><span class="sw-selo">Mensal</span><span>ANAC, demanda e oferta · outubro de 2026</span></div>
+</article>
+<div style="border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-top: 16px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sub)">E em Borá?</div>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--sub)"><b style="color: var(--ink)">Não tem aeroporto.</b> O mais perto com voo comercial fica a <b style="color: var(--ink)">000 km</b> em linha reta. Quem escolhe uma cidade sem aeroporto vê isso no lugar das rotas.</p>
+</div>
+</aside>
+</section>
+
+<section class="sg-bloco">
+<div class="sg-2">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Os destinos mais voados a partir de {{origem.cidade}}</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 18px; font-size: 16px; color: var(--sub)">Passageiros por rota em 2025, nos dois sentidos, em milhares.</p>
+<sc-for list="{{destinos}}" as="d" hint-placeholder-count="10"><div class="tr-abar" onMouseEnter="{{d.entra}}"><span style="font-size: 15px">{{d.nome}}</span><span style="height: 14px; background: var(--track); border-radius: 2px"><i style="{{d.barra}}"></i></span><b style="font-size: 15px; text-align: right">000</b></div></sc-for>
+<div class="sg-fonte"><span class="sw-selo">Mensal</span><span>ANAC, demanda por rota, 2025</span></div>
+</div>
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Quem cresceu e quem caiu?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 18px; font-size: 16px; color: var(--sub)">Passageiros em 2024 (círculo vazio) e em 2025 (cheio). Os 12 mais movimentados.</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{antes}}" as="a" hint-placeholder-count="12">
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr) 60px; gap: 12px; align-items: center">
+<span style="font-size: 14px">{{a.nome}}</span>
+<span style="position: relative; height: 18px"><span style="position: absolute; left: 0; right: 0; top: 8px; border-top: 1px solid var(--line)"></span><span style="{{a.seg}}"></span><span style="{{a.v0}}"></span><span style="{{a.v1}}"></span></span>
+<span style="{{a.cor}}">{{a.seta}} 0%</span>
+</div>
+</sc-for>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>ANAC, 2024 e 2025</span></div>
+</div>
+</div>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">O Brasil está voando mais este ano?</h2><span class="sw-selo sw-selo-ex">Exemplo · curvas ilustrativas</span></div>
+<p style="margin: 8px 0 20px; font-size: 16px; color: var(--sub); max-width: 760px">Passageiros por mês em todos os aeroportos. Linhas finas: 2019 e de 2022 a 2025. A forte é 2026; outubro ainda está em apuração.</p>
+<div style="max-width: 980px">
+<svg role="img" aria-label="Passageiros por mês no Brasil, anos anteriores e 2026. Exemplo." viewBox="0 0 600 220" width="100%" style="display: block; overflow: visible">
+<sc-for list="{{velhos}}" as="a" hint-placeholder-count="5"><polyline points="{{a.p}}" fill="none" vector-effect="non-scaling-stroke" style="{{a.estilo}}"></polyline></sc-for>
+<polyline points="{{ano}}" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" style="stroke: var(--m-ar); stroke-width: 3"></polyline>
+<polyline points="{{apura}}" fill="none" vector-effect="non-scaling-stroke" style="stroke: var(--m-ar); stroke-width: 3; stroke-dasharray: 2 5"></polyline>
+<sc-for list="{{rotAnos}}" as="t" hint-placeholder-count="5"><text x="604" y="{{t.y}}" dominant-baseline="central" style="font-size: 11px; fill: var(--faint)">{{t.t}}</text></sc-for>
+<sc-for list="{{meses}}" as="m" hint-placeholder-count="12"><text x="{{m.x}}" y="214" text-anchor="middle" style="font-size: 11px; fill: var(--faint)">{{m.t}}</text></sc-for>
+</svg>
+</div>
+<p class="sg-nota" style="margin: 10px 0 0">2020 e 2021 ficam fora: a pandemia derrubou os voos e esmaga a escala. Eles estão na série completa.</p>
+<div class="sg-fonte"><span class="sw-selo">Mensal</span><span>ANAC, dados de demanda e oferta · outubro de 2026 em apuração</span></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":3600}}'>
+function rng(s) { return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+// Posições reais dos aeroportos; rotas e números de exemplo (a conferir na ANAC).
+const AEROS = [['GRU','Guarulhos','São Paulo',-46.47,-23.43,10],['CGH','Congonhas','São Paulo',-46.66,-23.63,8],['BSB','Brasília','Brasília',-47.92,-15.87,8],['GIG','Galeão','Rio de Janeiro',-43.25,-22.81,7],['VCP','Viracopos','Campinas',-47.13,-23.01,6],['CNF','Confins','Belo Horizonte',-43.97,-19.62,6],['REC','Recife','Recife',-34.92,-8.13,6],['SDU','Santos Dumont','Rio de Janeiro',-43.16,-22.91,5],['POA','Salgado Filho','Porto Alegre',-51.17,-29.99,5],['SSA','Salvador','Salvador',-38.32,-12.91,5],['FOR','Fortaleza','Fortaleza',-38.53,-3.78,5],['CWB','Afonso Pena','Curitiba',-49.18,-25.53,5],['FLN','Hercílio Luz','Florianópolis',-48.55,-27.67,4],['BEL','Belém','Belém',-48.48,-1.38,4],['MAO','Eduardo Gomes','Manaus',-60.05,-3.04,4],['GYN','Goiânia','Goiânia',-49.22,-16.63,4],['CGB','Marechal Rondon','Cuiabá',-56.12,-15.65,4],['NAT','Natal','Natal',-35.37,-5.77,3],['VIX','Vitória','Vitória',-40.29,-20.26,3],['MCZ','Maceió','Maceió',-35.79,-9.51,3],['SLZ','São Luís','São Luís',-44.24,-2.59,3],['THE','Teresina','Teresina',-42.82,-5.06,3],['JPA','João Pessoa','João Pessoa',-34.95,-7.15,3],['AJU','Aracaju','Aracaju',-37.07,-10.98,3],['CGR','Campo Grande','Campo Grande',-54.67,-20.47,3],['PVH','Porto Velho','Porto Velho',-63.90,-8.71,3],['IGU','Foz do Iguaçu','Foz do Iguaçu',-54.49,-25.60,3],['RBR','Rio Branco','Rio Branco',-67.90,-9.87,2],['BVB','Boa Vista','Boa Vista',-60.69,2.85,2],['MCP','Macapá','Macapá',-51.07,0.05,2],['PMW','Palmas','Palmas',-48.36,-10.29,2],['UDI','Uberlândia','Uberlândia',-48.23,-18.88,2],['NVT','Navegantes','Navegantes',-48.65,-26.88,2],['LDB','Londrina','Londrina',-51.13,-23.33,2],['RAO','Ribeirão Preto','Ribeirão Preto',-47.78,-21.13,2]];
+const DEST = { VCP: ['POA','CWB','FLN','BSB','GYN','CGB','CGR','CNF','GIG','SDU','SSA','REC','FOR','NAT','BEL','MAO','VIX','MCZ','JPA','SLZ','THE','PVH','PMW','UDI','IGU','NVT','LDB','AJU'],
+  GRU: ['POA','CWB','FLN','BSB','GIG','SDU','CNF','SSA','REC','FOR','NAT','BEL','MAO','VIX','MCZ','JPA','SLZ','THE','AJU','CGB','GYN','CGR','IGU','NVT','PVH','RBR','BVB','MCP','PMW'],
+  BSB: ['GRU','CGH','GIG','SDU','CNF','SSA','REC','FOR','BEL','MAO','POA','CWB','CGB','GYN','PMW','SLZ','THE','NAT','VIX','PVH','RBR','BVB','MCP'],
+  REC: ['GRU','CGH','VCP','BSB','GIG','SDU','CNF','SSA','FOR','NAT','JPA','MCZ','AJU','SLZ','THE','BEL','MAO','POA','CWB','FLN'] };
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { origem: 'VCP', aberto: false, previa: null }; }
+  renderVals() {
+    const tema = this.props.tema ?? 'claro';
+    const st = this.state;
+    const O = AEROS.find(a => a[0] === st.origem);
+    const r = rng(st.origem.charCodeAt(0) * 11 + st.origem.charCodeAt(2));
+    const lista = DEST[st.origem] || [];
+    const pesos = lista.map(() => r());
+    const rotas = { de: [O[3], O[4]], para: lista.map((id, i) => { const a = AEROS.find(x => x[0] === id); return { id, lon: a[3], lat: a[4], w: (1 + pesos[i] * 2.6).toFixed(2) }; }) };
+    const foco = st.previa;
+    const mudaFoco = (id, m) => this.setState({ previa: m === 'previa' ? id : null });
+    const pontos = AEROS.map(a => ({ id: a[0], nome: a[2] + ' · ' + a[0], tipo: 'aero', lon: a[3], lat: a[4], r: a[0] === st.origem ? 8 : (lista.indexOf(a[0]) >= 0 ? 2.6 + a[5] * 0.35 : 2.4), cor: a[0] === st.origem ? 'var(--ink)' : (lista.indexOf(a[0]) >= 0 ? 'var(--m-ar)' : 'var(--line2)'), rot: a[0] === st.origem }));
+    const ordem = lista.map((id, i) => [id, pesos[i]]).sort((a, b) => b[1] - a[1]).slice(0, 10);
+    const destinos = ordem.map((d, i) => { const a = AEROS.find(x => x[0] === d[0]); return { nome: a[2] + ' · ' + a[0], entra: () => this.setState({ previa: a[0] }), barra: 'display:block;height:100%;border-radius:2px;background:' + (a[0] === foco ? 'var(--m-ar)' : 'var(--bar)') + ';width:' + (d[1] / ordem[0][1] * 100).toFixed(0) + '%' }; });
+    const card = { nome: O[1] + ' · ' + O[0], sobre: O[2] + ' · 0º de 000' };
+    const sp = (s) => Array.from({ length: 22 }, (_, i) => (i * 100 / 21).toFixed(1) + ',' + (40 - (Math.sin(i / 2.4 + s) * 10 + 18 + r() * 8)).toFixed(1)).join(' ');
+    const ra = rng(51);
+    const antes = AEROS.slice(0, 12).map(a => { const v0 = 20 + ra() * 70, v1 = Math.max(5, Math.min(98, v0 + (ra() - 0.4) * 24)); const sobe = v1 >= v0; const lo = Math.min(v0, v1), hi = Math.max(v0, v1);
+      return { nome: a[2] + ' · ' + a[0], seta: sobe ? '▲' : '▼', cor: 'font-size:14px;text-align:right;color:var(--' + (sobe ? 'up' : 'down') + ')',
+        seg: 'position:absolute;top:8px;height:2px;background:var(--sub);left:' + lo.toFixed(1) + '%;width:' + (hi - lo).toFixed(1) + '%',
+        v0: 'position:absolute;top:3px;width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--sub);left:calc(' + v0.toFixed(1) + '% - 6px)',
+        v1: 'position:absolute;top:3px;width:12px;height:12px;border-radius:50%;background:var(--ink);left:calc(' + v1.toFixed(1) + '% - 6px)' }; });
+    const X = (i) => (i * 600 / 11).toFixed(1), Y = (v) => (200 - v * 1.7).toFixed(1);
+    const rv = rng(61);
+    const base = Array.from({ length: 12 }, (_, i) => 70 + Math.cos(i / 1.9) * 12 + (i === 0 || i === 6 || i === 11 ? 10 : 0));
+    const anos = [['2019', 4], ['2022', -14], ['2023', -6], ['2024', -2], ['2025', 2]];
+    const velhos = anos.map((a, k) => ({ p: base.map((v, i) => X(i) + ',' + Y(v + a[1] + rv() * 3)).join(' '), estilo: 'stroke:' + (k === 0 ? 'var(--faint)' : 'var(--line2)') + ';stroke-width:1.2' + (k === 0 ? ';stroke-dasharray:4 3' : ''), y: Y(base[11] + a[1]) }));
+    const ano = base.slice(0, 10).map(v => v + 6 + rv() * 3);
+    return {
+      tema, temaRot: tema === 'escuro' ? 'Tema claro' : 'Tema escuro',
+      origem: { cidade: O[2], nome: O[1] }, aberto: st.aberto, abertoTxt: st.aberto ? 'true' : 'false', abre: () => this.setState(s => ({ aberto: !s.aberto })),
+      origens: ['VCP', 'GRU', 'BSB', 'REC'].map(id => { const a = AEROS.find(x => x[0] === id); return { id, cidade: a[2] + ' · ' + a[1], sel: id === st.origem ? 'true' : 'false', pick: () => this.setState({ origem: id, aberto: false }),
+        estilo: 'display:flex;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:8px;cursor:pointer;font-size:15px;text-align:left;background:' + (id === st.origem ? 'var(--surf)' : 'transparent') }; }),
+      rotas, pontos, foco, mudaFoco, ariaMapa: 'Mapa das rotas com voo direto a partir de ' + O[2] + '. Exemplo.',
+      card, sparkP: sp(0), sparkC: sp(2), destinos, antes,
+      velhos, rotAnos: anos.map((a, k) => ({ t: a[0], y: velhos[k].y })),
+      ano: ano.slice(0, 9).map((v, i) => X(i) + ',' + Y(v)).join(' '), apura: [8, 9].map(i => X(i) + ',' + Y(ano[i])).join(' '),
+      meses: ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].map((m, i) => ({ x: X(i), t: m }))
+    };
+  }
+}
+</script>
+</body>
+</html>

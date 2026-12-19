@@ -1,5 +1,7 @@
 # Pedido ao Claude Design: Infraestrutura do Brasil (estradas, trilhos, portos, aeroportos, cabos)
 
+> **14 dez 2026:** substituído por `PEDIDO-tema-transporte.md` (→ `design/rodada-21-transporte/`), no formato dos outros temas.
+
 > **28 nov 2026:** substituído por `PEDIDO-infraestrutura-3d.md` (mundo vivo no tempo, 3D, por clique). A lista de assuntos abaixo continua valendo.
 
 Antes de colar, escolha no Claude Design o Design System **StatWorld** (https://claude.ai/artifact/YMjJ44DR6MjzvcKEkBqvwD). Depois copie o texto abaixo e cole.

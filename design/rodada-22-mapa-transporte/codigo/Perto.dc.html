@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Transporte · Perto de você</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Transporte" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 36px; padding-bottom: 80px">
+<dc-import name="Topo" nivel="sp" grupo="Perto de você" aba="Perto de você" titulo="Perto de você" hint-size="100%,250px"></dc-import>
+
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 28px">
+<label for="tr-cidade" style="font-size: 16px; color: var(--sub)">Cidade</label>
+<input id="tr-cidade" type="search" value="Campinas, SP" style="min-height: 44px; width: 280px; max-width: 100%; border: 1px solid var(--line2); border-radius: 10px; padding: 0 14px; background: var(--bg); font-size: 16px">
+<button type="button" style="min-height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 10px; background: var(--bg); font-size: 15px; cursor: pointer">Usar minha localização</button>
+<span class="sg-nota">A localização fica no seu aparelho; não é guardada.</span>
+</div>
+
+<section style="margin-top: 32px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Qual é a estrada, o trilho, o aeroporto e o porto mais perto?</h2><span class="sw-selo">Distâncias calculadas</span></div>
+<p style="margin: 6px 0 0; font-size: 16px; color: var(--sub); max-width: 820px">Em linha reta, do centro da cidade, na direção em que fica. Os anéis vão ficando mais largos para caber o que está longe. Campinas e Borá lado a lado: a maior com tudo e a menor do Brasil.</p>
+<div class="sg-2" style="margin-top: 24px">
+<sc-for list="{{cidades}}" as="c" hint-placeholder-count="2">
+<article style="border: 1px solid var(--line2); border-radius: 16px; padding: 20px 22px">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="sw-selo">Município</span><span style="font-size: 15px; color: var(--sub)">{{c.sobre}}</span></div>
+<h3 style="margin: 6px 0 0; font-size: 26px; font-weight: 600; letter-spacing: -0.01em">{{c.nome}}</h3>
+<div class="tr-alvo" style="margin: 14px auto 0">
+<svg role="img" aria-label="{{c.aria}}" viewBox="-250 -250 500 500" width="100%" style="display: block; overflow: visible">
+<sc-for list="{{aneis}}" as="a" hint-placeholder-count="5"><circle cx="0" cy="0" r="{{a.r}}" fill="none" style="stroke: var(--line2); stroke-dasharray: 3 4"></circle><text x="4" y="{{a.ty}}" style="font-size: 11px; fill: var(--faint)">{{a.t}}</text></sc-for>
+<text x="0" y="-238" text-anchor="middle" style="font-size: 12px; font-weight: 600; fill: var(--sub)">N</text>
+<sc-for list="{{c.itens}}" as="i" hint-placeholder-count="3"><line x1="0" y1="0" x2="{{i.x}}" y2="{{i.y}}" style="stroke: var(--line2)"></line></sc-for>
+<circle cx="0" cy="0" r="7" style="fill: var(--ink); stroke: var(--bg); stroke-width: 2"></circle>
+<sc-for list="{{c.itens}}" as="i" hint-placeholder-count="3">
+<sc-if value="{{i.eAero}}" hint-placeholder-val="{{ false }}"><rect x="{{i.x0}}" y="{{i.y0}}" width="12" height="12" transform="{{i.t}}" style="fill: var(--m-ar); stroke: var(--bg); stroke-width: 1.5"></rect></sc-if>
+<sc-if value="{{i.ePorto}}" hint-placeholder-val="{{ false }}"><circle cx="{{i.x}}" cy="{{i.y}}" r="7" style="fill: var(--m-agua); stroke: var(--bg); stroke-width: 1.5"></circle></sc-if>
+<text x="{{i.tx}}" y="{{i.ty}}" text-anchor="{{i.ancora}}" dominant-baseline="central" style="font-size: 13px; font-weight: 600; fill: var(--ink); stroke: var(--bg); stroke-width: 3px; paint-order: stroke">{{i.rot}}</text>
+</sc-for>
+</svg>
+</div>
+<ul class="tr-lista" style="margin-top: 10px">
+<sc-for list="{{c.lista}}" as="l" hint-placeholder-count="5"><li><span style="{{l.amostra}}"></span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 13px; color: var(--sub)">{{l.tipo}}</span><span style="display: block; color: var(--ink)">{{l.nome}}</span></span><span style="text-align: right"><b>{{l.km}}</b><sc-if value="{{l.selo}}" hint-placeholder-val="{{ false }}"><span class="sw-selo" style="display: block; margin-top: 4px">{{l.selo}}</span></sc-if></span></li></sc-for>
+</ul>
+</article>
+</sc-for>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Calculado</span><span>Posição dos aeroportos: ANAC, aeródromos públicos · portos: ANTAQ · trilhos: Ministério dos Transportes, BIT, abril de 2024 · centro das cidades: IBGE</span></div>
+<div class="sg-aviso" style="margin-top: 20px; max-width: 900px"><span aria-hidden="true">i</span><span><b>Linha reta não é caminho.</b> A distância pela estrada é maior. Estação de trem de passageiros fica "a conferir": a base oficial de ferrovias não traz as estações. "Não tem" quer dizer que a cidade não tem; "a conferir" quer dizer que ainda não temos a fonte.</span></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":2100}}'>
+// Distância e direção calculadas das coordenadas (linha reta, esfera de raio 6.371 km).
+function dist(a, b) { const R = 6371, t = Math.PI / 180; const dl = (b[1] - a[1]) * t, dg = (b[0] - a[0]) * t; const h = Math.sin(dl / 2) ** 2 + Math.cos(a[1] * t) * Math.cos(b[1] * t) * Math.sin(dg / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
+function rumo(a, b) { const t = Math.PI / 180; const y = Math.sin((b[0] - a[0]) * t) * Math.cos(b[1] * t); const x = Math.cos(a[1] * t) * Math.sin(b[1] * t) - Math.sin(a[1] * t) * Math.cos(b[1] * t) * Math.cos((b[0] - a[0]) * t); return Math.atan2(y, x); }
+const raio = (d) => 44 * Math.log2(1 + d / 12);
+const CID = [
+  { nome: 'Campinas', sobre: 'SP · cidade grande', c: [-47.06, -22.905], itens: [['aero', 'Aeroporto com voo comercial', 'Viracopos', [-47.134, -23.007]], ['porto', 'Porto de mar', 'Santos', [-46.30, -23.97]]],
+    extra: [['trilho', 'Trilho em operação', 'Passa pela cidade (RMP e FCA, 48 km)', 'na cidade', ''], ['estrada', 'Rodovia federal', 'BR mais próxima', '00 km', 'A conferir'], ['estacao', 'Estação de trem de passageiros', '—', '—', 'A conferir']] },
+  { nome: 'Borá', sobre: 'SP · a menor do Brasil', c: [-50.54, -22.27], itens: [['aero', 'Aeroporto com voo comercial', 'Presidente Prudente', [-51.424, -22.175]], ['porto', 'Porto de mar', 'Santos', [-46.30, -23.97]]],
+    extra: [['trilho', 'Trilho em operação', 'Não passa pela cidade; o mais perto a 00 km', 'não tem', ''], ['estrada', 'Rodovia federal', 'BR mais próxima', '00 km', 'A conferir'], ['estacao', 'Estação de trem de passageiros', '—', '—', 'A conferir']] }
+];
+const AM = { aero: 'display:block;width:12px;height:12px;transform:rotate(45deg);margin:0 4px;flex:none;background:var(--m-ar)', porto: 'display:block;width:14px;height:14px;border-radius:50%;flex:none;background:var(--m-agua)', trilho: 'display:block;width:22px;height:3px;flex:none;background:var(--m-trilho)', estrada: 'display:block;width:22px;height:5px;flex:none;background:var(--m-estrada)', estacao: 'display:block;width:14px;height:14px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1.5px var(--faint)' };
+class Component extends DCLogic {
+  renderVals() {
+    const tema = this.props.tema ?? 'claro';
+    const fmt = (d) => d < 100 ? d.toFixed(0) + ' km' : (Math.round(d / 10) * 10).toLocaleString('pt-BR') + ' km';
+    const cidades = CID.map(C => {
+      const itens = C.itens.map(it => { const d = dist(C.c, it[3]), a = rumo(C.c, it[3]), rr = raio(d); const x = Math.sin(a) * rr, y = -Math.cos(a) * rr; const dentro = Math.abs(x) > 100; const dir = dentro ? x < 0 : x >= 0;
+        return { eAero: it[0] === 'aero', ePorto: it[0] === 'porto', x: x.toFixed(1), y: y.toFixed(1), x0: (x - 6).toFixed(1), y0: (y - 6).toFixed(1), t: 'rotate(45 ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')',
+          tx: (x + (dir ? 12 : -12)).toFixed(1), ty: (y + (dentro ? -16 : 0)).toFixed(1), ancora: dir ? 'start' : 'end', rot: it[2] + ' · ' + fmt(d), d, tipo: it[1], nome: it[2], k: it[0] }; });
+      const lista = itens.map(i => ({ tipo: i.tipo, nome: i.nome, km: fmt(i.d), selo: '', amostra: AM[i.k] })).concat(C.extra.map(e => ({ tipo: e[1], nome: e[2], km: e[3], selo: e[4], amostra: AM[e[0]] })));
+      return { nome: C.nome, sobre: C.sobre, itens, lista, aria: 'Alvo de distâncias a partir de ' + C.nome + ': ' + itens.map(i => i.rot).join('; ') };
+    });
+    const aneis = [10, 50, 100, 250, 500].map(d => ({ r: raio(d).toFixed(1), ty: (-raio(d) - 4).toFixed(1), t: d + ' km' }));
+    return { tema, temaRot: tema === 'escuro' ? 'Tema claro' : 'Tema escuro', cidades, aneis };
+  }
+}
+</script>
+</body>
+</html>

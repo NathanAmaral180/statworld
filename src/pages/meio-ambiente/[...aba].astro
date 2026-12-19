@@ -1,0 +1,14 @@
+---
+// Meio ambiente do Brasil (design da rodada 24): as abas e os endereços vêm do cadastro (src/config/catalogo.json,
+// tema "meio-ambiente-clima"); cada aba é montada em src/lib/ambiente.ts. Abas sem endereço aparecem "em breve".
+import PaginaAmbiente from '../../componentes/ambiente/PaginaAmbiente.astro';
+import pais from '../../config/paises/brasil.json';
+import catalogo from '../../config/catalogo.json';
+
+export function getStaticPaths() {
+  const tema = catalogo.temas.find((t: any) => t.id === 'meio-ambiente-clima') as any;
+  return tema.abas.itens.filter((a: any) => a.href).map((a: any) => ({ params: { aba: a.href.replace(/^\/meio-ambiente\/?/, '') || undefined }, props: { aba: a.id } }));
+}
+const { aba } = Astro.props;
+---
+<PaginaAmbiente pais={pais} aba={aba} />

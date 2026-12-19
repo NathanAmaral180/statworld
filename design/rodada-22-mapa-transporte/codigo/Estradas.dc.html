@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Transporte · Estradas e acidentes nas BRs</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Transporte" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 36px; padding-bottom: 80px">
+<dc-import name="Topo" nivel="br" grupo="Estradas" aba="Acidentes nas BRs" titulo="As estradas federais" hint-size="100%,250px"></dc-import>
+
+<div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 28px">
+<div class="sg-seg sw-scroll" role="group" aria-label="Medida"><sc-for list="{{medidas}}" as="m" hint-placeholder-count="3"><button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}">{{m.rot}}</button></sc-for></div>
+<div class="sg-seg sw-scroll" role="group" aria-label="Forma"><sc-for list="{{formas}}" as="f" hint-placeholder-count="3"><button type="button" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.rot}}</button></sc-for></div>
+</div>
+
+<section class="sw-open" style="margin-top: 28px">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Em que trechos das BRs mais se morre?</h2><span class="sw-selo sw-selo-ex">Exemplo · tons sorteados</span></div>
+<p style="margin: 6px 0 0; font-size: 16px; color: var(--sub); max-width: 760px">Cada BR esticada de ponta a ponta, em pedaços de 10 km. Quanto mais escuro o pedaço, mais {{medRot}} de 2021 a 2025. A linha preta marca onde a BR troca de estado.</p>
+<div class="sg-fonte" style="margin-top: 10px"><span class="sw-selo">Anual</span><span>PRF, dados abertos de acidentes, 2021 a 2025 · por quilômetro da BR</span></div>
+<sc-if value="{{eFitas}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 18px; display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{brs}}" as="b" hint-placeholder-count="10"><dc-import name="Fita" br="{{b.br}}" trecho="{{b.t}}" semente="{{b.s}}" foco="{{b.on}}" on-escolhe="{{escolhe}}" hint-size="100%,70px"></dc-import></sc-for>
+</div>
+<div class="sg-leg" style="margin-top: 12px"><span><i class="sg-ponto" style="background: var(--track)"></i>nenhum</span><sc-for list="{{tons}}" as="t" hint-placeholder-count="5"><span><i class="sg-ponto" style="{{t.cor}}"></i>{{t.rot}}</span></sc-for></div>
+<p class="sg-nota" style="margin: 8px 0 0">As 10 BRs com mais mortos. As fitas têm a escala do quilômetro: BR mais longa, fita mais cheia de pedaços. Para ver todas, use a busca.</p>
+</sc-if>
+<sc-if value="{{eMapa}}" hint-placeholder-val="{{ false }}">
+<div class="sw-hatch" style="margin-top: 18px; aspect-ratio: 1000 / 1027; max-width: 900px; border-radius: 4px; display: flex; align-items: center; justify-content: center; padding: 24px"><div style="background: var(--bg); border: 1px solid var(--line2); border-radius: 12px; padding: 18px 20px; max-width: 420px; font-size: 15px; line-height: 1.5; color: var(--sub)"><b style="color: var(--ink)">Mapa do site · traçado do SNV a baixar.</b> Quando chegar, cada BR vira uma linha pela situação (duplicada, pavimentada, em obras, planejada), e os pedaços das fitas viram trechos no mapa, no mesmo tom.</div></div>
+</sc-if>
+</div>
+<aside class="sw-lado" aria-live="polite">
+<article class="sw-card" style="background: var(--bg); border: 1px solid var(--line2); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="sw-selo">Rodovia federal</span><span style="font-size: 15px; color: var(--sub)">{{card.ufs}}</span><span class="sw-selo sw-selo-ex" style="margin-left: auto">Exemplo</span></div>
+<div>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em">{{card.br}}</h3>
+<div style="font-size: 15px; color: var(--sub); margin-top: 4px">{{card.liga}}</div>
+<div style="display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-top: 10px"><span style="font-size: 52px; line-height: 1; font-weight: 700; letter-spacing: -0.02em">0.000</span><span style="font-size: 18px; color: var(--sub)">mortos</span></div>
+<div style="font-size: 15px; color: var(--sub); margin-top: 6px">Registrados pela PRF de 2021 a 2025</div>
+</div>
+<div style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sub)">Os 5 pedaços de 10 km com mais mortos</span>
+<sc-for list="{{card.piores}}" as="p" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 14px"><i style="{{p.cor}}"></i><span><b>km 000 a 000</b><span style="color: var(--sub)"> · {{p.uf}}, município</span></span><b>00</b></div></sc-for>
+<p class="sg-nota" style="margin: 0">Só números oficiais. Sem nomes, fotos ou casos.</p>
+</div>
+<div style="background: var(--surf); border-radius: 10px; padding: 6px 14px">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line)"><span style="color: var(--sub); font-size: 15px">Extensão</span><b style="font-size: 15px">0.000 km · SNV a baixar</b></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line)"><span style="color: var(--sub); font-size: 15px">Mortos por 100 km</span><b style="font-size: 15px">00,0</b></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0"><span style="color: var(--sub); font-size: 15px">Trecho duplicado</span><b style="font-size: 15px">a conferir</b></div>
+</div>
+<div class="sg-fonte" style="margin-top: 0"><span class="sw-selo">Anual</span><span>PRF, acidentes 2021 a 2025 · DNIT, SNV</span></div>
+</article>
+</aside>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Em que dia e hora mais se morre nas BRs?</h2><span class="sw-selo sw-selo-ex">Exemplo · tons sorteados</span></div>
+<p style="margin: 8px 0 20px; font-size: 16px; color: var(--sub); max-width: 760px">Acidentes com morto em 2025, por dia da semana e hora. Cada quadradinho é uma hora.</p>
+<div class="tr-calor" role="img" aria-label="Acidentes com morto por dia da semana e hora, 2025. Tons de exemplo." style="max-width: 1100px">
+<span></span><sc-for list="{{horas}}" as="h" hint-placeholder-count="24"><span style="text-align: center">{{h}}</span></sc-for>
+<sc-for list="{{calor}}" as="d" hint-placeholder-count="7"><span style="display: flex; align-items: center">{{d.dia}}</span><sc-for list="{{d.c}}" as="c" hint-placeholder-count="24"><i style="{{c}}"></i></sc-for></sc-for>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>PRF, dados abertos de acidentes, 2025 · hora do registro</span></div>
+</section>
+
+<section class="sg-bloco">
+<div class="sg-2">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">O que a PRF registra como causa?</h2><span class="sw-selo sw-selo-ex">Exemplo · nomes a conferir</span></div>
+<p style="margin: 8px 0 18px; font-size: 16px; color: var(--sub)">Acidentes com morto, de cada 100, pela causa principal anotada na ocorrência.</p>
+<sc-for list="{{causas}}" as="c" hint-placeholder-count="7"><div class="tr-abar"><span style="font-size: 15px">{{c.nome}}</span><span style="height: 14px; background: var(--track); border-radius: 2px"><i style="{{c.barra}}"></i></span><b style="font-size: 15px; text-align: right">00</b></div></sc-for>
+<p class="sg-nota" style="margin: 10px 0 0">A causa é a que o policial registra no local. Não é o resultado de uma perícia.</p>
+</div>
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">E de que tipo são?</h2><span class="sw-selo sw-selo-ex">Exemplo · nomes a conferir</span></div>
+<p style="margin: 8px 0 18px; font-size: 16px; color: var(--sub)">Acidentes com morto, de cada 100, pelo tipo.</p>
+<sc-for list="{{tipos}}" as="c" hint-placeholder-count="6"><div class="tr-abar"><span style="font-size: 15px">{{c.nome}}</span><span style="height: 14px; background: var(--track); border-radius: 2px"><i style="{{c.barra}}"></i></span><b style="font-size: 15px; text-align: right">00</b></div></sc-for>
+</div>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>PRF, dados abertos de acidentes, 2025</span></div>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Como 2026 se compara aos anos anteriores?</h2><span class="sw-selo sw-selo-ex">Exemplo · curvas ilustrativas</span></div>
+<p style="margin: 8px 0 20px; font-size: 16px; color: var(--sub); max-width: 760px">Mortos somados mês a mês, do 1º de janeiro até o fim de cada mês. Linhas finas: 2017 a 2025. A forte é 2026, até outubro.</p>
+<div style="max-width: 980px">
+<svg role="img" aria-label="Mortos acumulados no ano nas BRs, 2017 a 2026. Exemplo." viewBox="0 0 600 220" width="100%" style="display: block; overflow: visible">
+<sc-for list="{{acum}}" as="a" hint-placeholder-count="9"><polyline points="{{a}}" fill="none" vector-effect="non-scaling-stroke" style="stroke: var(--line2); stroke-width: 1"></polyline></sc-for>
+<polyline points="{{acum26}}" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round" style="stroke: var(--ink); stroke-width: 3"></polyline>
+<circle cx="{{ponta.x}}" cy="{{ponta.y}}" r="4.5" style="fill: var(--ink)"></circle>
+<text x="{{ponta.tx}}" y="{{ponta.y}}" dominant-baseline="central" style="font-size: 12px; font-weight: 600; fill: var(--ink)">2026 · 0.000 até out</text>
+<sc-for list="{{meses}}" as="m" hint-placeholder-count="12"><text x="{{m.x}}" y="214" text-anchor="middle" style="font-size: 11px; fill: var(--faint)">{{m.t}}</text></sc-for>
+</svg>
+</div>
+<p class="sg-nota" style="margin: 10px 0 0">O arquivo da PRF baixado em 14 de dezembro de 2026 já traz 2026 até 31 de outubro. Os meses mais recentes ainda podem mudar.</p>
+<div class="sg-fonte"><span class="sw-selo">Mensal</span><span>PRF, dados abertos de acidentes, 2017 a outubro de 2026</span></div>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Por que a PRF e a Saúde dão números diferentes?</h2></div>
+<p style="margin: 8px 0 20px; font-size: 16px; color: var(--sub); max-width: 760px">As duas contam mortes no trânsito, de jeitos diferentes. Lado a lado, nunca somadas.</p>
+<div class="sg-2" style="max-width: 1100px">
+<div style="border: 1px solid var(--line2); border-radius: 12px; padding: 18px 20px"><div class="sw-kick">PRF · nesta aba</div><div style="font-size: 40px; font-weight: 700; margin-top: 10px">0.000</div><div style="font-size: 15px; color: var(--sub)">mortos nas BRs em 2025</div><ul style="margin: 14px 0 0; padding-left: 18px; font-size: 15px; line-height: 1.6; color: var(--sub)"><li>Só nas rodovias federais</li><li>Pelo lugar do acidente</li><li>Mortes registradas na ocorrência</li></ul></div>
+<div style="border: 1px solid var(--line2); border-radius: 12px; padding: 18px 20px"><div class="sw-kick">Saúde, SIM · aba Segurança</div><div style="font-size: 40px; font-weight: 700; margin-top: 10px">00.000</div><div style="font-size: 15px; color: var(--sub)">mortes no trânsito em 2025</div><ul style="margin: 14px 0 0; padding-left: 18px; font-size: 15px; line-height: 1.6; color: var(--sub)"><li>Todas as ruas e estradas</li><li>Pela cidade onde a pessoa morava</li><li>Inclui quem morreu dias depois, no hospital</li></ul><a href="#" style="display: inline-block; margin-top: 12px; font-size: 15px; font-weight: 600">Abrir Segurança · O que mais mata →</a></div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":4100}}'>
+function rng(s) { return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+// Ordem dos estados ao longo de cada BR (de ponta a ponta) e comprimentos aproximados, de exemplo: o real vem do SNV.
+const BRS = [
+  ['BR-116', 'Fortaleza (CE) a Jaguarão (RS)', [['CE',540],['PE',290],['BA',1040],['MG',820],['RJ',310],['SP',400],['PR',360],['SC',300],['RS',600]]],
+  ['BR-101', 'Touros (RN) a São José do Norte (RS)', [['RN',340],['PB',130],['PE',190],['AL',250],['SE',210],['BA',950],['ES',460],['RJ',600],['SP',60],['PR',70],['SC',470],['RS',470]]],
+  ['BR-381', 'São Mateus (ES) a São Paulo (SP)', [['ES',120],['MG',980],['SP',90]]],
+  ['BR-040', 'Brasília (DF) ao Rio de Janeiro (RJ)', [['DF',20],['GO',160],['MG',820],['RJ',180]]],
+  ['BR-153', 'Marabá (PA) a Aceguá (RS)', [['PA',150],['TO',800],['GO',600],['MG',230],['SP',420],['PR',380],['SC',150],['RS',650]]],
+  ['BR-364', 'Limeira (SP) a Mâncio Lima (AC)', [['SP',90],['MG',260],['GO',350],['MS',120],['MT',1050],['RO',840],['AC',1100]]],
+  ['BR-163', 'Tenente Portela (RS) a Santarém (PA)', [['RS',70],['SC',140],['PR',540],['MS',850],['MT',1110],['PA',1050]]],
+  ['BR-262', 'Vitória (ES) a Corumbá (MS)', [['ES',190],['MG',830],['SP',230],['MS',890]]],
+  ['BR-277', 'Paranaguá (PR) a Foz do Iguaçu (PR)', [['PR',730]]],
+  ['BR-230', 'Cabedelo (PB) a Lábrea (AM)', [['PB',520],['CE',140],['PI',330],['MA',580],['TO',150],['PA',1050],['AM',1200]]]
+];
+const TOM = [10, 22, 38, 58, 80];
+const tom = (t) => t === 0 ? 'var(--track)' : 'color-mix(in oklch, var(--ink) ' + TOM[t - 1] + '%, var(--bg))';
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { br: 'BR-116', med: 0, forma: 0 }; }
+  renderVals() {
+    const tema = this.props.tema ?? 'claro';
+    const st = this.state;
+    const MED = ['Mortos', 'Acidentes com morto', 'Feridos graves'];
+    const medidas = MED.map((m, i) => ({ rot: m, on: st.med === i ? 'true' : 'false', pick: () => this.setState({ med: i }) }));
+    const formas = ['Fitas das BRs', 'Mapa das BRs'].map((m, i) => ({ rot: m, on: st.forma === i ? 'true' : 'false', pick: () => this.setState({ forma: i }) }));
+    const brs = BRS.map((b, i) => ({ br: b[0], t: b[2], s: i * 4 + 3 + st.med * 17, on: b[0] === st.br }));
+    const B = BRS.find(b => b[0] === st.br);
+    const rp = rng(B[0].charCodeAt(4) + 5);
+    const piores = [5, 5, 4, 4, 4].map(t => ({ uf: B[2][Math.floor(rp() * B[2].length)][0], cor: 'display:block;width:18px;height:18px;border-radius:3px;background:' + tom(t) }));
+    const card = { br: B[0], liga: B[1], ufs: B[2].map(x => x[0]).join(' · '), piores };
+    const rc = rng(5 + st.med);
+    const DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+    const calor = DIAS.map((d, j) => ({ dia: d, c: Array.from({ length: 24 }, (_, h) => { const noite = (h >= 18 || h <= 5) ? 1.4 : 1; const fim = (j === 0 || j === 6 || j === 5) ? 1.4 : 1; const v = Math.min(5, Math.round(rc() * 2.2 * noite * fim + (h >= 17 && h <= 20 ? 1.4 : 0))); return 'display:block;aspect-ratio:1.5;border-radius:2px;background:' + tom(v); }) }));
+    const horas = Array.from({ length: 24 }, (_, h) => h % 3 === 0 ? String(h) : '');
+    const bar = (lista, cor) => lista.map((n, i) => ({ nome: n, barra: 'display:block;height:100%;border-radius:2px;background:' + (i === 0 ? cor : 'var(--bar)') + ';width:' + (100 - i * 12) + '%' }));
+    const causas = bar(['Falta de atenção do condutor', 'Velocidade incompatível', 'Ultrapassagem indevida', 'Ingestão de álcool', 'Pedestre na pista', 'Desobediência à sinalização', 'Animais na pista'], 'var(--ink)');
+    const tipos = bar(['Colisão frontal', 'Atropelamento de pedestre', 'Saída de pista', 'Colisão traseira', 'Colisão transversal', 'Capotamento'], 'var(--ink)');
+    const X = (i) => (i * 600 / 11).toFixed(1), Y = (v) => (200 - v * 0.16).toFixed(1);
+    const ra = rng(71);
+    const acum = Array.from({ length: 9 }, (_, k) => { let s = 0; return Array.from({ length: 12 }, (_, i) => { s += 80 + k * 2 + ra() * 14; return X(i) + ',' + Y(s); }).join(' '); });
+    let s26 = 0; const a26 = Array.from({ length: 10 }, (_, i) => { s26 += 76 + ra() * 10; return [X(i), Y(s26)]; });
+    return {
+      tema, temaRot: tema === 'escuro' ? 'Tema claro' : 'Tema escuro', medidas, formas, medRot: MED[st.med].toLowerCase(),
+      eFitas: st.forma === 0, eMapa: st.forma === 1, brs, escolhe: (br) => this.setState({ br }), card,
+      tons: TOM.map((t, i) => ({ cor: 'background:' + tom(i + 1), rot: i === 0 ? '1 a 0' : i === 4 ? '00 ou mais' : '00 a 00' })),
+      calor, horas, causas, tipos, acum, acum26: a26.map(p => p.join(',')).join(' '),
+      ponta: { x: a26[9][0], y: a26[9][1], tx: (+a26[9][0] + 10).toFixed(1) },
+      meses: ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].map((m, i) => ({ x: X(i), t: m }))
+    };
+  }
+}
+</script>
+</body>
+</html>

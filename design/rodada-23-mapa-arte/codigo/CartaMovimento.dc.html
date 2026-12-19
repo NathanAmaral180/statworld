@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carta · movimento</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./arte.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="arte c-carta t-claro" style="position: relative; isolation: isolate; width: 1440px; height: 760px; display: flex; flex-direction: column; gap: 28px; padding: 48px 56px">
+<svg aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none"><filter id="papel-prancha" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 .16  0 0 0 0 .12  0 0 0 0 .07  0 0 0 .16 0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#papel-prancha)"></rect></svg>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span class="selo" style="align-self: flex-start">Caminho 1 de 3 · Movimento</span>
+<h1 style="margin: 0; line-height: 1; font-family: &quot;Cormorant Garamond&quot;, Georgia, serif; font-weight: 600; font-size: 76px; letter-spacing: -0.01em">Carta</h1>
+<p style="margin: 0; font-size: 22px; line-height: 1.3; color: var(--tinta)">O Brasil como uma carta de navegação.</p>
+</div>
+<div style="display: flex; gap: 44px">
+<div style="display: flex; flex-direction: column; gap: 14px; width: 340px; flex: none">
+<b style="font-size: 20px">A carta se anota</b>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: var(--tinta2)">Nada corre. O que anda é o tempo: quando o ano passa, os trechos que mudaram de situação (uma BR duplicada, um trilho que ficou pronto) entram em vermelho, como anotação feita à mão no mapa, e depois secam para a tinta normal.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--tinta2)">Por quê: numa carta, o movimento que importa é a mudança da rede. É o dado da linha do tempo (o mapa de rodovias do DNIT sai ano a ano) virando gesto.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--tinta2)">Movimento reduzido: o vermelho aparece pronto, sem traçar, e fica até o ano mudar.</p>
+<div class="regra" style="padding-top: 14px"><p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--tinta2)">Desenho: SVG. A rede inteira cabe em poucos caminhos SVG (um por situação), o papel é um filtro de ruído barato e o contorno em ondas é o mesmo traço do país repetido. Pesa: o filtro de papel em telas muito grandes; no celular ele pode virar uma imagem de fundo.</p></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta3)">Nordeste de perto · trechos em obra (exemplo)</span>
+<div style="display: flex; gap: 20px"><div style="display: flex; flex-direction: column; gap: 10px; width: 302px"><div style="border: 1px solid var(--linha2)"><dc-import name="Mapa" caminho="carta" tema="claro" vista="br" w="{{ 300 }}" h="{{ 300 }}" mov="{{ false }}" botao="{{ false }}" selos="{{ false }}" rotulos="{{ false }}" chave="carta-f0" fase="{{ 0.1 }}" recorte="{{ recorte_carta_f0 }}" hint-size="300px,300px"></dc-import></div><span style="font-size: 14px; color: var(--tinta2)"><b style="color: var(--tinta)">1.</b> O ano muda</span></div><div style="display: flex; flex-direction: column; gap: 10px; width: 302px"><div style="border: 1px solid var(--linha2)"><dc-import name="Mapa" caminho="carta" tema="claro" vista="br" w="{{ 300 }}" h="{{ 300 }}" mov="{{ false }}" botao="{{ false }}" selos="{{ false }}" rotulos="{{ false }}" chave="carta-f1" fase="{{ 0.5 }}" recorte="{{ recorte_carta_f1 }}" hint-size="300px,300px"></dc-import></div><span style="font-size: 14px; color: var(--tinta2)"><b style="color: var(--tinta)">2.</b> O trecho novo se desenha</span></div><div style="display: flex; flex-direction: column; gap: 10px; width: 302px"><div style="border: 1px solid var(--linha2)"><dc-import name="Mapa" caminho="carta" tema="claro" vista="br" w="{{ 300 }}" h="{{ 300 }}" mov="{{ false }}" botao="{{ false }}" selos="{{ false }}" rotulos="{{ false }}" chave="carta-f2" fase="{{ 1 }}" recorte="{{ recorte_carta_f2 }}" hint-size="300px,300px"></dc-import></div><span style="font-size: 14px; color: var(--tinta2)"><b style="color: var(--tinta)">3.</b> Fica anotado até o próximo ano</span></div></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+renderVals() { return { recorte_carta_f0: [790, 280, 990, 440], recorte_carta_f1: [790, 280, 990, 440], recorte_carta_f2: [790, 280, 990, 440] }; }
+}
+</script>
+</body>
+</html>

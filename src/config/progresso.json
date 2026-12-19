@@ -151,6 +151,34 @@
       ]
     },
     {
+      "id": "transporte",
+      "nome": "Transporte e infraestrutura",
+      "detalhe": "Brasil por estado e São Paulo por município, com linhas e pontos no mapa (estradas, trilhos, portos, aeroportos)",
+      "peso": 15,
+      "pct": 50,
+      "situacao": "Duas abas no ar desde 18 dez 2026: /transporte (mapa de linhas e pontos com camadas, trilho em 100 quadradinhos, aeroportos, BRs com mais mortos, carros × motos) e /transporte/estradas-e-acidentes (fitas das BRs em pedaços de 10 km, estados, situação das BRs, dia × hora, causas, o ano se desenhando, PRF × Saúde). Design: rodada 21. Dados: PRF, ANAC, Senatran, Ministério dos Transportes (BIT, SNV, ferrovias)",
+      "falta": [
+        "GUARDADO em 18 dez 2026 (o dono quis ir para outro tema): BRs como linhas de metrô, amostras /amostras/brs e /amostras/br/<número> (150 BRs); ao retomar: melhorar os nomes apertados no Nordeste, pôr Rio, Belo Horizonte e Curitiba no mapa das 20 e levar ao site; também guardada a amostra /amostras/transporte-o-que-move",
+        "Estradas estaduais e vicinais completas no mapa aproximado (IBGE BC250) e levar o aproximar ao Agro e outros mapas",
+        "Trilhos com concessões e zoom de Campinas, Aeroportos e rotas (guardar todos os destinos), Frota, Perto de você",
+        "Portos (ANTAQ: site fora do ar em 14 dez) e carga nos trilhos (ANTT)",
+        "São Paulo por município e a ficha da cidade"
+      ]
+    },
+    {
+      "id": "meio-ambiente",
+      "nome": "Meio ambiente e clima",
+      "detalhe": "Brasil por estado e bioma, e São Paulo por município",
+      "peso": 15,
+      "pct": 32,
+      "situacao": "Fogo e Desmatamento no ar desde 18 dez 2026. Dados do INPE: focos de calor 2003–2026 e PRODES 1988–2026",
+      "falta": [
+        "Puxar os dados e construir: Desastres e Áreas protegidas; depois Terra, Emissões e Chuva e calor",
+        "Visão geral, São Paulo e as fichas de Campinas e Borá por último",
+        "A conferir: área queimada e terra por município (MapBiomas), terras indígenas, plantas ameaçadas, qualidade do ar, reservatórios"
+      ]
+    },
+    {
       "id": "seletor-pais",
       "nome": "Seletor de país",
       "peso": 5,
@@ -188,6 +216,101 @@
     }
   ],
   "historico": [
+    {
+      "data": "2026-12-18",
+      "titulo": "Meio ambiente e Transporte publicados",
+      "de": 66.7,
+      "para": 67.1,
+      "itens": [
+        "Fogo e Desmatamento no ar",
+        "Transporte no ar: Visão geral e Estradas e acidentes",
+        "Menu do topo arrumado para telas médias"
+      ]
+    },
+    {
+      "data": "2026-12-18",
+      "titulo": "Meio ambiente: Fogo e Desmatamento construídos",
+      "de": 65.3,
+      "para": 66.7,
+      "itens": [
+        "Anéis do ano do fogo desde 2003, calendário de cada estado, soma do ano e focos por 1.000 km²",
+        "Desmatamento da Amazônia Legal desde 1988 por estado, outros biomas e comparação com o tamanho de qualquer cidade",
+        "Dados do INPE com programas próprios, conferidos com os totais oficiais"
+      ]
+    },
+    {
+      "data": "2026-12-18",
+      "titulo": "Meio ambiente: design recebido",
+      "de": 64.9,
+      "para": 65.3,
+      "itens": [
+        "12 telas guardadas na rodada 24, com duas versões de Terra e de Fogo",
+        "Parecer escrito, comparando o desenho com os dados reais"
+      ]
+    },
+    {
+      "data": "2026-12-18",
+      "titulo": "Novo tema: Meio ambiente e clima",
+      "de": 69.6,
+      "para": 64.9,
+      "itens": [
+        "Fontes conferidas, abrindo os arquivos de cada uma",
+        "Pedido ao Claude Design escrito",
+        "O total cai porque entrou um tema novo no painel"
+      ]
+    },
+    {
+      "data": "2026-12-15",
+      "titulo": "Mapa que aproxima o estado (teste)",
+      "de": 69.4,
+      "para": 69.6,
+      "itens": [
+        "No mapa de Transporte, clicar num estado leva o mapa até ele e mostra o traçado detalhado",
+        "Clicar de novo abre o estado (no celular, o cartão); página do estado no Transporte em breve"
+      ]
+    },
+    {
+      "data": "2026-12-14",
+      "titulo": "Transporte: duas abas construídas",
+      "de": 68.1,
+      "para": 69.4,
+      "itens": [
+        "Visão geral: mapa de trilhos, BRs, rios, portos e aeroportos com camadas e cartão de cada estado",
+        "Estradas e acidentes: as BRs em pedaços de 10 km com os trechos onde mais se morre",
+        "Estradas estaduais no traçado das BRs separadas do que é só plano; aeroportos com posição e nome da ANAC"
+      ]
+    },
+    {
+      "data": "2026-12-14",
+      "titulo": "Transporte: design recebido",
+      "de": 67.5,
+      "para": 68.1,
+      "itens": [
+        "Rodada 21 do Claude Design guardada com LEIA-ME e parecer",
+        "12 telas: visão geral, trilhos, zoom de Campinas, portos, aeroportos, estradas e acidentes, frota, perto de você, SP, ficha, menu e regras do mapa"
+      ]
+    },
+    {
+      "data": "2026-12-14",
+      "titulo": "Transporte: dados adiantados",
+      "de": 66.3,
+      "para": 67.5,
+      "itens": [
+        "Acidentes nas rodovias federais (PRF), aeroportos (ANAC) e frota de veículos (Senatran), cada um com LEIA-ME e conferência",
+        "Mapas de rodovias federais, aeródromos, portos e hidrovias (Ministério dos Transportes)",
+        "Falta: portos (ANTAQ fora do ar) e ANTT; páginas esperam o design"
+      ]
+    },
+    {
+      "data": "2026-12-14",
+      "titulo": "Novo tema: Transporte e infraestrutura",
+      "de": 71.5,
+      "para": 66.3,
+      "itens": [
+        "Tema escolhido pelo dono; pedido ao Claude Design escrito com as fontes conferidas",
+        "O total cai porque entrou um tema novo no painel"
+      ]
+    },
     {
       "data": "2026-12-14",
       "titulo": "Segurança: prisões",

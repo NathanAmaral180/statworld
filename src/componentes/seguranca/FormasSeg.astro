@@ -166,7 +166,7 @@ const maxParCid = tipo === 'par' ? Math.max(1, ...p.linhas.filter((l: any) => !l
       <path class="sg-ac-atual" d={caminhoAc(p.parcial ? p.atual.slice(0, -1) : p.atual)}></path>
       {p.parcial && p.atual.length > 1 && <path class="sg-ac-atual sg-ac-apur" d={`M${ax(p.atual.length - 2).toFixed(1)},${ay(p.atual.at(-2)).toFixed(1)}L${ax(p.atual.length - 1).toFixed(1)},${ay(p.atual.at(-1)).toFixed(1)}`}></path>}
       <circle cx={ax(p.atual.length - 1)} cy={ay(p.atual.at(-1))} r="4" class="sg-ac-ponto"></circle>
-      <text class="sg-ac-rot" x={ax(p.atual.length - 1) + 8} y={ay(p.atual.at(-1)) - 8}>{nf0.format(p.atual.at(-1))}</text>
+      <text class="sg-ac-rot" text-anchor={p.atual.length > 10 ? 'end' : 'start'} x={ax(p.atual.length - 1) + (p.atual.length > 10 ? -4 : 8)} y={ay(p.atual.at(-1)) - 10}>{nf0.format(p.atual.at(-1))}</text>
     </svg>
     {p.fora && <figcaption class="sg-ac-fora">{p.fora}</figcaption>}
   </figure>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Transporte · Trilhos de perto: Campinas e Grande São Paulo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Transporte" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 36px; padding-bottom: 80px">
+<dc-import name="Topo" nivel="br" grupo="Trilhos" aba="Mapa dos trilhos" titulo="Os trilhos do Brasil" hint-size="100%,250px"></dc-import>
+
+<nav aria-label="Onde o mapa está" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 28px; font-size: 16px">
+<a href="Trilhos.dc.html">Brasil</a><span aria-hidden="true" style="color: var(--faint)">›</span><button type="button" onClick="{{irSp}}" style="border: 0; background: transparent; padding: 0; font-size: 16px; color: var(--accent); cursor: pointer; min-height: 44px">São Paulo</button><span aria-hidden="true" style="color: var(--faint)">›</span><b>{{nomeRecorte}}</b>
+</nav>
+
+<section class="sw-open" style="margin-top: 16px">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Por onde o trem passa entre Campinas, São Paulo e Santos?</h2><span class="sw-selo">Traçado oficial</span></div>
+<p style="margin: 6px 0 0; font-size: 16px; color: var(--sub); max-width: 760px">O mesmo mapa, mais perto. Cada cidade com a cor do trilho que passa por ela. Os nomes aparecem conforme você aproxima.</p>
+<div style="position: relative; margin-top: 18px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden">
+<dc-import name="MapaTr" escopo="regiao" caixa="{{caixa}}" modo-mun="trilho" cor-trilho="situacao" pontos="{{pontos}}" nomes="{{nomes}}" foco="{{foco}}" on-foco="{{mudaFoco}}" aria="Mapa das cidades entre Campinas, São Paulo e Santos com os trilhos" hint-size="100%,740px"></dc-import>
+<div class="tr-zoom" role="group" aria-label="Zoom"><button type="button" aria-label="Aproximar" onClick="{{mais}}">+</button><button type="button" aria-label="Afastar" onClick="{{menos}}">−</button></div>
+<div style="position: absolute; left: 12px; bottom: 12px; display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13px; color: var(--sub)"><span style="{{reguaEst}}"></span>{{reguaTxt}}</div>
+</div>
+<div class="sg-leg" style="margin-top: 16px">
+<span><i class="sg-ponto" style="background: color-mix(in oklch, var(--m-trilho) 30%, var(--bg))"></i>Cidade com trilho em operação</span>
+<span><i class="sg-ponto" style="background: color-mix(in oklch, var(--hatch) 75%, var(--bg))"></i>Só trilho desativado</span>
+<span><i class="sg-ponto" style="background: color-mix(in oklch, var(--m-trilho) 9%, var(--bg)); box-shadow: inset 0 0 0 1px var(--line2)"></i>Só planejado ou em estudo</span>
+<span><i class="sg-ponto" style="background: var(--track); box-shadow: inset 0 0 0 1px var(--line2)"></i>Sem trilho</span>
+</div>
+<div class="sg-leg" style="margin-top: 10px">
+<span><svg class="tr-amostra" aria-hidden="true" viewBox="0 0 30 12"><line x1="0" y1="6" x2="30" y2="6" style="stroke: var(--m-trilho)" stroke-width="2.6"></line></svg>Em operação</span>
+<span><svg class="tr-amostra" aria-hidden="true" viewBox="0 0 30 12"><line x1="0" y1="6" x2="30" y2="6" style="stroke: var(--sub)" stroke-width="1.8" stroke-dasharray="4 3"></line></svg>Planejada</span>
+<span><svg class="tr-amostra" aria-hidden="true" viewBox="0 0 30 12"><line x1="0" y1="6" x2="30" y2="6" style="stroke: var(--hatch)" stroke-width="2.6"></line></svg>Desativada</span>
+<span><svg class="tr-amostra" aria-hidden="true" viewBox="0 0 30 12"><rect x="11" y="2" width="8" height="8" transform="rotate(45 15 6)" style="fill: var(--m-ar); stroke: var(--bg)"></rect></svg>Aeroporto</span>
+<span><svg class="tr-amostra" aria-hidden="true" viewBox="0 0 30 12"><circle cx="15" cy="6" r="5" style="fill: var(--m-agua); stroke: var(--bg)"></circle></svg>Porto</span>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Abril de 2024</span><span>Ministério dos Transportes, BIT, ferrovias · IBGE, malha dos municípios de SP</span></div>
+</div>
+<aside class="sw-lado">
+<div style="border: 1px solid var(--line2); border-radius: 16px; padding: 20px 24px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">Linhas neste recorte</h3>
+<p style="margin: 6px 0 14px; font-size: 14px; color: var(--sub)">Para quem usa teclado ou leitor de tela, e para conferir. Km dentro do recorte, somados do traçado.</p>
+<ul class="tr-lista">
+<sc-for list="{{linhas}}" as="l" hint-placeholder-count="7"><li><span style="{{l.amostra}}"></span><span style="flex: 1; min-width: 0"><span style="display: block; color: var(--ink)">{{l.nome}}</span><span style="display: block; font-size: 13px; color: var(--sub)">{{l.det}}</span></span><b>{{l.km}}</b></li></sc-for>
+</ul>
+<p class="sg-nota" style="margin: 14px 0 0">A soma da faixa paulista não fecha com o total do estado porque o recorte corta trechos ao meio.</p>
+</div>
+<div style="border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-top: 16px; font-size: 14px; line-height: 1.5; color: var(--sub)"><b style="color: var(--ink)">Estações de trem de passageiros</b> não estão na base do Ministério. Ficam "a conferir" até termos uma fonte oficial com as estações.</div>
+</aside>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":1900}}'>
+// Três níveis de aproximação, em unidades do mapa dos municípios de SP (largura 1000).
+const NIVEIS = [
+  { nome: 'Estado de São Paulo', caixa: [0, 0, 1000, 669], nomes: ['São Paulo', 'Campinas', 'Santos', 'Sorocaba', 'Ribeirão Preto', 'Bauru', 'Presidente Prudente', 'São José do Rio Preto', 'Araçatuba'], regua: [98, '100 km'] },
+  { nome: 'Campinas e Grande São Paulo', caixa: [598, 330, 230, 190], nomes: ['Campinas', 'Jundiaí', 'São Paulo', 'Santos', 'Sorocaba', 'Americana', 'Limeira', 'Guarulhos', 'Mogi das Cruzes', 'Itu', 'São José dos Campos', 'Cubatão', 'Atibaia', 'Bragança Paulista'], regua: [106, '25 km'] },
+  { nome: 'Região de Campinas', caixa: [628, 340, 96, 79], nomes: ['Campinas', 'Jundiaí', 'Americana', 'Sumaré', 'Paulínia', 'Hortolândia', 'Valinhos', 'Vinhedo', 'Indaiatuba', 'Itatiba', 'Louveira', 'Nova Odessa', 'Santa Bárbara d\'Oeste', 'Jaguariúna', 'Monte Mor', 'Cosmópolis'], regua: [102, '10 km'] }
+];
+// Linhas dentro do recorte de Campinas e Grande São Paulo, somadas do traçado oficial (BIT, abril de 2024).
+const LINHAS = [
+  ['Rumo Malha Paulista - RMP', 'EF-050, EF-364, EF-478, EF-275 · em operação', '461 km', 'op'],
+  ['Minas Rio São Paulo Logística S.A. - MRS', 'EF-364, EF-105, EF-479 · em operação', '398 km', 'op'],
+  ['Rumo Malha Oeste - RMO', 'EF-265, EF-478 · em operação', '95 km', 'op'],
+  ['Ferrovia Centro-Atlântica S.A. - FCA', 'EF-050 · em operação', '72 km', 'op'],
+  ['Rumo Malha Sul - RMS', 'EF-116 · em operação', '7 km', 'op'],
+  ['Trechos sem concessão', 'EF-480 e outros · planejados', '140 km', 'plan'],
+  ['Trechos desativados', 'parte na RMP, parte sem concessão', '114 km', 'des']
+];
+const AM = { op: 'background:var(--m-trilho)', plan: 'background:var(--sub)', des: 'background:var(--hatch)' };
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { n: 1, fixo: null, previa: null }; }
+  renderVals() {
+    const tema = this.props.tema ?? 'claro';
+    const N = NIVEIS[this.state.n];
+    const foco = this.state.previa ?? this.state.fixo;
+    const mudaFoco = (id, m) => { if (m === 'previa') this.setState({ previa: id }); else if (m === 'fixar') this.setState(s => ({ fixo: s.fixo === id ? null : id, previa: null })); else this.setState({ previa: null }); };
+    const pontos = [{ id: 'VCP', nome: 'Viracopos', tipo: 'aero', lon: -47.134, lat: -23.007, r: 7, rot: true }, { id: 'GRU', nome: 'Guarulhos', tipo: 'aero', lon: -46.473, lat: -23.435, r: 8, rot: this.state.n > 0 }, { id: 'CGH', nome: 'Congonhas', tipo: 'aero', lon: -46.656, lat: -23.626, r: 6 }, { id: 'santos', nome: 'Porto de Santos', tipo: 'porto', lon: -46.30, lat: -23.97, r: 9, rot: this.state.n > 0 }];
+    return {
+      tema, temaRot: tema === 'escuro' ? 'Tema claro' : 'Tema escuro',
+      nomeRecorte: N.nome, caixa: N.caixa, nomes: N.nomes, pontos, foco, mudaFoco,
+      reguaEst: 'display:block;width:' + N.regua[0] + 'px;height:6px;border:1.5px solid var(--ink);border-top:0', reguaTxt: N.regua[1],
+      mais: () => this.setState(s => ({ n: Math.min(2, s.n + 1) })), menos: () => this.setState(s => ({ n: Math.max(0, s.n - 1) })), irSp: () => this.setState({ n: 0 }),
+      linhas: LINHAS.map(l => ({ nome: l[0], det: l[1], km: l[2], amostra: 'display:block;width:14px;height:14px;border-radius:3px;flex:none;' + AM[l[3]] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

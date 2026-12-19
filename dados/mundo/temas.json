@@ -1,6 +1,6 @@
 {
   "_explicacao": "Um número do mundo por tema, para a página inicial. Gerado por scripts/mundo-temas/baixar.mjs. Não edite à mão. null = sem dado.",
-  "baixadoEm": "2026-12-12",
+  "baixadoEm": "2026-12-19",
   "temas": [
     {
       "tema": "economia",
@@ -8,14 +8,14 @@
       "rotulo": "PIB mundial",
       "unidade": "moeda-usd",
       "origem": "Banco Mundial e OCDE",
-      "valor": 118350166039396,
+      "valor": 118618878739043,
       "periodo": "2025",
       "fontes": [
         {
           "nome": "Banco Mundial",
           "publicacao": "Indicadores de Desenvolvimento Mundial (NY.GDP.MKTP.CD); dado original: Banco Mundial e OCDE",
           "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
-          "dataAtualizacao": "2026-11-11"
+          "dataAtualizacao": "2026-12-16"
         }
       ]
     },
@@ -25,14 +25,14 @@
       "rotulo": "Expectativa de vida ao nascer no mundo",
       "unidade": "anos",
       "origem": "ONU, World Population Prospects",
-      "valor": 73.4818184164654,
+      "valor": 73.4830732048507,
       "periodo": "2024",
       "fontes": [
         {
           "nome": "Banco Mundial",
           "publicacao": "Indicadores de Desenvolvimento Mundial (SP.DYN.LE00.IN); dado original: ONU, World Population Prospects",
           "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN",
-          "dataAtualizacao": "2026-11-11"
+          "dataAtualizacao": "2026-12-16"
         }
       ]
     },
@@ -49,7 +49,7 @@
           "nome": "Banco Mundial",
           "publicacao": "Indicadores de Desenvolvimento Mundial (SG.GEN.PARL.ZS); dado original: União Interparlamentar",
           "url": "https://data.worldbank.org/indicator/SG.GEN.PARL.ZS",
-          "dataAtualizacao": "2026-11-11"
+          "dataAtualizacao": "2026-12-16"
         }
       ]
     },
@@ -59,14 +59,14 @@
       "rotulo": "Adultos que sabem ler e escrever no mundo",
       "unidade": "%",
       "origem": "UNESCO, Instituto de Estatística",
-      "valor": 87.7399978637695,
-      "periodo": "2024",
+      "valor": 87.8914566040039,
+      "periodo": "2025",
       "fontes": [
         {
           "nome": "Banco Mundial",
           "publicacao": "Indicadores de Desenvolvimento Mundial (SE.ADT.LITR.ZS); dado original: UNESCO, Instituto de Estatística",
           "url": "https://data.worldbank.org/indicator/SE.ADT.LITR.ZS",
-          "dataAtualizacao": "2026-11-11"
+          "dataAtualizacao": "2026-12-16"
         }
       ]
     },
@@ -83,7 +83,41 @@
           "nome": "Banco Mundial",
           "publicacao": "Indicadores de Desenvolvimento Mundial (VC.IHR.PSRC.P5); dado original: UNODC (ONU, Escritório sobre Drogas e Crime)",
           "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
-          "dataAtualizacao": "2026-11-11"
+          "dataAtualizacao": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "tema": "transporte",
+      "indicador": "IS.AIR.PSGR",
+      "rotulo": "Passageiros transportados por avião no mundo",
+      "unidade": "pessoas",
+      "origem": "OACI (Organização da Aviação Civil Internacional)",
+      "valor": 4268984474.03796,
+      "periodo": "2023",
+      "fontes": [
+        {
+          "nome": "Banco Mundial",
+          "publicacao": "Indicadores de Desenvolvimento Mundial (IS.AIR.PSGR); dado original: OACI (Organização da Aviação Civil Internacional)",
+          "url": "https://data.worldbank.org/indicator/IS.AIR.PSGR",
+          "dataAtualizacao": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "tema": "ambiente",
+      "indicador": "AG.LND.FRST.ZS",
+      "rotulo": "Terra do mundo coberta por floresta",
+      "unidade": "%",
+      "origem": "FAO",
+      "valor": 31.0951828663057,
+      "periodo": "2023",
+      "fontes": [
+        {
+          "nome": "Banco Mundial",
+          "publicacao": "Indicadores de Desenvolvimento Mundial (AG.LND.FRST.ZS); dado original: FAO",
+          "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS",
+          "dataAtualizacao": "2026-12-16"
         }
       ]
     },
@@ -93,14 +127,14 @@
       "rotulo": "População mundial",
       "unidade": "pessoas",
       "origem": "ONU, World Population Prospects",
-      "valor": 8215424893,
+      "valor": 8216360214,
       "periodo": "2025",
       "fontes": [
         {
           "nome": "Banco Mundial",
           "publicacao": "Indicadores de Desenvolvimento Mundial (SP.POP.TOTL); dado original: ONU, World Population Prospects",
           "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
-          "dataAtualizacao": "2026-11-11"
+          "dataAtualizacao": "2026-12-16"
         }
       ]
     }

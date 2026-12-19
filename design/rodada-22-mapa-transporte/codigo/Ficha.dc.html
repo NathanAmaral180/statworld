@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Transporte · Ficha do município</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Transporte" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 36px; padding-bottom: 80px">
+<dc-import name="Topo" nivel="cidade" grupo="Visão geral" titulo="{{titulo}}" lugar="{{C.nome}}" hint-size="100%,250px"></dc-import>
+
+<section class="sw-open" style="margin-top: 32px">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">O que passa por {{C.nome}}?</h2><span class="sw-selo">Traçado oficial</span></div>
+<p style="margin: 6px 0 0; font-size: 16px; color: var(--sub); max-width: 760px">{{C.frase}}</p>
+<div style="position: relative; margin-top: 18px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; max-width: 900px">
+<dc-import name="MapaTr" escopo="regiao" caixa="{{C.caixa}}" modo-mun="trilho" cor-trilho="situacao" foco="{{C.codigo}}" pontos="{{C.pontos}}" nomes="{{C.nomes}}" aria="{{C.ariaMapa}}" hint-size="100%,700px"></dc-import>
+<a href="SaoPaulo.dc.html" style="position: absolute; right: 12px; top: 12px; background: var(--bg); border: 1px solid var(--line2); border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 600">Ver São Paulo inteiro</a>
+</div>
+<ul class="tr-lista" style="margin-top: 18px; max-width: 900px">
+<sc-for list="{{C.passa}}" as="p" hint-placeholder-count="5"><li><span style="{{p.amostra}}"></span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 13px; color: var(--sub)">{{p.tipo}}</span><span style="display: block; color: var(--ink)">{{p.nome}}</span></span><span style="text-align: right"><b>{{p.v}}</b><sc-if value="{{p.selo}}" hint-placeholder-val="{{ false }}"><span class="sw-selo" style="display: block; margin-top: 4px">{{p.selo}}</span></sc-if></span></li></sc-for>
+</ul>
+<div class="sg-fonte"><span class="sw-selo">Abril de 2024</span><span>Ministério dos Transportes, BIT · ANAC · ANTAQ · DNIT, SNV (a baixar)</span></div>
+</div>
+<aside class="sw-lado" aria-live="polite">
+<dc-import name="Cartao" dados="{{C.cartao}}" hint-size="100%,820px"></dc-import>
+</aside>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">{{C.nome}} comparada ao estado e ao Brasil</h2><span class="sw-selo sw-selo-ex">Exemplo, exceto trilhos</span></div>
+<p style="margin: 8px 0 20px; font-size: 16px; color: var(--sub); max-width: 760px">A posição é entre as 645 cidades de São Paulo: 1º é quem tem mais.</p>
+<div class="sg-x"><table class="sg-tab" style="min-width: 760px; max-width: 1100px">
+<thead><tr><th>Medida</th><th>{{C.nome}}</th><th>Posição em SP</th><th>São Paulo</th><th>Brasil</th></tr></thead>
+<tbody><sc-for list="{{C.tabela}}" as="t" hint-placeholder-count="8"><tr><td>{{t.m}}<sc-if value="{{t.selo}}" hint-placeholder-val="{{ false }}"> <span class="sw-selo">{{t.selo}}</span></sc-if></td><td><b>{{t.c}}</b></td><td>{{t.p}}</td><td>{{t.e}}</td><td>{{t.b}}</td></tr></sc-for></tbody>
+</table></div>
+<div class="sg-fonte"><span class="sw-selo">Mensal</span><span class="sw-selo">Anual</span><span>Senatran · PRF 2021 a 2025 · ANAC 2025 · Ministério dos Transportes, BIT, abril de 2024 · IBGE, população</span></div>
+</section>
+
+<section class="sg-bloco">
+<sc-if value="{{C.grande}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Mais motos ou mais carros em {{C.nome}}?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 20px; font-size: 16px; color: var(--sub); max-width: 760px">Se a cidade tivesse 100 veículos.</p>
+<div role="img" aria-label="100 veículos por tipo. Exemplo." style="display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 4px; max-width: 620px"><sc-for list="{{C.cem}}" as="q" hint-placeholder-count="100"><i style="{{q}}"></i></sc-for></div>
+<div class="sg-leg" style="margin-top: 14px"><span><i class="sg-ponto" style="background: var(--m-estrada)"></i>Automóvel 00</span><span><i class="sg-ponto" style="background: var(--m-trilho)"></i>Moto 00</span><span><i class="sg-ponto" style="background: var(--sub)"></i>Caminhão 0</span><span><i class="sg-ponto" style="background: var(--m-agua)"></i>Ônibus 0</span><span><i class="sg-ponto" style="background: var(--k-outra)"></i>Outros 0</span></div>
+</sc-if>
+<sc-if value="{{C.pequena}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Por que esta ficha tem tanto "não tem"?</h2></div>
+<div class="sg-aviso" style="margin-top: 16px; max-width: 900px"><span aria-hidden="true">i</span><span>Borá é a menor cidade do Brasil, com cerca de 900 moradores. Não passa trilho nem BR, não tem aeroporto nem porto. <b>"Não tem" é uma resposta</b>, diferente de "sem dado". Onde há poucos acidentes ou poucos veículos, mostramos o total de 5 anos e não a taxa, que pularia muito de um ano para outro. O que está perto aparece em <a href="Perto.dc.html">Perto de você</a>.</span></div>
+</sc-if>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"cidade":{"editor":"enum","options":["campinas","bora"],"default":"campinas"},"$preview":{"width":1440,"height":2300}}'>
+const AM = { aero: 'display:block;width:12px;height:12px;transform:rotate(45deg);margin:0 4px;flex:none;background:var(--m-ar)', porto: 'display:block;width:14px;height:14px;border-radius:50%;flex:none;background:var(--m-agua)', trilho: 'display:block;width:22px;height:3px;flex:none;background:var(--m-trilho)', estrada: 'display:block;width:22px;height:5px;flex:none;background:var(--m-estrada)', nao: 'display:block;width:22px;height:12px;border-radius:3px;flex:none;background:var(--track)' };
+const CIDADES = {
+  campinas: { nome: 'Campinas', codigo: '3509502', caixa: [638, 345, 80, 62], nomes: ['Campinas', 'Valinhos', 'Vinhedo', 'Hortolândia', 'Sumaré', 'Paulínia', 'Indaiatuba', 'Jaguariúna', 'Monte Mor', 'Itupeva'],
+    frase: 'Cidade grande, com aeroporto (Viracopos), trilhos de carga em operação e rodovias. A cor de cada cidade vizinha diz se o trem passa por ela.',
+    pontos: [{ id: 'VCP', nome: 'Viracopos', tipo: 'aero', lon: -47.134, lat: -23.007, r: 8, rot: true }],
+    passa: [['trilho', 'Trilho em operação', 'Rumo Malha Paulista e Ferrovia Centro-Atlântica', '48 km', ''], ['aero', 'Aeroporto com voo comercial', 'Viracopos, dentro do município', '00,0 mi passageiros', 'Exemplo'], ['estrada', 'Rodovias federais', 'BRs que cortam a cidade', '0', 'A conferir'], ['nao', 'Porto', 'Não tem; o mais perto é Santos', 'não tem', '']],
+    cartao: { selo: 'Município', sobre: 'São Paulo · 000º de 645', lugar: 'Campinas', entre: 'posição entre as 645 cidades', numero: '000', unidade: 'por mil habitantes', rotulo: 'Veículos por mil habitantes',
+      vias: [{ k: 'trilho', r: 'Trilho em operação', v: '48 km', p: 0.92, pos: '8º de 645' }, { k: 'estrada', r: 'Mortos nas BRs, por 100 mil', v: '00,0', p: 0.55, pos: '000º de 645' }, { k: 'agua', r: 'Carga nos portos', nao: true, naoTxt: 'não tem porto' }, { k: 'ar', r: 'Passageiros no aeroporto', v: '00,0 mi', p: 0.96, pos: '0º de 645' }],
+      fatos: [{ r: 'Motos por mil habitantes', v: '000' }, { r: 'Acidentes com morto nas BRs, 2021 a 2025', v: '00' }, { r: 'Destinos com voo direto', v: '00' }] },
+    tabela: [['Veículos por mil habitantes', '000', '000º', '000', '000', 'Exemplo'], ['Motos por mil habitantes', '000', '000º', '000', '000', 'Exemplo'], ['Trilho em operação', '48 km', '8º', '4.454 km', '28.000 km', ''], ['Mortos nas BRs, 2021 a 2025', '00', '00º', '0.000', '00.000', 'Exemplo'], ['Mortos nas BRs por 100 mil', '00,0', '000º', '00,0', '00,0', 'Exemplo'], ['Passageiros no aeroporto, 2025', '00,0 mi', '0º', '00,0 mi', '000,0 mi', 'Exemplo'], ['Distância ao porto de mar', '141 km', '—', '—', '—', '']],
+    grande: true },
+  bora: { nome: 'Borá', codigo: '3507209', caixa: [251, 268, 80, 62], nomes: ['Borá', 'Paraguaçu Paulista', 'Quatá', 'Lutécia', 'Assis', 'Echaporã', 'Oscar Bressane', 'João Ramalho'],
+    frase: 'A menor cidade do Brasil. Nenhum trilho passa por ela, e a cor das vizinhas mostra onde o trem passa e onde já passou.',
+    pontos: [],
+    passa: [['nao', 'Trilho', 'Não passa pela cidade', 'não tem', ''], ['nao', 'Aeroporto com voo comercial', 'Não tem; o mais perto é Presidente Prudente', 'não tem', ''], ['estrada', 'Rodovias federais', 'BRs que cortam a cidade', 'não tem', 'A conferir'], ['nao', 'Porto', 'Não tem', 'não tem', '']],
+    cartao: { selo: 'Município', sobre: 'São Paulo · a menor do Brasil', lugar: 'Borá', entre: 'posição entre as 645 cidades', numero: '000', unidade: 'por mil habitantes', rotulo: 'Veículos por mil habitantes',
+      vias: [{ k: 'trilho', r: 'Trilho na cidade', nao: true, naoTxt: 'não tem' }, { k: 'estrada', r: 'BR na cidade', nao: true, naoTxt: 'não tem (a conferir)' }, { k: 'agua', r: 'Porto', nao: true, naoTxt: 'não tem' }, { k: 'ar', r: 'Aeroporto com voo comercial', nao: true, naoTxt: 'não tem' }],
+      fatos: [{ r: 'Veículos no total', v: '000' }, { r: 'Motos por mil habitantes', v: '000' }, { r: 'Aeroporto mais perto', v: '91 km' }] },
+    tabela: [['Veículos por mil habitantes', '000', '000º', '000', '000', 'Exemplo'], ['Motos por mil habitantes', '000', '000º', '000', '000', 'Exemplo'], ['Trilho em operação', 'não tem', '—', '4.454 km', '28.000 km', ''], ['Mortos nas BRs, 2021 a 2025', 'não tem BR', '—', '0.000', '00.000', 'A conferir'], ['Passageiros no aeroporto, 2025', 'não tem', '—', '00,0 mi', '000,0 mi', ''], ['Distância ao porto de mar', '470 km', '—', '—', '—', '']],
+    pequena: true }
+};
+class Component extends DCLogic {
+  renderVals() {
+    const tema = this.props.tema ?? 'claro';
+    const K = CIDADES[this.props.cidade ?? 'campinas'] || CIDADES.campinas;
+    const cem = []; [[60, 'var(--m-estrada)'], [25, 'var(--m-trilho)'], [6, 'var(--sub)'], [2, 'var(--m-agua)'], [7, 'var(--k-outra)']].forEach(t => { for (let i = 0; i < t[0]; i++) cem.push('display:block;aspect-ratio:1;border-radius:2px;background:' + t[1]); });
+    const C = Object.assign({}, K, {
+      ariaMapa: 'Mapa de ' + K.nome + ' e das cidades vizinhas com os trilhos',
+      passa: K.passa.map(p => ({ amostra: AM[p[0]], tipo: p[1], nome: p[2], v: p[3], selo: p[4] })),
+      tabela: K.tabela.map(t => ({ m: t[0], c: t[1], p: t[2], e: t[3], b: t[4], selo: t[5] })),
+      cem, grande: !!K.grande, pequena: !!K.pequena
+    });
+    return { tema, temaRot: tema === 'escuro' ? 'Tema claro' : 'Tema escuro', C, titulo: 'O transporte de ' + K.nome };
+  }
+}
+</script>
+</body>
+</html>

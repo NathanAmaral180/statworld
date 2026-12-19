@@ -1,0 +1,107 @@
+---
+// Tema Transporte (design da rodada 21, design/rodada-21-transporte/), no mesmo esqueleto de Segurança e Política: cada aba é uma lista de
+// blocos "pergunta + forma(s) + fonte" montada em src/lib/transporte.ts; textos em src/config/temas/transporte.json.
+// A forma de cada bloco vem do dado (sem formato fixo). Sem anúncio nas páginas deste tema.
+import Base from '../../layouts/Base.astro';
+import Abas from '../Abas.astro';
+import FormaBarras from '../formas/FormaBarras.astro';
+import FormaMapa from '../formas/FormaMapa.astro';
+import FormaCartao from '../formas/FormaCartao.astro';
+import FormaAntesAgora from '../formas/FormaAntesAgora.astro';
+import FormaRankingAnda from '../formas/FormaRankingAnda.astro';
+import FormaDestaque from '../formas/FormaDestaque.astro';
+import FormaPartes from '../formas/FormaPartes.astro';
+import FormaFaixa from '../formas/FormaFaixa.astro';
+import FormaPontos from '../formas/FormaPontos.astro';
+import Seletor from '../formas/Seletor.astro';
+import FormasPol from '../politica/Formas.astro';
+import FormasSeg from '../seguranca/FormasSeg.astro';
+import FormasTr from './FormasTr.astro';
+import site from '../../config/site.json';
+import cfg from '../../config/temas/transporte.json';
+import { abasDe } from '../../lib/catalogo';
+import { paginaTransporte } from '../../lib/transporte';
+import '../politica/politica.css';
+import '../seguranca/seguranca.css';
+import './transporte.css';
+
+interface Props { pais: any; aba: string; trilha?: string }
+const { pais, aba, trilha } = Astro.props;
+const d = paginaTransporte(pais, aba);
+const abas = abasDe('transporte-infraestrutura', pais);
+const T = cfg.textos;
+const proprias = ['acumulado'];
+const transporte = ['rede', 'quadrados', 'fitas', 'calor', 'comparar'];
+---
+<Base titulo={d.titulo} descricao={d.descricao} temaAtual="transporte-infraestrutura" semAnuncios>
+  <section class="conteudo pagina pol sg tr" data-fm-pagina>
+    <p class="trilha">{cfg.trilha} / {trilha ?? pais.nome}</p>
+    <h1>{d.titulo}</h1>
+    {abas.length > 0 && <Abas itens={abas} atual={aba} rotulo={cfg.rotuloAbas} emBreve={site.textos.emBreve} />}
+
+    {d.blocos.map((b: any, k: number) => (
+      <section class:list={['fm', k === 0 ? 'pol-primeiro' : 'fm-bloco']} data-forma-grupo={b.formas.length > 1 ? '' : undefined}>
+        {b.titulo && (k === 0 ? <h2 class="pergunta">{b.titulo}</h2> : <h2>{b.titulo}</h2>)}
+        {b.desc && <p class="fm-bloco-desc">{b.desc}</p>}
+        {b.selos && <div class="fm-carimbo">{b.selos.map((s: string) => <span class="fm-selo">{s}</span>)}</div>}
+        {b.formas.length > 1 && <Seletor opcoes={b.formas.map((f: any) => ({ id: f.id, rot: f.rot, icone: f.icone }))} atual={b.formas[0].id} rotulo={T.rotuloSeletor} />}
+        <div class:list={['fm-cols', { 'pol-largo': b.largo && !b.lado }]}>
+          <div data-fm-area style={b.formas.length > 1 ? 'margin-top:20px' : undefined}>
+            {b.formas.map((f: any, i: number) => (
+              <div data-forma-painel={b.formas.length > 1 ? f.id : undefined} hidden={i > 0}>
+                {f.tipo === 'barras' && <FormaBarras {...f.p} />}
+                {f.tipo === 'mapa' && <div class="pol-mapa"><FormaMapa {...f.p} /></div>}
+                {f.tipo === 'antes' && <FormaAntesAgora {...f.p} />}
+                {f.tipo === 'anda' && <FormaRankingAnda {...f.p} />}
+                {f.tipo === 'destaque' && <FormaDestaque {...f.p} />}
+                {f.tipo === 'partes' && <FormaPartes {...f.p} />}
+                {f.tipo === 'faixa' && <FormaFaixa {...f.p} />}
+                {f.tipo === 'pontos' && <FormaPontos {...f.p} />}
+                {f.tipo === 'dividida' && <FormasPol tipo="dividida" p={f.p} />}
+                {proprias.includes(f.tipo) && <FormasSeg tipo={f.tipo} p={f.p} />}
+                {transporte.includes(f.tipo) && <FormasTr tipo={f.tipo} p={f.p} />}
+              </div>
+            ))}
+          </div>
+          {b.lado ? (
+            <>
+              <button type="button" class="fm-fundo" data-fm-fundo aria-label={T.fechar}></button>
+              <aside class="fm-lado" data-fm-lado aria-live="polite">
+                <div class="fm-so-pc" data-fm-vazio>
+                  <FormaCartao {...b.lado.base} textos={{ fechar: T.fechar }}><Fragment slot="default"><ul class="pol-cor">{b.lado.base.linhas.map((l: any) => <li><span><i class="pl-ponto" style={`background:${l.cor}`}></i>{l.nome}</span><b>{l.v}</b><span class="pol-cor-t"><span style={`width:${l.w}%;background:${l.cor}`}></span></span></li>)}</ul></Fragment></FormaCartao>
+                  <p class="dica">{b.dica ?? T.vazio}</p>
+                </div>
+                {b.lado.cartoes.map((c: any) => (
+                  <FormaCartao {...c} oculto textos={{ fechar: T.fechar }}><ul class="pol-cor">{c.linhas.map((l: any) => <li><span><i class="pl-ponto" style={`background:${l.cor}`}></i>{l.nome}</span><b>{l.v}</b><span class="pol-cor-t"><span style={`width:${l.w}%;background:${l.cor}`}></span></span></li>)}</ul></FormaCartao>
+                ))}
+              </aside>
+            </>
+          ) : !b.largo ? <div></div> : null}
+        </div>
+        {b.link && <p class="sg-link"><a href={b.link.href}>{b.link.rot} →</a></p>}
+        {b.nota && <p class="fm-nota">{b.nota}</p>}
+      </section>
+    ))}
+    {d.aviso && <p class="sg-aviso">{d.aviso}</p>}
+  </section>
+</Base>
+
+<script>
+  import '../formas/formas-cliente.ts';
+  import './transporte-cliente.ts';
+</script>
+
+<style>
+  .pagina { padding-top: 40px; padding-bottom: 80px; }
+  .trilha { margin: 0 0 12px; color: var(--sub); font-size: 17px; }
+  h1 { margin: 0 0 24px; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; }
+  .pol-primeiro { margin-top: 36px; }
+  .pergunta { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -.015em; }
+  .dica { margin: 10px 4px 0; font-size: 13px; color: var(--faint); }
+  @media (max-width: 900px) { .pergunta { font-size: 23px; } }
+  @media (max-width: 640px) {
+    .pagina { padding-top: 16px; }
+    .trilha { font-size: 14px; margin-bottom: 4px; }
+    h1 { font-size: 28px; }
+  }
+</style>

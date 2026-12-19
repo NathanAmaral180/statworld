@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Transporte · Portos</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Transporte" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 36px; padding-bottom: 80px">
+<dc-import name="Topo" nivel="br" grupo="Água" aba="Portos" titulo="Os portos do Brasil" hint-size="100%,250px"></dc-import>
+
+<div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 28px">
+<div class="sg-seg sw-scroll" role="group" aria-label="Forma"><sc-for list="{{formas}}" as="f" hint-placeholder-count="3"><button type="button" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.rot}}</button></sc-for></div>
+<div class="sg-seg sg-seg-sm" role="group" aria-label="Período"><button type="button" aria-pressed="true">2025</button><button type="button" aria-pressed="false">2026 até agora</button></div>
+</div>
+
+<section class="sw-open" style="margin-top: 28px">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">{{pergunta}}</h2><span class="sw-selo sw-selo-ex">Exemplo · cargas sorteadas</span></div>
+<p style="margin: 6px 0 0; font-size: 16px; color: var(--sub); max-width: 760px">{{explica}}</p>
+<div class="sg-fonte" style="margin-top: 10px"><span class="sw-selo">Mensal</span><span>ANTAQ, Estatístico Aquaviário, portos públicos e terminais privados, 2025</span></div>
+<sc-if value="{{eMapa}}" hint-placeholder-val="{{ true }}">
+<div style="margin-top: 18px; max-width: 900px">
+<dc-import name="MapaTr" escopo="br" cor-trilho="neutro" cores="{{cores}}" pontos="{{pontos}}" foco="{{foco}}" on-foco="{{mudaFoco}}" aria="{{ariaMapa}}" hint-size="100%,925px"></dc-import>
+</div>
+<div class="sg-leg" style="margin-top: 16px"><sc-for list="{{cargas}}" as="c" hint-placeholder-count="5"><span><i class="sg-ponto" style="{{c.cor}}"></i>{{c.rot}}</span></sc-for>
+<sc-if value="{{eEstados}}" hint-placeholder-val="{{ false }}"><span><i class="sg-ponto" style="background: var(--track); box-shadow: inset 0 0 0 1px var(--line2)"></i>não tem porto</span><span><i class="sg-ponto sw-hatch" style="box-shadow: inset 0 0 0 1px var(--line2)"></i>sem dado</span></sc-if>
+<span><svg class="tr-amostra" aria-hidden="true" viewBox="0 0 30 12"><line x1="0" y1="6" x2="30" y2="6" style="stroke: var(--line2)" stroke-width="1.4"></line></svg>trilho em operação, para situar</span></div>
+<p class="sg-nota" style="margin: 8px 0 0">{{notaTamanho}}</p>
+</sc-if>
+<sc-if value="{{eLista}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 4px; margin-top: 18px">
+<sc-for list="{{lista}}" as="p" hint-placeholder-count="22"><button type="button" class="tr-pbar" onMouseEnter="{{p.entra}}" onClick="{{p.clica}}" style="{{p.linha}}"><span style="font-size: 15px">{{p.nome}}</span><span style="display: flex; gap: 1px; height: 18px"><span style="{{p.largura}}"><sc-for list="{{p.partes}}" as="q" hint-placeholder-count="4"><i style="{{q}}"></i></sc-for></span></span><b style="font-size: 15px; text-align: right">00,0 mi t</b></button></sc-for>
+</div>
+<div class="sg-leg" style="margin-top: 14px"><sc-for list="{{cargas}}" as="c" hint-placeholder-count="5"><span><i class="sg-ponto" style="{{c.cor}}"></i>{{c.rot}}</span></sc-for></div>
+</sc-if>
+</div>
+<aside class="sw-lado" aria-live="polite">
+<article class="sw-card" style="background: var(--bg); border: 1px solid var(--line2); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="sw-selo">{{c.selo}}</span><span style="font-size: 15px; color: var(--sub)">{{c.sobre}}</span><span class="sw-selo sw-selo-ex" style="margin-left: auto">Exemplo</span></div>
+<div>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em">{{c.nome}}</h3>
+<div style="display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-top: 8px"><span style="font-size: 52px; line-height: 1; font-weight: 700; letter-spacing: -0.02em">000,0</span><span style="font-size: 18px; color: var(--sub)">milhões de toneladas</span></div>
+<div style="font-size: 15px; color: var(--sub); margin-top: 6px">Carga movimentada em 2025, entrando e saindo</div>
+</div>
+<div style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sub)">De cada 100 toneladas</span>
+<div role="img" aria-label="Divisão da carga por tipo. Exemplo." style="display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 2px"><sc-for list="{{c.cem}}" as="q" hint-placeholder-count="100"><i style="{{q}}"></i></sc-for></div>
+<sc-for list="{{c.tipos}}" as="t" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--sub)"><i style="{{t.ponto}}"></i><span style="flex: 1">{{t.rot}}</span><b style="color: var(--ink)">{{t.v}}</b></div></sc-for>
+</div>
+<div style="background: var(--surf); border-radius: 10px; padding: 6px 14px">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line)"><span style="color: var(--sub); font-size: 15px">Mercadoria que mais passa</span><b style="font-size: 15px">{{c.merc}}</b></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line)"><span style="color: var(--sub); font-size: 15px">Posição entre os portos</span><b style="font-size: 15px">{{c.pos}}</b></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0"><span style="color: var(--sub); font-size: 15px">Mudança desde 2024</span><b style="font-size: 15px">+0,0%</b></div>
+</div>
+<div class="sg-fonte" style="margin-top: 0"><span class="sw-selo">Mensal</span><span>ANTAQ, Estatístico Aquaviário, 2025</span></div>
+</article>
+<p class="sg-nota" style="margin: 12px 0 0">Passe o mouse num porto; clique para fixar. No modo Estados, o cartão mostra o maior porto do estado.</p>
+</aside>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Este ano está passando mais ou menos carga por {{nomeCurto}}?</h2><span class="sw-selo sw-selo-ex">Exemplo · curvas ilustrativas</span></div>
+<p style="margin: 8px 0 20px; font-size: 16px; color: var(--sub); max-width: 760px">Toneladas por mês. A faixa vai do menor ao maior mês de 2021 a 2025. A linha forte é 2026; o último mês ainda está em apuração.</p>
+<div style="max-width: 980px">
+<svg role="img" aria-label="Carga por mês no porto, 2026 sobre a faixa de 2021 a 2025. Exemplo." viewBox="0 0 600 220" width="100%" style="display: block; overflow: visible">
+<path d="{{faixa}}" style="fill: var(--track)"></path>
+<sc-for list="{{anosVelhos}}" as="a" hint-placeholder-count="5"><polyline points="{{a}}" fill="none" vector-effect="non-scaling-stroke" style="stroke: var(--line2); stroke-width: 1"></polyline></sc-for>
+<polyline points="{{ano}}" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" style="stroke: var(--m-agua); stroke-width: 3"></polyline>
+<polyline points="{{apura}}" fill="none" vector-effect="non-scaling-stroke" style="stroke: var(--m-agua); stroke-width: 3; stroke-dasharray: 2 5"></polyline>
+<sc-for list="{{meses}}" as="m" hint-placeholder-count="12"><text x="{{m.x}}" y="214" text-anchor="middle" style="font-size: 11px; fill: var(--faint)">{{m.t}}</text></sc-for>
+</svg>
+</div>
+<div class="sg-leg" style="margin-top: 12px"><span><i class="sg-ponto" style="background: var(--track)"></i>2021 a 2025</span><span><i style="width: 18px; height: 3px; background: var(--m-agua)"></i>2026</span><span><i style="width: 18px; border-top: 3px dotted var(--m-agua)"></i>em apuração</span></div>
+<div class="sg-fonte"><span class="sw-selo">Mensal</span><span>ANTAQ, Estatístico Aquaviário · atualizado em 00 de mês de 2026</span></div>
+</section>
+
+<section class="sg-bloco">
+<div class="sg-2">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Quais portos levam mais grãos, minério ou petróleo?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 18px; font-size: 16px; color: var(--sub)">Escolha a mercadoria. Os 8 portos que mais movimentam, em milhões de toneladas.</p>
+<div class="sg-seg sg-seg-sm sw-scroll" role="group" aria-label="Mercadoria" style="margin-bottom: 14px"><sc-for list="{{mercs}}" as="m" hint-placeholder-count="4"><button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}">{{m.rot}}</button></sc-for></div>
+<sc-for list="{{topMerc}}" as="p" hint-placeholder-count="8"><div class="tr-abar"><span style="font-size: 15px">{{p.nome}}</span><span style="height: 14px; background: var(--track); border-radius: 2px"><i style="{{p.barra}}"></i></span><b style="font-size: 15px; text-align: right">00,0</b></div></sc-for>
+<div class="sg-fonte"><span class="sw-selo">Mensal</span><span>ANTAQ, por mercadoria, 2025</span></div>
+</div>
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">O caminho da soja, da fazenda ao porto</h2><span class="sw-selo">A conferir</span></div>
+<p style="margin: 8px 0 18px; font-size: 16px; color: var(--sub)">Por estrada, trilho ou rio, até qual porto. Só entra se uma fonte oficial ligar a origem da carga ao porto de saída.</p>
+<div style="border: 1.5px dashed var(--line2); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: grid; grid-template-columns: 1fr 24px 1fr 24px 1fr; gap: 6px; align-items: center; font-size: 14px; text-align: center">
+<span style="border: 1px solid var(--line2); border-radius: 8px; padding: 10px 6px">Estado onde a soja nasce</span><span aria-hidden="true" style="color: var(--faint)">→</span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="border-radius: 6px; padding: 4px; background: color-mix(in oklch, var(--m-estrada) 25%, var(--bg))">estrada</span><span style="border-radius: 6px; padding: 4px; background: color-mix(in oklch, var(--m-trilho) 22%, var(--bg))">trilho</span><span style="border-radius: 6px; padding: 4px; background: color-mix(in oklch, var(--m-agua) 22%, var(--bg))">rio</span></span><span aria-hidden="true" style="color: var(--faint)">→</span>
+<span style="border: 1px solid var(--line2); border-radius: 8px; padding: 10px 6px">Porto de saída</span>
+</div>
+<p class="sg-nota" style="margin: 0">O que já temos: produção por estado (IBGE, no site), carga por porto (ANTAQ) e por ferrovia (ANTT). O que falta: quanto de cada estado vai para cada porto, e por qual caminho. Sem isso, não desenhamos o caminho.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">E os rios?</h2><span class="sw-selo" style="font-style: italic">Em breve</span></div>
+<p style="margin: 8px 0 0; font-size: 16px; color: var(--sub); max-width: 760px">As hidrovias entram como linhas no mesmo mapa quando o traçado da base do Ministério for baixado. A carga pelos rios vem da ANTAQ, navegação interior. Os portos de rio (Manaus, Santarém, Itacoatiara, Porto Velho, Miritituba) já aparecem acima.</p>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":3700}}'>
+function rng(s) { return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+// Posições reais; tamanho, carga principal e estado de exemplo (a conferir na ANTAQ).
+const PORTOS = [['santos','Santos','SP',-46.30,-23.97,10,'cont','Público'],['itaqui','Itaqui e Ponta da Madeira','MA',-44.37,-2.57,10,'min','Público e privado'],['tubarao','Tubarão','ES',-40.25,-20.29,9,'min','Terminal privado'],['itaguai','Itaguaí','RJ',-43.83,-22.93,8,'min','Público e privado'],['paranagua','Paranaguá','PR',-48.51,-25.50,7,'graos','Público'],['angra','Angra dos Reis','RJ',-44.23,-23.05,7,'pet','Terminal privado'],['riogrande','Rio Grande','RS',-52.09,-32.05,6,'graos','Público'],['saosebastiao','São Sebastião','SP',-45.40,-23.81,6,'pet','Público e privado'],['suape','Suape','PE',-34.95,-8.39,6,'pet','Público'],['viladoconde','Vila do Conde','PA',-48.75,-1.55,6,'min','Público'],['pecem','Pecém','CE',-38.82,-3.54,5,'cont','Público'],['manaus','Manaus','AM',-60.02,-3.14,5,'cont','Público e privado'],['itajai','Itajaí e Navegantes','SC',-48.66,-26.90,5,'cont','Público e privado'],['sfs','São Francisco do Sul','SC',-48.64,-26.24,5,'graos','Público'],['salvador','Salvador e Aratu','BA',-38.50,-12.85,5,'pet','Público'],['rio','Rio de Janeiro','RJ',-43.19,-22.89,5,'cont','Público'],['santarem','Santarém','PA',-54.72,-2.42,4,'graos','Público'],['itacoatiara','Itacoatiara','AM',-58.44,-3.14,4,'graos','Terminal privado'],['portovelho','Porto Velho','RO',-63.90,-8.76,4,'graos','Público'],['miritituba','Miritituba','PA',-56.00,-4.29,4,'graos','Terminal privado'],['imbituba','Imbituba','SC',-48.66,-28.23,3,'outra','Público'],['maceio','Maceió','AL',-35.73,-9.68,3,'outra','Público']];
+const CARGA = { min: ['Minério', 'var(--k-minerio)'], graos: ['Grãos', 'var(--k-graos)'], pet: ['Petróleo e derivados', 'var(--k-petroleo)'], cont: ['Contêiner', 'var(--k-conteiner)'], outra: ['Outras cargas', 'var(--k-outra)'] };
+const KS = ['min', 'graos', 'pet', 'cont', 'outra'];
+const MERC = { min: 'minério de ferro', graos: 'soja', pet: 'petróleo', cont: 'contêineres', outra: 'açúcar' };
+// Estado pelo porto principal (exemplo). 'nao' = não tem porto; 'semdado' = hachura.
+const UFC = { AM: 'cont', PA: 'min', AP: 'outra', RO: 'graos', MA: 'min', CE: 'cont', RN: 'outra', PB: 'outra', PE: 'pet', AL: 'outra', SE: 'outra', BA: 'pet', ES: 'min', RJ: 'pet', SP: 'cont', PR: 'graos', SC: 'cont', RS: 'graos', PI: 'outra', MS: 'graos', AC: 'semdado', RR: 'semdado', MT: 'nao', TO: 'nao', GO: 'nao', DF: 'nao', MG: 'nao' };
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { forma: 'mapa', fixo: 'santos', previa: null, merc: 'graos' }; }
+  renderVals() {
+    const tema = this.props.tema ?? 'claro';
+    const st = this.state;
+    const formas = [['mapa', 'Portos no mapa'], ['estados', 'Estados pelo porto principal'], ['lista', 'Lista em ordem']].map(f => ({ rot: f[1], on: st.forma === f[0] ? 'true' : 'false', pick: () => this.setState({ forma: f[0] }) }));
+    const eEstados = st.forma === 'estados';
+    const foco = st.previa ?? st.fixo;
+    const mudaFoco = (id, m) => { if (m === 'previa') this.setState({ previa: id }); else if (m === 'fixar') this.setState(s => ({ fixo: s.fixo === id ? 'santos' : id, previa: null })); else this.setState({ previa: null }); };
+    const pontos = PORTOS.map(p => ({ id: p[0], nome: p[1], tipo: 'porto', lon: p[3], lat: p[4], r: (eEstados ? 2 : 3) + p[5] * (eEstados ? 0.45 : 1.05), cor: eEstados ? 'var(--ink)' : CARGA[p[6]][1], rot: !eEstados && p[5] >= 9 }));
+    const cores = {};
+    if (eEstados) Object.keys(UFC).forEach(u => { const k = UFC[u]; cores[u] = k === 'semdado' ? 'semdado' : k === 'nao' ? 'var(--track)' : 'color-mix(in oklch, ' + CARGA[k][1] + ' 70%, var(--bg))'; });
+    let porto = PORTOS.find(p => p[0] === foco);
+    if (!porto && foco && UFC[foco]) porto = PORTOS.find(p => p[2] === foco);
+    if (!porto) porto = PORTOS[0];
+    const r = rng(porto[1].length * 13 + 3);
+    const w = KS.map(k => (k === porto[6] ? 46 : 4) + r() * 12); const tw = w.reduce((a, b) => a + b, 0);
+    const n = w.map(v => Math.round(v / tw * 100)); n[KS.indexOf(porto[6])] += 100 - n.reduce((a, b) => a + b, 0);
+    const cem = []; KS.forEach((k, i) => { for (let j = 0; j < n[i]; j++) cem.push('display:block;aspect-ratio:1;border-radius:2px;background:' + CARGA[k][1]); });
+    const ordem = KS.map((k, i) => [k, n[i]]).sort((a, b) => b[1] - a[1]);
+    const c = { selo: porto[7], sobre: porto[2] + ' · ' + (PORTOS.indexOf(porto) + 1) + 'º de 00', nome: porto[1], cem, merc: MERC[porto[6]], pos: '0º de 00',
+      tipos: ordem.map(o => ({ rot: CARGA[o[0]][0], v: o[1] + ' t', ponto: 'display:block;width:12px;height:12px;border-radius:3px;flex:none;background:' + CARGA[o[0]][1] })) };
+    const rl = rng(9);
+    const lista = PORTOS.map((p, i) => { const ww = KS.map(k => (k === p[6] ? 46 : 3) + rl() * 10); const on = p[0] === foco;
+      return { nome: p[1], entra: () => mudaFoco(p[0], 'previa'), clica: () => mudaFoco(p[0], 'fixar'), largura: 'display:flex;gap:1px;height:100%;width:' + (100 - i * 4.1) + '%',
+        partes: KS.map((k, j) => 'display:block;flex:' + ww[j].toFixed(1) + ' 1 0;background:' + CARGA[k][1]),
+        linha: 'border:0;width:100%;text-align:left;padding:4px 8px;border-radius:8px;cursor:pointer;color:var(--ink);background:' + (on ? 'var(--surf);box-shadow:inset 3px 0 0 var(--accent)' : 'transparent') }; });
+    const rs = rng(porto[1].length + 40);
+    const X = (i) => (i * 600 / 11).toFixed(1), Y = (v) => (200 - v * 1.7).toFixed(1);
+    const base = Array.from({ length: 12 }, (_, i) => 62 + Math.sin(i / 1.7 + 1) * 16 + rs() * 6);
+    const velhos = [0, 1, 2, 3, 4].map(k => base.map(v => v - 14 + k * 4 + rs() * 8));
+    const hi = base.map((_, i) => Math.max.apply(null, velhos.map(a => a[i]))), lo = base.map((_, i) => Math.min.apply(null, velhos.map(a => a[i])));
+    const faixa = 'M' + hi.map((v, i) => X(i) + ',' + Y(v)).join('L') + 'L' + lo.slice().reverse().map((v, i) => X(11 - i) + ',' + Y(v)).join('L') + 'Z';
+    const ano = base.slice(0, 11).map(v => v + 8 + rs() * 6);
+    const rm = rng(st.merc.length * 5 + 1);
+    const topMerc = PORTOS.filter((p, i) => p[6] === st.merc || i % 3 === 0).slice(0, 8).map((p, i) => ({ nome: p[1], barra: 'display:block;height:100%;border-radius:2px;background:' + (i === 0 ? CARGA[st.merc][1] : 'var(--bar)') + ';width:' + (100 - i * 11 - rm() * 4).toFixed(0) + '%' }));
+    return {
+      tema, temaRot: tema === 'escuro' ? 'Tema claro' : 'Tema escuro', formas,
+      eMapa: st.forma !== 'lista', eLista: st.forma === 'lista', eEstados,
+      pergunta: eEstados ? 'O que o maior porto de cada estado leva?' : 'O que cada porto leva, e quanto?',
+      explica: eEstados ? 'Cada estado com a cor da carga que mais passa pelo seu maior porto, de mar ou de rio. Estados sem porto ficam em cinza liso.' : 'O tamanho do círculo é a carga movimentada no ano. A cor é o tipo de carga que mais passa por ele.',
+      ariaMapa: eEstados ? 'Mapa dos estados pela carga principal do seu maior porto' : 'Mapa dos portos pelo tamanho da carga e pelo tipo principal',
+      notaTamanho: eEstados ? 'Os pontos pretos marcam onde ficam os portos. "Não tem porto" é diferente de "sem dado".' : 'Círculo maior, mais toneladas. Em toneladas, nunca somado com passageiros.',
+      cores, pontos, foco, mudaFoco, c, lista, nomeCurto: porto[1],
+      cargas: KS.map(k => ({ rot: CARGA[k][0], cor: 'background:' + CARGA[k][1] })),
+      faixa, anosVelhos: velhos.map(a => a.map((v, i) => X(i) + ',' + Y(v)).join(' ')),
+      ano: ano.slice(0, 10).map((v, i) => X(i) + ',' + Y(v)).join(' '), apura: [9, 10].map(i => X(i) + ',' + Y(ano[i])).join(' '),
+      meses: ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'].map((m, i) => ({ x: X(i), t: m })),
+      mercs: [['graos', 'Grãos'], ['min', 'Minério'], ['pet', 'Petróleo'], ['cont', 'Contêiner']].map(m => ({ rot: m[1], on: st.merc === m[0] ? 'true' : 'false', pick: () => this.setState({ merc: m[0] }) })), topMerc
+    };
+  }
+}
+</script>
+</body>
+</html>

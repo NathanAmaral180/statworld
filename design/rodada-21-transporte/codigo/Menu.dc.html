@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Transporte · Menu do tema</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Transporte" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 36px; padding-bottom: 80px">
+<dc-import name="Topo" nivel="br" grupo="Visão geral" hint-size="100%,250px"></dc-import>
+
+<section style="margin-top: 40px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">O menu do tema</h2></div>
+<p style="margin: 6px 0 24px; font-size: 16px; color: var(--sub); max-width: 760px">Seis grupos, em ordem de "como as coisas andam": trilhos, água, ar, estradas, veículos e uma ferramenta. Abaixo, o que cada aba mostra em cada nível.</p>
+<div class="tr-menu">
+<sc-for list="{{grupos}}" as="g" hint-placeholder-count="6">
+<div style="border-top: 2px solid var(--ink); padding-top: 14px">
+<div style="display: flex; align-items: center; gap: 10px"><span style="{{g.amostra}}"></span><b style="font-size: 18px">{{g.nome}}</b></div>
+<p style="margin: 6px 0 10px; font-size: 14px; color: var(--sub)">{{g.pergunta}}</p>
+<sc-for list="{{g.abas}}" as="a" hint-placeholder-count="3"><a href="#" style="display: flex; justify-content: space-between; gap: 8px; align-items: center; min-height: 40px; color: var(--ink); border-bottom: 1px solid var(--line); font-size: 15px">{{a.nome}}<sc-if value="{{a.selo}}" hint-placeholder-val="{{ false }}"><span class="sw-selo">{{a.selo}}</span></sc-if></a></sc-for>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">O que cada aba mostra em cada nível</h2></div>
+<div class="sg-leg" style="margin: 14px 0 18px"><sc-for list="{{legenda}}" as="l" hint-placeholder-count="6"><span><i style="{{l.cor}}"></i>{{l.rot}}</span></sc-for></div>
+<div class="sg-x"><table class="sg-tab" style="min-width: 860px">
+<thead><tr><th>Aba</th><th style="text-align: left">Brasil por estado</th><th style="text-align: left">Estado por município</th><th style="text-align: left">Ficha da cidade</th></tr></thead>
+<tbody><sc-for list="{{linhas}}" as="l" hint-placeholder-count="12"><tr><td><span style="color: var(--sub); font-size: 13px">{{l.g}}</span><br><b>{{l.aba}}</b></td><sc-for list="{{l.n}}" as="c" hint-placeholder-count="3"><td style="text-align: left"><span style="display: inline-flex; align-items: center; gap: 8px"><i style="{{c.cor}}"></i>{{c.t}}</span></td></sc-for></tr></sc-for></tbody>
+</table></div>
+<div class="sg-fonte"><span>Tudo vem da configuração do tema: nomes, grupos e situações. Outro país troca a lista sem mexer no código.</span></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":2100}}'>
+const ST = { tem: ['Tem', 'background:var(--ink)'], estado: ['Só o número do estado', 'background:var(--sub)'], semdado: ['Sem dado neste nível', 'background:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 0 1px var(--line2)'], baixar: ['Traçado a baixar', 'box-shadow:inset 0 0 0 1.5px var(--sub)'], breve: ['Em breve', 'box-shadow:inset 0 0 0 1.5px var(--faint);border-radius:50%'], conferir: ['A conferir', 'background:var(--track);box-shadow:inset 0 0 0 1px var(--line2)'] };
+const G = [
+  ['Trilhos', 'Por onde o trem passa e quanto leva?', 'background:var(--m-trilho);height:4px', [['Mapa dos trilhos', ['tem', 'tem', 'tem']], ['Carga nos trilhos', ['tem', 'estado', 'estado']], ['Projetos', ['tem', 'estado', 'estado']]]],
+  ['Água', 'O que entra e sai pelos portos e rios?', 'background:var(--m-agua);height:12px;width:12px;border-radius:50%', [['Portos', ['tem', 'tem', 'semdado']], ['Rios', ['breve', 'breve', 'breve']]]],
+  ['Ar', 'Para onde se voa e quanta gente?', 'background:var(--m-ar);height:10px;width:10px;transform:rotate(45deg)', [['Aeroportos', ['tem', 'tem', 'tem']], ['Rotas', ['tem', 'tem', 'tem']]]],
+  ['Estradas', 'Como estão as BRs e onde se morre nelas?', 'background:var(--m-estrada);height:6px', [['Rodovias federais', ['baixar', 'baixar', 'baixar']], ['Acidentes nas BRs', ['tem', 'tem', 'tem']]]],
+  ['Veículos', 'Quantos carros, motos e caminhões?', 'background:var(--sub);height:4px', [['Frota', ['tem', 'tem', 'tem']], ['Motos e carros', ['tem', 'tem', 'tem']]]],
+  ['Perto de você', 'O que fica mais perto da sua cidade?', 'box-shadow:inset 0 0 0 2px var(--ink);height:12px;width:12px;border-radius:50%', [['Perto de você', ['tem', 'tem', 'tem']]]]
+];
+const SELO = { 'Rios': 'Em breve', 'Rodovias federais': 'Traçado a baixar' };
+class Component extends DCLogic {
+  renderVals() {
+    const tema = this.props.tema ?? 'claro';
+    const grupos = G.map(g => ({ nome: g[0], pergunta: g[1], amostra: 'display:block;width:22px;flex:none;border-radius:2px;' + g[2], abas: g[3].map(a => ({ nome: a[0], selo: SELO[a[0]] || '' })) }));
+    const linhas = []; G.forEach(g => g[3].forEach(a => linhas.push({ g: g[0], aba: a[0], n: a[1].map(k => ({ t: ST[k][0], cor: 'display:block;width:12px;height:12px;border-radius:3px;flex:none;' + ST[k][1] })) })));
+    const legenda = Object.keys(ST).map(k => ({ rot: ST[k][0], cor: 'display:block;width:12px;height:12px;border-radius:3px;flex:none;' + ST[k][1] }));
+    return { tema, temaRot: tema === 'escuro' ? 'Tema claro' : 'Tema escuro', grupos, linhas, legenda };
+  }
+}
+</script>
+</body>
+</html>

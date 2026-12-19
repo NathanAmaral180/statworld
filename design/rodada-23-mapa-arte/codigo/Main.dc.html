@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Rodada 23 · Mapa de Transporte · 3 caminhos</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./arte.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1440px; height: 1000px; box-sizing: border-box; padding: 56px; background: #ffffff; color: #111318; font-family: ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans-serif; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<span style="font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #50565f">StatWorld · Transporte · Rodada 23</span>
+<h1 style="margin: 0; font-size: 56px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">Três jeitos de dar personalidade ao mapa de Transporte</h1>
+</div>
+<p style="margin: 0; max-width: 470px; font-size: 16px; line-height: 1.5; color: #50565f">O mapa de hoje é "linhas coloridas com mais coisas". Cada caminho abaixo responde a uma pergunta diferente e decide o que é forte e o que é fundo. Mesmo traçado real do site em todos; só a arte muda. Clique num caminho para ver as telas dele.</p>
+</div>
+<div style="display: flex; gap: 32px">
+<a href="CartaBrasil.dc.html" class="arte c-carta t-claro" style="display: flex; flex-direction: column; width: 424px; text-decoration: none; border: 1px solid var(--linha2)">
+<dc-import name="Mapa" caminho="carta" tema="claro" vista="br" w="{{ 422 }}" h="{{ 340 }}" mov="{{ true }}" botao="{{ false }}" selos="{{ false }}" rotulos="{{ true }}" chave="carta-capa" hint-size="422px,340px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 22px; border-top: 1px solid var(--linha)">
+<span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta3)">Caminho 1</span>
+<span style="line-height: 1; color: var(--tinta); font-family: &quot;Cormorant Garamond&quot;, Georgia, serif; font-size: 44px; font-weight: 600">Carta</span>
+<span style="font-size: 17px; line-height: 1.35; color: var(--tinta)">O Brasil como uma carta de navegação.</span>
+<span style="font-size: 15px; line-height: 1.5; color: var(--tinta2)">Uma gravura: traço de tinta sobre papel, o trilho desenhado com os dormentes, os rios com o mesmo peso das estradas e letras clássicas. Em vez de camada técnica, um mapa que dá vontade de pendurar na parede, sem perder a leitura do dado.</span>
+</div>
+</a>
+<a href="EsteiraBrasil.dc.html" class="arte c-esteira t-claro" style="display: flex; flex-direction: column; width: 424px; text-decoration: none; border: 1px solid var(--linha2)">
+<dc-import name="Mapa" caminho="esteira" tema="claro" vista="br" w="{{ 422 }}" h="{{ 340 }}" mov="{{ true }}" botao="{{ false }}" selos="{{ false }}" rotulos="{{ true }}" chave="esteira-capa" hint-size="422px,340px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 22px; border-top: 1px solid var(--linha)">
+<span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta3)">Caminho 2</span>
+<span style="line-height: 1; color: var(--tinta); font-size: 36px; font-weight: 700; letter-spacing: -0.02em">Esteira</span>
+<span style="font-size: 17px; line-height: 1.35; color: var(--tinta)">O Brasil como uma esteira de carga.</span>
+<span style="font-size: 15px; line-height: 1.5; color: var(--tinta2)">Cada linha é pintada pelo que leva: minério, grãos, contêiner ou carga geral. Os portos são a boca da esteira, com um anel que mostra a mistura do que sai por ali. É a ideia do mapa do Agro (o quê, não só quanto) levada para o transporte.</span>
+</div>
+</a>
+<a href="NoiteBrasil.dc.html" class="arte c-noite t-escuro" style="display: flex; flex-direction: column; width: 424px; text-decoration: none; border: 1px solid var(--linha2)">
+<dc-import name="Mapa" caminho="noite" tema="escuro" vista="br" w="{{ 422 }}" h="{{ 340 }}" mov="{{ true }}" botao="{{ false }}" selos="{{ false }}" rotulos="{{ true }}" chave="noite-capa" hint-size="422px,340px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 22px; border-top: 1px solid var(--linha)">
+<span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta3)">Caminho 3</span>
+<span style="line-height: 1; color: var(--tinta); font-size: 36px; font-weight: 700; letter-spacing: -0.02em">Noite</span>
+<span style="font-size: 17px; line-height: 1.35; color: var(--tinta)">O Brasil visto do alto, de noite.</span>
+<span style="font-size: 15px; line-height: 1.5; color: var(--tinta2)">Fundo escuro e só a rede acesa. A luz é o uso: a BR brilha mais onde passam mais veículos e cada aeroporto é uma luz do tamanho dos seus passageiros. Onde não há luz, não há estrada, e isso também é informação.</span>
+</div>
+</a>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #676d76">Ficou de fora o diagrama de metrô: para endireitar as linhas em ângulos fixos, ele mudaria o caminho das BRs e dos trilhos, e o pedido pede o traçado real. Números e cargas marcados "exemplo" não são reais.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

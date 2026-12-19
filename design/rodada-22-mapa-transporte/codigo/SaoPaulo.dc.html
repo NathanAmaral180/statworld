@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Transporte · São Paulo por município</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Transporte" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 36px; padding-bottom: 80px">
+<dc-import name="Topo" nivel="sp" grupo="Visão geral" hint-size="100%,250px"></dc-import>
+
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 28px">
+<input type="search" aria-label="Buscar município" placeholder="Buscar entre as 645 cidades" style="min-height: 44px; width: 300px; max-width: 100%; border: 1px solid var(--line2); border-radius: 10px; padding: 0 14px; background: var(--bg); font-size: 16px">
+<div class="sg-seg sg-seg-sm sw-scroll" role="group" aria-label="Região"><sc-for list="{{regs}}" as="r" hint-placeholder-count="5"><button type="button" aria-pressed="{{r.on}}" onClick="{{r.pick}}">{{r.rot}}</button></sc-for></div>
+</div>
+
+<section class="sw-open" style="margin-top: 28px">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Por quais cidades o trem passa, e por quais já passou?</h2><span class="sw-selo">Do traçado oficial</span></div>
+<p style="margin: 6px 0 0; font-size: 16px; color: var(--sub); max-width: 760px">Cada cidade pela situação dos trilhos dentro dela. Em cinza, as que só têm trilho desativado: o trem passava, hoje não passa.</p>
+<div class="sg-fonte" style="margin-top: 10px"><span class="sw-selo">Abril de 2024</span><span>Ministério dos Transportes, BIT, ferrovias (município de cada trecho) · IBGE, malha dos municípios</span></div>
+<div style="margin-top: 18px; max-width: 980px">
+<dc-import name="MapaTr" escopo="sp" modo-mun="trilho" cor-trilho="situacao" situacoes="{{situacoes}}" pontos="{{pontos}}" foco="{{foco}}" on-foco="{{mudaFoco}}" aria="Mapa dos 645 municípios de São Paulo pela situação dos trilhos em cada um" hint-size="100%,660px"></dc-import>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px" class="tr-quatro">
+<sc-for list="{{contas}}" as="c" hint-placeholder-count="4"><div style="border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--sub)"><i style="{{c.cor}}"></i>{{c.rot}}</div><div style="font-size: 28px; font-weight: 700; margin-top: 6px">{{c.n}}</div><div style="font-size: 13px; color: var(--faint)">cidades de 645</div></div></sc-for>
+</div>
+<p class="sg-nota" style="margin: 10px 0 0">Conta pelo município que a base dá a cada trecho. Linhas e pontos não seguem a fronteira: um trecho na divisa entra na cidade que a base indica.</p>
+</div>
+<aside class="sw-lado" aria-live="polite">
+<dc-import name="Cartao" dados="{{cartao}}" hint-size="100%,820px"></dc-import>
+<p class="sg-nota" style="margin: 12px 0 0">Passe o mouse numa cidade; clique para fixar e abrir a ficha.</p>
+</aside>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Quantos veículos há para cada mil moradores, cidade por cidade?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 20px; font-size: 16px; color: var(--sub); max-width: 760px">As 645 cidades em ordem, uma barra fina cada. Busque a sua para ver onde ela fica.</p>
+<div role="img" aria-label="645 barras em ordem de veículos por mil habitantes. Exemplo." style="display: flex; align-items: flex-end; gap: 0; height: 140px; border-bottom: 1px solid var(--line2)">
+<sc-for list="{{faixa}}" as="f" hint-placeholder-count="645"><i style="{{f}}"></i></sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--faint); margin-top: 6px"><span>1º · mais veículos</span><span style="color: var(--accent); font-weight: 600">Campinas · 000º de 645</span><span>645º</span></div>
+<div class="sg-2" style="margin-top: 28px">
+<div><div class="sw-kick" style="margin-bottom: 8px">10 com mais veículos por mil</div><ol class="tr-lista" style="padding: 0"><sc-for list="{{top}}" as="t" hint-placeholder-count="10"><li><span style="width: 28px; color: var(--faint)">{{t.p}}</span><span style="flex: 1">{{t.n}}</span><b>000</b></li></sc-for></ol></div>
+<div><div class="sw-kick" style="margin-bottom: 8px">10 com menos veículos por mil</div><ol class="tr-lista" style="padding: 0"><sc-for list="{{fim}}" as="t" hint-placeholder-count="10"><li><span style="width: 28px; color: var(--faint)">{{t.p}}</span><span style="flex: 1">{{t.n}}</span><b>000</b></li></sc-for></ol></div>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Mensal</span><span>Senatran, frota por município (edição a conferir) · IBGE, população</span></div>
+</section>
+
+<section class="sg-bloco">
+<div class="sg-2">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Onde se morre nas BRs dentro de São Paulo?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 18px; font-size: 16px; color: var(--sub)">Mortos nas rodovias federais de 2021 a 2025, pelo município do acidente.</p>
+<dc-import name="Fita" br="BR-116" trecho="{{t116}}" semente="{{ 5 }}" hint-size="100%,70px"></dc-import>
+<dc-import name="Fita" br="BR-381" trecho="{{t381}}" semente="{{ 9 }}" hint-size="100%,70px"></dc-import>
+<dc-import name="Fita" br="BR-153" trecho="{{t153}}" semente="{{ 13 }}" hint-size="100%,70px"></dc-import>
+<a href="SPAcidentes.dc.html" style="display: inline-block; margin-top: 14px; font-size: 15px; font-weight: 600">Abrir Acidentes nas BRs de São Paulo →</a>
+</div>
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Quantas cidades têm voo comercial?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 18px; font-size: 16px; color: var(--sub)">De 645 cidades, cada quadradinho é uma. As cheias têm aeroporto com voo comercial.</p>
+<div role="img" aria-label="645 quadradinhos; poucos cheios. Exemplo." style="display: grid; grid-template-columns: repeat(43, minmax(0, 1fr)); gap: 2px; max-width: 520px"><sc-for list="{{voo}}" as="q" hint-placeholder-count="645"><i style="{{q}}"></i></sc-for></div>
+<p class="sg-nota" style="margin: 10px 0 0"><b style="color: var(--ink)">00</b> de 645 cidades. As outras veem o aeroporto mais perto em Perto de você.</p>
+</div>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>PRF, acidentes 2021 a 2025 · ANAC, aeródromos públicos e voos regulares</span></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":3300}}'>
+function rng(s) { return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+// Contagens calculadas do traçado oficial (BIT, abril de 2024): município de cada trecho.
+const CONTA = [['op', 'Trilho em operação', 261, 'color-mix(in oklch, var(--m-trilho) 30%, var(--bg))'], ['des', 'Só trilho desativado', 43, 'color-mix(in oklch, var(--hatch) 75%, var(--bg))'], ['proj', 'Só planejado ou em estudo', 21, 'color-mix(in oklch, var(--m-trilho) 9%, var(--bg))'], ['nao', 'Sem trilho', 320, 'var(--track)']];
+const TTXT = { op: 'o trem passa', des: 'só desativado', proj: 'só planejado', nao: 'não tem' };
+const NOMES = ['São Caetano do Sul', 'Ribeirão Preto', 'Campinas', 'Santos', 'Americana', 'São José do Rio Preto', 'Jundiaí', 'Sorocaba', 'Piracicaba', 'Bauru', 'Borá', 'Uru', 'Nova Castilho', 'Flora Rica', 'Santa Salete', 'Ribeira', 'Barra do Chapéu', 'Itapirapuã Paulista', 'Ribeirão Grande', 'Iporanga'];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { fixo: null, previa: null, info: null, reg: 0 }; }
+  renderVals() {
+    const tema = this.props.tema ?? 'claro';
+    const st = this.state;
+    const foco = st.previa ?? st.fixo;
+    const mudaFoco = (id, m, info) => { if (m === 'previa') this.setState({ previa: id, info: info || st.info }); else if (m === 'fixar') this.setState(s => ({ fixo: s.fixo === id ? null : id, previa: null, info })); else this.setState({ previa: null }); };
+    const info = foco ? st.info : null;
+    const r = rng(foco ? (foco.charCodeAt(5) || 7) * 3 + (foco.charCodeAt(6) || 1) : 11);
+    const via = (k, rot, v) => ({ k, r: rot, v, p: 0.1 + r() * 0.8, pos: '000º de 645' });
+    let cartao;
+    if (info) {
+      const t = info.t;
+      cartao = { selo: 'Município', sobre: 'São Paulo · 000º de 645', lugar: info.n, entre: 'posição entre as 645 cidades',
+        vias: [t === 'op' ? { k: 'trilho', r: 'Trilho na cidade', v: TTXT[t], p: 0.5 + r() * 0.4, pos: 'do traçado oficial' } : { k: 'trilho', r: 'Trilho na cidade', nao: true, naoTxt: TTXT[t] },
+          via('estrada', 'Mortos nas BRs, por 100 mil', '00,0'), { k: 'agua', r: 'Carga nos portos', nao: true, naoTxt: 'não tem porto' }, r() > 0.85 ? via('ar', 'Passageiros no aeroporto', '0,0 mi') : { k: 'ar', r: 'Aeroporto com voo comercial', nao: true, naoTxt: 'não tem' }],
+        fatos: [{ r: 'Veículos por mil habitantes', v: '000' }, { r: 'Motos por mil habitantes', v: '000' }, { r: 'BRs que passam', v: 'a conferir' }], link: 'Abrir a ficha de ' + info.n };
+    } else cartao = { selo: 'Estado', sobre: 'Sudeste · 645 municípios', lugar: 'São Paulo', entre: 'posição entre os 27 estados', fatos: [{ r: 'Trilhos em operação', v: '4.454 km' }, { r: 'Cidades com trilho em operação', v: '261 de 645' }, { r: 'Mortos nas BRs em 2025', v: '000' }] };
+    const pontos = [{ id: 'santos', nome: 'Santos', tipo: 'porto', lon: -46.30, lat: -23.97, r: 8 }, { id: 'ssb', nome: 'São Sebastião', tipo: 'porto', lon: -45.40, lat: -23.81, r: 6 }, { id: 'GRU', nome: 'Guarulhos', tipo: 'aero', lon: -46.473, lat: -23.435, r: 7 }, { id: 'CGH', nome: 'Congonhas', tipo: 'aero', lon: -46.656, lat: -23.626, r: 6 }, { id: 'VCP', nome: 'Viracopos', tipo: 'aero', lon: -47.134, lat: -23.007, r: 6 }, { id: 'RAO', nome: 'Ribeirão Preto', tipo: 'aero', lon: -47.78, lat: -21.13, r: 4 }, { id: 'SJP', nome: 'São José do Rio Preto', tipo: 'aero', lon: -49.40, lat: -20.82, r: 4 }, { id: 'PPB', nome: 'Presidente Prudente', tipo: 'aero', lon: -51.424, lat: -22.175, r: 3.5 }];
+    const rf = rng(43);
+    const vals = Array.from({ length: 645 }, () => 0.15 + rf() * 0.85).sort((a, b) => b - a);
+    const iCamp = 120;
+    const faixa = vals.map((v, i) => 'display:block;flex:1 1 0;min-width:0;height:' + (v * 100).toFixed(1) + '%;background:' + (i === iCamp ? 'var(--accent)' : 'var(--bar)') + (i === iCamp ? ';min-width:3px' : ''));
+    const rv = rng(47);
+    const voo = Array.from({ length: 645 }, () => 'display:block;aspect-ratio:1;border-radius:1px;' + (rv() < 0.03 ? 'background:var(--m-ar)' : 'box-shadow:inset 0 0 0 1px var(--line2)'));
+    return {
+      tema, temaRot: tema === 'escuro' ? 'Tema claro' : 'Tema escuro',
+      regs: ['Todo o estado', 'Campinas', 'São Paulo', 'Ribeirão Preto', 'Presidente Prudente'].map((n, i) => ({ rot: n, on: st.reg === i ? 'true' : 'false', pick: () => this.setState({ reg: i }) })),
+      situacoes: ['operacao', 'desativada', 'planejada', 'estudo'], pontos, foco, mudaFoco, cartao,
+      contas: CONTA.map(c => ({ rot: c[1], n: c[2], cor: 'display:block;width:14px;height:14px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px var(--line2);background:' + c[3] })),
+      faixa, voo,
+      top: NOMES.slice(0, 10).map((n, i) => ({ p: (i + 1) + 'º', n: 'Nome da cidade' })),
+      fim: NOMES.slice(10).map((n, i) => ({ p: (636 + i) + 'º', n: 'Nome da cidade' })),
+      t116: [['SP · Vale do Paraíba e Grande SP', 400]], t381: [['SP · Fernão Dias', 90]], t153: [['SP · oeste paulista', 420]]
+    };
+  }
+}
+</script>
+</body>
+</html>

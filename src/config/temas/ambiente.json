@@ -1,0 +1,158 @@
+{
+  "_explicacao": "Textos do tema Meio ambiente (design da rodada 24, design/rodada-24-meio-ambiente/). As páginas são montadas em src/lib/ambiente.ts a partir de dados/ambiente/. Nenhum número dos dados fica aqui: {chaves} são trocadas pelos números. 'cortes' = limites das cores.",
+  "trilha": "Meio ambiente",
+  "rotuloAbas": "Abas de Meio ambiente",
+  "textos": {
+    "semDado": "sem dado",
+    "nenhum": "nenhum foco",
+    "verTodos": "Ver todos os estados",
+    "mostrarMenos": "Mostrar menos",
+    "fechar": "Fechar",
+    "vazio": "Passe o mouse num estado para ver o cartão; clique para fixar.",
+    "rotuloSeletor": "Escolha a forma",
+    "barras": "Barras em ordem",
+    "mapa": "Mapa",
+    "anual": "Anual",
+    "mensal": "Mensal",
+    "diario": "Diário",
+    "estimativa": "Estimativa",
+    "tocar": "Ver os anos passando",
+    "tocarMeses": "Ver os meses passando",
+    "pausar": "Pausar",
+    "ano": "Ano em destaque",
+    "km2": "km²"
+  },
+  "cortes": {
+    "aneis": [2500, 5000, 15000, 30000],
+    "calendario": [0.3, 1, 3, 8]
+  },
+  "fonte": {
+    "focos": "INPE, Programa Queimadas, satélite de referência, até {ate}; baixado em {data}.",
+    "area": "Área dos estados e municípios: IBGE, Censo 2022.",
+    "prodes": "INPE, PRODES, taxas da Amazônia Legal, 1988 a {ano}; baixado em {data}. Licença CC BY-SA 4.0.",
+    "biomas": "INPE, PRODES por bioma (TerraBrasilis); soma das áreas feita pelo StatWorld; baixado em {data}. Licença CC BY-SA 4.0."
+  },
+  "fogo": {
+    "titulo": "Focos de calor no Brasil",
+    "descricao": "Em que meses o satélite vê mais focos de calor no Brasil, ano a ano desde 2003, e a época de cada estado. Dados do INPE, Programa Queimadas.",
+    "aviso": "Foco de calor é um ponto quente visto pelo satélite. Não é a conta de incêndios nem a área queimada: um incêndio grande gera vários focos, e um fogo pequeno ou debaixo de nuvens pode não aparecer. Os anos são comparáveis porque todos usam o mesmo satélite, na passagem da tarde.",
+    "aneis": {
+      "titulo": "Em que meses há mais focos de calor?",
+      "desc": "Cada anel é um ano, de {ini} (dentro) a {fim} (fora). Cada fatia é um mês. A cor mostra quantos focos o satélite viu naquele mês no país inteiro.",
+      "aria": "Anéis de {ini} a {fim}, um por ano, com os focos de calor de cada mês",
+      "legenda": "Focos no mês",
+      "ate": "até {v}",
+      "entre": "{a} a {b}",
+      "mais": "mais de {v}",
+      "apuracao": "mês ainda em apuração",
+      "centro": "focos no ano",
+      "centroParcial": "até {ate}",
+      "rotulo": "focos de calor em {ano}",
+      "rotuloParcial": "focos de calor em {ano}, até {ate}",
+      "sobre": "País",
+      "porMes": "Mês a mês",
+      "forte": "Mês com mais focos",
+      "calmo": "Mês com menos focos",
+      "media": "Média de {ini} a {fim}"
+    },
+    "calendario": {
+      "titulo": "Qual é a época de cada estado?",
+      "desc": "Os estados estão na ordem em que chega o mês com mais focos, de janeiro a dezembro. A conta é por 1.000 km², para estados grandes e pequenos caberem na mesma régua, na tabela e no mapa.",
+      "media": "Média de {ini} a {fim}",
+      "pico": "mês com mais focos no estado",
+      "legenda": "Focos no mês por 1.000 km²",
+      "mapa": "Focos por 1.000 km²",
+      "ariaMapa": "Mapa dos focos de calor por 1.000 km² em cada estado, no mês escolhido",
+      "grupoAno": "Período",
+      "parcial": "Os dados de {mes} de {ano} vão só até {ate}."
+    },
+    "acumulado": {
+      "titulo": "{ano} está acima ou abaixo dos outros anos?",
+      "desc": "A soma dos focos desde janeiro, mês a mês. A faixa vai do ano com menos ao ano com mais focos entre {ini} e {fim}.",
+      "aria": "Focos de calor somados desde janeiro em {ano}, comparados com {ini} a {fim}",
+      "faixa": "do menor ao maior ano, {ini} a {fim}",
+      "media": "média de {ini} a {fim}",
+      "apuracao": "último mês, ainda em apuração",
+      "fora": "Até o fim de {mes}: {v} focos em {ano}, contra {m} na média de {ini} a {fim}."
+    },
+    "densidade": {
+      "titulo": "Onde há mais focos para o tamanho do estado?",
+      "desc": "Focos por 1.000 km² em {ano}, o último ano completo.",
+      "aria": "Focos de calor por 1.000 km² em cada estado em {ano}",
+      "sobre": "Estado",
+      "sobreBR": "País",
+      "rotulo": "focos de calor em {ano}",
+      "coracao": "Cidades com mais focos em {ano}",
+      "coracaoBR": "Focos por bioma em {ano}",
+      "porKm": "Por 1.000 km²",
+      "mes": "Mês mais forte (média)",
+      "posicao": "Posição no país",
+      "de": "{p}º de {n}"
+    }
+  },
+  "desmatamento": {
+    "titulo": "Desmatamento no Brasil",
+    "descricao": "Quanto de floresta foi derrubado por ano na Amazônia Legal desde 1988, estado por estado, e o desmatamento nos outros biomas. Dados do PRODES, do INPE.",
+    "anos": {
+      "titulo": "Quanto a Amazônia Legal perdeu por ano?",
+      "desc": "Área de floresta derrubada por completo em cada ano do PRODES, em km². Toque numa barra ou arraste a faixa para ver o ano.",
+      "aria": "Desmatamento da Amazônia Legal por ano, de {ini} a {fim}, em km²",
+      "sobre": "{n} estados",
+      "lugar": "Amazônia Legal",
+      "rotulo": "desmatados no ano PRODES {ano}",
+      "estados": "Por estado",
+      "antes": "Ano anterior",
+      "maior": "Maior ano",
+      "menor": "Menor ano",
+      "primeiro": "é o primeiro ano",
+      "notaEstimativa": "A barra vazada é a estimativa de {ano}: o valor fechado sai depois.",
+      "repetido": "No arquivo do INPE, {a} e {b} têm o mesmo valor em todos os estados.",
+      "maranhao": "O Maranhão entra só em parte na Amazônia Legal.",
+      "calTitulo": "O ano do PRODES vai de agosto a julho",
+      "calTexto": "\"{ano}\" quer dizer agosto de {antes} a julho de {ano}.",
+      "calendario": "Calendário",
+      "prodes": "PRODES"
+    },
+    "estados": {
+      "titulo": "Em quais estados se desmata mais?",
+      "desc": "Os {n} estados da Amazônia Legal em ordem, ano a ano. Aperte ▶ para ver a ordem mudar desde {ini}.",
+      "aria": "Desmatamento por estado da Amazônia Legal, ano a ano",
+      "ondeEstava": "onde estava em {ano}",
+      "posicoes": "▲▼ posições desde {ano}",
+      "de": "de {total}"
+    },
+    "tamanho": {
+      "titulo": "{v} km² é quanto?",
+      "desc": "A área desmatada na Amazônia Legal no ano PRODES {ano}, medida em cidades. Escolha a sua.",
+      "estimativa": " ({rotulo})",
+      "vezes": "{v} vezes a área de {cidade} ({area} km²)",
+      "parte": "{v}% da área de {cidade} ({area} km²)",
+      "rotulo": "Comparar com outra cidade",
+      "busca": "Buscar cidade",
+      "nada": "Nenhuma cidade com esse nome.",
+      "erro": "Não deu para baixar a lista de cidades. Tente de novo.",
+      "quadrado": "Cada figura tem a área da cidade escolhida.",
+      "limite": "Aqui aparecem {n} das {total} figuras."
+    },
+    "biomas": {
+      "titulo": "E nos outros biomas?",
+      "desc": "Em parte da série, um mapa do PRODES junta mais de um ano: a barra larga é um bloco de anos, e a altura é a média por ano do bloco. Cada bioma tem a sua própria escala; compare os números, não as alturas.",
+      "aria": "{bioma}: desmatamento por ano do PRODES, de {ini} a {fim}",
+      "porAno": "{v} km² por ano",
+      "bloco": "{de} a {ate}",
+      "ultimo": "{v} km²",
+      "em": "em {ano}",
+      "maior": "maior: {v} km² por ano ({quando})"
+    },
+    "fontes": {
+      "titulo": "Por que os números de desmatamento não batem?",
+      "desc": "Três medições oficiais ou reconhecidas olham para coisas diferentes. Aqui nunca somamos uma com a outra.",
+      "itens": [
+        { "nome": "PRODES (INPE)", "txt": "A taxa anual, de agosto a julho, só de vegetação derrubada por completo. É a desta página." },
+        { "nome": "DETER (INPE)", "txt": "Alertas quase diários para ajudar a fiscalização. Serve para avisar rápido, não para medir o ano." },
+        { "nome": "MapBiomas", "txt": "Mapas de toda a vegetação nativa do país, de janeiro a dezembro, com detalhe por município." }
+      ],
+      "nota": "A soma dos biomas também não é igual à taxa da Amazônia Legal: a Amazônia Legal é um recorte de estados, que inclui parte do Cerrado, e o PRODES Amazônia conta só a floresta."
+    }
+  }
+}

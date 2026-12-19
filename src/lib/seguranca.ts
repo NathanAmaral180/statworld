@@ -44,7 +44,7 @@ const perfil = (b: Base, l: string) => b.d.perfil.lugares[l] ?? null;
 // ---------- tipos dos blocos (iguais aos de Política) ----------
 export interface Forma { id: string; rot?: string; icone?: string; tipo: string; p: any }
 export interface Cartao { foco?: string; selo: string; sobre: string; lugar: string; numero: string; unidade?: string; rotulo: string; titCoracao: string; linhas: { nome: string; cor: string; v: string; w: number }[]; fatos: { r: string; v: string }[]; fonte: string }
-export interface Bloco { id: string; titulo?: string; desc?: string; nota?: string; selos?: string[]; formas: Forma[]; lado?: { base: Cartao; cartoes: Cartao[] }; comoLer?: { tit: string; txt: string }; largo?: boolean; link?: { href: string; rot: string } }
+export interface Bloco { id: string; titulo?: string; desc?: string; nota?: string; selos?: string[]; formas: Forma[]; lado?: { base: Cartao; cartoes: Cartao[] }; comoLer?: { tit: string; txt: string }; largo?: boolean; link?: { href: string; rot: string }; dica?: string }
 export interface Pagina { aba: string; titulo: string; descricao: string; blocos: Bloco[]; aviso?: string }
 const textosListas = { semDado: T.semDado, verTodos: T.verTodos, mostrarMenos: T.mostrarMenos };
 

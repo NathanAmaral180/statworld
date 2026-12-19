@@ -43,7 +43,8 @@ Estes dados saem uma vez por ano e o script precisa saber qual é o ano novo (li
 
 Também à mão:
 - a data de divulgação de cada mês do **Novo Caged** (`scripts/caged-estados/`). O robô funciona sem ela, mas o site mostra o número sem a data até alguém digitá-la;
-- as **metas de inflação** quando o Conselho Monetário Nacional mudar a meta (`scripts/precos/`).
+- as **metas de inflação** quando o Conselho Monetário Nacional mudar a meta (`scripts/precos/`);
+- **Meio ambiente:** focos de calor (`scripts/ambiente-queimadas/`, uma vez por mês, uns 2 minutos) e desmatamento (`scripts/ambiente-desmatamento/`, quando o INPE publicar valor novo, cerca de meia hora).
 
 ## Como ver se está funcionando
 No site do GitHub, abra o repositório **statworld** e clique em **Actions**. Lá aparece cada execução da rotina "Atualizar dados":

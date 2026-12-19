@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Transporte · Visão geral · Brasil</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="background: var(--bg); min-height: 100vh">
+<dc-import name="Cabecalho" atual="Transporte" tema-rot="{{temaRot}}" hint-size="100%,84px"></dc-import>
+<main class="sw-wrap" style="padding-top: 36px; padding-bottom: 80px">
+<dc-import name="Topo" nivel="br" grupo="Visão geral" hint-size="100%,250px"></dc-import>
+
+<div style="display: flex; gap: 12px 20px; align-items: center; flex-wrap: wrap; margin-top: 28px">
+<span class="sw-kick">Camadas</span>
+<div class="tr-chips" role="group" aria-label="Camadas do mapa">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="5"><button type="button" class="tr-chip" aria-pressed="{{c.on}}" disabled="{{c.off}}" onClick="{{c.pick}}"><span class="tr-caixa" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="stroke: var(--bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.2l2 2 4-4.4"></path></svg></span>{{c.rot}}<sc-if value="{{c.selo}}" hint-placeholder-val="{{ false }}"><span class="sw-selo" style="font-weight: 400">{{c.selo}}</span></sc-if></button></sc-for>
+</div>
+</div>
+
+<section class="sw-open" style="margin-top: 32px">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Por onde o Brasil se move?</h2><span class="sw-selo sw-selo-ex">Pontos de exemplo</span></div>
+<p style="margin: 6px 0 0; font-size: 16px; color: var(--sub); max-width: 760px">Trilhos pela situação de cada trecho. Portos em círculo, pelo tamanho da carga; aeroportos em losango, pelo número de passageiros. Carga e passageiros não se somam.</p>
+<div class="sg-fonte" style="margin-top: 10px"><span class="sw-selo">Traçado</span><span>Ministério dos Transportes, BIT, ferrovias, abril de 2024 · ANTAQ e ANAC, 2025 · IBGE, malhas</span></div>
+<div style="margin-top: 18px; max-width: 900px">
+<dc-import name="MapaTr" escopo="br" cor-trilho="{{corTrilho}}" pontos="{{pontos}}" foco="{{foco}}" on-foco="{{mudaFoco}}" aria="Mapa do Brasil com os trilhos pela situação, os portos e os aeroportos" hint-size="100%,925px"></dc-import>
+</div>
+<div class="sg-leg" style="margin-top: 16px">
+<span><svg class="tr-amostra" aria-hidden="true" viewBox="0 0 30 12"><line x1="0" y1="6" x2="30" y2="6" style="stroke: var(--m-trilho)" stroke-width="2.4"></line></svg>Trilho em operação</span>
+<span><svg class="tr-amostra" aria-hidden="true" viewBox="0 0 30 12"><line x1="0" y1="6" x2="30" y2="6" style="stroke: var(--m-trilho)" stroke-width="2.4" stroke-dasharray="6 3"></line></svg>Em obra</span>
+<span><svg class="tr-amostra" aria-hidden="true" viewBox="0 0 30 12"><line x1="0" y1="6" x2="30" y2="6" style="stroke: var(--sub)" stroke-width="1.6" stroke-dasharray="4 3"></line></svg>Planejada</span>
+<span><svg class="tr-amostra" aria-hidden="true" viewBox="0 0 30 12"><line x1="1" y1="6" x2="30" y2="6" style="stroke: var(--faint)" stroke-width="1.8" stroke-dasharray="0.5 3.5" stroke-linecap="round"></line></svg>Em estudo</span>
+<span><svg class="tr-amostra" aria-hidden="true" viewBox="0 0 30 12"><line x1="0" y1="6" x2="30" y2="6" style="stroke: var(--hatch)" stroke-width="2.4"></line></svg>Desativada</span>
+<span><svg class="tr-amostra" aria-hidden="true" viewBox="0 0 30 12"><circle cx="15" cy="6" r="5" style="fill: var(--m-agua); stroke: var(--bg)"></circle></svg>Porto</span>
+<span><svg class="tr-amostra" aria-hidden="true" viewBox="0 0 30 12"><rect x="11" y="2" width="8" height="8" transform="rotate(45 15 6)" style="fill: var(--m-ar); stroke: var(--bg)"></rect></svg>Aeroporto</span>
+</div>
+<details style="margin-top: 16px; font-size: 15px; color: var(--sub)">
+<summary style="cursor: pointer; min-height: 44px; display: flex; align-items: center">Lista do que está no mapa: {{nVisiveis}} itens, para teclado e leitor de tela</summary>
+<ul class="tr-lista"><sc-for list="{{listaSr}}" as="i" hint-placeholder-count="6"><li><span class="sw-selo">{{i.tipo}}</span><span style="flex: 1; color: var(--ink)">{{i.nome}}</span><span>{{i.v}}</span></li></sc-for></ul>
+</details>
+</div>
+<aside class="sw-lado" aria-live="polite">
+<dc-import name="Cartao" dados="{{cartao}}" hint-size="100%,820px"></dc-import>
+<sc-if value="{{temFoco}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{soltar}}" style="margin-top: 10px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); font-size: 14px; cursor: pointer">Voltar para o Brasil</button></sc-if>
+<p class="sg-nota" style="margin: 12px 0 0">Passe o mouse num estado para ver o cartão; clique para fixar. Num porto ou aeroporto, o nome aparece no mapa.</p>
+</aside>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Quanto do trilho do Brasil está em operação?</h2><span class="sw-selo">Do traçado oficial</span></div>
+<p style="margin: 8px 0 24px; font-size: 16px; color: var(--sub); max-width: 760px">Todos os trechos da base do Ministério dos Transportes, somados pela situação. Cada quadradinho é 1% dos quilômetros.</p>
+<div class="sg-cols">
+<div role="img" aria-label="{{ariaCem}}" style="display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 3px; max-width: 720px"><sc-for list="{{cem}}" as="q" hint-placeholder-count="100"><span style="{{q}}"></span></sc-for></div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{sit}}" as="s" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line)"><span style="{{s.amostra}}"></span><span style="font-size: 16px">{{s.rot}}</span><span style="font-size: 16px"><b>{{s.km}}</b><span style="color: var(--sub)"> km · {{s.pct}}</span></span></div></sc-for>
+<p class="sg-nota" style="margin: 12px 0 0">A base mostra o que está mapeado hoje. Ramais arrancados há décadas podem não estar nela, então "desativada" é o mínimo, não o total que um dia existiu. A base não diz se o trecho leva carga, gente ou os dois.</p>
+<a href="#" style="margin-top: 12px; font-size: 15px; font-weight: 600">Abrir Os trilhos do Brasil →</a>
+</div>
+</div>
+<div class="sg-fonte"><span class="sw-selo">Situação em abril de 2024</span><span>Ministério dos Transportes, BIT, Base Georreferenciada de Ferrovias</span></div>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">O que cada porto leva?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 24px; font-size: 16px; color: var(--sub); max-width: 760px">Os 8 portos com mais carga. Cada barra é toda a carga do porto no ano, dividida pelo tipo. Em toneladas.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 980px">
+<sc-for list="{{portosBar}}" as="p" hint-placeholder-count="8"><div class="tr-pbar"><span style="font-size: 15px">{{p.nome}}</span><span style="display: flex; gap: 2px; height: 22px"><sc-for list="{{p.partes}}" as="q" hint-placeholder-count="4"><i style="{{q}}"></i></sc-for></span><b style="font-size: 15px; text-align: right">{{p.v}}</b></div></sc-for>
+</div>
+<div class="sg-leg" style="margin-top: 16px"><sc-for list="{{cargas}}" as="c" hint-placeholder-count="5"><span><i class="sg-ponto" style="{{c.cor}}"></i>{{c.rot}}</span></sc-for></div>
+<a href="#" style="display: inline-block; margin-top: 18px; font-size: 15px; font-weight: 600">Abrir Portos →</a>
+<div class="sg-fonte"><span class="sw-selo">Mensal</span><span>ANTAQ, Estatístico Aquaviário, 2025</span></div>
+</section>
+
+<section class="sg-bloco">
+<div class="sg-2">
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Quais aeroportos mais recebem gente?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 20px; font-size: 16px; color: var(--sub)">Passageiros que embarcaram e desembarcaram em 2025. A seta diz se subiu ou desceu desde 2024.</p>
+<sc-for list="{{aeroBar}}" as="a" hint-placeholder-count="10"><div class="tr-abar"><span style="font-size: 15px">{{a.nome}}</span><span style="height: 14px; background: var(--track); border-radius: 2px"><i style="{{a.barra}}"></i></span><span style="font-size: 15px; text-align: right"><span style="{{a.setaCor}}">{{a.seta}}</span> <b>00,0</b></span></div></sc-for>
+<p class="sg-nota" style="margin: 10px 0 0">Em milhões de passageiros. Carga aérea fica na aba Aeroportos, separada.</p>
+<a href="#" style="display: inline-block; margin-top: 14px; font-size: 15px; font-weight: 600">Abrir Aeroportos e rotas →</a>
+<div class="sg-fonte"><span class="sw-selo">Mensal</span><span>ANAC, dados de demanda e oferta, 2025</span></div>
+</div>
+<div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Em que trechos das BRs mais se morre?</h2><span class="sw-selo sw-selo-ex">Exemplo · tons sorteados</span></div>
+<p style="margin: 8px 0 20px; font-size: 16px; color: var(--sub)">Cada BR esticada de ponta a ponta, em pedaços de 10 km. Quanto mais escuro, mais mortos de 2021 a 2025.</p>
+<dc-import name="Fita" br="BR-116" semente="{{ 3 }}" hint-size="100%,70px"></dc-import>
+<dc-import name="Fita" br="BR-101" semente="{{ 7 }}" trecho="{{t101}}" hint-size="100%,70px"></dc-import>
+<dc-import name="Fita" br="BR-381" semente="{{ 11 }}" trecho="{{t381}}" hint-size="100%,70px"></dc-import>
+<div class="sg-leg" style="margin-top: 12px"><span><i class="sg-ponto" style="background: var(--track)"></i>nenhum</span><sc-for list="{{tons}}" as="t" hint-placeholder-count="5"><span><i class="sg-ponto" style="{{t.cor}}"></i>{{t.rot}}</span></sc-for></div>
+<a href="#" style="display: inline-block; margin-top: 14px; font-size: 15px; font-weight: 600">Abrir Estradas e acidentes →</a>
+<div class="sg-fonte"><span class="sw-selo">Anual</span><span>PRF, dados abertos de acidentes, 2021 a 2025</span></div>
+</div>
+</div>
+</section>
+
+<section class="sg-bloco">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><h2 class="sg-h3">Onde há mais motos que carros?</h2><span class="sw-selo sw-selo-ex">Exemplo</span></div>
+<p style="margin: 8px 0 24px; font-size: 16px; color: var(--sub); max-width: 760px">Para cada mil habitantes, quantos carros e quantas motos. Uma linha por região.</p>
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 980px">
+<sc-for list="{{regioes}}" as="r" hint-placeholder-count="5">
+<div class="tr-rbar">
+<span style="font-size: 16px; font-weight: 600">{{r.nome}}</span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 10px"><i style="{{r.carro}}"></i><span style="font-size: 13px; color: var(--sub)">carros 000</span></div>
+<div style="display: flex; align-items: center; gap: 10px"><i style="{{r.moto}}"></i><span style="font-size: 13px; color: var(--sub)">motos 000</span></div>
+</div>
+</div>
+</sc-for>
+</div>
+<a href="#" style="display: inline-block; margin-top: 18px; font-size: 15px; font-weight: 600">Abrir Frota →</a>
+<div class="sg-fonte"><span class="sw-selo">Mensal</span><span>Senatran, frota de veículos (edição a conferir) · IBGE, população</span></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":1440,"height":4100}}'>
+function rng(s) { return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+const UFS = [['AC','Acre','Norte'],['AL','Alagoas','Nordeste'],['AP','Amapá','Norte'],['AM','Amazonas','Norte'],['BA','Bahia','Nordeste'],['CE','Ceará','Nordeste'],['DF','Distrito Federal','Centro-Oeste'],['ES','Espírito Santo','Sudeste'],['GO','Goiás','Centro-Oeste'],['MA','Maranhão','Nordeste'],['MT','Mato Grosso','Centro-Oeste'],['MS','Mato Grosso do Sul','Centro-Oeste'],['MG','Minas Gerais','Sudeste'],['PA','Pará','Norte'],['PB','Paraíba','Nordeste'],['PR','Paraná','Sul'],['PE','Pernambuco','Nordeste'],['PI','Piauí','Nordeste'],['RJ','Rio de Janeiro','Sudeste'],['RN','Rio Grande do Norte','Nordeste'],['RS','Rio Grande do Sul','Sul'],['RO','Rondônia','Norte'],['RR','Roraima','Norte'],['SC','Santa Catarina','Sul'],['SP','São Paulo','Sudeste'],['SE','Sergipe','Nordeste'],['TO','Tocantins','Norte']];
+// Posições reais dos portos e aeroportos; tamanhos e cargas de exemplo (a conferir na ANTAQ e na ANAC).
+const PORTOS = [['santos','Santos',-46.30,-23.97,10,'cont'],['itaqui','Itaqui e Ponta da Madeira',-44.37,-2.57,10,'min'],['tubarao','Tubarão',-40.25,-20.29,9,'min'],['itaguai','Itaguaí',-43.83,-22.93,8,'min'],['paranagua','Paranaguá',-48.51,-25.50,7,'graos'],['angra','Angra dos Reis',-44.23,-23.05,7,'pet'],['riogrande','Rio Grande',-52.09,-32.05,6,'graos'],['saosebastiao','São Sebastião',-45.40,-23.81,6,'pet'],['suape','Suape',-34.95,-8.39,6,'pet'],['viladoconde','Vila do Conde',-48.75,-1.55,6,'min'],['pecem','Pecém',-38.82,-3.54,5,'cont'],['manaus','Manaus',-60.02,-3.14,5,'cont'],['itajai','Itajaí e Navegantes',-48.66,-26.90,5,'cont'],['sfs','São Francisco do Sul',-48.64,-26.24,5,'graos'],['salvador','Salvador e Aratu',-38.50,-12.85,5,'pet'],['rio','Rio de Janeiro',-43.19,-22.89,5,'cont'],['santarem','Santarém',-54.72,-2.42,4,'graos'],['itacoatiara','Itacoatiara',-58.44,-3.14,4,'graos'],['portovelho','Porto Velho',-63.90,-8.76,4,'graos'],['miritituba','Miritituba',-56.00,-4.29,4,'graos'],['imbituba','Imbituba',-48.66,-28.23,3,'outra'],['maceio','Maceió',-35.73,-9.68,3,'outra']];
+const AEROS = [['GRU','Guarulhos',-46.47,-23.43,10],['CGH','Congonhas',-46.66,-23.63,8],['BSB','Brasília',-47.92,-15.87,8],['GIG','Galeão',-43.25,-22.81,7],['VCP','Viracopos',-47.13,-23.01,6],['CNF','Confins',-43.97,-19.62,6],['REC','Recife',-34.92,-8.13,6],['SDU','Santos Dumont',-43.16,-22.91,5],['POA','Porto Alegre',-51.17,-29.99,5],['SSA','Salvador',-38.32,-12.91,5],['FOR','Fortaleza',-38.53,-3.78,5],['CWB','Curitiba',-49.18,-25.53,5],['FLN','Florianópolis',-48.55,-27.67,4],['BEL','Belém',-48.48,-1.38,4],['MAO','Manaus',-60.05,-3.04,4],['GYN','Goiânia',-49.22,-16.63,4],['CGB','Cuiabá',-56.12,-15.65,4],['NAT','Natal',-35.37,-5.77,3],['VIX','Vitória',-40.29,-20.26,3],['MCZ','Maceió',-35.79,-9.51,3],['SLZ','São Luís',-44.24,-2.59,3],['THE','Teresina',-42.82,-5.06,3],['JPA','João Pessoa',-34.95,-7.15,3],['AJU','Aracaju',-37.07,-10.98,3],['CGR','Campo Grande',-54.67,-20.47,3],['PVH','Porto Velho',-63.90,-8.71,3],['IGU','Foz do Iguaçu',-54.49,-25.60,3],['RBR','Rio Branco',-67.90,-9.87,2],['BVB','Boa Vista',-60.69,2.85,2],['MCP','Macapá',-51.07,0.05,2],['PMW','Palmas',-48.36,-10.29,2],['UDI','Uberlândia',-48.23,-18.88,2]];
+const CARGA = { min: ['Minério', 'var(--k-minerio)'], graos: ['Grãos', 'var(--k-graos)'], pet: ['Petróleo e derivados', 'var(--k-petroleo)'], cont: ['Contêiner', 'var(--k-conteiner)'], outra: ['Outras cargas', 'var(--k-outra)'] };
+// Quilômetros por situação, somados do traçado oficial (BIT, abril de 2024).
+const KM = [['operacao','Em operação',28000,'background:var(--m-trilho)'],['obra','Em obra',2493,'background:repeating-linear-gradient(90deg,var(--m-trilho) 0 6px,transparent 6px 9px);box-shadow:inset 0 0 0 1px var(--m-trilho)'],['planejada','Planejada',11725,'background:var(--sub)'],['estudo','Em estudo',5510,'background:radial-gradient(var(--faint) 1.2px,transparent 1.6px) 0 0/5px 5px;box-shadow:inset 0 0 0 1px var(--faint)'],['desativada','Desativada',4271,'background:var(--hatch)']];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cam: { trilhos: true, portos: true, aeros: true }, fixo: null, previa: null }; }
+  renderVals() {
+    const tema = this.props.tema ?? 'claro';
+    const cam = this.state.cam;
+    const tg = (k) => () => this.setState(s => ({ cam: Object.assign({}, s.cam, { [k]: !s.cam[k] }) }));
+    const chips = [['trilhos', 'Trilhos', ''], ['portos', 'Portos', ''], ['aeros', 'Aeroportos', ''], ['estradas', 'Estradas', 'Traçado a baixar'], ['rios', 'Rios', 'Em breve']]
+      .map(c => ({ rot: c[1], selo: c[2], on: cam[c[0]] ? 'true' : 'false', off: !!c[2], pick: c[2] ? (() => {}) : tg(c[0]) }));
+    const pontos = [];
+    if (cam.portos) PORTOS.forEach(p => pontos.push({ id: p[0], nome: p[1], tipo: 'porto', lon: p[2], lat: p[3], r: 2.6 + p[4] * 0.75, cor: 'var(--m-agua)' }));
+    if (cam.aeros) AEROS.forEach(a => pontos.push({ id: a[0], nome: a[1], tipo: 'aero', lon: a[2], lat: a[3], r: 2.4 + a[4] * 0.55 }));
+    const foco = this.state.previa ?? this.state.fixo;
+    const mudaFoco = (id, m) => { if (m === 'previa') this.setState({ previa: id }); else if (m === 'fixar') this.setState(s => ({ fixo: s.fixo === id ? null : id, previa: null })); else this.setState({ previa: null }); };
+    const uf = UFS.find(u => u[0] === foco);
+    const r = rng(foco ? foco.charCodeAt(0) * 7 + foco.charCodeAt(1) : 5);
+    const via = (k, rot, v) => ({ k, r: rot, v, p: 0.1 + r() * 0.8, pos: '0º de 27' });
+    const cartao = uf ? { selo: 'Estado', sobre: uf[2] + ' · 0º de 27', lugar: uf[1], rotulo: 'Veículos por mil habitantes',
+        vias: [via('trilho', 'Trilho em operação por área', '00 km por mil km²'), via('estrada', 'BR pavimentada por área', '00 km por mil km²'),
+          uf[0] === 'DF' || uf[0] === 'TO' || uf[0] === 'GO' || uf[0] === 'MS' || uf[0] === 'MG' ? { k: 'agua', r: 'Carga nos portos', nao: true, naoTxt: 'não tem porto' } : via('agua', 'Carga nos portos', '00 mi t'),
+          via('ar', 'Passageiros nos aeroportos', '00 mi')],
+        fatos: [{ r: 'Trilhos em operação', v: '0.000 km' }, { r: 'Mortos nas BRs em 2025', v: '000' }, { r: 'Aeroportos com voo comercial', v: '00' }], link: 'Abrir ' + uf[1] + ' por município' } : null;
+    // 100 quadradinhos dos km por situação (do traçado oficial)
+    const tot = KM.reduce((a, k) => a + k[2], 0);
+    let acc = 0; const corte = KM.map(k => { acc += k[2]; return Math.round(acc / tot * 100); });
+    const cem = Array.from({ length: 100 }, (_, i) => { const j = corte.findIndex(c => i < c); return 'aspect-ratio:1;border-radius:2px;' + KM[j][3]; });
+    const sit = KM.map(k => ({ rot: k[1], km: k[2].toLocaleString('pt-BR'), pct: Math.round(k[2] / tot * 100) + '%', amostra: 'width:18px;height:18px;border-radius:3px;display:block;' + k[3] }));
+    const rp = rng(17);
+    const portosBar = PORTOS.slice(0, 8).map(p => { const w = [0, 0, 0, 0, 0].map(() => 4 + rp() * 10); const ks = ['min', 'graos', 'pet', 'cont', 'outra']; w[ks.indexOf(p[5])] += 40;
+      return { nome: p[1], v: '000 mi t', partes: ks.map((k, i) => 'display:block;flex:' + w[i].toFixed(1) + ' 1 0;background:' + CARGA[k][1] + ';border-radius:2px') }; });
+    const cargas = ['min', 'graos', 'pet', 'cont', 'outra'].map(k => ({ rot: CARGA[k][0], cor: 'background:' + CARGA[k][1] }));
+    const ra = rng(23);
+    const aeroBar = AEROS.slice(0, 10).map((a, i) => { const sobe = ra() > 0.35; return { nome: a[1] + ' · ' + a[0], barra: 'display:block;height:100%;border-radius:2px;background:' + (i === 0 ? 'var(--m-ar)' : 'var(--bar)') + ';width:' + (100 - i * 8.5 - ra() * 4).toFixed(0) + '%', seta: sobe ? '▲' : '▼', setaCor: 'color:var(--' + (sobe ? 'up' : 'down') + ')' }; });
+    const TOM = [10, 22, 38, 58, 80];
+    const tons = TOM.map((t, i) => ({ cor: 'background:color-mix(in oklch, var(--ink) ' + t + '%, var(--bg))', rot: i === 0 ? '1 a 0' : i === 4 ? '00 ou mais' : '00 a 00' }));
+    const rr = rng(31);
+    const regioes = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul'].map((n, i) => { const c = [22, 26, 58, 70, 78][i] + rr() * 6, m = [30, 34, 28, 22, 24][i] + rr() * 6;
+      return { nome: n, carro: 'display:block;height:12px;border-radius:2px;background:var(--m-estrada);width:' + c.toFixed(0) + '%', moto: 'display:block;height:12px;border-radius:2px;background:var(--m-trilho);opacity:.9;width:' + m.toFixed(0) + '%' }; });
+    const listaSr = pontos.slice(0, 40).map(p => ({ tipo: p.tipo === 'aero' ? 'Aeroporto' : 'Porto', nome: p.nome, v: p.tipo === 'aero' ? '00,0 mi passageiros' : '00,0 mi t' }));
+    if (cam.trilhos) listaSr.unshift({ tipo: 'Trilhos', nome: 'Todos os trechos em operação', v: '28.000 km' });
+    return {
+      tema, temaRot: tema === 'escuro' ? 'Tema claro' : 'Tema escuro', chips,
+      corTrilho: cam.trilhos ? 'situacao' : 'nenhum', pontos, foco, mudaFoco, cartao, temFoco: !!uf, soltar: () => this.setState({ fixo: null, previa: null }),
+      nVisiveis: listaSr.length, listaSr, cem, sit, ariaCem: 'De cada 100 km de trilho na base oficial: 54 em operação, 5 em obra, 23 planejados, 11 em estudo e 8 desativados.',
+      portosBar, cargas, aeroBar, tons, regioes,
+      t101: [['RN', 340], ['PB', 130], ['PE', 190], ['AL', 250], ['SE', 210], ['BA', 950], ['ES', 460], ['RJ', 600], ['SP', 60], ['PR', 70], ['SC', 470], ['RS', 470]],
+      t381: [['ES', 120], ['MG', 980], ['SP', 90]]
+    };
+  }
+}
+</script>
+</body>
+</html>

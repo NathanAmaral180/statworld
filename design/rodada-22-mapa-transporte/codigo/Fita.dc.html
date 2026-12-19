@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Fita da BR</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw tr-fita" style="background: var(--bg); padding: 6px 0">
+<button type="button" onClick="{{clica}}" style="{{botao}}">{{br}}<span style="display: block; font-size: 12px; font-weight: 400; color: var(--faint)">{{km}}</span></button>
+<div>
+<svg role="img" aria-label="{{aria}}" viewBox="{{vb}}" preserveAspectRatio="none" width="100%" height="30" style="display: block">
+<sc-for list="{{cel}}" as="c" hint-placeholder-count="200"><rect x="{{c.x}}" y="0" width="{{c.w}}" height="30" style="{{c.estilo}}"></rect></sc-for>
+<sc-for list="{{divs}}" as="d" hint-placeholder-count="6"><line x1="{{d.x}}" y1="0" x2="{{d.x}}" y2="30" vector-effect="non-scaling-stroke" style="stroke: var(--ink); stroke-width: 1.5"></line></sc-for>
+</svg>
+<div style="position: relative; height: 16px; font-size: 11px; color: var(--sub); margin-top: 3px">
+<sc-for list="{{ufs}}" as="f" hint-placeholder-count="6"><span style="{{f.estilo}}">{{f.uf}}</span></sc-for>
+</div>
+</div>
+<div style="text-align: right"><b style="font-size: 16px">{{valor}}</b><span style="display: block; font-size: 12px; color: var(--faint)">mortos</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"br":{"editor":"text","default":"BR-116"},"trecho":{"editor":null,"default":null},"semente":{"editor":"int","default":3},"foco":{"editor":"boolean","default":false},"onEscolhe":{"editor":null},"$preview":{"width":900,"height":70}}'>
+// Fita: a BR esticada de ponta a ponta, em pedaços de 10 km. Tom = mortos no pedaço nos últimos 5 anos (PRF).
+const TOM = [0, 10, 22, 38, 58, 80];
+function rng(s) { return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+const PADRAO = [['CE', 540], ['PE', 290], ['BA', 1040], ['MG', 820], ['RJ', 310], ['SP', 400], ['PR', 360], ['SC', 300], ['RS', 600]];
+class Component extends DCLogic {
+  renderVals() {
+    const trecho = this.props.trecho || PADRAO;
+    const r = rng(this.props.semente ?? 3);
+    const total = trecho.reduce((a, t) => a + t[1], 0);
+    const n = Math.round(total / 10);
+    const cel = [];
+    let onda = 0;
+    for (let i = 0; i < n; i++) {
+      onda = Math.max(0, Math.min(5, onda + (r() < 0.5 ? -1 : 1) * (r() < 0.6 ? 1 : 0)));
+      const t = r() < 0.18 ? 0 : onda;
+      cel.push({ x: i, w: 0.86, estilo: 'fill:' + (t === 0 ? 'var(--track)' : 'color-mix(in oklch, var(--ink) ' + TOM[t] + '%, var(--bg))') });
+    }
+    const divs = [], ufs = [];
+    let acc = 0;
+    trecho.forEach((t, i) => {
+      const a = acc / total, b = (acc + t[1]) / total;
+      if (i) divs.push({ x: (acc / 10).toFixed(1) });
+      ufs.push({ uf: t[0], estilo: 'position:absolute;left:' + (((a + b) / 2) * 100).toFixed(1) + '%;transform:translateX(-50%)' });
+      acc += t[1];
+    });
+    const on = this.props.foco ?? false;
+    return { br: this.props.br ?? 'BR-116', km: '0.000 km', valor: '0.000', cel, divs, ufs, vb: '0 0 ' + n + ' 30',
+      aria: (this.props.br ?? 'BR-116') + ', em pedaços de 10 km, do começo ao fim. Tons de exemplo.',
+      clica: () => { if (this.props.onEscolhe) this.props.onEscolhe(this.props.br); },
+      botao: 'text-align:left;border:0;background:transparent;padding:4px 0;cursor:pointer;font-size:16px;font-weight:700;color:' + (on ? 'var(--accent)' : 'var(--ink)') + ';min-height:44px' };
+  }
+}
+</script>
+</body>
+</html>

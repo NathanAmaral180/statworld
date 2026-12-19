@@ -1,0 +1,35 @@
+/* Rodada 23 · direção de arte do mapa de Transporte.
+   Três caminhos (carta, esteira, noite), cada um em claro e escuro.
+   Cores de interface vêm do Design System StatWorld (bg, ink, sub, line…);
+   as cores de modo (--m-*) e de carga (--k-*) são o ponto de partida da rodada 21. */
+
+.arte { box-sizing: border-box; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums; color: var(--tinta); background: var(--fundo); }
+.arte * { box-sizing: border-box; }
+.arte .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+
+/* ---------- Carta: gravura em papel (claro) e cianotipia (escuro) */
+.c-carta.t-claro { --fundo: #F2ECDF; --terra: #F7F2E7; --divisa: #9A8F7E; --tinta: #26221C; --tinta2: #5E564B; --tinta3: #6E665A; --agua: #1E5A86; --anel: #1E5A86; --trilho: oklch(0.46 0.14 32); --estrada: oklch(0.70 0.13 75); --anota: #B8321F; --linha: rgba(38, 34, 28, .16); --linha2: rgba(38, 34, 28, .32); }
+.c-carta.t-escuro { --fundo: #102B44; --terra: #133352; --divisa: #7FA3C2; --tinta: #EEE8D8; --tinta2: #C2CCD6; --tinta3: #A9B6C3; --agua: #9CCBEA; --anel: #9CCBEA; --trilho: oklch(0.78 0.11 40); --estrada: oklch(0.84 0.11 80); --anota: #FF9B7A; --linha: rgba(238, 232, 216, .16); --linha2: rgba(238, 232, 216, .34); }
+
+/* ---------- Esteira: o que cada linha leva (cores de carga) */
+.c-esteira.t-claro { --fundo: #FFFFFF; --terra: #F3F4F6; --divisa: #FFFFFF; --tinta: #111318; --tinta2: #50565F; --tinta3: #676D76; --agua: oklch(0.62 0.09 215); --rede: rgba(17, 19, 24, .20); --ar: oklch(0.50 0.13 300); --k-minerio: oklch(0.50 0.13 38); --k-graos: oklch(0.72 0.15 82); --k-conteiner: oklch(0.50 0.10 255); --k-geral: oklch(0.42 0.01 260); --fenda: #FFFFFF; --linha: rgba(17, 19, 24, .10); --linha2: rgba(17, 19, 24, .22); }
+.c-esteira.t-escuro { --fundo: #0E1013; --terra: #171A1F; --divisa: #0E1013; --tinta: #ECEEF1; --tinta2: #A7ADB6; --tinta3: #8F959E; --agua: oklch(0.70 0.08 215); --rede: rgba(236, 238, 241, .20); --ar: oklch(0.74 0.11 300); --k-minerio: oklch(0.68 0.13 40); --k-graos: oklch(0.84 0.14 88); --k-conteiner: oklch(0.72 0.10 250); --k-geral: oklch(0.80 0.01 260); --fenda: #0E1013; --linha: rgba(236, 238, 241, .12); --linha2: rgba(236, 238, 241, .26); }
+
+/* ---------- Noite: o Brasil visto do alto (escuro) e o mesmo em grafite (claro) */
+.c-noite.t-escuro { --fundo: #06080B; --terra: #0B0E13; --divisa: rgba(236, 238, 241, .10); --tinta: #ECEEF1; --tinta2: #A7ADB6; --tinta3: #8F959E; --agua: oklch(0.46 0.06 215); --trilho: oklch(0.74 0.12 35); --estrada: oklch(0.86 0.10 78); --luz: oklch(0.95 0.05 85); --ar: oklch(0.80 0.08 300); --linha: rgba(236, 238, 241, .12); --linha2: rgba(236, 238, 241, .26); }
+.c-noite.t-claro { --fundo: #F5F4F0; --terra: #ECEAE4; --divisa: rgba(17, 19, 24, .12); --tinta: #111318; --tinta2: #50565F; --tinta3: #676D76; --agua: oklch(0.66 0.06 215); --trilho: oklch(0.45 0.13 32); --estrada: oklch(0.40 0.06 70); --luz: oklch(0.28 0.03 70); --ar: oklch(0.45 0.12 300); --linha: rgba(17, 19, 24, .10); --linha2: rgba(17, 19, 24, .22); }
+
+/* ---------- Movimento */
+@keyframes arte-flui { from { stroke-dashoffset: 0; } to { stroke-dashoffset: var(--per); } }
+@keyframes arte-desenha { 0% { stroke-dashoffset: var(--L); } 55% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+.arte .flui { animation: arte-flui var(--dur, 4s) linear infinite; }
+.arte .desenha { animation: arte-desenha 6s cubic-bezier(.35, .1, .25, 1) infinite; }
+.arte.pausado .flui, .arte.pausado .desenha { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .arte .flui, .arte .desenha { animation: none; } }
+
+/* ---------- Peças das telas */
+.arte .selo { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 1.3; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta2); border: 1px solid var(--linha2); border-radius: 4px; padding: 3px 7px; background: var(--fundo); }
+.arte .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--linha2); background: var(--fundo); color: var(--tinta); font: inherit; font-size: 15px; cursor: pointer; }
+.arte .btn:focus-visible { outline: 2px solid #2557C7; outline-offset: 2px; }
+.arte .regra { border-top: 1px solid var(--linha2); }
+.arte .amostra { display: block; width: 36px; flex: none; }

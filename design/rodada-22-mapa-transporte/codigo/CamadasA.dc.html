@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Celular · mapa com o botão Camadas</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./sw.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="sw sw-{{tema}}" style="width: 375px; height: 812px; position: relative; overflow: hidden; background: var(--bg)">
+<header style="display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 16px; border-bottom: 1px solid var(--line)">
+<span aria-hidden="true" style="display: grid; grid-template-columns: 8px 8px; gap: 2px"><span style="width: 8px; height: 8px; background: var(--r3)"></span><span style="width: 8px; height: 8px; background: var(--r5)"></span><span style="width: 8px; height: 8px; background: var(--r4)"></span><span style="width: 8px; height: 8px; background: var(--r2)"></span></span>
+<b style="font-size: 17px">StatWorld</b><span style="color: var(--faint)">/</span><span style="font-size: 15px; color: var(--sub)">Transporte</span>
+</header>
+<div style="padding: 14px 16px 0">
+<div style="font-size: 13px; color: var(--sub)">Trilhos · Mapa dos trilhos</div>
+<h1 style="margin: 4px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -0.015em">Onde o Brasil tem trilho?</h1>
+</div>
+<div style="padding: 10px 8px 0">
+<dc-import name="MapaTr" escopo="br" cor-trilho="situacao" largura="{{ 359 }}" pontos="{{pontos}}" aria="Mapa dos trilhos do Brasil pela situação" hint-size="100%,370px"></dc-import>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; top: 506px; display: flex; gap: 8px">
+<button type="button" style="flex: 1; min-height: 48px; border: 1px solid var(--ink); border-radius: 12px; background: var(--ink); color: var(--bg); font-size: 16px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"></path><path d="M3 13l9 5 9-5"></path></svg>Camadas · 3 ligadas</button>
+<button type="button" style="min-height: 48px; padding: 0 16px; border: 1px solid var(--line2); border-radius: 12px; background: var(--bg); font-size: 16px; cursor: pointer">Lista</button>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; border: 1px solid var(--line2); border-bottom: 0; border-radius: 18px 18px 0 0; background: var(--bg); padding: 10px 20px 22px">
+<div style="display: flex; justify-content: center; margin-bottom: 10px"><span style="width: 40px; height: 4px; border-radius: 2px; background: var(--line2)"></span></div>
+<div style="display: flex; gap: 8px; align-items: center"><span class="sw-selo">País</span><span style="font-size: 14px; color: var(--sub)">toque num estado ou numa linha</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px"><b style="font-size: 22px">Brasil</b><span><b style="font-size: 30px; letter-spacing: -0.02em">28.000</b> <span style="color: var(--sub)">km</span></span></div>
+<div style="font-size: 14px; color: var(--sub)">de trilho em operação · abril de 2024</div>
+<div style="display: flex; gap: 2px; height: 10px; margin-top: 12px"><i style="display: block; flex: 54 1 0; background: var(--m-trilho); border-radius: 2px"></i><i style="display: block; flex: 5 1 0; background: repeating-linear-gradient(90deg, var(--m-trilho) 0 5px, transparent 5px 8px); box-shadow: inset 0 0 0 1px var(--m-trilho); border-radius: 2px"></i><i style="display: block; flex: 23 1 0; background: var(--sub); border-radius: 2px"></i><i style="display: block; flex: 11 1 0; background: radial-gradient(var(--faint) 1.2px, transparent 1.6px) 0 0/5px 5px; box-shadow: inset 0 0 0 1px var(--faint); border-radius: 2px"></i><i style="display: block; flex: 8 1 0; background: var(--hatch); border-radius: 2px"></i></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":375,"height":812}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pontos = [['Santos', -46.30, -23.97, 9], ['Paranaguá', -48.51, -25.50, 7], ['Itaqui', -44.37, -2.57, 9], ['Tubarão', -40.25, -20.29, 8], ['Rio Grande', -52.09, -32.05, 6]].map((p, i) => ({ id: 'p' + i, nome: p[0], tipo: 'porto', lon: p[1], lat: p[2], r: p[3] * 0.8 }))
+      .concat([['GRU', -46.47, -23.43, 7], ['BSB', -47.92, -15.87, 6], ['GIG', -43.25, -22.81, 5], ['REC', -34.92, -8.13, 5], ['MAO', -60.05, -3.04, 4]].map(a => ({ id: a[0], nome: a[0], tipo: 'aero', lon: a[1], lat: a[2], r: a[3] * 0.7 })));
+    return { tema: this.props.tema ?? 'claro', pontos };
+  }
+}
+</script>
+</body>
+</html>
