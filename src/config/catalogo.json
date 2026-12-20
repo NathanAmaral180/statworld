@@ -1424,7 +1424,8 @@
             "id": "emissoes",
             "nome": "Emissões",
             "grupo": "ar",
-            "situacao": "em-breve"
+            "situacao": "no-ar",
+            "href": "/meio-ambiente/emissoes"
           },
           {
             "id": "qualidade-ar",

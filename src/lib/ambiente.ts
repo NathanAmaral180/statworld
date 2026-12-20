@@ -1,6 +1,7 @@
 // Tema Meio ambiente (design da rodada 24, design/rodada-24-meio-ambiente/). Cada aba é uma lista de blocos
 // "pergunta + forma(s) + fonte", como em Transporte, a partir de dados/ambiente/ e dos textos de src/config/temas/ambiente.json.
 // Nenhum número é escrito aqui. Sem dado = null ("sem dado" na tela), nunca zero; mês que ainda não chegou também é null.
+import { paginaEmissoes } from './ambiente-emissoes';
 import { paginaLavoura, paginaTerra } from './ambiente-terra';
 import cfg from '../config/temas/ambiente.json';
 import { carregarDados } from './dados';
@@ -186,7 +187,7 @@ export function cidadesComArea(pais: any) {
 
 const MONTADORES: Record<string, (pais: any) => Pagina> = {
   fogo: paginaFogo, desmatamento: paginaDesmatamento, desastres: paginaDesastres, 'areas-protegidas': paginaAreas, especies: paginaEspecies,
-  terra: paginaTerra, lavoura: paginaLavoura,
+  terra: paginaTerra, lavoura: paginaLavoura, emissoes: paginaEmissoes,
 };
 export function paginaAmbiente(pais: any, aba: string): Pagina {
   const m = MONTADORES[aba];

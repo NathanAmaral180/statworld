@@ -1,0 +1,82 @@
+---
+// Formas da aba Emissões (rodada 24, tela 5): saldo para os dois lados do zero, ano a ano com o player, posições e a cidade.
+// O navegador está em emissoes-cliente.ts; as contas e o desenho, em src/lib/ambiente-emissoes-forma.ts.
+import { H, W, areas, bruta, linhaCidade, ordem, quanto } from '../../lib/ambiente-emissoes-forma';
+import Player from '../player/Player.astro';
+interface Props { tipo: string; p: any }
+const { tipo, p } = Astro.props;
+const T = p.textos, P = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+const g = tipo === 'gases' ? p.br : null, u = g ? p.fim - p.ini : 0, A = g ? areas(g) : null, v = g ? g.f.map((x: number[]) => x[u]) : [], mx = Math.max(1, ...v);
+---
+{tipo === 'saldo' && (
+  <div class="fm-lista em-saldo" style={`--zero:${p.zero}%`}>
+    <ul class="am-leg"><li><i data-g="erm"></i>{T.leg}</li>{p.legenda.map((x: any) => <li><i data-g={x.id}></i>{x.nome}</li>)}<li><i class="em-leg-traco"></i>{T.traco}</li></ul>
+    <div class="em-sl em-sl-cab" aria-hidden="true"><span></span><span><span>← {T.esq}</span><span>{T.dir} →</span></span><span>{T.liq}</span></div>
+    {p.linhas.map((l: any, k: number) => (
+      <div class="em-sl" data-foco={l.id} data-extra={k >= p.limite ? '' : undefined}>
+        <span><span class="so-pc">{l.nome}</span><span class="so-cel">{l.id}</span></span>
+        <span class="em-sl-b" role="img" aria-label={l.aria}>
+          <i data-g="erm" style={`left:${(p.zero - l.rem).toFixed(3)}%;width:${l.rem}%`}></i>
+          <span style={`left:${p.zero}%;width:${(100 - p.zero).toFixed(3)}%`}>{l.seg.map((s: any) => s.w > 0 && <i data-g={s.g} style={`width:${((s.w / (100 - p.zero)) * 100).toFixed(3)}%`}></i>)}</span>
+          <b style={`left:${l.liq}%`}></b>
+        </span>
+        <span>{l.n}</span>
+      </div>
+    ))}
+    <button type="button" class="fm-mais" data-fm-todos data-rot-mais={T.verTodos} data-rot-menos={T.mostrarMenos}>{T.verTodos}</button>
+  </div>
+)}
+
+{g && A && (
+  <div class="em-tempo" data-em-tempo={JSON.stringify({ br: g, ini: p.ini, pasta: p.pasta, T: { aria: T.aria, erro: T.erro } })}>
+    <label class="am-te-sel">{T.lugar}<select data-am-uf><option value="BR">{g.n}</option>{p.ufs.map((x: any) => <option value={x.sigla}>{x.nome}</option>)}</select></label>
+    <div class="am-te-player"><Player posicoes={Array.from({ length: u + 1 }, (_, i) => String(p.ini + i))} rotulo={T.ano} tocar={T.tocar} /></div>
+    <p class="em-erro" role="status" data-em-erro></p>
+    <div class="em-duas">
+      <div>
+        <dl class="em-nums">
+          <div><dt>{T.bruta}</dt><dd data-am-t="t">{quanto(bruta(g, u))}</dd></div>
+          <div><dt>{T.removeu}</dt><dd data-am-t="r">{quanto(-g.r[u])}</dd></div>
+          <div><dt>{T.liquida}</dt><dd data-am-t="l">{quanto(bruta(g, u) + g.r[u])}</dd></div>
+        </dl>
+        <div class="em-graf">
+          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={P(T.aria, { lugar: g.n })} data-em-svg>
+            {p.setores.map((s: any, k: number) => <path data-g={s.id} data-em-s={k} d={A.d[k]}></path>)}
+            <path data-g="erm" data-em-rem d={A.rem}></path>
+            <line class="em-zero" x1="0" x2={W} y1={A.zero} y2={A.zero} data-em-zero></line>
+            <path class="em-liq" d={A.liq} data-em-liq></path>
+          </svg>
+          <div data-em-marcas aria-hidden="true">{A.marcas.map((m) => <span style={`top:${m.y}%`}>{m.t}</span>)}</div>
+          <div class="em-frente" data-em-frente style="left:100%" aria-hidden="true"></div>
+        </div>
+        <div class="am-te-x" aria-hidden="true"><span>{p.ini}</span><span>{p.fim}</span></div>
+        <ul class="am-leg">{p.setores.map((s: any) => <li><i data-g={s.id}></i>{s.nome}</li>)}<li><i data-g="erm"></i>{T.removeu}</li><li><i class="em-leg-linha"></i>{T.liquida}</li></ul>
+      </div>
+      <div>
+        <h3 class="em-h3">{T.lista}, <span data-am-t="ano">{p.fim}</span></h3>
+        <ol class="em-fontes" data-em-lista>
+          {ordem(v).map((k) => <li data-k={k} class:list={[{ zero: v[k] === 0 }]}><span>{p.fontes[k].nome}</span><b data-n>{quanto(v[k])}</b><i data-g={p.fontes[k].g}><s style={`width:${(v[k] / mx) * 100}%`}></s></i></li>)}
+        </ol>
+      </div>
+    </div>
+  </div>
+)}
+
+{tipo === 'posicoes' && (
+  <div class="em-pos" style={`--n:${p.n}`}>
+    <div class="em-pos-c em-pos-a"><h3>{T.total}</h3>{p.linhas.map((l: any) => <button type="button" data-foco={l.id} aria-label={P(T.aria, { lugar: l.nome, a: l.i + 1, b: l.j + 1, t: `${l.t} t`, p: l.p })}><span><em>{l.i + 1}</em><span class="so-pc">{l.nome}</span><span class="so-cel">{l.id}</span></span><b>{l.t}</b></button>)}</div>
+    <svg viewBox={`0 0 100 ${p.n}`} preserveAspectRatio="none" aria-hidden="true">{p.linhas.map((l: any) => <path data-foco={l.id} data-g={l.g} d={`M0 ${l.i + .5}C40 ${l.i + .5} 60 ${l.j + .5} 100 ${l.j + .5}`}></path>)}</svg>
+    <div class="em-pos-c em-pos-b" aria-hidden="true"><h3>{T.pessoa}</h3>{p.direita.map((l: any, j: number) => <button type="button" tabindex="-1" data-foco={l.id}><b>{l.p}</b><span><em>{j + 1}</em><span class="so-pc">{l.nome}</span><span class="so-cel">{l.id}</span></span></button>)}</div>
+  </div>
+)}
+
+{tipo === 'cidade-gases' && (
+  <div data-em-cidade={JSON.stringify({ pasta: p.pasta, ctx: p.ctx, nada: T.cidadeNada, erro: T.cidadeErro, semCidade: T.semCidade })}>
+    <div class="am-busca">
+      <label>{T.rotulo}<input type="search" placeholder={T.cidadeBusca} autocomplete="off" data-am-busca /></label>
+      <ul hidden data-am-sugestoes></ul>
+    </div>
+    <div class="em-cids"><div data-am-minha aria-live="polite"></div>{p.refs.map((r: any) => <Fragment set:html={linhaCidade(r.nome, r.c, p.ctx)} />)}</div>
+    <ul class="am-leg">{p.ctx.setores.map((s: any) => <li><i data-g={s.id}></i>{s.nome}</li>)}</ul>
+  </div>
+)}

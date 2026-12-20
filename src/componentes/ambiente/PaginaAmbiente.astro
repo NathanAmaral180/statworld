@@ -13,6 +13,7 @@ import FormasSeg from '../seguranca/FormasSeg.astro';
 import FormasAmb from './FormasAmb.astro';
 import FormasPro from './FormasPro.astro';
 import FormasTerra from './FormasTerra.astro';
+import FormasGases from './FormasGases.astro';
 import site from '../../config/site.json';
 import cfg from '../../config/temas/ambiente.json';
 import { abasDe } from '../../lib/catalogo';
@@ -22,6 +23,7 @@ import '../seguranca/seguranca.css';
 import './ambiente.css';
 import './protecao.css';
 import './terra.css';
+import './emissoes.css';
 
 interface Props { pais: any; aba: string; trilha?: string }
 const { pais, aba, trilha } = Astro.props;
@@ -32,6 +34,7 @@ const proprias = ['acumulado'];
 const ambiente = ['aneis', 'calendario', 'prodes', 'tamanho', 'biomas', 'textos'];
 const protecao = ['mistura', 'vencedor', 'cidade-desastres', 'cidade-areas', 'meses', 'pares', 'nascer', 'tipos', 'tamanhos', 'bichos', 'extintas'];
 const terra = ['desenho', 'faixas', 'virou'];
+const gases = ['saldo', 'gases', 'posicoes', 'cidade-gases'];
 ---
 <Base titulo={d.titulo} descricao={d.descricao} temaAtual="meio-ambiente-clima" semAnuncios>
   <section class={`conteudo pagina pol sg amb amb-${aba}`} data-fm-pagina>
@@ -56,6 +59,7 @@ const terra = ['desenho', 'faixas', 'virou'];
                 {ambiente.includes(f.tipo) && <FormasAmb tipo={f.tipo} p={f.p} />}
                 {protecao.includes(f.tipo) && <FormasPro tipo={f.tipo} p={f.p} />}
                 {terra.includes(f.tipo) && <FormasTerra tipo={f.tipo} p={f.p} />}
+                {gases.includes(f.tipo) && <FormasGases tipo={f.tipo} p={f.p} />}
               </div>
             ))}
           </div>
@@ -87,6 +91,7 @@ const terra = ['desenho', 'faixas', 'virou'];
   import './ambiente-cliente.ts';
   import './protecao-cliente.ts';
   import './terra-cliente.ts';
+  import './emissoes-cliente.ts';
 </script>
 
 <style>

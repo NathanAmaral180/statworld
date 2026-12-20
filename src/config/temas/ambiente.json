@@ -48,7 +48,9 @@
     "desastres": "Defesa Civil Nacional, Atlas Digital de Desastres no Brasil, {ini} a {fim}; baixado em {data}.",
     "cnuc": "Ministério do Meio Ambiente, Cadastro Nacional de Unidades de Conservação (CNUC), {ref}; baixado em {data}. Licença Creative Commons Atribuição.",
     "especies": "Ministério do Meio Ambiente, {listas}; baixado em {data}.",
-    "terra": "MapBiomas, Coleção {col} da série anual de mapas de cobertura e uso da terra do Brasil, {ini} a {fim}; baixado em {data}. Licença CC BY 4.0."
+    "terra": "MapBiomas, Coleção {col} da série anual de mapas de cobertura e uso da terra do Brasil, {ini} a {fim}; baixado em {data}. Licença CC BY 4.0.",
+    "emissoes": "SEEG {v} (Sistema de Estimativa de Emissões e Remoções de Gases de Efeito Estufa, Observatório do Clima), {ini} a {fim}, com somas do StatWorld; baixado em {data}. Licença CC BY 4.0.",
+    "populacao": "População: IBGE, estimativa de {fim}."
   },
   "fogo": {
     "titulo": "Focos de calor no Brasil",
@@ -741,5 +743,146 @@
       ]
     },
     "aviso": "É um mapa feito por satélite, com margem de erro. Algodão ainda é uma classe em teste do MapBiomas."
+  },
+  "emissoes": {
+    "titulo": "Gases que esquentam o planeta",
+    "descricao": "O que mais solta gases de efeito estufa no Brasil, em cada estado e em cada cidade: desmatamento, gado, carros, indústria, lixo. Dados do SEEG, de {ini} a {fim}.",
+    "aviso": "Todos os números desta página são estimativas. Ninguém mede o gás na saída de cada carro ou de cada fazenda: o SEEG calcula a partir do que foi desmatado, criado, queimado e produzido.",
+    "empate": 3,
+    "menos": "menos de 1",
+    "setores": [
+      {
+        "id": "eut",
+        "nome": "Uso da terra"
+      },
+      {
+        "id": "eag",
+        "nome": "Agropecuária"
+      },
+      {
+        "id": "een",
+        "nome": "Energia"
+      },
+      {
+        "id": "eip",
+        "nome": "Processos industriais"
+      },
+      {
+        "id": "ere",
+        "nome": "Resíduos"
+      }
+    ],
+    "fontes": {
+      "desmate": "Desmatamento",
+      "outraterra": "Outras mudanças no uso da terra",
+      "gado": "Digestão do gado",
+      "esterco": "Esterco guardado",
+      "solo": "Adubo, esterco e calcário no solo",
+      "arroz": "Arroz em área alagada",
+      "palha": "Queima de palha da lavoura",
+      "transporte": "Transportes",
+      "industria": "Combustível da indústria",
+      "combustivel": "Produção de combustíveis",
+      "luz": "Usinas de eletricidade",
+      "casas": "Casas, comércio e serviço público",
+      "maquinas": "Combustível no campo",
+      "metal": "Fabricação de aço e outros metais",
+      "cimento": "Fabricação de cimento, cal e vidro",
+      "outrosip": "Química, gases de geladeira e outros",
+      "lixo": "Lixo",
+      "esgoto": "Esgoto"
+    },
+    "emite": {
+      "titulo": "O que mais solta gases em cada estado?",
+      "desc": "Cada estado tem a cor do setor que mais emitiu em {fim}. Uso da terra é, quase todo, desmatamento. Agropecuária é, na maior parte, o gado. Energia inclui carros, caminhões e usinas.",
+      "mapa": "Mapa",
+      "forma": "Mistura de cada estado",
+      "ariaMapa": "Setor que mais emite gases de efeito estufa em cada estado",
+      "aria": "Parte de cada setor na emissão bruta de cada estado, em porcentagem",
+      "empate": "Listrado: os dois primeiros estão empatados ou quase (até {n} pontos de diferença).",
+      "cab": "De cada 100 toneladas",
+      "cabN": "Toneladas",
+      "sobre": "Estado",
+      "sobreBR": "País",
+      "rotulo": "de CO₂ equivalente em {fim}, emissão bruta. O que mais emite: {fonte}.",
+      "coracao": "De cada 100 toneladas",
+      "remocoes": "A vegetação tirou do ar",
+      "liquida": "Emissão líquida",
+      "pessoa": "Por pessoa, bruta",
+      "pessoaBR": "Brasil, por pessoa",
+      "posicao": "Posição, da maior para a menor",
+      "de": "{p}º de {n}",
+      "nota": "\"mi t\" são milhões de toneladas. O SEEG não liga {v} a nenhum estado: entram só no total do Brasil."
+    },
+    "saldo": {
+      "titulo": "Quanto cada estado põe no ar e quanto a vegetação tira?",
+      "desc": "À direita do zero, o que foi emitido em {fim}, por setor. À esquerda, o que a vegetação tirou do ar. O traço é o saldo, chamado de emissão líquida, e o número ao lado é o dele.",
+      "tira": "Em um estado, {ufs}, a vegetação tirou do ar mais do que foi emitido.",
+      "tiram": "Em {n} estados, {ufs}, a vegetação tirou do ar mais do que foi emitido.",
+      "esq": "tirou do ar",
+      "dir": "pôs no ar",
+      "liq": "Saldo",
+      "leg": "Vegetação tirou do ar",
+      "traco": "Saldo (emissão líquida)",
+      "aria": "{lugar}: emissão bruta {t}, vegetação tirou {r}, saldo {l}",
+      "nota": "Boa parte do que a vegetação tira do ar está nas unidades de conservação e nas terras indígenas, que entram na conta do inventário nacional. Quase todo o resto é de mata que voltou a crescer."
+    },
+    "tempo": {
+      "titulo": "O que mais soltou gases, ano a ano?",
+      "desc": "Aperte ▶ para ir de {ini} a {fim}. No desenho, cada cor é um setor. Na lista, o que mais emite fica no alto, e as linhas trocam de lugar quando uma passa a outra.",
+      "lugar": "Lugar",
+      "bruta": "Emissão bruta",
+      "removeu": "A vegetação tirou",
+      "liquida": "Emissão líquida",
+      "aria": "Emissões de gases de {lugar} por setor, ano a ano",
+      "lista": "Da maior para a menor",
+      "erro": "Não deu para baixar os números desse estado. Tente de novo.",
+      "nota": "A série começa em {ini} porque é quando começam as contas do uso da terra."
+    },
+    "posicoes": {
+      "titulo": "No total ou por pessoa, quem fica no alto?",
+      "desc": "Os 27 estados nas duas contas, em {fim}, pela emissão bruta. Estado com pouca gente sobe quando a conta é por pessoa. A cor é a do setor que mais emite ali.",
+      "total": "No total, em toneladas",
+      "pessoa": "Por pessoa",
+      "aria": "{lugar}: {a}º no total, com {t}, e {b}º por pessoa, com {p}"
+    },
+    "cidade": {
+      "titulo": "E na sua cidade?",
+      "desc": "O que soltou gases em {fim}, de cada 100 toneladas. Procure a sua cidade para ver ao lado de {a}, de {b} e do Brasil.",
+      "rotulo": "Procurar a sua cidade",
+      "pessoa": "por pessoa",
+      "total": "{v} no total.",
+      "frase": "O que mais emite: {fonte} ({f}).",
+      "tira": "A vegetação tirou {r} do ar.",
+      "tiraMais": "A vegetação tirou {r} do ar, mais do que foi emitido.",
+      "negativo": "Sem total: a estimativa do SEEG para {setor} ficou abaixo de zero nesta cidade, e esse setor não aparece na barra.",
+      "semCidade": "{cidade}: sem dado do SEEG.",
+      "nota": "Uma parte das emissões o SEEG liga ao estado, mas não a uma cidade: ela não aparece aqui."
+    },
+    "conta": {
+      "titulo": "Como ler estes números?",
+      "itens": [
+        {
+          "nome": "CO₂ equivalente",
+          "txt": "Cada gás esquenta um tanto diferente. O metano do gado e do lixo, por exemplo, é convertido na quantidade de gás carbônico que esquentaria a mesma coisa."
+        },
+        {
+          "nome": "Bruta e líquida",
+          "txt": "Bruta é tudo o que foi emitido. Líquida desconta o que a vegetação tirou do ar. A página sempre diz qual das duas está na tela."
+        },
+        {
+          "nome": "Uso da terra",
+          "txt": "É o gás que sai quando a vegetação vira pasto, lavoura ou cidade: a madeira queima ou apodrece e o solo também perde carbono."
+        },
+        {
+          "nome": "O que fica fora",
+          "txt": "O SEEG também calcula gases que não entram no inventário oficial, como os de queimadas sem desmatamento, e os de aviões e navios que saem do país. Eles não estão somados aqui."
+        },
+        {
+          "nome": "Processos industriais",
+          "txt": "É o gás que sai da própria transformação, como a do calcário em cimento. O combustível que a fábrica queima conta em Energia."
+        }
+      ]
+    }
   }
 }

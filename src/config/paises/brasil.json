@@ -136,6 +136,8 @@
       "terraMunicipios": "brasil-terra-municipios",
       "areasProtegidas": "brasil-areas-protegidas",
       "especies": "brasil-especies-ameacadas",
+      "emissoes": "brasil-emissoes",
+      "emissoesMunicipios": "brasil-emissoes-municipios",
       "cidadePequena": "3507209"
     }
   },
@@ -244,6 +246,7 @@
       "lavoura",
       "desmatamento",
       "fogo",
+      "emissoes",
       "desastres",
       "areas-protegidas",
       "especies"

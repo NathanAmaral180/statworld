@@ -170,10 +170,10 @@
       "nome": "Meio ambiente e clima",
       "detalhe": "Brasil por estado e bioma, e São Paulo por município",
       "peso": 15,
-      "pct": 58,
-      "situacao": "Fogo, Desmatamento, Desastres, Áreas protegidas, Bichos ameaçados, O que ocupa a terra e De onde veio a lavoura no ar. Faltam Emissões, Chuva e calor e Visão geral.",
+      "pct": 61,
+      "situacao": "Fogo, Desmatamento, Desastres, Áreas protegidas, Bichos ameaçados, O que ocupa a terra, De onde veio a lavoura e Emissões no ar. Faltam Chuva e calor e Visão geral.",
       "falta": [
-        "Puxar os dados e construir: Emissões e Chuva e calor",
+        "Puxar os dados e construir: Chuva e calor",
         "Visão geral, São Paulo e as fichas de Campinas e Borá por último",
         "A conferir: área queimada (MapBiomas), terras indígenas, plantas ameaçadas, qualidade do ar, reservatórios"
       ]
@@ -216,6 +216,17 @@
     }
   ],
   "historico": [
+    {
+      "data": "2026-12-20",
+      "titulo": "Meio ambiente: Emissões publicada",
+      "de": 69.0,
+      "para": 69.2,
+      "itens": [
+        "O que mais solta gases em cada estado, e quanto a vegetação tira do ar",
+        "As 18 fontes de 1990 a 2025, com a lista que troca de lugar no ▶",
+        "Os 27 estados no total e por pessoa, e a busca da cidade"
+      ]
+    },
     {
       "data": "2026-12-19",
       "titulo": "Meio ambiente: O que ocupa a terra e De onde veio a lavoura publicadas",

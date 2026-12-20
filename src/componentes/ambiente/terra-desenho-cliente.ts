@@ -1,6 +1,6 @@
 // Faz a Serra e o Planetinha andarem. Recebe os números de um lugar (um vetor por ano) e o ano, que pode ser quebrado durante o ▶:
 // o desenho desliza entre dois anos medidos, mas o número escrito é sempre o de um ano medido.
-import { P } from './comum-cliente';
+import { P, reordenar } from './comum-cliente';
 import type { Lugar } from '../../lib/ambiente-terra-forma';
 import { SERRA, aparece, arco, fatia, morro, numero, ordemDaLista, passo, silhueta, voltas } from '../../lib/ambiente-terra-desenho';
 export function ligarDesenhos(raiz: HTMLElement, classes: { id: string; nome: string }[], ini: number, T: any) {
@@ -29,11 +29,7 @@ export function ligarDesenhos(raiz: HTMLElement, classes: { id: string; nome: st
   function ordenar(i: number) {
     if (!lista) return;
     const nova = ordemDaLista(classes, L.s[i], L.x); if (nova.join() === fila) return;
-    const primeira = !agora.length, de = linhas.map((e) => e.getBoundingClientRect().top), f = document.activeElement as HTMLElement | null;
-    fila = nova.join(); linhas.forEach((e) => e.getAnimations().forEach((a) => a instanceof CSSTransition || a.cancel()));
-    lista.append(...nova.map((k) => linhas[k])); if (f && f !== document.activeElement && lista.contains(f)) f.focus({ preventScroll: true });
-    if (primeira || calmo() || document.hidden) return;
-    linhas.forEach((e, k) => { const d = de[k] - e.getBoundingClientRect().top, z = d > 0 ? 1 : 0; if (d) e.animate([{ transform: `translateY(${d}px)`, zIndex: z }, { transform: 'none', zIndex: z }], { duration: 450, easing: 'cubic-bezier(.3, .7, .3, 1)' }); });
+    fila = nova.join(); reordenar(lista, linhas, nova, !!agora.length);
   }
   function escrever() {
     const i = Math.floor(ano + 1e-6), v = L.s[i];

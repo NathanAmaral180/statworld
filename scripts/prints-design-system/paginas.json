@@ -286,6 +286,11 @@
       "id": "ambiente-lavoura",
       "caminho": "/meio-ambiente/lavoura",
       "nome": "Meio ambiente · De onde veio a lavoura"
+    },
+    {
+      "id": "ambiente-emissoes",
+      "caminho": "/meio-ambiente/emissoes",
+      "nome": "Meio ambiente · Emissões"
     }
   ],
   "escuro": [

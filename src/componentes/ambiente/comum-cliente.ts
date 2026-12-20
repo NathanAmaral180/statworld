@@ -21,6 +21,15 @@ export function tocador(raiz: HTMLElement, n: number, ms: number, ir: (i: number
 }
 export const textos = (raiz: HTMLElement, v: Record<string, any>) => raiz.querySelectorAll<HTMLElement>('[data-am-t]').forEach((el) => { el.textContent = String(v[el.dataset.amT!] ?? ''); });
 
+// Põe as linhas na ordem nova; quem troca de lugar desliza até ele (a que sobe vai por cima). Não desliza com movimento reduzido.
+export function reordenar(lista: HTMLElement, linhas: HTMLElement[], nova: number[], deslizar = true) {
+  const de = linhas.map((e) => e.getBoundingClientRect().top), f = document.activeElement as HTMLElement | null;
+  linhas.forEach((e) => e.getAnimations().forEach((a) => a instanceof CSSTransition || a.cancel()));
+  lista.append(...nova.map((k) => linhas[k])); if (f && f !== document.activeElement && lista.contains(f)) f.focus({ preventScroll: true });
+  if (!deslizar || parado() || document.hidden) return;
+  linhas.forEach((e, k) => { const d = de[k] - e.getBoundingClientRect().top, z = d > 0 ? 1 : 0; if (d) e.animate([{ transform: `translateY(${d}px)`, zIndex: z }, { transform: 'none', zIndex: z }], { duration: 450, easing: 'cubic-bezier(.3, .7, .3, 1)' }); });
+}
+
 export type Cidade = { c: string; n: string; uf: string; a: number };
 // Campo "buscar cidade" com sugestões; a lista de cidades só é baixada quando a pessoa usa o campo.
 export function buscaCidade(raiz: HTMLElement, arquivo: string, T: { nada: string; erro: string }, escolhida: (c: Cidade) => void) {
