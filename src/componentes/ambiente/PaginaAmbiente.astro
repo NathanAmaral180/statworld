@@ -14,6 +14,7 @@ import FormasAmb from './FormasAmb.astro';
 import FormasPro from './FormasPro.astro';
 import FormasTerra from './FormasTerra.astro';
 import FormasGases from './FormasGases.astro';
+import FormasClima from './FormasClima.astro';
 import site from '../../config/site.json';
 import cfg from '../../config/temas/ambiente.json';
 import { abasDe } from '../../lib/catalogo';
@@ -24,6 +25,7 @@ import './ambiente.css';
 import './protecao.css';
 import './terra.css';
 import './emissoes.css';
+import './clima.css';
 
 interface Props { pais: any; aba: string; trilha?: string }
 const { pais, aba, trilha } = Astro.props;
@@ -59,6 +61,7 @@ const gases = ['saldo', 'gases', 'posicoes', 'cidade-gases'];
                 {ambiente.includes(f.tipo) && <FormasAmb tipo={f.tipo} p={f.p} />}
                 {protecao.includes(f.tipo) && <FormasPro tipo={f.tipo} p={f.p} />}
                 {terra.includes(f.tipo) && <FormasTerra tipo={f.tipo} p={f.p} />}
+                {f.tipo.startsWith('clima-') && <FormasClima tipo={f.tipo} p={f.p} />}
                 {gases.includes(f.tipo) && <FormasGases tipo={f.tipo} p={f.p} />}
               </div>
             ))}
@@ -92,6 +95,7 @@ const gases = ['saldo', 'gases', 'posicoes', 'cidade-gases'];
   import './protecao-cliente.ts';
   import './terra-cliente.ts';
   import './emissoes-cliente.ts';
+  import './clima-cliente.ts';
 </script>
 
 <style>

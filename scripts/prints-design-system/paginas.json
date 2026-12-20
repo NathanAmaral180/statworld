@@ -291,6 +291,11 @@
       "id": "ambiente-emissoes",
       "caminho": "/meio-ambiente/emissoes",
       "nome": "Meio ambiente · Emissões"
+    },
+    {
+      "id": "ambiente-clima",
+      "caminho": "/meio-ambiente/chuva-e-calor",
+      "nome": "Meio ambiente · Chuva e calor"
     }
   ],
   "escuro": [

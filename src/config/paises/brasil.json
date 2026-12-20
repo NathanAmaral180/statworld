@@ -138,7 +138,10 @@
       "especies": "brasil-especies-ameacadas",
       "emissoes": "brasil-emissoes",
       "emissoesMunicipios": "brasil-emissoes-municipios",
-      "cidadePequena": "3507209"
+      "cidadePequena": "3507209",
+      "clima": "brasil-clima",
+      "climaCidades": "brasil-clima-cidades",
+      "climaInicial": "3550308"
     }
   },
   "mapa": {
@@ -247,6 +250,7 @@
       "desmatamento",
       "fogo",
       "emissoes",
+      "clima",
       "desastres",
       "areas-protegidas",
       "especies"

@@ -170,10 +170,9 @@
       "nome": "Meio ambiente e clima",
       "detalhe": "Brasil por estado e bioma, e São Paulo por município",
       "peso": 15,
-      "pct": 61,
-      "situacao": "Fogo, Desmatamento, Desastres, Áreas protegidas, Bichos ameaçados, O que ocupa a terra, De onde veio a lavoura e Emissões no ar. Faltam Chuva e calor e Visão geral.",
+      "pct": 65,
+      "situacao": "Fogo, Desmatamento, Desastres, Áreas protegidas, Bichos ameaçados, O que ocupa a terra, De onde veio a lavoura, Emissões e Chuva e calor no ar. Falta a Visão geral.",
       "falta": [
-        "Puxar os dados e construir: Chuva e calor",
         "Visão geral, São Paulo e as fichas de Campinas e Borá por último",
         "A conferir: área queimada (MapBiomas), terras indígenas, plantas ameaçadas, qualidade do ar, reservatórios"
       ]
@@ -216,6 +215,17 @@
     }
   ],
   "historico": [
+    {
+      "data": "2026-12-20",
+      "titulo": "Meio ambiente: Chuva e calor publicada",
+      "de": 69.2,
+      "para": 69.5,
+      "itens": [
+        "Mapa das estações do INMET ao lado do normal de 30 anos, mês a mês, com ▶",
+        "Busca de qualquer cidade: a estação mais perto, os 12 meses, os extremos e o normal em três períodos",
+        "Avisos do tempo de hoje, lidos direto do INMET"
+      ]
+    },
     {
       "data": "2026-12-20",
       "titulo": "Meio ambiente: Emissões publicada",

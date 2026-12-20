@@ -50,7 +50,10 @@
     "especies": "Ministério do Meio Ambiente, {listas}; baixado em {data}.",
     "terra": "MapBiomas, Coleção {col} da série anual de mapas de cobertura e uso da terra do Brasil, {ini} a {fim}; baixado em {data}. Licença CC BY 4.0.",
     "emissoes": "SEEG {v} (Sistema de Estimativa de Emissões e Remoções de Gases de Efeito Estufa, Observatório do Clima), {ini} a {fim}, com somas do StatWorld; baixado em {data}. Licença CC BY 4.0.",
-    "populacao": "População: IBGE, estimativa de {fim}."
+    "populacao": "População: IBGE, estimativa de {fim}.",
+    "clima": "INMET, estações automáticas, medidas de hora em hora, até {ate}, somadas por mês pelo StatWorld; baixado em {data}.",
+    "normais": "Normal: INMET, Normais Climatológicas do Brasil, 1991 a 2020; baixado em {data}.",
+    "localidades": "Distância em linha reta até a sede da cidade: IBGE, Localidades do Brasil 2022."
   },
   "fogo": {
     "titulo": "Focos de calor no Brasil",
@@ -881,6 +884,137 @@
         {
           "nome": "Processos industriais",
           "txt": "É o gás que sai da própria transformação, como a do calcário em cimento. O combustível que a fábrica queima conta em Energia."
+        }
+      ]
+    }
+  },
+  "clima": {
+    "titulo": "Chuva e calor no Brasil",
+    "descricao": "Onde choveu e esquentou mais que o normal, mês a mês, e a chuva e o calor perto da sua cidade.",
+    "aviso": "Um mês quente ou um ano seco não provam, sozinhos, uma mudança do clima. Por isso a comparação é sempre com 30 anos de medidas. As medidas das estações automáticas são brutas: o INMET as publica sem revisão final.",
+    "mapa": {
+      "titulo": "Onde fez mais calor e choveu mais que o normal?",
+      "desc": "Cada bola é uma das {n} estações do INMET que dá para comparar com o normal de 30 anos do mesmo lugar. Aperte ▶ para ver os meses passando.",
+      "oque": "O que mostrar",
+      "calor": "Calor",
+      "chuva": "Chuva",
+      "mes": "Mês em destaque",
+      "aria": "Mapa do Brasil com as estações do INMET: o tamanho da bola mostra a distância do normal",
+      "maisQuente": "mais quente que o normal",
+      "maisFrio": "mais frio",
+      "maisChuva": "choveu mais que o normal",
+      "menosChuva": "choveu menos",
+      "tamanho": "Bola maior = mais longe do normal",
+      "resumoT": "Em {mes}, {a} de {n} estações ficaram mais quentes que o normal, {b} ficaram mais frias e {c} ficaram perto dele.",
+      "resumoP": "Em {mes}, choveu mais que o normal em {a} de {n} estações e menos em {b}. Em {c}, ficou perto do normal.",
+      "resumoNada": "Sem medida em {mes}.",
+      "altoT": "Mais acima do normal",
+      "baixoT": "Mais abaixo do normal",
+      "altoP": "Choveu mais que o normal",
+      "baixoP": "Choveu menos que o normal",
+      "toque": "Toque numa estação para ver o ano inteiro dela.",
+      "nota": "Calor: média das máximas de cada dia do mês. \"Perto do normal\" é até 0,5 °C ou até 20 mm de diferença. Só entram estações com o normal medido a até 10 km: são {n} de {total}. Sem nenhuma: {ufs}.",
+      "perto": "perto do normal"
+    },
+    "lugar": {
+      "titulo": "Choveu e esquentou como o normal na sua cidade?",
+      "desc": "Procure a sua cidade. O que aparece é a medida da estação do INMET mais perto: são {total} com medida em {ano}, e a maioria das cidades não tem uma.",
+      "cidade": "Cidade",
+      "anoRot": "Ano",
+      "sobre": "Cidade",
+      "selo": "Mensal",
+      "longeKm": 100,
+      "avisoTem": "<b>{cidade} tem estação do INMET.</b> A chuva e o calor abaixo são da estação {est}, a {km} do centro da cidade.",
+      "avisoNao": "{cidade} não tem estação automática do INMET com medida suficiente em {ano}.",
+      "avisoPerto": "A chuva e o calor abaixo são da estação mais perto, {est}, a {km} em linha reta. Não é a medida de {cidade}.",
+      "avisoTrocada": "A chuva e o calor abaixo são da estação mais perto que tem o normal, {est}, a {km} em linha reta. Não é a medida de {cidade}.",
+      "avisoLonge": "É longe: o tempo na cidade pode ter sido bem diferente.",
+      "semNormal": "Esta estação não tem o normal de 30 anos para comparar.",
+      "verAlt": "Ver a mais perto que tem: {est}, a {km} km",
+      "legMax": "máxima média do mês (vermelho: acima do normal; azul: abaixo)",
+      "legMaxN": "máxima normal",
+      "legChuva": "chuva do mês",
+      "legChuvaN": "chuva normal",
+      "eixoX": "Máxima média, °C",
+      "eixoP": "Chuva, mm",
+      "fraseX": "máxima média de",
+      "fraseP": "chuva de",
+      "normal": "normal: {v}",
+      "mesFuturo": "{mes} de {ano}: ainda sem o mês completo.",
+      "semAno": "A estação {est} não tem medida suficiente em {ano}.",
+      "rotulo": "de chuva em {ano}: {m}",
+      "semChuva": "de chuva em {ano}: nenhum mês com medida completa",
+      "deA": "de {a} a {b}",
+      "nMeses": "soma dos {n} meses com medida completa",
+      "normalMesmos": "Normal nos mesmos meses",
+      "normalDe": "Normal: {m}",
+      "diferenca": "Diferença na chuva",
+      "mais": "{v}% a mais",
+      "menos": "{v}% a menos",
+      "igual": "igual ao normal",
+      "maxima": "Máximas, perto do normal",
+      "estacao": "Estação",
+      "distancia": "Distância",
+      "altitude": "Altitude",
+      "desde": "Mede desde",
+      "semCidade": "{cidade}: falta a posição desta cidade para achar a estação mais perto."
+    },
+    "extremos": {
+      "titulo": "Os extremos de",
+      "quente": "Dia mais quente",
+      "frio": "Hora mais fria",
+      "chuvoso": "Dia de mais chuva",
+      "seco": "Mais dias seguidos sem chuva",
+      "normalMax": "máxima normal do mês: {v}",
+      "normalMes": "normal do mês inteiro: {v}",
+      "dias": "{n} dias",
+      "dia": "{n} dia",
+      "deAte": "de {a} a {b}",
+      "cobertura": "Estação {est}: mediu {v}% dos dias de {ano}. Dia sem chuva é o que teve menos de 1 mm; um dia sem medida interrompe a conta.",
+      "coberturaBaixa": "Atenção: a estação {est} mediu só {v}% dos dias de {ano}, então o extremo de verdade pode ter ficado de fora. Dia sem chuva é o que teve menos de 1 mm; um dia sem medida interrompe a conta."
+    },
+    "periodos": {
+      "titulo": "O normal ficou mais quente?",
+      "desc": "A máxima normal de cada mês em três períodos de 30 anos, na mesma estação.",
+      "nomes": [
+        "1961 a 1990",
+        "1981 a 2010",
+        "1991 a 2020"
+      ],
+      "subiu": "O normal das máximas subiu <b>{v}</b>, comparando {a} com {b}.",
+      "desceu": "O normal das máximas desceu <b>{v}</b>, comparando {a} com {b}.",
+      "igual": "O normal das máximas ficou igual, comparando {a} com {b}.",
+      "soUm": "Esta estação só tem o normal de um período.",
+      "incompleto": "faltam meses",
+      "aria": "Linhas da máxima normal por mês, em três períodos, na estação {est}",
+      "onde": "Média do ano ao lado de cada período. Estação {est}, a {km} km de {cidade}. Uma estação pode mudar de lugar ou de vizinhança em 60 anos, e isso também muda o normal."
+    },
+    "avisos": {
+      "titulo": "Avisos de hoje",
+      "desc": "Avisos do tempo do INMET que cobrem",
+      "lendo": "Lendo os avisos do INMET…",
+      "nada": "Nenhum aviso do INMET para {cidade} neste momento.",
+      "erro": "Não deu para ler os avisos do INMET agora. Tente de novo daqui a pouco.",
+      "agora": "Das {a} às {b}",
+      "futuro": "Começa às {a} e vai até as {b}",
+      "selo": "Ao vivo",
+      "nota": "Lido do INMET quando você abriu a página.",
+      "url": "https://apiprevmet3.inmet.gov.br/avisos/ativos"
+    },
+    "conta": {
+      "titulo": "Como ler estes números",
+      "itens": [
+        {
+          "nome": "O que é o normal",
+          "txt": "É a média de 30 anos de medidas no mesmo lugar, de 1991 a 2020. É com ela que os meteorologistas comparam cada mês."
+        },
+        {
+          "nome": "Estação não é cidade",
+          "txt": "Cada estação mede só o ponto onde está. Chuva forte num bairro pode não cair no outro. Por isso a distância aparece sempre."
+        },
+        {
+          "nome": "Quando falta medida",
+          "txt": "O mês só entra com quase todas as horas medidas. Leitura com cara de defeito, como 17 °C a mais em uma hora, é descartada e o mês pode ficar sem dado."
         }
       ]
     }

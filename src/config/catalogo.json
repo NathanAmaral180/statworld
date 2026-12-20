@@ -1437,7 +1437,8 @@
             "id": "clima",
             "nome": "Chuva e calor",
             "grupo": "agua",
-            "situacao": "em-breve"
+            "situacao": "no-ar",
+            "href": "/meio-ambiente/chuva-e-calor"
           },
           {
             "id": "desastres",

@@ -1,0 +1,57 @@
+---
+// Formas da aba Chuva e calor (rodada 24, tela 6): o mapa das estações mês a mês e o lugar escolhido (12 meses, extremos, normal em três
+// períodos e avisos de hoje). O desenho está em src/lib/ambiente-clima-forma.ts; o navegador, em clima-cliente.ts.
+import { aviso, cartao, extremos, frase, grafico, lado, periodos, pontas, raio, resumo } from '../../lib/ambiente-clima-forma';
+import Player from '../player/Player.astro';
+interface Props { tipo: string; p: any }
+const { tipo, p } = Astro.props, T = p.textos, ehMapa = tipo === 'clima-mapa', u = ehMapa ? p.meses.length - 1 : 0;
+const L = ehMapa ? null : p.lugar, C = p.ctx, K = C?.T, pt = ehMapa ? pontas(p.pontos, u, 't') : [];
+const t = ehMapa ? Object.fromEntries(['resumoT', 'resumoP', 'resumoNada', 'altoT', 'baixoT', 'altoP', 'baixoP'].map((k) => [k, T[k]])) : {};
+---
+{ehMapa && (
+  <div class="cl-mapa" data-cl-mapa={JSON.stringify({ pontos: p.pontos, longos: p.longos, T: t })}>
+    <div class="am-seg cl-seg" role="group" aria-label={T.oque}><button type="button" aria-pressed="true" data-cl-q="t">{T.calor}</button><button type="button" aria-pressed="false" data-cl-q="p">{T.chuva}</button></div>
+    <div class="am-te-player"><Player posicoes={p.meses} rotulo={T.mes} tocar={T.tocarMeses} /></div>
+    <div class="cl-mapa-duas">
+      <div class="cl-mapa-d">
+        <svg viewBox={`0 0 ${p.geo.largura} ${p.geo.altura}`} role="img" aria-label={T.aria} data-cl-svg>
+          {p.geo.unidades.map((x: any) => <path d={x.caminho}></path>)}
+          {p.pontos.map((x: any, k: number) => { const v = x.t[u]; return <circle data-k={k} cx={x.xy[0]} cy={x.xy[1]} r={v == null ? 0 : raio(v, 't')} data-s={v == null ? 'v' : lado(v, 't')}></circle>; })}
+        </svg>
+        <p class="cl-dica" data-cl-dica hidden></p>
+        <ul class="am-leg" data-cl-leg="t"><li><i data-s="q"></i>{T.maisQuente}</li><li><i data-s="n"></i>{T.perto}</li><li><i data-s="f"></i>{T.maisFrio}</li><li>{T.tamanho}</li></ul>
+        <ul class="am-leg" data-cl-leg="p" hidden><li><i data-s="m"></i>{T.maisChuva}</li><li><i data-s="n"></i>{T.perto}</li><li><i data-s="s"></i>{T.menosChuva}</li><li>{T.tamanho}</li></ul>
+      </div>
+      <div class="cl-pontas">
+        <p class="cl-resumo" data-cl-resumo>{resumo(p.pontos, u, 't', p.longos[u], T)}</p>
+        <h3 data-cl-t="alto">{T.altoT}</h3><ol data-cl-l="0" set:html={pt[0]} />
+        <h3 data-cl-t="baixo">{T.baixoT}</h3><ol data-cl-l="1" set:html={pt[1]} />
+        <p class="cl-cob">{T.toque}</p>
+      </div>
+    </div>
+  </div>
+)}
+
+{L && (
+  <div class="cl-lugar" data-cl-lugar={JSON.stringify({ lugar: L, ctx: C, pasta: p.pasta, outro: p.outro, nada: T.cidadeNada, erro: T.cidadeErro })}>
+    <div class="am-te-onde">
+      <div class="am-busca"><label>{T.cidade}<input type="search" value={L.cidade} autocomplete="off" data-am-busca /></label><ul hidden data-am-sugestoes></ul></div>
+      <div class="am-seg" role="group" aria-label={T.anoRot}>{p.anos.map((a: number, i: number) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-cl-ano={a}>{a}</button>)}</div>
+    </div>
+    <div class="cl-aviso" aria-live="polite" data-cl="aviso" set:html={aviso(L, C)} />
+    <div class="am-duas cl-duas">
+      <div>
+        <ul class="am-leg"><li><i class="cl-l-pt"></i>{T.legMax}</li><li><i class="cl-l-nx"></i>{T.legMaxN}</li><li><i class="cl-l-pb"></i>{T.legChuva}</li><li><i class="cl-l-np"></i>{T.legChuvaN}</li></ul>
+        <div data-cl="grafico" set:html={grafico(L, C.atual, C)} />
+        <p class="cl-frase" data-cl="frase" set:html={frase(L, C.atual, C.n - 1, C)} />
+      </div>
+      <aside class="am-cartao" data-cl="cartao" set:html={cartao(L, C.atual, C)} />
+    </div>
+    <h3 class="am-te-h3">{K.ext.titulo} <span data-cl="ano">{C.atual}</span></h3>
+    <div data-cl="extremos" set:html={extremos(L, C.atual, C)} />
+    <div class="cl-par">
+      <section><h3 class="am-te-h3">{K.per.titulo}</h3><p class="cl-sub">{K.per.desc}</p><div data-cl="periodos" set:html={periodos(L.n ? { cidade: L.cidade, est: L.e, km: L.km, n: L.n } : { cidade: L.cidade, ...p.outro }, C)} /></section>
+      <section><h3 class="am-te-h3">{K.avisos.titulo}</h3><p class="cl-sub">{K.avisos.desc} <b data-cl="cidade">{L.cidade}</b>.</p><div aria-live="polite" data-cl="avisos"><p class="cl-av-nada">{K.avisos.lendo}</p></div><p class="cl-cob"><span class="fm-selo">{K.avisos.selo}</span> {K.avisos.nota}</p></section>
+    </div>
+  </div>
+)}
