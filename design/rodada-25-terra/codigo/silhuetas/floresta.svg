@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="100" viewBox="0 0 56 100">
+<!-- StatWorld · floresta · repete de lado a cada 56 unidades; a base do chão é y=100. Cores do tema claro; troque as variáveis para o escuro. -->
+<style>:root{--bg:#ffffff;--ink:#111318;--agu:#2589bf;--flo:#266739;}</style>
+<circle cx="0" cy="60" r="18" style="fill:color-mix(in oklch, var(--flo) 42%, var(--bg))"/><circle cx="56" cy="60" r="18" style="fill:color-mix(in oklch, var(--flo) 42%, var(--bg))"/><rect x="26" y="64" width="4" height="36" style="fill:color-mix(in oklch, var(--flo) 58%, var(--ink))"/><circle cx="28" cy="46" r="16" style="fill:var(--flo)"/><circle cx="17" cy="58" r="12" style="fill:var(--flo)"/><circle cx="39" cy="58" r="12" style="fill:var(--flo)"/><path d="M0,100V90Q14,80 28,90Q42,80 56,90V100Z" style="fill:color-mix(in oklch, var(--flo) 58%, var(--ink))"/>
+</svg>

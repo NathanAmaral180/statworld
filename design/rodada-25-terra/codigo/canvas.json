@@ -1,0 +1,1139 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-18T21:00:00Z"
+ },
+ "title": "StatWorld · Meio ambiente e clima (rodada 24)",
+ "launch": {
+  "view": "canvas",
+  "page": "paisagem"
+ },
+ "pages": [
+  {
+   "id": "paisagem",
+   "name": "Terra: a paisagem (3 versões)"
+  },
+  {
+   "id": "brasil",
+   "name": "Brasil"
+  },
+  {
+   "id": "sp",
+   "name": "São Paulo e cidades"
+  },
+  {
+   "id": "nav",
+   "name": "Navegação e cores"
+  },
+  {
+   "id": "pecas",
+   "name": "Peças"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1950,
+   "page": "brasil",
+   "title": "Computador · claro",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Main-escuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1950,
+   "page": "brasil",
+   "title": "Computador · escuro",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Main-cel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 4050,
+   "page": "brasil",
+   "title": "Celular · claro",
+   "is_interactive": true
+  },
+  "Main-cel-escuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 4050,
+   "page": "brasil",
+   "title": "Celular · escuro",
+   "is_interactive": true
+  },
+  "TerraA.dc.html": {
+   "x": 0,
+   "y": 4410,
+   "w": 1440,
+   "h": 1960,
+   "page": "brasil",
+   "title": "Computador · claro",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TerraA-escuro.dc.html": {
+   "x": 1520,
+   "y": 4410,
+   "w": 1440,
+   "h": 1960,
+   "page": "brasil",
+   "title": "Computador · escuro",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TerraA-cel.dc.html": {
+   "x": 3040,
+   "y": 4410,
+   "w": 375,
+   "h": 3500,
+   "page": "brasil",
+   "title": "Celular · claro",
+   "is_interactive": true
+  },
+  "TerraA-cel-escuro.dc.html": {
+   "x": 3495,
+   "y": 4410,
+   "w": 375,
+   "h": 3500,
+   "page": "brasil",
+   "title": "Celular · escuro",
+   "is_interactive": true
+  },
+  "TerraB.dc.html": {
+   "x": 0,
+   "y": 8270,
+   "w": 1440,
+   "h": 1980,
+   "page": "brasil",
+   "title": "Computador · claro",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TerraB-escuro.dc.html": {
+   "x": 1520,
+   "y": 8270,
+   "w": 1440,
+   "h": 1980,
+   "page": "brasil",
+   "title": "Computador · escuro",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TerraB-cel.dc.html": {
+   "x": 3040,
+   "y": 8270,
+   "w": 375,
+   "h": 3700,
+   "page": "brasil",
+   "title": "Celular · claro",
+   "is_interactive": true
+  },
+  "TerraB-cel-escuro.dc.html": {
+   "x": 3495,
+   "y": 8270,
+   "w": 375,
+   "h": 3700,
+   "page": "brasil",
+   "title": "Celular · escuro",
+   "is_interactive": true
+  },
+  "Desmat.dc.html": {
+   "x": 0,
+   "y": 12330,
+   "w": 1440,
+   "h": 1780,
+   "page": "brasil",
+   "title": "Computador · claro",
+   "expand": "fill"
+  },
+  "Desmat-escuro.dc.html": {
+   "x": 1520,
+   "y": 12330,
+   "w": 1440,
+   "h": 1780,
+   "page": "brasil",
+   "title": "Computador · escuro",
+   "expand": "fill"
+  },
+  "Desmat-cel.dc.html": {
+   "x": 3040,
+   "y": 12330,
+   "w": 375,
+   "h": 3900,
+   "page": "brasil",
+   "title": "Celular · claro"
+  },
+  "Desmat-cel-escuro.dc.html": {
+   "x": 3495,
+   "y": 12330,
+   "w": 375,
+   "h": 3900,
+   "page": "brasil",
+   "title": "Celular · escuro"
+  },
+  "FogoA.dc.html": {
+   "x": 0,
+   "y": 16590,
+   "w": 1440,
+   "h": 1860,
+   "page": "brasil",
+   "title": "Computador · claro",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FogoA-escuro.dc.html": {
+   "x": 1520,
+   "y": 16590,
+   "w": 1440,
+   "h": 1860,
+   "page": "brasil",
+   "title": "Computador · escuro",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FogoA-cel.dc.html": {
+   "x": 3040,
+   "y": 16590,
+   "w": 375,
+   "h": 3500,
+   "page": "brasil",
+   "title": "Celular · claro",
+   "is_interactive": true
+  },
+  "FogoA-cel-escuro.dc.html": {
+   "x": 3495,
+   "y": 16590,
+   "w": 375,
+   "h": 3500,
+   "page": "brasil",
+   "title": "Celular · escuro",
+   "is_interactive": true
+  },
+  "FogoB.dc.html": {
+   "x": 0,
+   "y": 20450,
+   "w": 1440,
+   "h": 1650,
+   "page": "brasil",
+   "title": "Computador · claro",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FogoB-escuro.dc.html": {
+   "x": 1520,
+   "y": 20450,
+   "w": 1440,
+   "h": 1650,
+   "page": "brasil",
+   "title": "Computador · escuro",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "FogoB-cel.dc.html": {
+   "x": 3040,
+   "y": 20450,
+   "w": 375,
+   "h": 2500,
+   "page": "brasil",
+   "title": "Celular · claro",
+   "is_interactive": true
+  },
+  "FogoB-cel-escuro.dc.html": {
+   "x": 3495,
+   "y": 20450,
+   "w": 375,
+   "h": 2500,
+   "page": "brasil",
+   "title": "Celular · escuro",
+   "is_interactive": true
+  },
+  "Emissoes.dc.html": {
+   "x": 0,
+   "y": 23310,
+   "w": 1440,
+   "h": 2580,
+   "page": "brasil",
+   "title": "Computador · claro",
+   "expand": "fill"
+  },
+  "Emissoes-escuro.dc.html": {
+   "x": 1520,
+   "y": 23310,
+   "w": 1440,
+   "h": 2580,
+   "page": "brasil",
+   "title": "Computador · escuro",
+   "expand": "fill"
+  },
+  "Emissoes-cel.dc.html": {
+   "x": 3040,
+   "y": 23310,
+   "w": 375,
+   "h": 4300,
+   "page": "brasil",
+   "title": "Celular · claro"
+  },
+  "Emissoes-cel-escuro.dc.html": {
+   "x": 3495,
+   "y": 23310,
+   "w": 375,
+   "h": 4300,
+   "page": "brasil",
+   "title": "Celular · escuro"
+  },
+  "Clima.dc.html": {
+   "x": 0,
+   "y": 27970,
+   "w": 1440,
+   "h": 1680,
+   "page": "brasil",
+   "title": "Computador · claro",
+   "expand": "fill"
+  },
+  "Clima-escuro.dc.html": {
+   "x": 1520,
+   "y": 27970,
+   "w": 1440,
+   "h": 1680,
+   "page": "brasil",
+   "title": "Computador · escuro",
+   "expand": "fill"
+  },
+  "Clima-cel.dc.html": {
+   "x": 3040,
+   "y": 27970,
+   "w": 375,
+   "h": 3700,
+   "page": "brasil",
+   "title": "Celular · claro"
+  },
+  "Clima-cel-escuro.dc.html": {
+   "x": 3495,
+   "y": 27970,
+   "w": 375,
+   "h": 3700,
+   "page": "brasil",
+   "title": "Celular · escuro"
+  },
+  "Desastres.dc.html": {
+   "x": 0,
+   "y": 32030,
+   "w": 1440,
+   "h": 2200,
+   "page": "brasil",
+   "title": "Computador · claro",
+   "expand": "fill"
+  },
+  "Desastres-escuro.dc.html": {
+   "x": 1520,
+   "y": 32030,
+   "w": 1440,
+   "h": 2200,
+   "page": "brasil",
+   "title": "Computador · escuro",
+   "expand": "fill"
+  },
+  "Desastres-cel.dc.html": {
+   "x": 3040,
+   "y": 32030,
+   "w": 375,
+   "h": 4300,
+   "page": "brasil",
+   "title": "Celular · claro"
+  },
+  "Desastres-cel-escuro.dc.html": {
+   "x": 3495,
+   "y": 32030,
+   "w": 375,
+   "h": 4300,
+   "page": "brasil",
+   "title": "Celular · escuro"
+  },
+  "Protecao.dc.html": {
+   "x": 0,
+   "y": 36690,
+   "w": 1440,
+   "h": 1950,
+   "page": "brasil",
+   "title": "Computador · claro",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Protecao-escuro.dc.html": {
+   "x": 1520,
+   "y": 36690,
+   "w": 1440,
+   "h": 1950,
+   "page": "brasil",
+   "title": "Computador · escuro",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Protecao-cel.dc.html": {
+   "x": 3040,
+   "y": 36690,
+   "w": 375,
+   "h": 3600,
+   "page": "brasil",
+   "title": "Celular · claro",
+   "is_interactive": true
+  },
+  "Protecao-cel-escuro.dc.html": {
+   "x": 3495,
+   "y": 36690,
+   "w": 375,
+   "h": 3600,
+   "page": "brasil",
+   "title": "Celular · escuro",
+   "is_interactive": true
+  },
+  "SPGeral.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2150,
+   "page": "sp",
+   "title": "Computador · claro",
+   "expand": "fill"
+  },
+  "SPGeral-escuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2150,
+   "page": "sp",
+   "title": "Computador · escuro",
+   "expand": "fill"
+  },
+  "SPGeral-cel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 4300,
+   "page": "sp",
+   "title": "Celular · claro"
+  },
+  "SPGeral-cel-escuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 4300,
+   "page": "sp",
+   "title": "Celular · escuro"
+  },
+  "SPFogo.dc.html": {
+   "x": 0,
+   "y": 4660,
+   "w": 1440,
+   "h": 1500,
+   "page": "sp",
+   "title": "Computador · claro",
+   "expand": "fill"
+  },
+  "SPFogo-escuro.dc.html": {
+   "x": 1520,
+   "y": 4660,
+   "w": 1440,
+   "h": 1500,
+   "page": "sp",
+   "title": "Computador · escuro",
+   "expand": "fill"
+  },
+  "SPFogo-cel.dc.html": {
+   "x": 3040,
+   "y": 4660,
+   "w": 375,
+   "h": 3000,
+   "page": "sp",
+   "title": "Celular · claro"
+  },
+  "SPFogo-cel-escuro.dc.html": {
+   "x": 3495,
+   "y": 4660,
+   "w": 375,
+   "h": 3000,
+   "page": "sp",
+   "title": "Celular · escuro"
+  },
+  "Ficha.dc.html": {
+   "x": 0,
+   "y": 8020,
+   "w": 1440,
+   "h": 2250,
+   "page": "sp",
+   "title": "Computador · claro",
+   "expand": "fill"
+  },
+  "Ficha-escuro.dc.html": {
+   "x": 1520,
+   "y": 8020,
+   "w": 1440,
+   "h": 2250,
+   "page": "sp",
+   "title": "Computador · escuro",
+   "expand": "fill"
+  },
+  "Ficha-cel.dc.html": {
+   "x": 3040,
+   "y": 8020,
+   "w": 375,
+   "h": 4300,
+   "page": "sp",
+   "title": "Celular · claro"
+  },
+  "Ficha-cel-escuro.dc.html": {
+   "x": 3495,
+   "y": 8020,
+   "w": 375,
+   "h": 4300,
+   "page": "sp",
+   "title": "Celular · escuro"
+  },
+  "FichaBora.dc.html": {
+   "x": 0,
+   "y": 12680,
+   "w": 1440,
+   "h": 2250,
+   "page": "sp",
+   "title": "Computador · claro",
+   "expand": "fill"
+  },
+  "FichaBora-escuro.dc.html": {
+   "x": 1520,
+   "y": 12680,
+   "w": 1440,
+   "h": 2250,
+   "page": "sp",
+   "title": "Computador · escuro",
+   "expand": "fill"
+  },
+  "FichaBora-cel.dc.html": {
+   "x": 3040,
+   "y": 12680,
+   "w": 375,
+   "h": 4300,
+   "page": "sp",
+   "title": "Celular · claro"
+  },
+  "FichaBora-cel-escuro.dc.html": {
+   "x": 3495,
+   "y": 12680,
+   "w": 375,
+   "h": 4300,
+   "page": "sp",
+   "title": "Celular · escuro"
+  },
+  "Recorte.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1600,
+   "page": "nav",
+   "title": "Computador · claro",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Recorte-escuro.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1600,
+   "page": "nav",
+   "title": "Computador · escuro",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Recorte-cel.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 375,
+   "h": 3300,
+   "page": "nav",
+   "title": "Celular · claro",
+   "is_interactive": true
+  },
+  "Recorte-cel-escuro.dc.html": {
+   "x": 3495,
+   "y": 0,
+   "w": 375,
+   "h": 3300,
+   "page": "nav",
+   "title": "Celular · escuro",
+   "is_interactive": true
+  },
+  "Menu.dc.html": {
+   "x": 0,
+   "y": 3660,
+   "w": 1440,
+   "h": 1750,
+   "page": "nav",
+   "title": "Computador · claro",
+   "expand": "fill"
+  },
+  "Menu-escuro.dc.html": {
+   "x": 1520,
+   "y": 3660,
+   "w": 1440,
+   "h": 1750,
+   "page": "nav",
+   "title": "Computador · escuro",
+   "expand": "fill"
+  },
+  "Menu-cel.dc.html": {
+   "x": 3040,
+   "y": 3660,
+   "w": 375,
+   "h": 3200,
+   "page": "nav",
+   "title": "Celular · claro"
+  },
+  "Menu-cel-escuro.dc.html": {
+   "x": 3495,
+   "y": 3660,
+   "w": 375,
+   "h": 3200,
+   "page": "nav",
+   "title": "Celular · escuro"
+  },
+  "Cores.dc.html": {
+   "x": 0,
+   "y": 7220,
+   "w": 1440,
+   "h": 1960,
+   "page": "nav",
+   "title": "Computador · claro",
+   "expand": "fill"
+  },
+  "Cores-escuro.dc.html": {
+   "x": 1520,
+   "y": 7220,
+   "w": 1440,
+   "h": 1960,
+   "page": "nav",
+   "title": "Computador · escuro",
+   "expand": "fill"
+  },
+  "Topo.dc.html": {
+   "x": 0,
+   "y": 240,
+   "w": 1440,
+   "h": 360,
+   "page": "pecas",
+   "title": "Topo: cabeçalho, níveis e abas em dois grupos"
+  },
+  "MapaBR.dc.html": {
+   "x": 1520,
+   "y": 240,
+   "w": 560,
+   "h": 572,
+   "page": "pecas",
+   "title": "Mapa do Brasil por estado (desenho real)"
+  },
+  "MapaSP.dc.html": {
+   "x": 2160,
+   "y": 240,
+   "w": 720,
+   "h": 465,
+   "page": "pecas",
+   "title": "Mapa de SP, 645 municípios (desenho real)"
+  },
+  "PaisFicha-cascata.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 600,
+   "h": 1260,
+   "page": "paisagem",
+   "title": "Ficha da versão"
+  },
+  "Pais-cascata-brasil.dc.html": {
+   "x": 680,
+   "y": 0,
+   "w": 1440,
+   "h": 1090,
+   "page": "paisagem",
+   "title": "Computador · Brasil 2025 · claro · ▶ funciona",
+   "is_interactive": true
+  },
+  "Pais-cascata-campinas.dc.html": {
+   "x": 2200,
+   "y": 0,
+   "w": 1440,
+   "h": 1090,
+   "page": "paisagem",
+   "title": "Computador · Campinas 2025 · claro",
+   "is_interactive": true
+  },
+  "Pais-cascata-amazonas-escuro.dc.html": {
+   "x": 3720,
+   "y": 0,
+   "w": 1440,
+   "h": 1090,
+   "page": "paisagem",
+   "title": "Caso difícil · Amazonas 2025 · escuro",
+   "is_interactive": true
+  },
+  "Pais-cascata-sp-cel.dc.html": {
+   "x": 5240,
+   "y": 0,
+   "w": 375,
+   "h": 1330,
+   "page": "paisagem",
+   "title": "Celular · São Paulo 2025 · claro",
+   "is_interactive": true
+  },
+  "Pais-cascata-sp-cel-escuro.dc.html": {
+   "x": 5695,
+   "y": 0,
+   "w": 375,
+   "h": 1330,
+   "page": "paisagem",
+   "title": "Celular · São Paulo 2025 · escuro",
+   "is_interactive": true
+  },
+  "Pais-cascata-tempo.dc.html": {
+   "x": 6150,
+   "y": 0,
+   "w": 1440,
+   "h": 2440,
+   "page": "paisagem",
+   "title": "O tempo · São Paulo 1985, 2005 e 2025"
+  },
+  "PaisFicha-serra.dc.html": {
+   "x": 0,
+   "y": 2800,
+   "w": 600,
+   "h": 1260,
+   "page": "paisagem",
+   "title": "Ficha da versão"
+  },
+  "Pais-serra-brasil.dc.html": {
+   "x": 680,
+   "y": 2800,
+   "w": 1440,
+   "h": 900,
+   "page": "paisagem",
+   "title": "Computador · Brasil 2025 · claro · ▶ funciona",
+   "is_interactive": true
+  },
+  "Pais-serra-campinas.dc.html": {
+   "x": 2200,
+   "y": 2800,
+   "w": 1440,
+   "h": 900,
+   "page": "paisagem",
+   "title": "Computador · Campinas 2025 · claro",
+   "is_interactive": true
+  },
+  "Pais-serra-amazonas-escuro.dc.html": {
+   "x": 3720,
+   "y": 2800,
+   "w": 1440,
+   "h": 900,
+   "page": "paisagem",
+   "title": "Caso difícil · Amazonas 2025 · escuro",
+   "is_interactive": true
+  },
+  "Pais-serra-sp-cel.dc.html": {
+   "x": 5240,
+   "y": 2800,
+   "w": 375,
+   "h": 1240,
+   "page": "paisagem",
+   "title": "Celular · São Paulo 2025 · claro",
+   "is_interactive": true
+  },
+  "Pais-serra-sp-cel-escuro.dc.html": {
+   "x": 5695,
+   "y": 2800,
+   "w": 375,
+   "h": 1240,
+   "page": "paisagem",
+   "title": "Celular · São Paulo 2025 · escuro",
+   "is_interactive": true
+  },
+  "Pais-serra-tempo.dc.html": {
+   "x": 6150,
+   "y": 2800,
+   "w": 1440,
+   "h": 1800,
+   "page": "paisagem",
+   "title": "O tempo · São Paulo 1985, 2005 e 2025"
+  },
+  "PaisFicha-planeta.dc.html": {
+   "x": 0,
+   "y": 4960,
+   "w": 600,
+   "h": 1260,
+   "page": "paisagem",
+   "title": "Ficha da versão"
+  },
+  "Pais-planeta-brasil.dc.html": {
+   "x": 680,
+   "y": 4960,
+   "w": 1440,
+   "h": 1090,
+   "page": "paisagem",
+   "title": "Computador · Brasil 2025 · claro · ▶ funciona",
+   "is_interactive": true
+  },
+  "Pais-planeta-campinas.dc.html": {
+   "x": 2200,
+   "y": 4960,
+   "w": 1440,
+   "h": 1090,
+   "page": "paisagem",
+   "title": "Computador · Campinas 2025 · claro",
+   "is_interactive": true
+  },
+  "Pais-planeta-amazonas-escuro.dc.html": {
+   "x": 3720,
+   "y": 4960,
+   "w": 1440,
+   "h": 1090,
+   "page": "paisagem",
+   "title": "Caso difícil · Amazonas 2025 · escuro",
+   "is_interactive": true
+  },
+  "Pais-planeta-sp-cel.dc.html": {
+   "x": 5240,
+   "y": 4960,
+   "w": 375,
+   "h": 1570,
+   "page": "paisagem",
+   "title": "Celular · São Paulo 2025 · claro",
+   "is_interactive": true
+  },
+  "Pais-planeta-sp-cel-escuro.dc.html": {
+   "x": 5695,
+   "y": 4960,
+   "w": 375,
+   "h": 1570,
+   "page": "paisagem",
+   "title": "Celular · São Paulo 2025 · escuro",
+   "is_interactive": true
+  },
+  "Pais-planeta-tempo.dc.html": {
+   "x": 6150,
+   "y": 4960,
+   "w": 1440,
+   "h": 2290,
+   "page": "paisagem",
+   "title": "O tempo · São Paulo 1985, 2005 e 2025"
+  },
+  "PaisFicha-escolha.dc.html": {
+   "x": 0,
+   "y": 7610,
+   "w": 600,
+   "h": 1100,
+   "page": "paisagem",
+   "title": "Qual eu escolheria"
+  },
+  "PaisSil-claro.dc.html": {
+   "x": 680,
+   "y": 7610,
+   "w": 980,
+   "h": 1200,
+   "page": "paisagem",
+   "title": "Silhuetas · claro"
+  },
+  "PaisSil-escuro.dc.html": {
+   "x": 1740,
+   "y": 7610,
+   "w": 980,
+   "h": 1200,
+   "page": "paisagem",
+   "title": "Silhuetas · escuro"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Main-escuro.dc.html",
+  "Main-cel.dc.html",
+  "Main-cel-escuro.dc.html",
+  "TerraA.dc.html",
+  "TerraA-escuro.dc.html",
+  "TerraA-cel.dc.html",
+  "TerraA-cel-escuro.dc.html",
+  "TerraB.dc.html",
+  "TerraB-escuro.dc.html",
+  "TerraB-cel.dc.html",
+  "TerraB-cel-escuro.dc.html",
+  "Desmat.dc.html",
+  "Desmat-escuro.dc.html",
+  "Desmat-cel.dc.html",
+  "Desmat-cel-escuro.dc.html",
+  "FogoA.dc.html",
+  "FogoA-escuro.dc.html",
+  "FogoA-cel.dc.html",
+  "FogoA-cel-escuro.dc.html",
+  "FogoB.dc.html",
+  "FogoB-escuro.dc.html",
+  "FogoB-cel.dc.html",
+  "FogoB-cel-escuro.dc.html",
+  "Emissoes.dc.html",
+  "Emissoes-escuro.dc.html",
+  "Emissoes-cel.dc.html",
+  "Emissoes-cel-escuro.dc.html",
+  "Clima.dc.html",
+  "Clima-escuro.dc.html",
+  "Clima-cel.dc.html",
+  "Clima-cel-escuro.dc.html",
+  "Desastres.dc.html",
+  "Desastres-escuro.dc.html",
+  "Desastres-cel.dc.html",
+  "Desastres-cel-escuro.dc.html",
+  "Protecao.dc.html",
+  "Protecao-escuro.dc.html",
+  "Protecao-cel.dc.html",
+  "Protecao-cel-escuro.dc.html",
+  "SPGeral.dc.html",
+  "SPGeral-escuro.dc.html",
+  "SPGeral-cel.dc.html",
+  "SPGeral-cel-escuro.dc.html",
+  "SPFogo.dc.html",
+  "SPFogo-escuro.dc.html",
+  "SPFogo-cel.dc.html",
+  "SPFogo-cel-escuro.dc.html",
+  "Ficha.dc.html",
+  "Ficha-escuro.dc.html",
+  "Ficha-cel.dc.html",
+  "Ficha-cel-escuro.dc.html",
+  "FichaBora.dc.html",
+  "FichaBora-escuro.dc.html",
+  "FichaBora-cel.dc.html",
+  "FichaBora-cel-escuro.dc.html",
+  "Recorte.dc.html",
+  "Recorte-escuro.dc.html",
+  "Recorte-cel.dc.html",
+  "Recorte-cel-escuro.dc.html",
+  "Menu.dc.html",
+  "Menu-escuro.dc.html",
+  "Menu-cel.dc.html",
+  "Menu-cel-escuro.dc.html",
+  "Cores.dc.html",
+  "Cores-escuro.dc.html",
+  "Topo.dc.html",
+  "MapaBR.dc.html",
+  "MapaSP.dc.html",
+  "PaisFicha-cascata.dc.html",
+  "Pais-cascata-brasil.dc.html",
+  "Pais-cascata-campinas.dc.html",
+  "Pais-cascata-amazonas-escuro.dc.html",
+  "Pais-cascata-sp-cel.dc.html",
+  "Pais-cascata-sp-cel-escuro.dc.html",
+  "Pais-cascata-tempo.dc.html",
+  "PaisFicha-serra.dc.html",
+  "Pais-serra-brasil.dc.html",
+  "Pais-serra-campinas.dc.html",
+  "Pais-serra-amazonas-escuro.dc.html",
+  "Pais-serra-sp-cel.dc.html",
+  "Pais-serra-sp-cel-escuro.dc.html",
+  "Pais-serra-tempo.dc.html",
+  "PaisFicha-planeta.dc.html",
+  "Pais-planeta-brasil.dc.html",
+  "Pais-planeta-campinas.dc.html",
+  "Pais-planeta-amazonas-escuro.dc.html",
+  "Pais-planeta-sp-cel.dc.html",
+  "Pais-planeta-sp-cel-escuro.dc.html",
+  "Pais-planeta-tempo.dc.html",
+  "PaisFicha-escolha.dc.html",
+  "PaisSil-claro.dc.html",
+  "PaisSil-escuro.dc.html"
+ ],
+ "notes": {
+  "n-main": {
+   "x": 0,
+   "y": -240,
+   "text": "1 · Visão geral do Brasil",
+   "kind": "title1",
+   "maxW": 3870,
+   "page": "brasil"
+  },
+  "n-terraa": {
+   "x": 0,
+   "y": 4170,
+   "text": "2A · ESCOLHIDA: abre a aba \"O que ocupa a terra\" (100 quadrados, ▶)",
+   "kind": "title1",
+   "maxW": 3870,
+   "page": "brasil"
+  },
+  "n-terrab": {
+   "x": 0,
+   "y": 8030,
+   "text": "2B · Segunda forma da aba, no seletor (faixas + os 27 estados)",
+   "kind": "title1",
+   "maxW": 3870,
+   "page": "brasil"
+  },
+  "n-desmat": {
+   "x": 0,
+   "y": 12090,
+   "text": "3 · Desmatamento: a Amazônia desde 1988 e os outros biomas",
+   "kind": "title1",
+   "maxW": 3870,
+   "page": "brasil"
+  },
+  "n-fogoa": {
+   "x": 0,
+   "y": 16350,
+   "text": "4A · ESCOLHIDA: abre a aba \"O ano do fogo\" (os anéis)",
+   "kind": "title1",
+   "maxW": 3870,
+   "page": "brasil"
+  },
+  "n-fogob": {
+   "x": 0,
+   "y": 20210,
+   "text": "4B · Segunda forma da aba, no seletor (calendário que anda pelo país)",
+   "kind": "title1",
+   "maxW": 3870,
+   "page": "brasil"
+  },
+  "n-emissoes": {
+   "x": 0,
+   "y": 23070,
+   "text": "5 · Emissões: de onde vêm, por estado (emissão e remoção na mesma régua)",
+   "kind": "title1",
+   "maxW": 3870,
+   "page": "brasil"
+  },
+  "n-clima": {
+   "x": 0,
+   "y": 27730,
+   "text": "6 · Chuva e calor: um lugar, o normal e este ano (Campinas sem estação)",
+   "kind": "title1",
+   "maxW": 3870,
+   "page": "brasil"
+  },
+  "n-desastres": {
+   "x": 0,
+   "y": 31790,
+   "text": "7 · Desastres: o que marca cada lugar e a linha do tempo de uma cidade",
+   "kind": "title1",
+   "maxW": 3870,
+   "page": "brasil"
+  },
+  "n-protecao": {
+   "x": 0,
+   "y": 36450,
+   "text": "8 · Áreas protegidas nascendo e os 790 bichos ameaçados",
+   "kind": "title1",
+   "maxW": 3870,
+   "page": "brasil"
+  },
+  "n-spgeral": {
+   "x": 0,
+   "y": -240,
+   "text": "9A · São Paulo por município: visão geral",
+   "kind": "title1",
+   "maxW": 3870,
+   "page": "sp"
+  },
+  "n-spfogo": {
+   "x": 0,
+   "y": 4420,
+   "text": "9B · São Paulo por município: o ano do fogo",
+   "kind": "title1",
+   "maxW": 3870,
+   "page": "sp"
+  },
+  "n-ficha": {
+   "x": 0,
+   "y": 7780,
+   "text": "10A · Ficha de Campinas (cidade grande)",
+   "kind": "title1",
+   "maxW": 3870,
+   "page": "sp"
+  },
+  "n-fichabora": {
+   "x": 0,
+   "y": 12440,
+   "text": "10B · Ficha de Borá (a menor do Brasil): nenhum foco, nenhuma área protegida",
+   "kind": "title1",
+   "maxW": 3870,
+   "page": "sp"
+  },
+  "n-recorte": {
+   "x": 0,
+   "y": -240,
+   "text": "11 · Trocar entre estado, bioma e Amazônia Legal (clique para testar)",
+   "kind": "title1",
+   "maxW": 3870,
+   "page": "nav"
+  },
+  "n-menu": {
+   "x": 0,
+   "y": 3420,
+   "text": "12 · O menu do tema e o que cada aba mostra em cada nível",
+   "kind": "title1",
+   "maxW": 3870,
+   "page": "nav"
+  },
+  "n-cores": {
+   "x": 0,
+   "y": 6980,
+   "text": "Cores do tema (claro e escuro)",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "nav"
+  },
+  "n-pecas": {
+   "x": 0,
+   "y": 0,
+   "text": "Peças usadas por todas as telas",
+   "kind": "title1",
+   "maxW": 2880,
+   "page": "pecas"
+  },
+  "n-pais-cascata": {
+   "x": 0,
+   "y": -240,
+   "text": "A · Cascata: a paisagem inteira em cima; embaixo, cada parte desce para a sua linha, com o nome parado ao lado",
+   "kind": "title1",
+   "maxW": 7590,
+   "page": "paisagem"
+  },
+  "n-pais-serra": {
+   "x": 0,
+   "y": 2560,
+   "text": "B · Serra: cada uso vira um morro no seu lugar fixo; a altura é a parte que ele ocupa, e o nome fica no pé",
+   "kind": "title1",
+   "maxW": 7590,
+   "page": "paisagem"
+  },
+  "n-pais-planeta": {
+   "x": 0,
+   "y": 4720,
+   "text": "C · Planetinha: a terra do lugar dá uma volta; cada uso ocupa um pedaço do caminho, com a lista ao lado",
+   "kind": "title1",
+   "maxW": 7590,
+   "page": "paisagem"
+  },
+  "n-pais-fim": {
+   "x": 0,
+   "y": 7370,
+   "text": "A escolha e as silhuetas (uma por uso, repetem sem emenda)",
+   "kind": "title1",
+   "maxW": 2720,
+   "page": "paisagem"
+  }
+ },
+ "designSystems": [
+  {
+   "title": "StatWorld",
+   "namespace": "statworld",
+   "artifact": "https://claude.ai/code/artifact/fdf03d0c-66ac-4cfd-ad91-68afd12a17fc",
+   "version": "1797087001-da61",
+   "copiedAt": "2026-12-18T21:00:00Z"
+  }
+ ]
+}

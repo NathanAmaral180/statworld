@@ -1,0 +1,44 @@
+/* O que ocupa a terra e De onde veio a lavoura (rodada 24). Cores de codigo/Cores.dc.html; mis (pasto ou lavoura) e pla
+   (mata plantada) não existiam no design: ficam entre as cores vizinhas e sempre com o nome ao lado. Verde é só floresta e savana. */
+:root { --d-flo: oklch(0.46 0.10 150); --d-sav: oklch(0.67 0.11 128); --d-cam: oklch(0.83 0.08 112); --d-pas: oklch(0.88 0.12 90); --d-mis: oklch(0.77 0.10 45); --d-lav: oklch(0.64 0.16 350); --d-pla: oklch(0.50 0.07 70); --d-cid: oklch(0.34 0.02 265); --d-agu: oklch(0.60 0.12 238); }
+:root[data-theme="dark"] { --d-flo: oklch(0.62 0.11 150); --d-sav: oklch(0.76 0.10 128); --d-cam: oklch(0.50 0.06 112); --d-pas: oklch(0.86 0.11 90); --d-mis: oklch(0.66 0.10 45); --d-lav: oklch(0.70 0.14 350); --d-pla: oklch(0.45 0.06 65); --d-cid: oklch(0.94 0.01 265); --d-agu: oklch(0.68 0.11 238); }
+.amb [data-g="flo"] { --c: var(--d-flo); } .amb [data-g="sav"] { --c: var(--d-sav); } .amb [data-g="cam"] { --c: var(--d-cam); } .amb [data-g="pas"] { --c: var(--d-pas); } .amb [data-g="mis"] { --c: var(--d-mis); }
+.amb [data-g="lav"] { --c: var(--d-lav); } .amb [data-g="pla"] { --c: var(--d-pla); } .amb [data-g="cid"] { --c: var(--d-cid); } .amb [data-g="agu"] { --c: var(--d-agu); }
+.amb-lavoura .am-par i[data-g] { --c: var(--d-lav); }
+
+.am-te-onde { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 20px; margin-top: 20px; }
+.am-te-onde .am-seg { margin: 0; }
+.am-te-onde .am-busca { flex: 0 1 260px; }
+.am-te-sel { display: inline-grid; gap: 6px; font-size: 14px; color: var(--sub); }
+.am-te-sel select { height: 44px; min-width: 200px; padding: 0 10px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; }
+.am-te-x { display: flex; justify-content: space-between; margin: 2px 0 0; font-size: 13px; color: var(--faint); }
+.am-te-player { position: sticky; top: var(--topo-fixo, 0px); z-index: 6; margin-top: 18px; padding: 8px 0; background: var(--bg); } .am-te-player .pl { margin: 0; }
+.am-te-vale { margin: 14px 0 0; font-size: 16px; color: var(--sub); }
+.am-te-h3 { margin: 56px 0 0; font-size: 22px; }
+
+.am-fxs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px 20px; margin-top: 20px; }
+.am-fxs button { display: grid; gap: 6px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.am-fxs button > span { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; }
+.am-fxs button > span span { color: var(--sub); font-variant-numeric: tabular-nums; }
+.am-fxs b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.am-fxs svg { display: block; width: 100%; height: 104px; border-radius: 6px; }
+.am-fxs path { fill: var(--c); }
+.am-fxs button:hover svg, .am-fxs button:focus-visible svg { outline: 2px solid var(--ink); outline-offset: 2px; }
+.am-fxs-x { max-width: 190px; margin: 6px 0 0; }
+
+.am-vi { margin-top: 18px; }
+.am-vi-l { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 20px; align-items: center; padding: 8px 0; }
+.am-vi-n { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 0 10px; align-items: center; }
+.am-vi-n i { width: 16px; height: 16px; border-radius: 3px; }
+.am-vi-n b { font-size: 17px; }
+.am-vi-n span { grid-column: 2; font-size: 14px; color: var(--sub); }
+.am-vi-b { display: flex; gap: 2px; height: 46px; border-radius: 5px; overflow: hidden; }
+.am-vi-b span { display: flex; align-items: center; justify-content: center; min-width: 1px; background: var(--c); }
+.am-vi-b b { padding: 1px 6px; border-radius: 4px; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.3; }
+
+@media (max-width: 760px) {
+  .am-te-onde > *, .am-te-onde .am-busca { flex: 1 1 100%; max-width: none; } .am-te-sel select { width: 100%; }
+  .am-te-onde .am-seg button { flex: 1; }
+  .am-fxs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; } .am-fxs svg { height: 84px; }
+  .am-vi-l { grid-template-columns: minmax(0, 1fr); gap: 8px; } .am-vi-b { height: 40px; }
+}

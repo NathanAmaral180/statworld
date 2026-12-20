@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="100" viewBox="0 0 96 100">
+<!-- StatWorld · savana · repete de lado a cada 96 unidades; a base do chão é y=100. Cores do tema claro; troque as variáveis para o escuro. -->
+<style>:root{--bg:#ffffff;--ink:#111318;--agu:#2589bf;--sav:#82a256;}</style>
+<path d="M0,100V95Q24,91 48,95T96,95V100Z" style="fill:color-mix(in oklch, var(--sav) 42%, var(--bg))"/><path d="M43,100L45.5,78L37,69L39,67.5L46.5,75.5L53,65L55,66.5L48,79L47,100Z" style="fill:color-mix(in oklch, var(--sav) 58%, var(--ink))"/><ellipse cx="39" cy="65" rx="17" ry="6" style="fill:var(--sav)"/><ellipse cx="56" cy="63" rx="12" ry="5" style="fill:var(--sav)"/><path d="M74,100Q81,86 88,100Z" style="fill:color-mix(in oklch, var(--sav) 42%, var(--bg))"/><path d="M12,100L14,90L16,100ZM18,100L21,92L23,100Z" style="fill:color-mix(in oklch, var(--sav) 58%, var(--ink))"/>
+</svg>

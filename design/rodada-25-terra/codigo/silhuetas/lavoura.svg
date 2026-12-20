@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="100" viewBox="0 0 26 100">
+<!-- StatWorld · lavoura · repete de lado a cada 26 unidades; a base do chão é y=100. Cores do tema claro; troque as variáveis para o escuro. -->
+<style>:root{--bg:#ffffff;--ink:#111318;--agu:#2589bf;--lav:#d15d9a;}</style>
+<rect x="0" y="97" width="26" height="3" style="fill:color-mix(in oklch, var(--lav) 42%, var(--bg))"/><rect x="11.8" y="62" width="2.4" height="38" style="fill:var(--lav)"/><path d="M13,80Q4,72 2,76Q7,82 13,84ZM13.5,72Q22,64 24,68Q19,74 13.5,76ZM13,90Q20,84 23,87Q18,92 13,93Z" style="fill:var(--lav)"/><ellipse cx="13" cy="60" rx="2.6" ry="5" style="fill:color-mix(in oklch, var(--lav) 58%, var(--ink))"/>
+</svg>

@@ -18,6 +18,7 @@
   "ano": "Ano",
   "verEvolucao": "Ver a evolução",
   "pausar": "Pausar",
+  "player": { "tocar": "Ver o tempo passando", "deNovo": "Ver de novo desde o começo", "velocidade": "Velocidade {v}×. Toque para mudar", "faixa": "{rotulo}, de {a} a {b}" },
   "escolhaMedida": "Escolha a medida",
   "rankingDica": "Passe o mouse ou use as setas para ver cada {nivel}; clique para fixar.",
   "rankingDicaToque": "Toque no mapa ou na lista para ver cada {nivel}.",

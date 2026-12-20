@@ -1,0 +1,62 @@
+---
+// Serra e Planetinha (design rodada 25, versões B e C). Desenha um ano no servidor; terra-desenho-cliente.ts faz o resto andar.
+import { PLANETA, SERRA, arco, aparece, fatia, morro, numero, ordemDaLista, passo, silhueta, voltas } from '../../lib/ambiente-terra-desenho';
+import type { Lugar } from '../../lib/ambiente-terra-forma';
+import './terra.css';
+import './protecao.css';
+import './terra-desenho.css';
+interface Props { tipo: 'serra' | 'planeta'; classes: { id: string; nome: string; desc?: string }[]; lugar: Lugar; i: number; ini: number; textos: any }
+const { tipo, classes, lugar, i: pos, ini, textos: T } = Astro.props;
+const v = lugar.s[pos], v0 = lugar.s[0], ano = ini + pos, num = (k: number) => numero(v[k], lugar.dec, lugar.x.includes(k));
+const a = voltas(v), C = PLANETA.caixa;
+const P = (t: string, x: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k) => String(x[k] ?? ''));
+const diz = (k: number) => P(T.valor, { uso: classes[k].nome, v: num(k), ano });
+---
+{tipo === 'serra' && (
+  <div class="ts ts-serra" data-ts="serra">
+    <div class="ts-morros">
+      {classes.map((c, k) => (
+        <button type="button" class:list={['ts-m', { zero: v[k] < 0.05 }]} data-k={k} data-g={c.id} aria-label={diz(k)}>
+          <span class="ts-ceu">
+            {k % 5 === 0 && <span class:list={['ts-regua', { 'ts-regua-2': k > 0 }]} aria-hidden="true">{[25, 50, 75, 100].map((n) => <i style={`bottom:${n}%`}>{n}</i>)}</span>}
+            <b data-n style={`bottom:${v[k]}%`}>{num(k)}</b>
+            <svg viewBox={`0 0 ${SERRA.b} ${SERRA.h}`} aria-hidden="true">
+              <g transform={`scale(${SERRA.s})`}><path data-ds d={morro(v[k], SERRA.s)} fill={`url(#pm-${c.id})`}></path></g>
+              <path data-d class="ts-borda" d={morro(v[k])}></path>
+              <path data-d0 class="ts-antes" d={morro(v0[k])}></path>
+            </svg>
+          </span>
+          <span class="ts-nome">{c.nome}{c.desc && <small>{c.desc}</small>}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+)}
+{tipo === 'planeta' && (
+  <div class="ts ts-planeta" data-ts="planeta">
+    <div class="ts-globo">
+      <svg viewBox={`${-C} ${-C} ${2 * C} ${2 * C}`} role="img" aria-label={P(T.aria, { lugar: lugar.n, ano })} data-globo>
+        <defs>{classes.map((c, k) => <clipPath id={`tsc-${c.id}`}><path data-clip={k} d={fatia(a[k][0], a[k][1])}></path></clipPath>)}</defs>
+        <circle r={PLANETA.dentro} class="ts-miolo"></circle>
+        {classes.map((c, k) => (
+          <g data-k={k} data-g={c.id}>
+            <path data-arco class="ts-arco" d={arco(a[k][0], a[k][1])}></path>
+            <g clip-path={`url(#tsc-${c.id})`} data-sil set:html={Array.from({ length: passo(c.id).n }, (_, i) => i).filter((i) => aparece(i, passo(c.id).d, a[k][0], a[k][1])).map((i) => silhueta(c.id, i)).join('')}></g>
+          </g>
+        ))}
+        <line y1={-PLANETA.R - 72} y2={-PLANETA.dentro} class="ts-inicio"></line>
+      </svg>
+      <p class="ts-centro"><b data-ts-ano>{ano}</b><span data-ts-lugar>{lugar.n}</span></p>
+    </div>
+    <div class="ts-lista" data-ts-lista>
+      {ordemDaLista(classes, v, lugar.x).map((k) => [classes[k], k] as const).map(([c, k]) => (
+        <button type="button" class:list={[{ zero: v[k] < 0.05 }]} data-k={k} data-g={c.id} aria-label={diz(k)}>
+          <svg viewBox={`0 0 ${56 / 0.3} 100`} aria-hidden="true"><rect width="187" height="100" class="ts-fundo"></rect><rect width="187" height="100" fill={`url(#po-${c.id})`}></rect><rect y="92" width="187" height="8" class="ts-chao"></rect></svg>
+          <span class="ts-nome">{c.nome}{c.desc && <small>{c.desc}</small>}</span>
+          <b data-n>{num(k)}</b>
+        </button>
+      ))}
+    </div>
+  </div>
+)}
+<p class="ts-dica" data-ts-dica>{P(T.dica, { ini })}</p>

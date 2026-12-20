@@ -47,7 +47,8 @@
     "biomas": "INPE, PRODES por bioma (TerraBrasilis); soma das áreas feita pelo StatWorld; baixado em {data}. Licença CC BY-SA 4.0.",
     "desastres": "Defesa Civil Nacional, Atlas Digital de Desastres no Brasil, {ini} a {fim}; baixado em {data}.",
     "cnuc": "Ministério do Meio Ambiente, Cadastro Nacional de Unidades de Conservação (CNUC), {ref}; baixado em {data}. Licença Creative Commons Atribuição.",
-    "especies": "Ministério do Meio Ambiente, {listas}; baixado em {data}."
+    "especies": "Ministério do Meio Ambiente, {listas}; baixado em {data}.",
+    "terra": "MapBiomas, Coleção {col} da série anual de mapas de cobertura e uso da terra do Brasil, {ini} a {fim}; baixado em {data}. Licença CC BY 4.0."
   },
   "fogo": {
     "titulo": "Focos de calor no Brasil",
@@ -480,5 +481,265 @@
       "RE": "extinta no Brasil"
     },
     "aviso": "As listas valem para o Brasil inteiro: não dizem o estado nem o bioma de cada bicho. Invertebrados são insetos, aranhas, caramujos, corais e outros sem ossos. Só entra quem já foi estudado."
+  },
+  "terra": {
+    "_explicacao": "Abas O que ocupa a terra e De onde veio a lavoura. 'classes' dá a ordem e os nomes; os grupos de códigos do MapBiomas estão em scripts/ambiente-terra/mapbiomas.mjs. 'natural' = classes somadas como vegetação natural.",
+    "titulo": "O que ocupa a terra do Brasil",
+    "descricao": "Floresta, savana, pasto, lavoura, cidade: 41 anos do que ocupa o Brasil, cada estado e cada cidade. Dados do MapBiomas, de 1985 a 2025.",
+    "classes": [
+      {
+        "id": "flo",
+        "nome": "Floresta"
+      },
+      {
+        "id": "sav",
+        "nome": "Savana"
+      },
+      {
+        "id": "cam",
+        "nome": "Campo e brejo",
+        "desc": "vegetação baixa e áreas alagadas"
+      },
+      {
+        "id": "agu",
+        "nome": "Água"
+      },
+      {
+        "id": "pas",
+        "nome": "Pasto"
+      },
+      {
+        "id": "mis",
+        "nome": "Pasto ou lavoura",
+        "desc": "o satélite não separou os dois"
+      },
+      {
+        "id": "lav",
+        "nome": "Lavoura"
+      },
+      {
+        "id": "pla",
+        "nome": "Mata plantada",
+        "desc": "eucalipto e pinus para corte, não é mata nativa"
+      },
+      {
+        "id": "cid",
+        "nome": "Cidade",
+        "desc": "área construída"
+      },
+      {
+        "id": "out",
+        "nome": "Outros"
+      }
+    ],
+    "natural": [
+      "flo",
+      "sav",
+      "cam"
+    ],
+    "empate": 3,
+    "desenho": {
+      "titulo": "O que ocupa cada pedaço de terra?",
+      "desc": "A terra do lugar dá uma volta num planeta pequeno, que começa no traço do alto: cada uso ocupa um pedaço do caminho. Aperte ▶ para ver de {ini} a {fim}. Vale para o país, para um estado ou para a sua cidade.",
+      "estado": "Estado",
+      "rotulo": "Ou a sua cidade",
+      "lugares": "Escolher o lugar",
+      "vale": "{lugar}: 1 parte em cada 100 equivale a {v} km².",
+      "valor": "{uso}: {v} de cada 100 em {ano}.",
+      "antes": "Em {ini}, {v}.",
+      "dica": "Passe o mouse ou toque num uso para destacar e ver como era em {ini}.",
+      "menos": "menos de 1",
+      "menosDec": "menos de 0,1",
+      "quaseTudo": "mais de 99",
+      "aria": "O que ocupa {lugar} em {ano}, em volta de um planeta pequeno",
+      "serraTitulo": "Os mesmos números, lado a lado",
+      "serraDesc": "Cada uso é um morro. Quanto mais alto, mais terra ele ocupa, de cada 100 partes.",
+      "semDado": "Sem dado do MapBiomas para {lugar}.",
+      "nota": "A lista vai do maior para o menor, com Outros no fim. No planeta e nos morros a ordem é sempre a mesma, e ela não mostra onde cada coisa fica no mapa. Nenhum uso foi aumentado para aparecer. Nas cidades, os números são inteiros e somam 100."
+    },
+    "faixas": {
+      "titulo": "Os 27 estados, lado a lado",
+      "desc": "Cada faixa é um uso da terra, de {ini} a {fim}: ela engorda quando ganha área e afina quando perde. Em ordem de quem mais perdeu vegetação natural. Clique num estado para ver o desenho dele.",
+      "aria": "{lugar}: a vegetação natural foi de {a} para {b} em cada 100 hectares",
+      "nota": "O número é a mudança da vegetação natural (floresta, savana e campo), de cada 100 partes, de {ini} a {fim}."
+    },
+    "virou": {
+      "titulo": "O que virou o quê?",
+      "desc": "Cada barra é uma terra de {ini}, e as cores mostram o que havia no mesmo lugar em {fim}.",
+      "lugar": "Lugar",
+      "era": {
+        "flo": "Era floresta",
+        "sav": "Era savana",
+        "cam": "Era campo ou brejo",
+        "pas": "Era pasto",
+        "lav": "Era lavoura"
+      },
+      "area": "{v} de hectares",
+      "areaPouca": "{v} hectares",
+      "aria": "{era}, hoje",
+      "nota": "Só o primeiro e o último ano são comparados: uma terra pode ter mudado mais de uma vez no caminho. Entram os usos que ocupavam pelo menos 0,5% do lugar em {ini}."
+    },
+    "vencedor": {
+      "titulo": "O que mais ocupa cada estado?",
+      "desc": "O uso com mais área em cada estado, em {fim}.",
+      "ariaMapa": "Uso da terra com mais área em cada estado",
+      "empate": "Listrado: os dois primeiros estão empatados ou quase (até {n} pontos de diferença).",
+      "sobre": "Estado",
+      "sobreBR": "País",
+      "rotulo": "da área é vegetação natural em {fim}",
+      "coracao": "De cada 100 hectares",
+      "antes": "Era, em {ini}",
+      "cidade": "Cidade com mais {uso}",
+      "usos": {
+        "flo": "floresta",
+        "pas": "pasto",
+        "lav": "lavoura"
+      }
+    },
+    "conta": {
+      "titulo": "Como ler estes números?",
+      "itens": [
+        {
+          "nome": "De onde vêm",
+          "txt": "O MapBiomas classifica imagens de satélite do país inteiro, em pedaços de 30 por 30 metros, ano a ano. A cada coleção nova, todos os anos são refeitos."
+        },
+        {
+          "nome": "Savana",
+          "txt": "É a vegetação com árvores espalhadas. Inclui boa parte do Cerrado e da Caatinga."
+        },
+        {
+          "nome": "Pasto ou lavoura",
+          "txt": "São áreas usadas pelo campo em que o satélite não consegue separar o pasto da plantação. O MapBiomas chama de mosaico de usos."
+        },
+        {
+          "nome": "Mata plantada",
+          "txt": "Eucalipto, pinus e outras árvores plantadas para corte. Não conta como floresta."
+        },
+        {
+          "nome": "Por que não bate com o desmatamento",
+          "txt": "Aqui a floresta que volta a crescer também conta, e o ano é o do calendário. O PRODES, da aba Desmatamento, mede só a mata derrubada, de agosto a julho."
+        }
+      ]
+    },
+    "aviso": "É um mapa feito por satélite, com margem de erro, e não um levantamento no chão. Diferenças de 1 em cada 100 podem ser só arredondamento."
+  },
+  "lavoura": {
+    "titulo": "De onde veio a lavoura do Brasil",
+    "descricao": "O que era, em 1985, a terra que hoje é lavoura, soja ou cana em cada estado do Brasil. Dados do MapBiomas.",
+    "grupos": [
+      {
+        "id": "flo",
+        "nome": "Floresta",
+        "classes": [
+          "flo"
+        ]
+      },
+      {
+        "id": "sav",
+        "nome": "Savana",
+        "classes": [
+          "sav"
+        ]
+      },
+      {
+        "id": "cam",
+        "nome": "Campo e brejo",
+        "classes": [
+          "cam"
+        ]
+      },
+      {
+        "id": "pas",
+        "nome": "Pasto",
+        "classes": [
+          "pas"
+        ]
+      },
+      {
+        "id": "mis",
+        "nome": "Pasto ou lavoura",
+        "classes": [
+          "mis"
+        ]
+      },
+      {
+        "id": "lav",
+        "nome": "Já era lavoura",
+        "classes": [
+          "lav"
+        ]
+      },
+      {
+        "id": "out",
+        "nome": "Outros",
+        "classes": [
+          "agu",
+          "pla",
+          "cid",
+          "out"
+        ]
+      }
+    ],
+    "minimoHa": 10000,
+    "culturas": {
+      "soja": "Soja",
+      "cana": "Cana",
+      "arroz": "Arroz",
+      "algodao": "Algodão",
+      "cafe": "Café",
+      "laranja": "Laranja e outros citros",
+      "dende": "Dendê",
+      "outras": "Outras lavouras"
+    },
+    "origem": {
+      "titulo": "O que era, em 1985, a terra que hoje é lavoura?",
+      "desc": "A lavoura de {fim} de cada estado, dividida pelo que havia naquele lugar em {ini}. No alto, os estados em que mais lavoura está em terra que era vegetação natural.",
+      "formas": {
+        "todas": "Toda a lavoura",
+        "soja": "Só a soja",
+        "cana": "Só a cana"
+      },
+      "cab": "De cada 100 hectares de {fim}",
+      "cabN": "Mil ha",
+      "aria": "O que era em {ini} a lavoura de {fim} de cada estado",
+      "menos": "menos de 1",
+      "nota": "Ficam de fora os estados com menos de {v} mil hectares da lavoura escolhida em {fim}.",
+      "sobre": "Estado",
+      "sobreBR": "País",
+      "rotulo": "de hectares de lavoura em {fim}",
+      "rotuloPouco": "hectares de lavoura em {fim}",
+      "coracao": "O que é plantado",
+      "antes": "Lavoura em {ini}",
+      "parte": "Parte da área total",
+      "soja": "Soja em {ini}"
+    },
+    "cresceu": {
+      "titulo": "Quanto cada lavoura ocupa?",
+      "desc": "Área no Brasil em {ini} e em {fim}, em hectares.",
+      "corR": "em {ini}",
+      "corC": "em {fim}",
+      "milhoes": "{v} milhões",
+      "milhao": "{v} milhão",
+      "mil": "{v} mil",
+      "menos": "menos de mil"
+    },
+    "conta": {
+      "titulo": "O que este número não diz",
+      "itens": [
+        {
+          "nome": "O caminho",
+          "txt": "Só o primeiro e o último ano são comparados. Uma terra que era floresta em 1985 pode ter passado anos como pasto antes de virar lavoura."
+        },
+        {
+          "nome": "Antes de 1985",
+          "txt": "O mapa começa em 1985. O que já era pasto ou lavoura naquele ano foi aberto antes, e aqui não aparece o que havia ali."
+        },
+        {
+          "nome": "Não é a conta do IBGE",
+          "txt": "O IBGE soma a área de cada colheita do ano, e a mesma terra pode contar duas vezes (soja e depois milho). O mapa mostra cada pedaço de terra uma vez só."
+        }
+      ]
+    },
+    "aviso": "É um mapa feito por satélite, com margem de erro. Algodão ainda é uma classe em teste do MapBiomas."
   }
 }

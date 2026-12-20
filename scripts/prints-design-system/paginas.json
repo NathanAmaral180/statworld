@@ -276,6 +276,16 @@
       "id": "ambiente-bichos",
       "caminho": "/meio-ambiente/bichos-ameacados",
       "nome": "Meio ambiente · Bichos ameaçados"
+    },
+    {
+      "id": "ambiente-terra",
+      "caminho": "/meio-ambiente/terra",
+      "nome": "Meio ambiente · O que ocupa a terra"
+    },
+    {
+      "id": "ambiente-lavoura",
+      "caminho": "/meio-ambiente/lavoura",
+      "nome": "Meio ambiente · De onde veio a lavoura"
     }
   ],
   "escuro": [

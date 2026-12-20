@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>São Paulo por município · Visão geral de Meio ambiente</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{v}}; min-height: 100vh; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-variant-numeric: tabular-nums; padding-bottom: 80px">
+<dc-import name="Topo" tema="{{tema}}" cel="{{cel}}" grupo="geral" nivel="sp" titulo="O meio ambiente e o clima de São Paulo" trilha="Meio ambiente  /  Brasil  /  São Paulo" hint-size="100%,330px"></dc-import>
+<main style="max-width: 1440px; margin: 0 auto; padding: 0 {{pad}}; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 48px; margin-top: 32px; align-items: flex-start">
+<section style="flex: 999 1 640px; min-width: 0">
+<h2 style="margin: 0; font-size: {{h2}}; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em">O que ocupa a terra de cada uma das 645 cidades?</h2>
+<p style="margin: 8px 0 0; font-size: 16px; color: var(--sub); line-height: 1.5">Cada cidade tem a cor do uso com mais área em 2025. Clique numa cidade para ver a ficha dela.</p>
+<label style="display: flex; flex-direction: column; gap: 6px; margin-top: 16px; font-size: 14px; color: var(--sub); max-width: 360px">Buscar cidade<input type="search" placeholder="Digite o nome" style="height: 44px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; font-size: 15px; padding: 0 12px"></label>
+<div style="margin-top: 18px"><dc-import name="MapaSP" tema="{{tema}}" modo="cobertura" destaque="3509502" pequena="3507209" rotulos="{{ true }}" rotulo="Mapa de São Paulo com o uso da terra de maior área em cada cidade, exemplo" hint-size="100%,560px"></dc-import></div>
+<ul style="list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px 0 0; padding: 0; font-size: 15px">
+<li style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 3px; background: var(--lav)"></span>Lavoura (cana, laranja e outras)</li>
+<li style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 3px; background: var(--pas)"></span>Pasto</li>
+<li style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 3px; background: var(--flo)"></span>Floresta</li>
+<li style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 3px; background: var(--cid)"></span>Cidade</li>
+<li style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 3px; background: var(--agu)"></span>Água</li>
+</ul>
+<p style="margin: 12px 0 0; font-size: 13px; color: var(--faint)"><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">ANUAL</span> <span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">EXEMPLO</span> MapBiomas, Coleção 11, por município, 2025 (arquivo a abrir)</p>
+</section>
+<aside style="flex: 1 1 340px; max-width: {{cardMax}}; min-width: 0; background: var(--surf); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; box-sizing: border-box" aria-label="Cartão do lugar: Campinas">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 15px; color: var(--sub)">São Paulo · 000º de 645</span><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 2px 6px; color: var(--sub)">DIÁRIO</span></div>
+<div style="font-size: 26px; font-weight: 600; margin-top: 6px">Campinas</div>
+<div style="font-size: {{numCard}}; font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin-top: 6px">25</div>
+<div style="font-size: 17px; color: var(--sub); margin-top: 6px">focos de calor em 2025</div>
+<div style="margin-top: 18px">
+<div style="display: flex; justify-content: space-between; font-size: 14px; color: var(--sub); margin-bottom: 8px"><span>O que ocupa a terra · cada quadrado = 1%</span><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 5px">EXEMPLO</span></div>
+<div style="display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 2px" role="img" aria-label="Quadro de 100 quadrados com o que ocupa Campinas, exemplo"><sc-for list="{{quadro}}" as="q" hint-placeholder-count="100"><span style="aspect-ratio: 1; border-radius: 1px; background: {{q}}"></span></sc-for></div>
+</div>
+<dl style="margin: 16px 0 0; border-top: 1px solid var(--line); padding-top: 10px; font-size: 15px">
+<div style="display: flex; justify-content: space-between; padding: 5px 0"><dt style="color: var(--sub)">Registros de desastre desde 1991</dt><dd style="margin: 0; font-weight: 600">25</dd></div>
+<div style="display: flex; justify-content: space-between; padding: 5px 0"><dt style="color: var(--sub)">Áreas protegidas</dt><dd style="margin: 0; font-weight: 600">9</dd></div>
+<div style="display: flex; justify-content: space-between; padding: 5px 0"><dt style="color: var(--sub)">Estação do INMET</dt><dd style="margin: 0; font-weight: 600">não tem</dd></div>
+</dl>
+<p style="margin: 10px 0 0; font-size: 13px; color: var(--faint)">INPE Queimadas · Atlas Digital de Desastres · MMA, CNUC · INMET · consultado em 18 dez 2026</p>
+<a href="#" style="display: inline-block; margin-top: 12px; font-size: 15px; font-weight: 600; color: var(--accent); text-decoration: none">Ver a ficha de Campinas →</a>
+</aside>
+</div>
+<div style="border-top: 1px solid var(--line); margin-top: 52px"></div>
+<h3 style="margin: 44px 0 0; font-size: 22px; font-weight: 700">Onde há mais focos de calor para o tamanho da cidade?</h3>
+<p style="margin: 6px 0 0; font-size: 15px; color: var(--sub)">Uma bolinha para cada cidade, em focos por 1.000 km² em 2025. As cidades sem nenhum foco ficam juntas no começo.</p>
+<div style="position: relative; height: {{hFaixa}}; margin-top: 26px; border-bottom: 1px solid var(--line2)" role="img" aria-label="645 bolinhas, uma por cidade; Campinas em destaque, Borá entre as sem foco; valores de exemplo">
+<sc-for list="{{bolas}}" as="b" hint-placeholder-count="645"><span style="position: absolute; left: {{b.x}}; bottom: {{b.y}}; width: {{tamB}}; height: {{tamB}}; margin-left: -4px; border-radius: 50%; background: {{b.c}}"></span></sc-for>
+<span style="position: absolute; left: {{campX}}; bottom: 0; width: 2px; height: calc(100% + 10px); background: var(--ink)"></span>
+<span style="position: absolute; left: {{campX}}; top: -22px; padding-left: 6px; font-size: 14px; font-weight: 700; white-space: nowrap; background: var(--bg); padding: 0 4px">Campinas · 25 focos</span>
+<span style="position: absolute; left: 0; bottom: 0; width: 9%; height: 100%; border: 1.5px dashed var(--sub); border-bottom: none; box-sizing: border-box; border-radius: 6px 6px 0 0"></span>
+<span style="position: absolute; left: 0; top: -22px; font-size: 14px; color: var(--sub); white-space: nowrap">nenhum foco</span>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--faint); margin-top: 6px"><span>0</span><span>mais focos por 1.000 km² →</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 14px; color: var(--sub)">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: var(--track); border: 1px solid var(--line2)"></span>nenhum foco (zero de verdade)</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: var(--f4)"></span>com focos</span>
+<span>Sem dado não entra na faixa: aparece numa lista à parte, com hachura.</span>
+</div>
+<p style="margin: 12px 0 0; font-size: 13px; color: var(--faint)"><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">EXEMPLO</span> INPE, Programa Queimadas, satélite de referência, 2025 · IBGE, área territorial</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax({{minBloco}}, 1fr)); gap: 48px 56px; margin-top: 52px">
+<section>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.25">O que vale a pena ver em São Paulo</h3>
+<p style="margin: 6px 0 14px; font-size: 15px; color: var(--sub)">SP está fora da Amazônia Legal e quase não tem desmatamento novo. As abas ficam assim:</p>
+<dl style="margin: 0; font-size: 15px; line-height: 1.45">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line)"><dt>O que ocupa a terra</dt><dd style="margin: 0; font-weight: 600">por cidade</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line)"><dt>Desmatamento</dt><dd style="margin: 0; color: var(--sub)">perda de vegetação (MapBiomas) por cidade</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line)"><dt>Fogo</dt><dd style="margin: 0; font-weight: 600">por cidade</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line)"><dt>Emissões</dt><dd style="margin: 0; font-weight: 600">por cidade</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line)"><dt>Chuva e calor</dt><dd style="margin: 0; color: var(--sub)">só as cerca de 40 estações</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line)"><dt>Desastres</dt><dd style="margin: 0; font-weight: 600">por cidade</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line)"><dt>Bichos ameaçados</dt><dd style="margin: 0; color: var(--faint)">sem dado neste nível</dd></div>
+</dl>
+</section>
+<section>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.25">As 5 com mais e as 5 com menos vegetação nativa</h3>
+<p style="margin: 6px 0 14px; font-size: 15px; color: var(--sub)">Parte da área coberta por floresta, savana e campo em 2025.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; font-size: 15px">
+<div><div style="font-size: 12px; letter-spacing: .08em; font-weight: 600; color: var(--sub); padding-bottom: 6px">MAIS</div><sc-for list="{{mais}}" as="m" hint-placeholder-count="5"><div style="display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--line)"><span>{{m}}</span><b>00%</b></div></sc-for></div>
+<div><div style="font-size: 12px; letter-spacing: .08em; font-weight: 600; color: var(--sub); padding-bottom: 6px">MENOS</div><sc-for list="{{mais}}" as="m" hint-placeholder-count="5"><div style="display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--line)"><span>{{m}}</span><b>00%</b></div></sc-for></div>
+</div>
+<p style="margin: 10px 0 0; font-size: 13px; color: var(--faint)"><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">EXEMPLO</span> MapBiomas, Coleção 11, por município</p>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"cel":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1900}}'>
+const SW_T={claro:{bg:'#ffffff',surf:'#f3f4f6',ink:'#111318',sub:'#50565f',faint:'#676d76',accent:'#2557c7',hatch:'#b4bac3',track:'#edeff2',bar:'#b9c6dc',line:'rgba(17,19,24,.10)',line2:'rgba(17,19,24,.22)',up:'oklch(0.52 0.12 150)',down:'oklch(0.55 0.16 28)',r1:'oklch(0.955 0.018 250)',r2:'oklch(0.885 0.045 250)',r3:'oklch(0.795 0.085 252)',r4:'oklch(0.675 0.125 254)',r5:'oklch(0.535 0.145 257)',r6:'oklch(0.395 0.125 260)',flo:'oklch(0.46 0.10 150)',sav:'oklch(0.67 0.11 128)',cam:'oklch(0.83 0.08 112)',pas:'oklch(0.88 0.12 90)',lav:'oklch(0.64 0.16 350)',cid:'oklch(0.34 0.02 265)',min:'oklch(0.56 0.12 50)',agu:'oklch(0.60 0.12 238)',out:'oklch(0.80 0 0)',fog:'oklch(0.62 0.19 38)',f1:'oklch(0.96 0.04 90)',f2:'oklch(0.89 0.10 80)',f3:'oklch(0.79 0.15 62)',f4:'oklch(0.66 0.18 42)',f5:'oklch(0.48 0.16 30)',chu:'oklch(0.55 0.13 248)',chu2:'oklch(0.86 0.05 245)',cal:'oklch(0.58 0.17 35)',sec:'oklch(0.74 0.13 78)',eUT:'oklch(0.48 0.09 55)',eAG:'oklch(0.80 0.13 92)',eEN:'oklch(0.50 0.10 210)',eIP:'oklch(0.70 0.03 260)',eRE:'oklch(0.58 0.13 325)',vu:'oklch(0.84 0.07 28)',en:'oklch(0.66 0.13 30)',cr:'oklch(0.45 0.13 25)'},escuro:{bg:'#0e1013',surf:'#171a1f',ink:'#eceef1',sub:'#a7adb6',faint:'#8f959e',accent:'#86aef7',hatch:'#434951',track:'#1f232a',bar:'#3d4a60',line:'rgba(236,238,241,.12)',line2:'rgba(236,238,241,.26)',up:'oklch(0.74 0.12 150)',down:'oklch(0.72 0.13 28)',r1:'oklch(0.315 0.035 255)',r2:'oklch(0.405 0.065 255)',r3:'oklch(0.505 0.095 254)',r4:'oklch(0.615 0.115 252)',r5:'oklch(0.735 0.105 250)',r6:'oklch(0.865 0.065 248)',flo:'oklch(0.62 0.11 150)',sav:'oklch(0.76 0.10 128)',cam:'oklch(0.50 0.06 112)',pas:'oklch(0.86 0.11 90)',lav:'oklch(0.70 0.14 350)',cid:'oklch(0.94 0.01 265)',min:'oklch(0.68 0.12 50)',agu:'oklch(0.68 0.11 238)',out:'oklch(0.42 0 0)',fog:'oklch(0.72 0.17 45)',f1:'oklch(0.27 0.03 60)',f2:'oklch(0.40 0.08 55)',f3:'oklch(0.56 0.13 50)',f4:'oklch(0.72 0.16 52)',f5:'oklch(0.88 0.13 80)',chu:'oklch(0.72 0.11 245)',chu2:'oklch(0.36 0.06 250)',cal:'oklch(0.74 0.15 40)',sec:'oklch(0.80 0.12 78)',eUT:'oklch(0.64 0.09 55)',eAG:'oklch(0.84 0.12 92)',eEN:'oklch(0.72 0.09 210)',eIP:'oklch(0.58 0.03 260)',eRE:'oklch(0.70 0.11 325)',vu:'oklch(0.44 0.07 28)',en:'oklch(0.62 0.12 30)',cr:'oklch(0.82 0.10 28)'}};
+const SW_V=(t)=>{const o=SW_T[t==='escuro'?'escuro':'claro'];return Object.keys(o).map(k=>'--'+k+':'+o[k]).join(';')};
+
+class Component extends DCLogic {
+renderVals() {
+const p=this.props, cel=!!p.cel;
+const h=(k)=>{let x=(k*2654435761)%4294967296;return (x/4294967296);};
+const bolas=[];const cols={};const W=cel?70:90;
+for(let i=0;i<645;i++){let x;if(i<58){x=h(i+7)*8+.5;}else{const r=h(i+11);x=9+Math.pow(r,1.3)*90;}
+const b=Math.min(W-1,Math.floor(x/100*W));cols[b]=(cols[b]||0)+1;bolas.push({x:x.toFixed(2)+'%',y:((cols[b]-1)*(cel?5:9))+'px',c:i<58?'var(--track)':'var(--f4)'});}
+const quadro=[];[['cid',34],['lav',22],['pas',20],['flo',16],['agu',2],['out',6]].forEach(c=>{for(let k=0;k<c[1];k++)quadro.push('var(--'+c[0]+')');});
+return {v:SW_V(p.tema),tema:p.tema||'claro',cel,pad:cel?'16px':'56px',h2:cel?'22px':'26px',numCard:cel?'40px':'52px',cardMax:cel?'100%':'420px',minBloco:cel?'280px':'440px',hFaixa:cel?'180px':'170px',tamB:cel?'6px':'9px',
+bolas,campX:'46%',quadro,mais:['[Cidade]','[Cidade]','[Cidade]','[Cidade]','[Cidade]']};
+}
+}
+</script>
+</body>
+</html>

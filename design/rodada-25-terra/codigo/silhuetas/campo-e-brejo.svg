@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="100" viewBox="0 0 48 100">
+<!-- StatWorld · campo-e-brejo · repete de lado a cada 48 unidades; a base do chão é y=100. Cores do tema claro; troque as variáveis para o escuro. -->
+<style>:root{--bg:#ffffff;--ink:#111318;--agu:#2589bf;--cam:#c8cd90;}</style>
+<ellipse cx="34" cy="98.6" rx="11" ry="2.4" style="fill:color-mix(in oklch, var(--agu) 55%, var(--bg))"/><path d="M3,100L7,83L9,100ZM8,100L12,79L14,100ZM13,100L16,86L18,100Z" style="fill:color-mix(in oklch, var(--cam) 58%, var(--ink))"/><path d="M22,100L25,90L27,100ZM26,100L30,85L31,100Z" style="fill:color-mix(in oklch, var(--cam) 58%, var(--ink))"/><rect x="40" y="82" width="1.6" height="18" style="fill:color-mix(in oklch, var(--cam) 58%, var(--ink))"/><ellipse cx="40.8" cy="82" rx="1.9" ry="4.2" style="fill:color-mix(in oklch, var(--cam) 58%, var(--ink))"/>
+</svg>

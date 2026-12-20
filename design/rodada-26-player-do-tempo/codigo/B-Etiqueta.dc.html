@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>B · Etiqueta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.t-claro{--bg:#ffffff;--surf:#f3f4f6;--ink:#111318;--sub:#50565f;--faint:#676d76;--accent:#2557c7;--line:rgba(17,19,24,.10);--line2:rgba(17,19,24,.22)}
+.t-escuro{--bg:#0e1013;--surf:#171a1f;--ink:#eceef1;--sub:#a7adb6;--faint:#8f959e;--accent:#86aef7;--line:rgba(236,238,241,.12);--line2:rgba(236,238,241,.26)}
+.sw{font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;box-sizing:border-box}
+.sw button{font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.sw button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hit{-webkit-appearance:none;appearance:none;position:absolute;top:0;height:100%;left:-8px;width:calc(100% + 16px);margin:0;padding:0;opacity:0;cursor:pointer;background:none;touch-action:pan-y}
+.hit::-webkit-slider-runnable-track{height:100%;background:none}
+.hit::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:44px}
+.hit::-moz-range-thumb{width:16px;height:44px;border:0;background:none}
+.trk:has(.hit:focus-visible) .foco{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.sw *{transition:none!important}}
+</style>
+</helmet>
+<div class="t-claro" style="width: 1240px; min-height: 100vh; box-sizing: border-box; padding: 40px; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; gap: 28px">
+<header style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 16px">
+<span style="flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--line2); border-radius: 12px; font-size: 20px; font-weight: 700">B</span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em">Etiqueta</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: var(--sub)">O ano anda pendurado no ponto da linha: o olho não precisa ir e voltar.</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; font-size: 15px; line-height: 1.45; color: var(--sub)">
+<p style="margin: 0"><b style="color: var(--ink); font-weight: 600">Como mostra o tempo.</b> O ano vai numa etiqueta escura presa ao ponto. No começo ela encosta à esquerda, no fim à direita, e nunca sai da linha. O primeiro e o último ano ficam pequenos embaixo.</p>
+<p style="margin: 0"><b style="color: var(--ink); font-weight: 600">Como acelera.</b> As três velocidades ficam à vista, lado a lado, como o seletor de medida do site. No celular viram um botão só, que troca a cada toque.</p>
+</div>
+</header>
+<sc-for list="{{ panels }}" as="pn" hint-placeholder-count="2">
+<section class="{{ pn.cls }}" style="background: var(--bg); color: var(--ink); border: 1px solid var(--line2); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 13px; line-height: 1.3; font-weight: 600; letter-spacing: 0.08em; color: var(--sub)">{{ pn.nome }}</h2>
+<div style="display: flex; gap: 48px; align-items: flex-start">
+<sc-for list="{{ pn.cols }}" as="c" hint-placeholder-count="2">
+<div style="flex: none; width: {{ c.w }}; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 13px; line-height: 1.3; font-weight: 400; color: var(--faint)">{{ c.titulo }}</h3>
+<div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; border: {{ c.bd }}; border-radius: 20px; padding: {{ c.pad }}">
+<sc-for list="{{ c.rows }}" as="r" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; line-height: 18px; color: var(--sub)">{{ r.rot }}</span>
+<div class="sw" style="display: flex; align-items: center; gap: 16px; color: var(--ink)">
+<button type="button" onClick="{{ r.pl.toggle }}" aria-label="{{ r.pl.playLbl }}" style="flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: var(--bg); cursor: pointer"><sc-if value="{{ r.pl.paused }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 5.2v13.6c0 .8.9 1.3 1.5.8l10-6.8c.6-.4.6-1.2 0-1.6l-10-6.8c-.6-.5-1.5 0-1.5.8z"></path></svg></sc-if><sc-if value="{{ r.pl.playing }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"></rect><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"></rect></svg></sc-if></button>
+<span class="trk" style="position: relative; flex: 1; min-width: 0; height: 68px">
+<span style="position: absolute; left: 0; right: 0; top: 41px; height: 2px; border-radius: 1px; background: var(--line2)"></span>
+<span style="position: absolute; left: 0; top: 41px; height: 2px; border-radius: 1px; background: var(--ink); width: {{ r.pl.pct }}"></span>
+<span style="position: absolute; top: 27px; left: {{ r.pl.pct }}; width: 2px; height: 11px; margin-left: -1px; background: var(--ink)"></span>
+<span style="position: absolute; top: 37px; left: {{ r.pl.pct }}; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--bg)"></span>
+<span class="foco" style="position: absolute; top: 0; left: {{ r.pl.pct }}; transform: translateX({{ r.pl.neg }}); display: grid; height: 28px; padding: 0 11px; border-radius: 14px; background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 700; line-height: 28px; white-space: nowrap"><span style="grid-area: 1 / 1">{{ r.pl.lab }}</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden">{{ r.pl.longest }}</span></span>
+<span style="position: absolute; left: 0; top: 51px; font-size: 12px; line-height: 16px; color: var(--faint)">{{ r.pl.first }}</span>
+<span style="position: absolute; right: 0; top: 51px; font-size: 12px; line-height: 16px; color: var(--faint)">{{ r.pl.last }}</span>
+<input class="hit" type="range" min="0" max="{{ r.pl.n1 }}" step="1" value="{{ r.pl.k }}" onChange="{{ r.pl.seek }}" aria-label="{{ r.pl.aria }}" aria-valuetext="{{ r.pl.lab }}">
+</span>
+<sc-if value="{{ r.pl.wide }}" hint-placeholder-val="{{ true }}"><span role="group" aria-label="Velocidade" style="flex: none; display: flex; gap: 2px; padding: 2px; border-radius: 12px; background: var(--surf)"><sc-for list="{{ r.pl.vels }}" as="v" hint-placeholder-count="3"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" aria-label="{{ v.lbl }}" style="width: 44px; height: 44px; padding: 0; border: 1px solid {{ v.bd }}; border-radius: 10px; background: {{ v.bg }}; color: {{ v.fg }}; font-size: 15px; font-weight: {{ v.fw }}; cursor: pointer">{{ v.txt }}</button></sc-for></span></sc-if>
+<sc-if value="{{ r.pl.narrow }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ r.pl.vel }}" aria-label="{{ r.pl.velLbl }}" style="flex: none; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line2); border-radius: 12px; background: var(--surf); color: var(--ink); font-size: 15px; font-weight: 700; cursor: pointer">{{ r.pl.velTxt }}</button></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1240, "height": 1210}}'>
+const ROWS = [['parado', 'Parado'], ['andando', 'Andando · 1×'], ['acelerado', 'Acelerado · 4×']];
+const EXTRA = {};
+
+const ANOS = Array.from({ length: 41 }, (_, i) => String(1985 + i));
+const VEL = [1, 2, 4];
+const NOME_VEL = ['normal', 'rápida', 'muito rápida'];
+const TEN = '0123456789'.split('').map((v) => ({ v }));
+function maior(l) { return l.reduce((a, b) => (b.length > a.length ? b : a), ''); }
+function novo(labs, kind, extra) {
+  const n1 = labs.length - 1;
+  const p = { labs, n1, longest: maior(labs), aria: 'Escolher o ano',
+    t: kind === 'parado' ? Math.round(n1 / 2) : (kind === 'andando' ? 3 : 8),
+    play: kind !== 'parado', sp: kind === 'acelerado' ? 2 : 0, demo: kind !== 'parado', wait: 0, hold: false, pressing: false };
+  return Object.assign(p, extra || {});
+}
+
+class Component extends DCLogic {
+  componentDidMount() {
+    this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.onMq = () => {
+      this.calmo = this.mq.matches;
+      this.lista().forEach((p) => { if (p.demo) p.play = !this.calmo; });
+      this.kick();
+      this.forceUpdate();
+    };
+    this.mq.addEventListener('change', this.onMq);
+    this.onMq();
+  }
+  componentWillUnmount() {
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = 0;
+    if (this.mq) this.mq.removeEventListener('change', this.onMq);
+  }
+  lista() { if (!this.P) this.P = this.criar(); return Object.values(this.P); }
+  kick() {
+    if (this.raf) return;
+    let last = performance.now();
+    let pinta = 0;
+    const tick = (now) => {
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      let vivo = false;
+      for (const p of this.lista()) {
+        if (!p.play) continue;
+        vivo = true;
+        if (p.wait > 0) { p.wait -= dt; if (p.wait <= 0) p.t = 0; continue; }
+        p.t += dt * 2 * VEL[p.hold ? 2 : p.sp];
+        if (p.t >= p.n1) { p.t = p.n1; if (p.demo) p.wait = 1.2; else { p.play = false; p.hold = false; } }
+      }
+      if (now - pinta > 30 || !vivo) { pinta = now; this.forceUpdate(); }
+      this.raf = vivo ? requestAnimationFrame(tick) : 0;
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  base(p) {
+    const self = this;
+    const tt = this.calmo ? Math.floor(p.t + 1e-6) : p.t;
+    const k = Math.min(p.n1, Math.floor(p.t + 1e-6));
+    const f = p.n1 ? Math.min(1, tt / p.n1) : 0;
+    return {
+      lab: p.labs[k], longest: p.longest, first: p.labs[0], last: p.labs[p.n1], k, n1: p.n1, f, aria: p.aria,
+      pct: (f * 100).toFixed(2) + '%',
+      playing: p.play, paused: !p.play,
+      playLbl: p.play ? 'Pausar' : (p.t >= p.n1 ? 'Ver de novo desde o começo' : 'Ver o tempo passando'),
+      velTxt: VEL[p.sp] + '×',
+      velLbl: 'Velocidade ' + VEL[p.sp] + '×. Toque para mudar',
+      toggle: () => {
+        if (p.play) { p.play = false; p.hold = false; }
+        else { if (p.t >= p.n1) p.t = 0; p.play = true; }
+        p.demo = false; p.wait = 0; self.kick(); self.forceUpdate();
+      },
+      vel: () => { p.sp = (p.sp + 1) % 3; self.forceUpdate(); },
+      seek: (e) => { p.t = Number(e.target.value); p.demo = false; p.wait = 0; self.forceUpdate(); },
+    };
+  }
+
+  criar() {
+    const P = {};
+    for (const th of ['claro', 'escuro']) for (const n of ['d', 'm']) for (const [kind] of ROWS) P[th + n + kind] = novo(ANOS, kind, EXTRA[kind]);
+    return P;
+  }
+  renderVals() {
+    this.lista();
+    const panels = [['claro', 'TEMA CLARO'], ['escuro', 'TEMA ESCURO']].map(([th, nome]) => ({
+      cls: 't-' + th, nome,
+      cols: ['d', 'm'].map((n) => ({
+        titulo: n === 'm' ? 'Celular · tela de 375' : 'Computador',
+        w: n === 'm' ? '375px' : '680px',
+        bd: n === 'm' ? '1px dashed var(--line2)' : '0',
+        pad: n === 'm' ? '16px' : '0',
+        rows: ROWS.map(([kind, rot]) => ({ rot, pl: this.ver(this.P[th + n + kind], n === 'm') })),
+      })),
+    }));
+    return { panels };
+  }
+
+  ver(p, narrow) {
+    const b = this.base(p); const self = this;
+    b.wide = !narrow; b.narrow = narrow; b.neg = '-' + b.pct;
+    b.vels = VEL.map((v, i) => {
+      const on = p.sp === i;
+      return { txt: v + '×', lbl: 'Velocidade ' + v + '×', on: on ? 'true' : 'false',
+        bd: on ? 'var(--line2)' : 'transparent', bg: on ? 'var(--bg)' : 'transparent',
+        fg: on ? 'var(--ink)' : 'var(--sub)', fw: on ? 700 : 400,
+        pick: () => { p.sp = i; self.forceUpdate(); } };
+    });
+    return b;
+  }
+}
+
+</script>
+</body>
+</html>

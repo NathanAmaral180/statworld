@@ -1,0 +1,21 @@
+/* Player único do site (A1, rodada 26). --p = onde está, de 0 a 1. Desenho de 40px; as áreas de toque têm 44px e passam um pouco da borda. */
+.pl { container-type: inline-size; display: flex; align-items: center; gap: 12px; box-sizing: border-box; width: 100%; max-width: 680px; height: 40px; margin: 16px 0 0; padding: 3px; border: 1px solid var(--line2); border-radius: 999px; background: var(--bg); color: var(--ink); font-variant-numeric: tabular-nums; -webkit-user-select: none; user-select: none; }
+.pl .pl-play, .pl .pl-vel { position: relative; flex: none; display: grid; place-items: center; width: 32px; min-width: 0; height: 32px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 50%; font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.pl .pl-play { background: var(--ink); color: var(--bg); }
+.pl .pl-vel { background: var(--surf); color: var(--ink); font-size: 13px; line-height: 1; font-weight: 700; }
+.pl .pl-play::before, .pl .pl-vel::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; }
+.pl .pl-play:focus-visible, .pl .pl-vel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pl-play svg { grid-area: 1 / 1; width: 16px; height: 16px; fill: currentColor; }
+.pl-i-pausa, .pl-tocando .pl-i-play { visibility: hidden; } .pl-tocando .pl-i-pausa { visibility: visible; }
+/* o nome mais comprido fica por baixo, invisível, para nada pular */
+.pl-agora { flex: none; display: grid; font-size: 16px; line-height: 1; font-weight: 700; white-space: nowrap; } .pl-agora span { grid-area: 1 / 1; } .pl-maior { visibility: hidden; }
+.pl-linha { position: relative; flex: 1; min-width: 0; height: 32px; }
+.pl-linha::before, .pl-feito { content: ''; position: absolute; left: 0; top: 9px; height: 3px; border-radius: 2px; background: var(--line2); }
+.pl-linha::before { right: 0; } .pl-feito { width: calc(var(--p) * 100%); background: var(--ink); }
+.pl-bola { position: absolute; top: 4.5px; left: calc(var(--p) * 100%); width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--bg); }
+.pl-ponta { position: absolute; left: 0; top: 16px; font-size: 12px; line-height: 14px; color: var(--faint); white-space: nowrap; } .pl-fim { left: auto; right: 0; }
+/* a bolinha invisível tem 16px; a faixa sobra 8px de cada lado para bater com o desenho */
+.pl .pl-linha input { position: absolute; top: -6px; left: -8px; width: calc(100% + 16px); height: 44px; margin: 0; padding: 0; opacity: 0; cursor: pointer; touch-action: pan-y; -webkit-appearance: none; appearance: none; }
+.pl-linha input::-webkit-slider-runnable-track { height: 100%; } .pl-linha input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 44px; } .pl-linha input::-moz-range-thumb { width: 16px; height: 44px; border: 0; }
+.pl-linha:has(input:focus-visible) .pl-bola { outline: 2px solid var(--accent); outline-offset: 3px; }
+@container (max-width: 480px) { .pl-agora { margin: 0 -4px; } }

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Água e tempo · Desastres registrados</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{v}}; min-height: 100vh; box-sizing: border-box; background: var(--bg); color: var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-variant-numeric: tabular-nums; padding-bottom: 80px">
+<dc-import name="Topo" tema="{{tema}}" cel="{{cel}}" grupo="agua" aba="desastres" hint-size="100%,380px"></dc-import>
+<main style="max-width: 1440px; margin: 0 auto; padding: 0 {{pad}}; box-sizing: border-box">
+<h2 style="margin: 32px 0 0; font-size: {{h2}}; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em">Que tipo de desastre marca cada estado?</h2>
+<p style="margin: 8px 0 0; font-size: 16px; color: var(--sub); line-height: 1.5; max-width: 780px">Cada estado tem a cor do tipo que as prefeituras mais registraram de 1991 a 2025. Ao lado, a "assinatura" de cada um: a mistura de todos os tipos.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 48px; margin-top: 24px; align-items: flex-start">
+<div style="flex: 1 1 440px; min-width: 0; max-width: {{mapMax}}">
+<dc-import name="MapaBR" tema="{{tema}}" cores="{{coresMapa}}" siglas="{{ true }}" destaque="SP" rotulo="Mapa do tipo de desastre mais registrado em cada estado, exemplo" hint-size="100%,560px"></dc-import>
+<ul style="list-style: none; display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 14px 0 0; padding: 0; font-size: 15px">
+<sc-for list="{{tipos}}" as="t" hint-placeholder-count="6"><li style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 3px; background: {{t.c}}"></span>{{t.t}}</li></sc-for>
+</ul>
+</div>
+<div style="flex: 999 1 480px; min-width: 0">
+<div style="font-size: 13px; letter-spacing: .08em; font-weight: 600; color: var(--sub); display: flex; justify-content: space-between"><span>ESTADO</span><span>DE CADA 100 REGISTROS</span></div>
+<sc-for list="{{assin}}" as="a" hint-placeholder-count="14">
+<div style="display: grid; grid-template-columns: {{colNome}} 1fr; gap: 12px; align-items: center; padding: 5px 0; border-top: 1px solid var(--line)">
+<span style="font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; {{a.peso}}">{{a.t}}</span>
+<div style="display: flex; height: 16px; gap: 1px"><sc-for list="{{a.s}}" as="s" hint-placeholder-count="6"><span style="flex: {{s.f}}; background: {{s.c}}"></span></sc-for></div>
+</div>
+</sc-for>
+<a href="#" style="display: inline-block; margin-top: 10px; font-size: 15px; color: var(--accent); font-weight: 600; text-decoration: none">Ver todos os 27 estados</a>
+</div>
+</div>
+<p style="margin: 18px 0 0; font-size: 13px; color: var(--faint)"><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">ANUAL</span> <span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">EXEMPLO</span> Defesa Civil Nacional, Atlas Digital de Desastres no Brasil, 1991–2025 · 76.190 registros em 5.256 municípios</p>
+<div style="display: flex; gap: 12px; margin-top: 18px; padding: 16px 18px; border: 1px solid var(--line2); border-radius: 12px; max-width: 920px">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 1px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Desastre registrado não é todo desastre: o número depende de a prefeitura registrar, e o registro melhorou com o tempo. Mais registros não quer dizer, sozinho, que os desastres aumentaram.</p>
+</div>
+<div style="border-top: 1px solid var(--line); margin-top: 52px"></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 44px">
+<div><h3 style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.25">O que já aconteceu em Campinas?</h3>
+<p style="margin: 6px 0 0; font-size: 15px; color: var(--sub)">Cada ponto é um registro, no ano em que aconteceu. Ao lado de Borá, a menor cidade do Brasil.</p></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--sub); flex: 0 1 300px">Outra cidade<input type="search" placeholder="Buscar cidade" style="height: 44px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; font-size: 15px; padding: 0 12px"></label>
+</div>
+<div style="margin-top: 24px; overflow-x: auto">
+<div style="min-width: {{minLinha}}">
+<sc-for list="{{cidades}}" as="c" hint-placeholder-count="2">
+<div style="display: grid; grid-template-columns: {{colCid}} 1fr; gap: 16px; align-items: end; padding: 14px 0; border-top: 1px solid var(--line)">
+<div><div style="font-size: 17px; font-weight: 600">{{c.t}}</div><div style="font-size: 14px; color: var(--sub)">{{c.n}}</div></div>
+<div style="position: relative; height: {{c.h}}; border-bottom: 1px solid var(--line2)">
+<sc-for list="{{c.p}}" as="q" hint-placeholder-count="25"><span style="position: absolute; left: {{q.x}}; bottom: {{q.y}}; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: {{q.c}}; border: 2px solid var(--bg); box-sizing: border-box"></span></sc-for>
+</div>
+</div>
+</sc-for>
+<div style="display: grid; grid-template-columns: {{colCid}} 1fr; gap: 16px"><span></span><div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--faint); padding-top: 6px"><span>1991</span><span>2000</span><span>2010</span><span>2020</span><span>2025</span></div></div>
+</div>
+</div>
+<p style="margin: 12px 0 0; font-size: 13px; color: var(--faint)"><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">EXEMPLO</span> Atlas Digital de Desastres no Brasil · a quantidade de pontos é real (25 e 2); os anos e tipos são de exemplo</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax({{minBloco}}, 1fr)); gap: 48px 56px; margin-top: 52px">
+<section>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.25">O que cada registro conta</h3>
+<p style="margin: 6px 0 14px; font-size: 15px; color: var(--sub)">Os números de um registro, sem nomes nem casos.</p>
+<dl style="margin: 0; font-size: 15px; line-height: 1.45">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line)"><dt>Mortos</dt><dd style="margin: 0; color: var(--sub); text-align: right">pessoas que morreram no evento</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line)"><dt>Desabrigados</dt><dd style="margin: 0; color: var(--sub); text-align: right">precisaram de abrigo público</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line)"><dt>Desalojados</dt><dd style="margin: 0; color: var(--sub); text-align: right">saíram de casa, para casa de outros</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line)"><dt>Casas danificadas</dt><dd style="margin: 0; color: var(--sub); text-align: right">moradias com estrago</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px solid var(--line)"><dt>Prejuízo</dt><dd style="margin: 0; color: var(--sub); text-align: right">em reais corrigidos</dd></div>
+</dl>
+<p style="margin: 10px 0 0; font-size: 14px; color: var(--sub); line-height: 1.45">Pessoas afetadas em anos diferentes não são somadas como se fossem pessoas diferentes: a mesma família pode aparecer em vários anos.</p>
+</section>
+<section>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700; line-height: 1.25">Seca é o registro mais comum</h3>
+<p style="margin: 6px 0 14px; font-size: 15px; color: var(--sub)">De 76.190 registros, cerca de 33 mil são de estiagem e seca.</p>
+<div style="display: grid; grid-template-columns: repeat(50, minmax(0, 1fr)); gap: 2px" role="img" aria-label="100 quadrados: 43 são de estiagem e seca">
+<sc-for list="{{cem}}" as="q" hint-placeholder-count="100"><span style="aspect-ratio: 1; border-radius: 1px; background: {{q}}"></span></sc-for>
+</div>
+<p style="margin: 10px 0 0; font-size: 14px; color: var(--sub)">Cada quadrado = 1% dos registros. 43 de 100 são de estiagem e seca.</p>
+<p style="margin: 8px 0 0; font-size: 13px; color: var(--faint)"><span style="font-size: 10px; letter-spacing: .08em; border: 1px solid var(--line2); border-radius: 4px; padding: 1px 4px; color: var(--sub)">ANUAL</span> Atlas Digital de Desastres no Brasil, 1991–2025</p>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"cel":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2100}}'>
+const SW_T={claro:{bg:'#ffffff',surf:'#f3f4f6',ink:'#111318',sub:'#50565f',faint:'#676d76',accent:'#2557c7',hatch:'#b4bac3',track:'#edeff2',bar:'#b9c6dc',line:'rgba(17,19,24,.10)',line2:'rgba(17,19,24,.22)',up:'oklch(0.52 0.12 150)',down:'oklch(0.55 0.16 28)',r1:'oklch(0.955 0.018 250)',r2:'oklch(0.885 0.045 250)',r3:'oklch(0.795 0.085 252)',r4:'oklch(0.675 0.125 254)',r5:'oklch(0.535 0.145 257)',r6:'oklch(0.395 0.125 260)',flo:'oklch(0.46 0.10 150)',sav:'oklch(0.67 0.11 128)',cam:'oklch(0.83 0.08 112)',pas:'oklch(0.88 0.12 90)',lav:'oklch(0.64 0.16 350)',cid:'oklch(0.34 0.02 265)',min:'oklch(0.56 0.12 50)',agu:'oklch(0.60 0.12 238)',out:'oklch(0.80 0 0)',fog:'oklch(0.62 0.19 38)',f1:'oklch(0.96 0.04 90)',f2:'oklch(0.89 0.10 80)',f3:'oklch(0.79 0.15 62)',f4:'oklch(0.66 0.18 42)',f5:'oklch(0.48 0.16 30)',chu:'oklch(0.55 0.13 248)',chu2:'oklch(0.86 0.05 245)',cal:'oklch(0.58 0.17 35)',sec:'oklch(0.74 0.13 78)',eUT:'oklch(0.48 0.09 55)',eAG:'oklch(0.80 0.13 92)',eEN:'oklch(0.50 0.10 210)',eIP:'oklch(0.70 0.03 260)',eRE:'oklch(0.58 0.13 325)',vu:'oklch(0.84 0.07 28)',en:'oklch(0.66 0.13 30)',cr:'oklch(0.45 0.13 25)'},escuro:{bg:'#0e1013',surf:'#171a1f',ink:'#eceef1',sub:'#a7adb6',faint:'#8f959e',accent:'#86aef7',hatch:'#434951',track:'#1f232a',bar:'#3d4a60',line:'rgba(236,238,241,.12)',line2:'rgba(236,238,241,.26)',up:'oklch(0.74 0.12 150)',down:'oklch(0.72 0.13 28)',r1:'oklch(0.315 0.035 255)',r2:'oklch(0.405 0.065 255)',r3:'oklch(0.505 0.095 254)',r4:'oklch(0.615 0.115 252)',r5:'oklch(0.735 0.105 250)',r6:'oklch(0.865 0.065 248)',flo:'oklch(0.62 0.11 150)',sav:'oklch(0.76 0.10 128)',cam:'oklch(0.50 0.06 112)',pas:'oklch(0.86 0.11 90)',lav:'oklch(0.70 0.14 350)',cid:'oklch(0.94 0.01 265)',min:'oklch(0.68 0.12 50)',agu:'oklch(0.68 0.11 238)',out:'oklch(0.42 0 0)',fog:'oklch(0.72 0.17 45)',f1:'oklch(0.27 0.03 60)',f2:'oklch(0.40 0.08 55)',f3:'oklch(0.56 0.13 50)',f4:'oklch(0.72 0.16 52)',f5:'oklch(0.88 0.13 80)',chu:'oklch(0.72 0.11 245)',chu2:'oklch(0.36 0.06 250)',cal:'oklch(0.74 0.15 40)',sec:'oklch(0.80 0.12 78)',eUT:'oklch(0.64 0.09 55)',eAG:'oklch(0.84 0.12 92)',eEN:'oklch(0.72 0.09 210)',eIP:'oklch(0.58 0.03 260)',eRE:'oklch(0.70 0.11 325)',vu:'oklch(0.44 0.07 28)',en:'oklch(0.62 0.12 30)',cr:'oklch(0.82 0.10 28)'}};
+const SW_V=(t)=>{const o=SW_T[t==='escuro'?'escuro':'claro'];return Object.keys(o).map(k=>'--'+k+':'+o[k]).join(';')};
+
+const TP=[['sec','Estiagem e seca'],['chu','Chuva, enxurrada e inundação'],['min','Deslizamento'],['eIP','Vendaval e granizo'],['fog','Incêndio florestal'],['out','Outros']];
+const PF={NE:[70,16,1,4,3,6],N:[18,52,2,6,14,8],CO:[30,30,2,10,18,10],SE:[22,44,12,12,4,6],S:[34,30,6,22,2,6]};
+const RG={AC:'N',AM:'N',AP:'N',PA:'N',RO:'N',RR:'N',TO:'CO',MA:'NE',MT:'CO',GO:'CO',DF:'CO',MS:'CO',MG:'SE',BA:'NE',PI:'NE',CE:'NE',RN:'NE',PB:'NE',PE:'NE',AL:'NE',SE:'NE',ES:'SE',RJ:'SE',SP:'SE',PR:'S',SC:'S',RS:'S'};
+const NM={PB:'Paraíba',CE:'Ceará',RN:'Rio Grande do Norte',PI:'Piauí',BA:'Bahia',PE:'Pernambuco',MG:'Minas Gerais',RS:'Rio Grande do Sul',SC:'Santa Catarina',PR:'Paraná',SP:'São Paulo',RJ:'Rio de Janeiro',AM:'Amazonas',PA:'Pará'};
+class Component extends DCLogic {
+renderVals() {
+const p=this.props, cel=!!p.cel;
+const h=(s,k)=>{let x=7;for(let i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i)+k)%9973;return x/9973;};
+const prof=(u)=>PF[RG[u]].map((v,i)=>v*(0.75+0.5*h(u,i)));
+const coresMapa={};Object.keys(RG).forEach(u=>{const pr=prof(u);let b=0;pr.forEach((v,i)=>{if(v>pr[b])b=i;});coresMapa[u]='var(--'+TP[b][0]+')';});
+const tipos=TP.map(t=>({t:t[1],c:'var(--'+t[0]+')'}));
+const assin=Object.keys(NM).map(u=>({t:cel?u:NM[u],peso:u==='SP'?'font-weight:600':'',s:prof(u).map((v,i)=>({f:v.toFixed(1),c:'var(--'+TP[i][0]+')'}))}));
+const pts=(n,seed,kinds)=>{const o=[];const cnt={};for(let i=0;i<n;i++){const ano=1991+Math.floor(Math.pow(h('c'+seed,i),0.6)*35);const k=kinds[Math.floor(h('k'+seed,i)*kinds.length)];cnt[ano]=(cnt[ano]||0)+1;o.push({x:((ano-1991)/34*100).toFixed(1)+'%',y:((cnt[ano]-1)*15)+'px',c:'var(--'+TP[k][0]+')'});}return o;};
+const cidades=[{t:'Campinas',n:'25 registros desde 1991',h:'92px',p:pts(25,'cps',[1,1,1,2,3,3,0,1])},{t:'Borá',n:'2 registros em 35 anos',h:'34px',p:pts(2,'bora',[0,3])}];
+const cem=[];for(let i=0;i<100;i++)cem.push(i<43?'var(--sec)':'var(--track)');
+return {v:SW_V(p.tema),tema:p.tema||'claro',cel,pad:cel?'16px':'56px',h2:cel?'22px':'26px',mapMax:cel?'100%':'560px',colNome:cel?'34px':'190px',colCid:cel?'92px':'200px',minLinha:cel?'520px':'0',minBloco:cel?'280px':'440px',
+coresMapa,tipos,assin,cidades,cem};
+}
+}
+</script>
+</body>
+</html>

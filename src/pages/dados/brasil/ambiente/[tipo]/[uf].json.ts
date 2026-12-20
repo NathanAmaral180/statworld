@@ -1,11 +1,12 @@
-// Desastres e áreas protegidas das cidades de um estado, baixados só quando a pessoa procura uma cidade.
+// Desastres, áreas protegidas e o que ocupa a terra das cidades de um estado, baixados só quando a pessoa procura uma cidade.
 import type { APIRoute } from 'astro';
 import pais from '../../../../../config/paises/brasil.json';
 import { contextoDoPais } from '../../../../../lib/contexto';
 import { desastresDaUf } from '../../../../../lib/ambiente-desastres';
+import { terraDaUf } from '../../../../../lib/ambiente-terra';
 import { areasDaUf } from '../../../../../lib/ambiente-protecao';
 
-const FONTES: Record<string, (pais: any, codigo: string) => any> = { desastres: desastresDaUf, areas: areasDaUf };
+const FONTES: Record<string, (pais: any, codigo: string) => any> = { desastres: desastresDaUf, areas: areasDaUf, terra: terraDaUf };
 export function getStaticPaths() {
   return contextoDoPais(pais as any, 'estado').unidades.flatMap((u: any) => Object.keys(FONTES).map((tipo) => ({ params: { tipo, uf: u.sigla }, props: { codigo: String(u.codigo) } })));
 }

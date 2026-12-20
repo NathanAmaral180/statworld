@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="100" viewBox="0 0 72 100">
+<!-- StatWorld · pasto · repete de lado a cada 72 unidades; a base do chão é y=100. Cores do tema claro; troque as variáveis para o escuro. -->
+<style>:root{--bg:#ffffff;--ink:#111318;--agu:#2589bf;--pas:#f6d476;}</style>
+<path d="M0,100V93Q18,89 36,93T72,93V100Z" style="fill:var(--pas)"/><rect x="0" y="77" width="72" height="2" style="fill:color-mix(in oklch, var(--pas) 58%, var(--ink))"/><rect x="0" y="86" width="72" height="2" style="fill:color-mix(in oklch, var(--pas) 58%, var(--ink))"/><rect x="8" y="72" width="4" height="28" style="fill:color-mix(in oklch, var(--pas) 58%, var(--ink))"/><rect x="44" y="72" width="4" height="28" style="fill:color-mix(in oklch, var(--pas) 58%, var(--ink))"/>
+</svg>

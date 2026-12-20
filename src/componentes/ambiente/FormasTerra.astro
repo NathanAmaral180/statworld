@@ -1,0 +1,58 @@
+---
+// Formas da aba O que ocupa a terra: Planetinha e Serra com o player (rodada 25), faixas dos estados e o que virou o quê (rodada 24).
+// O navegador está em terra-cliente.ts; as contas, em src/lib/ambiente-terra-forma.ts e ambiente-terra-desenho.ts.
+import { abrir, virou } from '../../lib/ambiente-terra-forma';
+import Player from '../player/Player.astro';
+import TerraDesenho from './TerraDesenho.astro';
+import TerraSilhuetas from './TerraSilhuetas.astro';
+interface Props { tipo: string; p: any }
+const { tipo, p } = Astro.props;
+const T = p.textos;
+const P = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+const br = tipo === 'desenho' ? abrir(p.lugares.BR, p.fim - p.ini + 1) : null;
+---
+{br && (
+  <div data-am-terra={JSON.stringify({ lugares: p.lugares, classes: p.classes.map((c: any) => ({ id: c.id, nome: c.nome })), ini: p.ini, fim: p.fim, pasta: p.pasta, nada: T.cidadeNada, erro: T.cidadeErro, T: { vale: T.vale, valor: T.valor, antes: T.antes, dica: T.dica, menos: T.menos, menosDec: T.menosDec, aria: T.aria, semDado: T.semDado } })}>
+    <TerraSilhuetas />
+    <div class="am-te-onde" role="group" aria-label={T.lugares}>
+      <div class="am-seg">
+        <button type="button" aria-pressed="true" data-am-lugar="BR">{br.n}</button>
+        {p.refs.map((r: any) => <button type="button" aria-pressed="false" data-am-cid={JSON.stringify({ c: r.c, n: r.n, uf: r.uf })}>{r.n}</button>)}
+      </div>
+      <label class="am-te-sel">{T.estado}<select data-am-uf><option value="BR">—</option>{p.ufs.map((u: any) => <option value={u.sigla}>{u.nome}</option>)}</select></label>
+      <div class="am-busca">
+        <label>{T.rotulo}<input type="search" placeholder={T.cidadeBusca} autocomplete="off" data-am-busca /></label>
+        <ul hidden data-am-sugestoes></ul>
+      </div>
+    </div>
+    <div class="am-te-player"><Player posicoes={br.s.map((_, i) => String(p.ini + i))} rotulo={T.ano} tocar={T.tocar} /></div>
+    <p class="am-te-vale" data-am-t="vale" aria-live="polite">{P(T.vale, { lugar: br.n, v: br.km })}</p>
+    <TerraDesenho tipo="planeta" classes={p.classes} lugar={br} i={p.fim - p.ini} ini={p.ini} textos={T} />
+    <h3 class="am-te-h3">{T.serraTitulo}</h3>
+    <p class="fm-bloco-desc">{T.serraDesc}</p>
+    <TerraDesenho tipo="serra" classes={p.classes} lugar={br} i={p.fim - p.ini} ini={p.ini} textos={T} />
+  </div>
+)}
+
+{tipo === 'faixas' && (
+  <div>
+    <ul class="am-leg">{p.legenda.map((g: any) => <li><i data-g={g.id}></i>{g.nome}</li>)}</ul>
+    <div class="am-fxs">
+      {p.minis.map((m: any) => (
+        <button type="button" data-am-ir={m.id} aria-label={m.aria}>
+          <span><b>{m.nome}</b><span>{m.n}</span></span>
+          <svg viewBox={`0 0 ${p.largura} 100`} preserveAspectRatio="none" aria-hidden="true">{m.f.map((f: any) => <path data-g={f.g} d={f.d}></path>)}</svg>
+        </button>
+      ))}
+    </div>
+    <div class="am-te-x am-fxs-x" aria-hidden="true"><span>{p.ini}</span><span>{p.fim}</span></div>
+  </div>
+)}
+
+{tipo === 'virou' && (
+  <div data-am-virou={JSON.stringify({ mudou: p.mudou, classes: p.classes, menos: p.menos })}>
+    <label class="am-te-sel">{T.lugar}<select data-am-uf><option value="BR">{p.nome}</option>{p.ufs.map((u: any) => <option value={u.sigla}>{u.nome}</option>)}</select></label>
+    <div class="am-vi" data-am-onde aria-live="polite" set:html={virou(p.mudou.BR, p.classes, p.menos)}></div>
+    <ul class="am-leg">{p.classes.map((g: any) => <li><i data-g={g.id}></i>{g.nome}</li>)}</ul>
+  </div>
+)}

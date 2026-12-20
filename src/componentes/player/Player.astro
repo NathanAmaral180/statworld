@@ -1,0 +1,32 @@
+---
+// Player único do site: opção A1 do Claude Design ("Pontas embaixo da linha", design/rodada-26-player-do-tempo), escolhida pelo dono em
+// 20 dez 2026. Recebe só a lista de nomes: não sabe se são anos, meses ou semanas. Todo ▶ novo usa este; o navegador está em
+// player-cliente.ts (ligarPlayer). Por cima da linha há um controle de faixa comum: teclado, dedo e leitor de tela funcionam.
+import './player.css';
+import textos from '../../config/textos/pt-BR.json';
+interface Props {
+  /** Nome de cada posição, na ordem (ex.: "1985", "1986"…). */
+  posicoes: string[];
+  /** Posição que abre (padrão: a última). */
+  i?: number;
+  /** Nome da linha para o leitor de tela (ex.: "Ano"). */
+  rotulo?: string;
+  /** O que o ▶ faz (ex.: "Ver os meses passando"). */
+  tocar?: string;
+}
+const T = textos.player, { posicoes: pos, i = pos.length - 1, rotulo = textos.ano, tocar = T.tocar } = Astro.props;
+const n = pos.length - 1, maior = pos.reduce((a, b) => (b.length > a.length ? b : a), '');
+---
+<div class="pl" data-pl={JSON.stringify(pos)} style={`--p:${n ? i / n : 1}`}>
+  <button type="button" class="pl-play" aria-label={tocar} data-pl-play data-tocar={tocar} data-pausar={textos.pausar} data-denovo={T.deNovo}>
+    <svg class="pl-i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5.2v13.6c0 .8.9 1.3 1.5.8l10-6.8c.6-.4.6-1.2 0-1.6l-10-6.8c-.6-.5-1.5 0-1.5.8z"></path></svg>
+    <svg class="pl-i-pausa" aria-hidden="true" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2"></rect><rect x="13.5" y="5" width="4" height="14" rx="1.2"></rect></svg>
+  </button>
+  <b class="pl-agora" aria-hidden="true"><span data-pl-agora>{pos[i]}</span><span class="pl-maior">{maior}</span></b>
+  <span class="pl-linha">
+    <span class="pl-feito"></span><span class="pl-bola"></span>
+    <span class="pl-ponta" aria-hidden="true" data-pl-de>{pos[0]}</span><span class="pl-ponta pl-fim" aria-hidden="true" data-pl-ate>{pos[n]}</span>
+    <input type="range" min="0" max={n} step="1" value={i} aria-label={T.faixa.replace('{rotulo}', rotulo).replace('{a}', pos[0]).replace('{b}', pos[n])} data-rot={T.faixa.replace('{rotulo}', rotulo)} aria-valuetext={pos[i]} data-pl-faixa />
+  </span>
+  <button type="button" class="pl-vel" aria-label={T.velocidade.replace('{v}', '1')} data-pl-vel={T.velocidade}>1×</button>
+</div>

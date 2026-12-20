@@ -132,6 +132,8 @@
       "areaMunicipios": "brasil-municipios",
       "cidadeReferencia": "3509502",
       "desastres": "brasil-desastres",
+      "terra": "brasil-terra",
+      "terraMunicipios": "brasil-terra-municipios",
       "areasProtegidas": "brasil-areas-protegidas",
       "especies": "brasil-especies-ameacadas",
       "cidadePequena": "3507209"
@@ -238,6 +240,8 @@
       "estradas"
     ],
     "meio-ambiente-clima": [
+      "terra",
+      "lavoura",
       "desmatamento",
       "fogo",
       "desastres",

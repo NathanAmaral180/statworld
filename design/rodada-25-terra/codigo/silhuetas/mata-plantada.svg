@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="100" viewBox="0 0 20 100">
+<!-- StatWorld · mata-plantada · repete de lado a cada 20 unidades; a base do chão é y=100. Cores do tema claro; troque as variáveis para o escuro. -->
+<style>:root{--bg:#ffffff;--ink:#111318;--agu:#2589bf;--sil:#766032;}</style>
+<rect x="0" y="98.4" width="20" height="1.6" style="fill:color-mix(in oklch, var(--sil) 58%, var(--ink))"/><rect x="9.2" y="86" width="1.6" height="13" style="fill:color-mix(in oklch, var(--sil) 58%, var(--ink))"/><path d="M10,48L16.6,88H3.4Z" style="fill:var(--sil)"/>
+</svg>

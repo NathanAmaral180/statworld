@@ -1345,7 +1345,7 @@
       "nivelMaisFino": "Município",
       "nomeCurto": "Meio ambiente",
       "cabecalho": true,
-      "resumo": "Fogo, desmatamento, desastres de cada cidade, áreas protegidas e bichos ameaçados.",
+      "resumo": "O que ocupa a terra de cada cidade, fogo, desmatamento, desastres, áreas protegidas e bichos ameaçados.",
       "href": "/meio-ambiente/queimadas",
       "numeroDoMundo": "ambiente",
       "abas": {
@@ -1389,7 +1389,8 @@
             "nome": "O que ocupa a terra",
             "nomeCurto": "Terra",
             "grupo": "terra",
-            "situacao": "em-breve"
+            "situacao": "no-ar",
+            "href": "/meio-ambiente/terra"
           },
           {
             "id": "desmatamento",
@@ -1403,7 +1404,8 @@
             "nome": "De onde veio a lavoura",
             "nomeCurto": "Lavoura",
             "grupo": "terra",
-            "situacao": "em-breve"
+            "situacao": "no-ar",
+            "href": "/meio-ambiente/lavoura"
           },
           {
             "id": "fogo",
