@@ -1,0 +1,176 @@
+---
+// Formas das abas Desastres, Áreas protegidas e Bichos ameaçados (rodada 24, telas 7 e 8): mistura por estado, mapa do mais
+// registrado, linha do tempo da cidade, meses, pares, áreas nascendo, tipos, tamanhos, lista da cidade e um ponto por bicho.
+// O navegador (▶, busca de cidade, agrupar) está em protecao-cliente.ts; o desenho da cidade é de src/lib/ambiente-cidade.ts.
+import { linhaDoTempo, listaDeAreas } from '../../lib/ambiente-cidade';
+interface Props { tipo: string; p: any }
+const { tipo, p } = Astro.props;
+const T = p.textos;
+const vb = tipo === 'vencedor' ? (() => { const m = p.ajustes.margem; return `${-m.esquerda} ${-m.cima} ${p.geo.largura + m.esquerda + m.direita} ${p.geo.altura + m.cima + m.baixo}`; })() : '';
+const fim = tipo === 'nascer' ? p.anos.at(-1) : null;
+const busca = tipo === 'cidade-desastres' || tipo === 'cidade-areas';
+---
+{tipo === 'mistura' && (
+  <div class="am-mis" role="group" aria-label={T.aria}>
+    <ul class="am-leg">{p.legenda.map((g: any) => <li><i data-g={g.id}></i>{g.nome}</li>)}</ul>
+    <div class="am-mis-l am-mis-cab" aria-hidden="true"><span></span><span>{T.cab}</span><span>{T.cabN}</span></div>
+    {[{ ...p.br, br: true }, ...p.linhas].map((l: any) => (
+      <div class:list={['am-mis-l', { 'am-mis-br': l.br }]} data-foco={l.id}>
+        <span><span class="so-pc">{l.nome}</span><span class="so-cel">{l.id ?? l.nome}</span></span>
+        <span class="am-mis-b" role="img" aria-label={`${l.nome}: ${l.s.map((s: any) => s.rot).join(', ')}`}>{l.s.map((s: any) => s.w > 0 && <i data-g={s.g} style={`flex:${s.w.toFixed(2)}`} title={`${l.nome}. ${s.rot}`}></i>)}</span>
+        <span>{l.n}</span>
+      </div>
+    ))}
+  </div>
+)}
+
+{tipo === 'vencedor' && (
+  <div class="am-ven">
+    <svg viewBox={vb} role="img" aria-label={T.ariaMapa}>
+      <defs>{p.legenda.flatMap((a: any) => p.legenda.filter((b: any) => b.id !== a.id).map((b: any) => (
+        <pattern id={`am-${a.id}-${b.id}`} width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" style={`fill:var(--d-${a.id})`}></rect><rect width="5" height="12" style={`fill:var(--d-${b.id})`}></rect></pattern>
+      )))}</defs>
+      {p.geo.unidades.map((u: any) => { const x = p.uf[u.sigla]; return <path d={u.caminho} data-foco={u.sigla} style={`fill:${x.b ? `url(#am-${x.a}-${x.b})` : `var(--d-${x.a})`}`}><title>{u.nome}: {x.rot}</title></path>; })}
+    </svg>
+    <ul class="am-leg">{p.legenda.filter((g: any) => Object.values(p.uf).some((x: any) => x.a === g.id || x.b === g.id)).map((g: any) => <li><i data-g={g.id}></i>{g.nome}</li>)}</ul>
+    <p class="fm-nota">{p.nota}</p>
+  </div>
+)}
+
+{busca && (
+  <div data-am-cidade={JSON.stringify({ modo: tipo === 'cidade-areas' ? 'areas' : 'desastres', pasta: p.pasta, ctx: p.ctx, nada: T.cidadeNada, erro: T.cidadeErro })}>
+    <div class="am-busca">
+      <label>{T.rotulo}<input type="search" placeholder={T.cidadeBusca} autocomplete="off" data-am-busca /></label>
+      <ul hidden data-am-sugestoes></ul>
+    </div>
+    {tipo === 'cidade-desastres' ? (
+      <div class="am-tls">
+        <div data-am-minha aria-live="polite"></div>
+        {p.refs.map((r: any) => <Fragment set:html={linhaDoTempo(r.nome, r.regs, p.ctx)} />)}
+        <div class="am-tl am-tl-x" aria-hidden="true"><div></div><div class="am-tl-anos">{Array.from({ length: p.ctx.periodo[1] - p.ctx.periodo[0] + 1 }, (_, i) => p.ctx.periodo[0] + i).map((a, i, xs) => <span>{(i === 0 || i === xs.length - 1 || (a % 10 === 0)) && <b>{a}</b>}</span>)}</div></div>
+      </div>
+    ) : (
+      <div class="am-ars">
+        <div data-am-minha aria-live="polite"></div>
+        {p.refs.map((r: any) => <Fragment set:html={listaDeAreas(r.nome, r.areas, p.ctx)} />)}
+      </div>
+    )}
+    <ul class="am-leg">{tipo === 'cidade-areas' ? [['integral', T.gi], ['uso', T.gu]].map(([g, n]) => <li><i data-g={g}></i>{n}</li>) : p.legenda.map((g: any) => <li><i data-g={g.id}></i>{g.nome}</li>)}</ul>
+  </div>
+)}
+
+{tipo === 'meses' && (
+  <div class="am-ms">
+    {p.grupos.map((g: any) => (
+      <div>
+        <h3>{g.nome}</h3><p>{g.pico}</p>
+        <div class="am-ms-b" data-g={g.id} role="img" aria-label={`${g.aria}. ${g.v.map((x: any) => x.rot).join('; ')}`}>{g.v.map((x: any) => <span data-pico={x.pico ? '' : undefined} style={`height:${x.h.toFixed(1)}%`} title={x.rot}></span>)}</div>
+        <div class="am-meses-x" aria-hidden="true">{p.curtos.map((m: string) => <span>{m[0]}</span>)}</div>
+      </div>
+    ))}
+  </div>
+)}
+
+{tipo === 'pares' && (
+  <div>
+    <div class="am-par">
+      {p.itens.map((x: any) => (
+        <div>
+          <h3>{x.nome}</h3>
+          <div class="am-par-l"><i data-g={x.id} class="am-par-a" style={`width:${(x.a / p.max) * 62}%`}></i><span><b>{x.ra}</b> {T.registros}</span></div>
+          <div class="am-par-l"><i data-g={x.id} style={`width:${(x.b / p.max) * 62}%`}></i><span><b>{x.rb}</b> {T.casas}</span></div>
+        </div>
+      ))}
+    </div>
+    <p class="fm-nota">{p.nota}</p>
+  </div>
+)}
+
+{tipo === 'nascer' && (
+  <div class="am-duas" data-am-nascer={JSON.stringify(p.anos)}>
+    <div class="fm">
+      <div class="am-nas">
+        <svg viewBox="0 0 1000 340" preserveAspectRatio="none" role="img" aria-label={p.aria}>
+          <path d={p.uso} data-g="uso"></path><path d={p.integral} data-g="integral"></path>
+          <rect data-am-corte x="1000" y="0" width="0" height="340"></rect>
+          <line x1="0" y1="339.5" x2="1000" y2="339.5" vector-effect="non-scaling-stroke"></line>
+        </svg>
+      </div>
+      <div class="am-cols-x" aria-hidden="true">{p.marcas.map((m: any) => <span style={`left:${m.x}%`}>{m.a}</span>)}</div>
+      <div class="am-controle">
+        <button type="button" class="fm-play" data-am-play aria-label={T.tocar} data-rot-tocar={T.tocar} data-rot-pausar={T.pausar}>
+          <svg class="fm-i-play" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"></path></svg>
+          <svg class="fm-i-pausa" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"></path></svg>
+        </button>
+        <input type="range" min="0" max={p.anos.length - 1} value={p.anos.length - 1} aria-label={T.ano} aria-valuetext={`${fim.ano}: ${fim.total}`} data-am-faixa />
+        <b aria-hidden="true" data-am-t="ano">{fim.ano}</b>
+      </div>
+      <ul class="am-leg"><li><i data-g="integral"></i>{T.legIntegral}</li><li><i data-g="uso"></i>{T.legUso}</li></ul>
+      <p class="fm-nota">{p.nota}</p>
+    </div>
+    <aside class="am-cartao" aria-live="polite">
+      <div class="am-cartao-topo"><span>{T.sobre}</span><span class="fm-selo">{T.anual}</span></div>
+      <h3>{p.lugar}</h3>
+      <div class="am-num" data-am-t="total">{fim.total}</div>
+      <div class="am-rot" data-am-t="rotulo">{fim.rotulo}</div>
+      <div class="am-nas-b" aria-hidden="true"><i data-g="integral" data-am-w style={`width:${fim.w}%`}></i><i data-g="uso"></i></div>
+      <dl class="am-fatos am-semlinha">
+        <div><dt>{T.gi}</dt><dd data-am-t="integral">{fim.integral}</dd></div>
+        <div><dt>{T.gu}</dt><dd data-am-t="uso">{fim.uso}</dd></div>
+      </dl>
+      <p class="am-kick">{T.quem}</p>
+      <dl class="am-fatos am-semlinha">
+        <div><dt>{T.fed}</dt><dd data-am-t="fed">{fim.fed}</dd></div>
+        <div><dt>{T.est}</dt><dd data-am-t="est">{fim.est}</dd></div>
+        <div><dt>{T.mun}</dt><dd data-am-t="mun">{fim.mun}</dd></div>
+      </dl>
+      <dl class="am-fatos">
+        <div><dt>{T.novas}</dt><dd data-am-t="novas">{fim.novas}</dd></div>
+        <div class="am-nas-maior"><dt>{T.maior}</dt><dd data-am-t="maior">{fim.maior}</dd></div>
+      </dl>
+    </aside>
+  </div>
+)}
+
+{tipo === 'tipos' && (
+  <div class="am-tip" role="group" aria-label={p.aria}>
+    {p.colunas.map((c: any) => (
+      <section>
+        <h3><i data-g={c.g}></i>{c.nome} <small>{c.n}</small></h3>
+        <p>{c.txt}</p>
+        <ul>{c.itens.map((x: any) => <li><div><b>{x.nome}</b><span>{x.n}</span></div><div class="am-tip-b"><i data-g={c.g} style={`width:${Math.max(x.w, .4)}%`}></i></div><p>{x.txt}</p></li>)}</ul>
+      </section>
+    ))}
+  </div>
+)}
+
+{tipo === 'tamanhos' && (
+  <div>
+    <div class="am-tams" role="img" aria-label={`${p.aria}. ${p.col.map((c: any) => c.r).join('; ')}`}>
+      {p.col.map((c: any) => <div title={c.r}><b>{c.t}</b><i data-g="uso" style={`height:${c.hu * .86}%`}></i><i data-g="integral" style={`height:${c.hp * .86}%`}></i></div>)}
+    </div>
+    <div class="am-tams-x" aria-hidden="true">{p.col.map((c: any) => <span>{c.rot}</span>)}</div>
+    <p class="am-tams-e" aria-hidden="true">{p.eixo}</p>
+    <ul class="am-leg"><li><i data-g="integral"></i>{T.gi}</li><li><i data-g="uso"></i>{T.gu}</li></ul>
+  </div>
+)}
+
+{tipo === 'bichos' && (() => {
+  const linhas = p.grupos.map((nome: string, g: number) => ({ nome, xs: p.especies.map((e: any, i: number) => ({ e, i })).filter((x: any) => x.e[1] === g) })).sort((a: any, b: any) => b.xs.length - a.xs.length);
+  return (
+    <div data-am-bichos={JSON.stringify({ e: p.especies, g: p.grupos, r: p.riscos.map((r: any) => ({ nome: r.nome, cor: r.cor, id: r.id })), especies: T.especies, dica: T.dica, aria: T.aria, semDado: T.semDado })}>
+      <div class="am-bi-topo">
+        <ul class="am-leg">{p.riscos.map((r: any) => <li><i class="am-bp" data-r={r.id}></i>{r.nome}: {r.n}</li>)}</ul>
+        <div class="am-seg" role="group" aria-label={T.agrupar}><button type="button" aria-pressed="true" data-am-por="1">{T.porGrupo}</button><button type="button" aria-pressed="false" data-am-por="2">{T.porRisco}</button></div>
+      </div>
+      <p class="am-bi-qual" aria-live="polite" data-am-qual>{T.dica}</p>
+      <div data-am-pontos>
+        {linhas.map((l: any) => (
+          <div class="am-bi-l"><div><b>{l.nome}</b><span>{T.especies.replace('{n}', l.xs.length)}</span></div><div class="am-bi-p" role="img" aria-label={T.aria.replace('{grupo}', l.nome).replace('{n}', l.xs.length)}>{l.xs.map((x: any) => <i class="am-bp" data-r={p.riscos[x.e[2]].id} data-i={x.i}></i>)}</div></div>
+        ))}
+      </div>
+    </div>
+  );
+})()}
+
+{tipo === 'extintas' && <ul class="am-ext">{p.itens.map((x: any) => <li><i lang="la">{x.nome}</i><span>{x.txt}</span></li>)}</ul>}

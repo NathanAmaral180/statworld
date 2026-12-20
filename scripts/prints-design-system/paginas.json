@@ -261,6 +261,21 @@
       "id": "ambiente-desmatamento",
       "caminho": "/meio-ambiente/desmatamento",
       "nome": "Meio ambiente · Desmatamento"
+    },
+    {
+      "id": "ambiente-desastres",
+      "caminho": "/meio-ambiente/desastres",
+      "nome": "Meio ambiente · Desastres"
+    },
+    {
+      "id": "ambiente-areas",
+      "caminho": "/meio-ambiente/areas-protegidas",
+      "nome": "Meio ambiente · Áreas protegidas"
+    },
+    {
+      "id": "ambiente-bichos",
+      "caminho": "/meio-ambiente/bichos-ameacados",
+      "nome": "Meio ambiente · Bichos ameaçados"
     }
   ],
   "escuro": [

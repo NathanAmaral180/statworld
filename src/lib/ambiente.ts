@@ -4,21 +4,10 @@
 import cfg from '../config/temas/ambiente.json';
 import { carregarDados } from './dados';
 import { contextoDoPais } from './contexto';
+import { paginaAreas, paginaEspecies } from './ambiente-protecao';
+import { paginaDesastres } from './ambiente-desastres';
+import { T, int, num, MESES, MESES_CURTOS, dataLonga, diaMes, P, soma, classe, area } from './ambiente-util';
 import type { Bloco, Cartao, Forma, Pagina } from './seguranca';
-
-const T = cfg.textos;
-const nf = (d = 0) => new Intl.NumberFormat('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
-const int = (v: number | null | undefined) => (v == null || !isFinite(v) ? T.semDado : nf(0).format(v));
-const num = (v: number | null | undefined, d = 1) => (v == null || !isFinite(v) ? T.semDado : nf(d).format(v));
-const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-const MESES_CURTOS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-const dataLonga = (s: string) => { const [a, m, d] = s.slice(0, 10).split('-'); return `${+d} de ${MESES[+m - 1]} de ${a}`; };
-const diaMes = (s: string) => { const [, m, d] = s.split('-'); return `${+d} de ${MESES[+m - 1]}`; };
-const P = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? `{${k}}`));
-const soma = (xs: (number | null | undefined)[]) => xs.reduce<number>((s, v) => s + (v ?? 0), 0);
-const classe = (v: number, cortes: number[]) => { const i = cortes.findIndex((c) => v <= c); return (i === -1 ? cortes.length : i) + 1; };
-const area = (pais: any, nivel: 'estados' | 'municipios') =>
-  carregarDados<any>('demografia', nivel === 'estados' ? pais.arquivos.demografia.estado : pais.arquivos.ambiente.areaMunicipios).indicadores.area.valores as Record<string, number | null>;
 
 // ---------- Fogo ----------
 function paginaFogo(pais: any): Pagina {
@@ -194,7 +183,9 @@ export function cidadesComArea(pais: any) {
   return Object.entries(nomes).filter(([c]) => km2[c]).map(([c, n]) => [c, n, uf[c.slice(0, 2)], km2[c]]);
 }
 
-const MONTADORES: Record<string, (pais: any) => Pagina> = { fogo: paginaFogo, desmatamento: paginaDesmatamento };
+const MONTADORES: Record<string, (pais: any) => Pagina> = {
+  fogo: paginaFogo, desmatamento: paginaDesmatamento, desastres: paginaDesastres, 'areas-protegidas': paginaAreas, especies: paginaEspecies,
+};
 export function paginaAmbiente(pais: any, aba: string): Pagina {
   const m = MONTADORES[aba];
   if (!m) throw new Error(`Aba de Meio ambiente sem montador: ${aba}`);

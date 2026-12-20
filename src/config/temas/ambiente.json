@@ -20,17 +20,34 @@
     "tocarMeses": "Ver os meses passando",
     "pausar": "Pausar",
     "ano": "Ano em destaque",
-    "km2": "km²"
+    "km2": "km²",
+    "cidadeBusca": "Buscar cidade",
+    "cidadeNada": "Nenhuma cidade com esse nome.",
+    "cidadeErro": "Não deu para baixar a lista de cidades. Tente de novo.",
+    "outraCidade": "Outra cidade"
   },
   "cortes": {
-    "aneis": [2500, 5000, 15000, 30000],
-    "calendario": [0.3, 1, 3, 8]
+    "aneis": [
+      2500,
+      5000,
+      15000,
+      30000
+    ],
+    "calendario": [
+      0.3,
+      1,
+      3,
+      8
+    ]
   },
   "fonte": {
     "focos": "INPE, Programa Queimadas, satélite de referência, até {ate}; baixado em {data}.",
     "area": "Área dos estados e municípios: IBGE, Censo 2022.",
     "prodes": "INPE, PRODES, taxas da Amazônia Legal, 1988 a {ano}; baixado em {data}. Licença CC BY-SA 4.0.",
-    "biomas": "INPE, PRODES por bioma (TerraBrasilis); soma das áreas feita pelo StatWorld; baixado em {data}. Licença CC BY-SA 4.0."
+    "biomas": "INPE, PRODES por bioma (TerraBrasilis); soma das áreas feita pelo StatWorld; baixado em {data}. Licença CC BY-SA 4.0.",
+    "desastres": "Defesa Civil Nacional, Atlas Digital de Desastres no Brasil, {ini} a {fim}; baixado em {data}.",
+    "cnuc": "Ministério do Meio Ambiente, Cadastro Nacional de Unidades de Conservação (CNUC), {ref}; baixado em {data}. Licença Creative Commons Atribuição.",
+    "especies": "Ministério do Meio Ambiente, {listas}; baixado em {data}."
   },
   "fogo": {
     "titulo": "Focos de calor no Brasil",
@@ -148,11 +165,320 @@
       "titulo": "Por que os números de desmatamento não batem?",
       "desc": "Três medições oficiais ou reconhecidas olham para coisas diferentes. Aqui nunca somamos uma com a outra.",
       "itens": [
-        { "nome": "PRODES (INPE)", "txt": "A taxa anual, de agosto a julho, só de vegetação derrubada por completo. É a desta página." },
-        { "nome": "DETER (INPE)", "txt": "Alertas quase diários para ajudar a fiscalização. Serve para avisar rápido, não para medir o ano." },
-        { "nome": "MapBiomas", "txt": "Mapas de toda a vegetação nativa do país, de janeiro a dezembro, com detalhe por município." }
+        {
+          "nome": "PRODES (INPE)",
+          "txt": "A taxa anual, de agosto a julho, só de vegetação derrubada por completo. É a desta página."
+        },
+        {
+          "nome": "DETER (INPE)",
+          "txt": "Alertas quase diários para ajudar a fiscalização. Serve para avisar rápido, não para medir o ano."
+        },
+        {
+          "nome": "MapBiomas",
+          "txt": "Mapas de toda a vegetação nativa do país, de janeiro a dezembro, com detalhe por município."
+        }
       ],
       "nota": "A soma dos biomas também não é igual à taxa da Amazônia Legal: a Amazônia Legal é um recorte de estados, que inclui parte do Cerrado, e o PRODES Amazônia conta só a floresta."
     }
+  },
+  "desastres": {
+    "titulo": "Desastres no Brasil",
+    "descricao": "Seca, enxurrada, vendaval, deslizamento: o que as prefeituras registraram em cada estado e em cada cidade do Brasil desde 1991. Dados da Defesa Civil Nacional.",
+    "grupos": [
+      {
+        "id": "sec",
+        "nome": "Estiagem e seca",
+        "tipos": [
+          "Estiagem e Seca"
+        ]
+      },
+      {
+        "id": "chu",
+        "nome": "Chuva, enxurrada e inundação",
+        "tipos": [
+          "Enxurradas",
+          "Chuvas Intensas",
+          "Inundações",
+          "Alagamentos"
+        ]
+      },
+      {
+        "id": "des",
+        "nome": "Deslizamento",
+        "tipos": [
+          "Movimento de Massa"
+        ]
+      },
+      {
+        "id": "ven",
+        "nome": "Vendaval e granizo",
+        "tipos": [
+          "Vendavais e Ciclones",
+          "Granizo",
+          "Tornado"
+        ]
+      },
+      {
+        "id": "fog",
+        "nome": "Incêndio florestal",
+        "tipos": [
+          "Incêndio Florestal"
+        ]
+      },
+      {
+        "id": "out",
+        "nome": "Outros",
+        "tipos": [
+          "Outros",
+          "Erosão",
+          "Doenças infecciosas",
+          "Onda de Frio",
+          "Onda de Calor e Baixa Umidade",
+          "Rompimento/Colapso de barragens"
+        ]
+      }
+    ],
+    "nomesTipos": {
+      "Estiagem e Seca": "estiagem e seca",
+      "Enxurradas": "enxurrada",
+      "Chuvas Intensas": "chuva intensa",
+      "Inundações": "inundação",
+      "Alagamentos": "alagamento",
+      "Movimento de Massa": "deslizamento de terra ou pedra",
+      "Vendavais e Ciclones": "vendaval ou ciclone",
+      "Granizo": "granizo",
+      "Tornado": "tornado",
+      "Incêndio Florestal": "incêndio florestal",
+      "Outros": "outro tipo",
+      "Erosão": "erosão",
+      "Doenças infecciosas": "doença infecciosa",
+      "Onda de Frio": "onda de frio",
+      "Onda de Calor e Baixa Umidade": "onda de calor ou ar seco",
+      "Rompimento/Colapso de barragens": "rompimento de barragem"
+    },
+    "empate": 3,
+    "assinatura": {
+      "titulo": "Que tipo de desastre marca cada estado?",
+      "desc": "Cada barra mostra a mistura de desastres que as prefeituras do estado registraram de {ini} a {fim}. Quanto mais para cima, maior a parte da seca.",
+      "forma": "Mistura de cada estado",
+      "mapa": "Mapa do mais registrado",
+      "cab": "De cada 100 registros",
+      "cabN": "Registros",
+      "aria": "Mistura de tipos de desastre em cada estado, em porcentagem dos registros",
+      "ariaMapa": "Tipo de desastre mais registrado em cada estado",
+      "empate": "Listrado: os dois primeiros estão empatados ou quase (até {n} pontos de diferença).",
+      "sobre": "Estado",
+      "sobreBR": "País",
+      "rotulo": "registros de {ini} a {fim}",
+      "coracao": "De cada 100 registros",
+      "municipios": "Cidades com algum registro",
+      "de": "{a} de {b}",
+      "mes": "Mês com mais registros",
+      "cidade": "Cidade com mais registros",
+      "menos": "menos de 1"
+    },
+    "cidade": {
+      "titulo": "O que já aconteceu na sua cidade?",
+      "desc": "Cada ponto é um registro, no ano em que aconteceu. Procure a sua cidade para ver ao lado de {a} e de {b}, a cidade com menos moradores do estado de São Paulo.",
+      "um": "1 registro desde {ini}",
+      "n": "{n} registros desde {ini}",
+      "zero": "nenhum registro desde {ini}",
+      "aria": "{cidade}: {n}",
+      "rotulo": "Procurar a sua cidade"
+    },
+    "meses": {
+      "titulo": "Em que mês cada desastre é mais registrado?",
+      "desc": "Registros de cada mês, somando {ini} a {fim}. Cada tipo tem a sua própria escala: compare os meses, não os tipos.",
+      "pico": "mais em {mes}",
+      "aria": "{tipo}: registros por mês"
+    },
+    "casas": {
+      "titulo": "O mais registrado é o que mais atinge casas?",
+      "desc": "A parte de cada tipo nos registros e nas casas danificadas ou destruídas, de {ini} a {fim}.",
+      "registros": "dos registros",
+      "casas": "das casas atingidas",
+      "menos": "menos de 1%",
+      "total": "No total: {r} registros e {c} casas danificadas ou destruídas, pelo que as prefeituras informaram. A mesma casa pode aparecer em mais de um desastre."
+    },
+    "conta": {
+      "titulo": "O que conta como registro?",
+      "itens": [
+        {
+          "nome": "Quem registra",
+          "txt": "A prefeitura, quando o desastre passa do que ela resolve no dia a dia ou quando precisa de ajuda do estado ou do governo federal."
+        },
+        {
+          "nome": "O que fica de fora",
+          "txt": "O que ninguém registrou. No arquivo também faltam casos conhecidos, como os rompimentos das barragens de Mariana (2015) e de Brumadinho (2019)."
+        },
+        {
+          "nome": "Por que não mostramos mortes",
+          "txt": "O arquivo traz mortes, mas com faltas como essas duas e alguns números estranhos. Preferimos não publicar um total que enganaria."
+        }
+      ]
+    },
+    "aviso": "Desastre registrado não é todo desastre: o número depende de a prefeitura registrar, e o registro melhorou com o tempo. Mais registros, sozinhos, não querem dizer que os desastres aumentaram, nem que uma cidade sofre mais que a outra."
+  },
+  "protecao": {
+    "titulo": "Áreas protegidas no Brasil",
+    "descricao": "As unidades de conservação do Brasil: como foram surgindo desde 1934, o que cada tipo permite, onde ficam e quais existem na sua cidade. Dados do Ministério do Meio Ambiente.",
+    "integral": "Proteção integral",
+    "uso": "Uso sustentável",
+    "nascer": {
+      "titulo": "Como as áreas protegidas foram nascendo?",
+      "desc": "Quantas das unidades de conservação de hoje já existiam em cada ano, desde {ini}. Aperte ▶ ou arraste a faixa.",
+      "aria": "Unidades de conservação somadas ano a ano, de {ini} a {fim}",
+      "legIntegral": "Proteção integral: parques, reservas biológicas, refúgios",
+      "legUso": "Uso sustentável: APAs, reservas particulares, extrativistas, florestas",
+      "sobre": "País",
+      "rotulo": "unidades em {ano}",
+      "rotuloFim": "unidades em {ref}",
+      "quem": "Quem cuida",
+      "fed": "Federais",
+      "est": "Estaduais",
+      "mun": "Municipais",
+      "novas": "Criadas no ano",
+      "maior": "Maior criada no ano",
+      "nenhuma": "nenhuma",
+      "nota": "Só entram as unidades que existem hoje no cadastro, pelo ano de criação: as que foram extintas não aparecem. {ano} vai só até {ref}."
+    },
+    "tipos": {
+      "titulo": "O que pode e o que não pode em cada tipo?",
+      "desc": "A lei divide as unidades em dois grupos e 12 tipos. A barra mostra quantas existem de cada um.",
+      "aria": "Número de unidades de cada tipo",
+      "nota": "Regras de cada tipo: Lei 9.985, de 2000 (Sistema Nacional de Unidades de Conservação), em resumo.",
+      "integralTxt": "A natureza vem primeiro: pesquisa, visita e educação, sem tirar recursos de lá.",
+      "usoTxt": "A natureza é protegida junto com o uso: pode haver moradia, produção ou coleta, com regras.",
+      "itens": {
+        "Parque": "Aberto a pesquisa, passeio e turismo na natureza.",
+        "Refúgio de Vida Silvestre": "Protege lugares onde animais e plantas vivem e se reproduzem. Pode ter terra particular.",
+        "Monumento Natural": "Guarda um lugar natural raro ou de grande beleza. Pode ter terra particular.",
+        "Estação Ecológica": "Para preservar e pesquisar. Visita, só com fim educativo.",
+        "Reserva Biológica": "A mais fechada: preservar sem interferência. Visita, só com fim educativo.",
+        "Reserva Particular do Patrimônio Natural": "Terra de dono particular que decidiu proteger para sempre. Permite pesquisa e visita.",
+        "Área de Proteção Ambiental": "Área em geral grande, com gente morando e produzindo, pública ou particular. Não é igual a parque.",
+        "Floresta": "Floresta pública com uso controlado da madeira e de outros recursos, e pesquisa.",
+        "Área de Relevante Interesse Ecológico": "Em geral pequena, com pouca ou nenhuma moradia e natureza fora do comum.",
+        "Reserva Extrativista": "Para comunidades que vivem da coleta, da pesca e da roça de subsistência.",
+        "Reserva de Desenvolvimento Sustentável": "Para comunidades tradicionais que usam a natureza com manejo próprio.",
+        "Reserva de Fauna": "Animais nativos estudados para o uso sustentável."
+      }
+    },
+    "tamanhos": {
+      "titulo": "Elas são grandes ou pequenas?",
+      "desc": "Metade das unidades tem até {med} hectares. Na outra ponta, {n} passam de 1 milhão de hectares, o que dá mais de {x} cidades do tamanho de {cidade} cada uma.",
+      "classes": [
+        "até 10",
+        "10 a 100",
+        "100 a 1 mil",
+        "1 mil a 10 mil",
+        "10 mil a 100 mil",
+        "100 mil a 1 milhão",
+        "mais de 1 milhão"
+      ],
+      "eixo": "Tamanho, em hectares",
+      "aria": "Número de unidades por tamanho",
+      "nota": "100 hectares = 1 km². O tamanho inclui a parte no mar. As áreas se sobrepõem, por isso não somamos os hectares."
+    },
+    "onde": {
+      "titulo": "Onde elas ficam?",
+      "desc": "Número de unidades em cada estado, em {ref}. Muitas unidades não querem dizer muita área: veja no cartão as maiores de cada estado.",
+      "aria": "Número de unidades de conservação em cada estado",
+      "sobre": "Estado",
+      "sobreBR": "País",
+      "rotulo": "unidades de conservação",
+      "coracao": "As maiores, em hectares",
+      "menos": "menos de 1",
+      "posicao": "Posição no país",
+      "de": "{p}º de {n}",
+      "nota": "Uma unidade que passa por mais de um estado conta em cada um deles, e uma só vez no total do país."
+    },
+    "cidade": {
+      "titulo": "Quais existem na sua cidade?",
+      "desc": "Todas as unidades que ocupam pelo menos um pedaço do município.",
+      "rotulo": "Procurar a sua cidade",
+      "um": "1 área protegida",
+      "n": "{n} áreas protegidas",
+      "zero": "Nenhuma unidade de conservação no cadastro.",
+      "ha": "{v} hectares",
+      "haMenos": "menos de 1 hectare",
+      "desde": "desde {ano}",
+      "esferas": {
+        "Federal": "federal",
+        "Estadual": "estadual",
+        "Municipal": "municipal"
+      },
+      "mais": "e mais {n}"
+    },
+    "aviso": "Aqui estão as unidades de conservação do cadastro nacional. Terras indígenas e territórios quilombolas também protegem a natureza, mas ficam em outros cadastros e ainda não estão nesta página."
+  },
+  "especies": {
+    "titulo": "Bichos ameaçados no Brasil",
+    "descricao": "Os {n} bichos das duas listas oficiais de animais ameaçados de extinção no Brasil, por grupo e por risco. Dados do Ministério do Meio Ambiente.",
+    "grupos": {
+      "Anfíbios": "Anfíbios",
+      "Aves": "Aves",
+      "Mamíferos": "Mamíferos",
+      "Répteis": "Répteis",
+      "Invertebrados Terrestres": "Invertebrados de terra",
+      "Peixes Continentais": "Peixes de água doce",
+      "Peixes Marinhos": "Peixes do mar",
+      "Tubarões e Raias": "Tubarões e raias",
+      "Invertebrados de Água Doce": "Invertebrados de água doce",
+      "Invertebrados Marinhos": "Invertebrados do mar"
+    },
+    "riscos": [
+      {
+        "id": "VU",
+        "cor": "vu",
+        "nome": "Vulnerável",
+        "txt": "Risco alto de desaparecer da natureza."
+      },
+      {
+        "id": "EN",
+        "cor": "en",
+        "nome": "Em perigo",
+        "txt": "Risco muito alto de desaparecer da natureza."
+      },
+      {
+        "id": "CR",
+        "cor": "cr",
+        "nome": "Criticamente em perigo",
+        "txt": "Risco extremo, o último degrau antes de sumir."
+      },
+      {
+        "id": "CR (PE)",
+        "cor": "cr",
+        "nome": "Possivelmente extinto",
+        "txt": "Criticamente em perigo, e talvez já não exista nenhum."
+      },
+      {
+        "id": "EW",
+        "cor": "ew",
+        "nome": "Extinto na natureza",
+        "txt": "Só existe em cativeiro ou fora do lugar de origem."
+      }
+    ],
+    "pontos": {
+      "titulo": "Quais bichos estão ameaçados?",
+      "desc": "Cada ponto é uma espécie ou subespécie das listas oficiais: {n} ao todo. A cor é o risco. Toque num ponto para ver o nome científico.",
+      "porGrupo": "Por grupo",
+      "porRisco": "Por risco",
+      "agrupar": "Agrupar por",
+      "especies": "{n} espécies",
+      "dica": "Toque num ponto para ver qual é.",
+      "aria": "{grupo}: {n} espécies ameaçadas"
+    },
+    "significa": {
+      "titulo": "O que quer dizer cada risco?",
+      "nota": "Os graus seguem a escala da União Internacional para a Conservação da Natureza (IUCN), usada nas listas do Ministério."
+    },
+    "extintas": {
+      "titulo": "E os que já se foram?",
+      "desc": "A lista dos bichos de terra também traz {n} espécies extintas.",
+      "EX": "extinta",
+      "RE": "extinta no Brasil"
+    },
+    "aviso": "As listas valem para o Brasil inteiro: não dizem o estado nem o bioma de cada bicho. Invertebrados são insetos, aranhas, caramujos, corais e outros sem ossos. Só entra quem já foi estudado."
   }
 }

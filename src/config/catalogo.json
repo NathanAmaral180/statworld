@@ -1345,7 +1345,7 @@
       "nivelMaisFino": "Município",
       "nomeCurto": "Meio ambiente",
       "cabecalho": true,
-      "resumo": "Focos de calor mês a mês desde 2003 e desmatamento da Amazônia Legal desde 1988.",
+      "resumo": "Fogo, desmatamento, desastres de cada cidade, áreas protegidas e bichos ameaçados.",
       "href": "/meio-ambiente/queimadas",
       "numeroDoMundo": "ambiente",
       "abas": {
@@ -1440,7 +1440,8 @@
             "id": "desastres",
             "nome": "Desastres",
             "grupo": "agua",
-            "situacao": "em-breve"
+            "situacao": "no-ar",
+            "href": "/meio-ambiente/desastres"
           },
           {
             "id": "reservatorios",
@@ -1459,14 +1460,16 @@
             "nome": "Áreas protegidas",
             "nomeCurto": "Áreas",
             "grupo": "protecao",
-            "situacao": "em-breve"
+            "situacao": "no-ar",
+            "href": "/meio-ambiente/areas-protegidas"
           },
           {
             "id": "especies",
             "nome": "Bichos ameaçados",
             "nomeCurto": "Bichos",
             "grupo": "protecao",
-            "situacao": "em-breve"
+            "situacao": "no-ar",
+            "href": "/meio-ambiente/bichos-ameacados"
           },
           {
             "id": "multas",

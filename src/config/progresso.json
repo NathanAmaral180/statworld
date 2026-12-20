@@ -170,10 +170,10 @@
       "nome": "Meio ambiente e clima",
       "detalhe": "Brasil por estado e bioma, e São Paulo por município",
       "peso": 15,
-      "pct": 32,
-      "situacao": "Fogo e Desmatamento no ar desde 18 dez 2026. Dados do INPE: focos de calor 2003–2026 e PRODES 1988–2026",
+      "pct": 47,
+      "situacao": "Fogo e Desmatamento (18 dez 2026), Desastres, Áreas protegidas e Bichos ameaçados (19 dez 2026) no ar. Dados: INPE, Defesa Civil e Ministério do Meio Ambiente",
       "falta": [
-        "Puxar os dados e construir: Desastres e Áreas protegidas; depois Terra, Emissões e Chuva e calor",
+        "Puxar os dados e construir: Terra, Emissões e Chuva e calor",
         "Visão geral, São Paulo e as fichas de Campinas e Borá por último",
         "A conferir: área queimada e terra por município (MapBiomas), terras indígenas, plantas ameaçadas, qualidade do ar, reservatórios"
       ]
@@ -216,6 +216,26 @@
     }
   ],
   "historico": [
+    {
+      "data": "2026-12-19",
+      "titulo": "Desastres, Áreas protegidas e Bichos ameaçados publicados",
+      "de": 68.0,
+      "para": 68.2,
+      "itens": [
+        "Três abas novas de Meio ambiente no ar"
+      ]
+    },
+    {
+      "data": "2026-12-19",
+      "titulo": "Meio ambiente: Desastres, Áreas protegidas e Bichos ameaçados construídos",
+      "de": 67.1,
+      "para": 68.0,
+      "itens": [
+        "76.190 desastres registrados desde 1991, com a linha do tempo de qualquer cidade",
+        "3.576 áreas protegidas: como nasceram, tipos, tamanhos e quais existem em cada cidade",
+        "1.280 bichos ameaçados, um ponto para cada um, juntando as duas listas oficiais"
+      ]
+    },
     {
       "data": "2026-12-18",
       "titulo": "Meio ambiente e Transporte publicados",

@@ -130,7 +130,11 @@
       "desmatamento": "brasil-desmatamento",
       "nomesMunicipios": "brasil-municipios-nomes",
       "areaMunicipios": "brasil-municipios",
-      "cidadeReferencia": "3509502"
+      "cidadeReferencia": "3509502",
+      "desastres": "brasil-desastres",
+      "areasProtegidas": "brasil-areas-protegidas",
+      "especies": "brasil-especies-ameacadas",
+      "cidadePequena": "3507209"
     }
   },
   "mapa": {
@@ -235,7 +239,10 @@
     ],
     "meio-ambiente-clima": [
       "desmatamento",
-      "fogo"
+      "fogo",
+      "desastres",
+      "areas-protegidas",
+      "especies"
     ]
   },
   "slug": "brasil",

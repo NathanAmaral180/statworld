@@ -11,6 +11,7 @@ import FormaRankingAnda from '../formas/FormaRankingAnda.astro';
 import Seletor from '../formas/Seletor.astro';
 import FormasSeg from '../seguranca/FormasSeg.astro';
 import FormasAmb from './FormasAmb.astro';
+import FormasPro from './FormasPro.astro';
 import site from '../../config/site.json';
 import cfg from '../../config/temas/ambiente.json';
 import { abasDe } from '../../lib/catalogo';
@@ -18,6 +19,7 @@ import { paginaAmbiente } from '../../lib/ambiente';
 import '../politica/politica.css';
 import '../seguranca/seguranca.css';
 import './ambiente.css';
+import './protecao.css';
 
 interface Props { pais: any; aba: string; trilha?: string }
 const { pais, aba, trilha } = Astro.props;
@@ -26,9 +28,10 @@ const abas = abasDe('meio-ambiente-clima', pais);
 const T = cfg.textos;
 const proprias = ['acumulado'];
 const ambiente = ['aneis', 'calendario', 'prodes', 'tamanho', 'biomas', 'textos'];
+const protecao = ['mistura', 'vencedor', 'cidade-desastres', 'cidade-areas', 'meses', 'pares', 'nascer', 'tipos', 'tamanhos', 'bichos', 'extintas'];
 ---
 <Base titulo={d.titulo} descricao={d.descricao} temaAtual="meio-ambiente-clima" semAnuncios>
-  <section class="conteudo pagina pol sg amb" data-fm-pagina>
+  <section class={`conteudo pagina pol sg amb amb-${aba}`} data-fm-pagina>
     <p class="trilha">{cfg.trilha} / {trilha ?? pais.nome}</p>
     <h1>{d.titulo}</h1>
     {abas.length > 0 && <Abas itens={abas} atual={aba} rotulo={cfg.rotuloAbas} emBreve={site.textos.emBreve} />}
@@ -48,6 +51,7 @@ const ambiente = ['aneis', 'calendario', 'prodes', 'tamanho', 'biomas', 'textos'
                 {f.tipo === 'anda' && <FormaRankingAnda {...f.p} />}
                 {proprias.includes(f.tipo) && <FormasSeg tipo={f.tipo} p={f.p} />}
                 {ambiente.includes(f.tipo) && <FormasAmb tipo={f.tipo} p={f.p} />}
+                {protecao.includes(f.tipo) && <FormasPro tipo={f.tipo} p={f.p} />}
               </div>
             ))}
           </div>
@@ -77,6 +81,7 @@ const ambiente = ['aneis', 'calendario', 'prodes', 'tamanho', 'biomas', 'textos'
 <script>
   import '../formas/formas-cliente.ts';
   import './ambiente-cliente.ts';
+  import './protecao-cliente.ts';
 </script>
 
 <style>
