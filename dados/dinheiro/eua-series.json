@@ -1,7 +1,7 @@
 {
   "_explicacao": "EUA: séries do painel \"Dinheiro e juros\" (Fed, Tesouro dos EUA, Freddie Mac). Gerado por scripts/eua-dinheiro/baixar.mjs. Não edite à mão.",
   "pais": "US",
-  "baixadoEm": "2026-12-27",
+  "baixadoEm": "2026-12-28",
   "series": [
     {
       "id": "fed-funds",
@@ -16,14 +16,10 @@
           "nome": "Federal Reserve (EUA)",
           "publicacao": "H.15, taxa efetiva dos fundos federais (RIFSPFF_N.D)",
           "url": "https://www.federalreserve.gov/releases/h15/",
-          "dataConsulta": "2026-12-27"
+          "dataConsulta": "2026-12-28"
         }
       ],
       "pontos": [
-        {
-          "data": "2021-12-27",
-          "valor": 0.08
-        },
         {
           "data": "2021-12-28",
           "valor": 0.08
@@ -7323,14 +7319,10 @@
           "nome": "Tesouro dos EUA",
           "publicacao": "Daily Treasury Par Yield Curve Rates, 2 anos",
           "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
-          "dataConsulta": "2026-12-27"
+          "dataConsulta": "2026-12-28"
         }
       ],
       "pontos": [
-        {
-          "data": "2021-12-27",
-          "valor": 0.76
-        },
         {
           "data": "2021-12-28",
           "valor": 0.74
@@ -12338,14 +12330,10 @@
           "nome": "Tesouro dos EUA",
           "publicacao": "Daily Treasury Par Yield Curve Rates, 10 anos",
           "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
-          "dataConsulta": "2026-12-27"
+          "dataConsulta": "2026-12-28"
         }
       ],
       "pontos": [
-        {
-          "data": "2021-12-27",
-          "valor": 1.48
-        },
         {
           "data": "2021-12-28",
           "valor": 1.49
@@ -17353,7 +17341,7 @@
           "nome": "Freddie Mac (EUA)",
           "publicacao": "Primary Mortgage Market Survey, hipoteca de 30 anos com juro fixo",
           "url": "https://www.freddiemac.com/pmms",
-          "dataConsulta": "2026-12-27"
+          "dataConsulta": "2026-12-28"
         }
       ],
       "pontos": [
